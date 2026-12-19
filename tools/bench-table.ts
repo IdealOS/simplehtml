@@ -1,4 +1,4 @@
-// The HTML renderer's instruction counts (crates/simplehtml/bench) as a
+// The HTML renderer's instruction counts (simplehtml/bench) as a
 // Markdown table for a CI job's summary: what changed against main's counts,
 // any over the limit first, then biggest change first, and the totals for
 // each kind of benchmark.

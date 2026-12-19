@@ -65,7 +65,7 @@ fn check(name: &str, width: f32, scale: f32) -> Option<String> {
         actual.save(&path);
         return None;
     }
-    let out = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/paint-golden");
+    let out = Path::new(env!("CARGO_MANIFEST_DIR")).join("../target/paint-golden");
     let expected = Picture::read(&path);
     let why = match expected.as_ref().map(|e| differences(e, &actual, TOLERANCE, EDGE)) {
         None => "no golden picture".to_string(),

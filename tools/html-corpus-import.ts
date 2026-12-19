@@ -1,4 +1,4 @@
-// Add a real-world page to simplehtml's corpus (crates/simplehtml/tests/corpus/
+// Add a real-world page to simplehtml's corpus (simplehtml/tests/corpus/
 // EMBEDDER/NAME.html), with where it came from and its license recorded in
 // that directory's SOURCES.tsv.
 //

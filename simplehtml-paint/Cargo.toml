@@ -29,7 +29,4 @@ rustc-hash = "2"
 
 [dev-dependencies]
 simplehtml = { path = "../simplehtml" }
-# The compositor's fonts and link schemes, to compare with its snapshots.
-osfonts.workspace = true
-protocol.workspace = true
 png.workspace = true

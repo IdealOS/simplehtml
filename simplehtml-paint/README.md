@@ -57,9 +57,9 @@ Pictures come from your `Images`. It is given a node and returns a decoded
 - **Golden pictures:** `tests/golden/` holds small pages that use every kind
   of paint, with their expected PNGs. Run the tests with `UPDATE_GOLDEN=1` to
   write the PNGs again.
-- **The IdealOS compositor's snapshots:** the corpus pages it keeps pixel
-  snapshots of are drawn here with its fonts and compared. They must match
-  apart from anti-aliasing, within 1% of a page's pixels.
+- **Corpus snapshots:** `tests/snapshots/` holds the top 800 px of corpus
+  pages, drawn 600 px wide. Run the tests with `UPDATE_SNAPSHOTS=1` to write
+  them again.
 - **Timing:** `cargo run --release --example paint-timing` times layout and
   painting for every page in simplehtml's test corpus.
 

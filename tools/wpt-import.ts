@@ -1,5 +1,5 @@
 // Import a subset of web-platform-tests' CSS 2.1 tests into
-// crates/simplehtml/tests/wpt/<area>/, with Chrome's layout of each, for the
+// simplehtml/tests/wpt/<area>/, with Chrome's layout of each, for the
 // `wpt` test in simplehtml to compare its own layout with.
 //
 //   git clone --depth 1 --filter=blob:none --sparse https://github.com/web-platform-tests/wpt
@@ -48,7 +48,7 @@ const AREAS: { area: string; dirs: string[]; take?: (name: string) => boolean }[
   { area: "tables", dirs: ["css/CSS2/tables"] },
 ];
 
-/** The properties simplehtml's `Style::apply` handles (crates/simplehtml/src/style.rs). */
+/** The properties simplehtml's `Style::apply` handles (simplehtml/src/style.rs). */
 const PROPERTIES = new Set([
   "display", "color", "background-color", "background", "font-family", "font-size", "font-weight",
   "font-style", "font", "line-height", "letter-spacing", "text-align", "vertical-align", "text-decoration",

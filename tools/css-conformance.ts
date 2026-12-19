@@ -10,7 +10,7 @@
 //   node tools/css-conformance.ts --layout [PREFIX]
 //
 // --layout writes layout references instead: each page in
-// crates/simplehtml/tests/ahem/ (NAME.html) is loaded at 600 px wide with
+// simplehtml/tests/ahem/ (NAME.html) is loaded at 600 px wide with
 // every font made Ahem (the web-platform-tests font whose every glyph is a 1em
 // square, public domain, checked in beside them), and NAME.json gets the
 // border box of each element with an `id` (getBoundingClientRect) and the line

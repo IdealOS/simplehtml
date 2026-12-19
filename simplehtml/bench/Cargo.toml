@@ -17,9 +17,7 @@ serde_json = "1"
 simplehtml = { path = ".." }
 
 [dev-dependencies]
-compositor = { path = "../../compositor" }
 gungraun = "0.20.1"
-protocol = { path = "../../protocol" }
 serde_json = "1"
 simplehtml = { path = ".." }
 
@@ -27,6 +25,3 @@ simplehtml = { path = ".." }
 name = "html"
 harness = false
 
-[[bench]]
-name = "scroll"
-harness = false

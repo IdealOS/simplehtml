@@ -3,7 +3,7 @@
 //! (tests/perf): normalizing it, its first layout, resizing it, and resizing
 //! it live (laid out only down to a screenful below the view). Plus a
 //! feed's batch of items normalized as feedd's worker does. Scrolling, the
-//! compositor's work, is benches/scroll.rs.
+//! compositor's work, stays in IdealOS.
 //!
 //! Layout's counts repeat exactly and normalizing's to well under 0.1%, where
 //! timings on a CI runner vary by 10 to 20%, so CI compares each with main's and fails above +3% (the

@@ -57,7 +57,7 @@ body=$(mktemp)
         echo "</details>"
         echo
     fi
-    echo "To repeat it, in \`crates/simplehtml/fuzz\`:"
+    echo "To repeat it, in \`simplehtml/fuzz\`:"
     echo
     echo '```sh'
     if [ "${#bytes}" -lt 30000 ]; then

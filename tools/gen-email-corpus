@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the HTML email performance corpus in crates/simplehtml/tests/perf/.
+"""Generate the HTML email performance corpus in simplehtml/tests/perf/.
 
 Usage: tools/gen-email-corpus
 
@@ -9,7 +9,7 @@ nothing in them is anyone's real mail. The output doesn't depend on the run:
 run this again after changing it, and commit the files it writes.
 
 The benches (html-bench, drag-bench --email NAME) and simplehtml's tests
-read these files. See crates/simplehtml/tests/perf/README.md.
+read these files. See simplehtml/tests/perf/README.md.
 """
 
 import os

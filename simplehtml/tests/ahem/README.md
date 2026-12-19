@@ -4,7 +4,7 @@ Each `NAME.html` is a small page covering one layout feature, with an `id` on ea
 
 `tests/ahem.rs` lays each page out with `simplehtml::layout::AhemMeasure` and compares the result with Chrome's to within 1 px. `expectations.txt` says whether each page matches. When a page that was marked `pass` stops matching, or one marked `fail` starts matching, the test fails, so the count of matching pages can only go up. A feature lands together with its pages flipping to `pass`.
 
-To see the failing pages next to Chrome's rendering, run `make html-compare ARGS="crates/simplehtml/tests/ahem"`. It lists them first, along with their reasons.
+To see the failing pages next to Chrome's rendering, run IdealOS's `make html-compare ARGS="crates/simplehtml/tests/ahem"` (it needs the IdealOS compositor). It lists them first, along with their reasons.
 
 ## Ahem
 

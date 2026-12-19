@@ -1,0 +1,162 @@
+# Every push and pull request. Each check passes or fails the same way every
+# time, so a red run means something broke.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      # The fuzzer and the benchmarks keep their own Cargo.lock: fail when one
+      # is stale, as when the renderer gains a dependency.
+      - name: Secondary lockfiles are current
+        run: |
+          for dir in simplehtml/fuzz simplehtml/bench; do
+            (cd "$dir" && cargo update --workspace --locked) || { echo "::error::$dir/Cargo.lock is stale: run cargo update --workspace in $dir"; exit 1; }
+          done
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo clippy -p simplehtml-pictures --features http -- -D warnings
+      - run: cargo check -p simplehtml --no-default-features
+      - run: cargo check -p simplehtml-paint --no-default-features
+      - run: cargo doc --workspace --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      # Layout dumps, Chromium references, WPT, Ahem, the corpus, golden
+      # pictures and the painter's corpus snapshots.
+      - run: cargo test --workspace
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: pictures
+          path: |
+            target/paint-golden/
+            target/paint-snapshots/
+
+  # The oldest Rust the crates support (rust-version in each Cargo.toml).
+  msrv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.90
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --workspace --all-targets
+
+  # What crates.io would be sent. Only simplehtml itself can be checked whole
+  # until it's published, as the others depend on it.
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo publish --dry-run -p simplehtml
+      - name: What each other crate would include
+        run: |
+          for c in simplehtml-fonts simplehtml-paint simplehtml-pictures html2png; do
+            echo "::group::$c"; cargo package --list -p "$c" --allow-dirty; echo "::endgroup::"
+          done
+
+  typescript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      # The corpus import's own tests (node runs .ts directly).
+      - run: node --test tools/*.test.ts
+
+  # Each fuzz target for a minute, from the test corpus and the regressions.
+  # A crash it finds is real: its input is in the fuzz-crashes artifact, for
+  # simplehtml/fuzz/regress.sh.
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: simplehtml/fuzz
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-fuzz
+      - run: ./fuzz.sh build
+        working-directory: simplehtml/fuzz
+      - name: Fuzz each target for 60 seconds
+        run: |
+          status=0
+          for target in normalize css layout_doc email resize; do
+            echo "::group::$target"
+            simplehtml/fuzz/run.sh "$target" 60 || { echo "::error::fuzz target $target crashed"; status=1; }
+            echo "::endgroup::"
+          done
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: fuzz-crashes
+          path: simplehtml/fuzz/artifacts/
+
+  # Instruction counts (Valgrind's Callgrind, through gungraun) of each corpus
+  # page normalized, laid out and resized, and a feed batch. They repeat
+  # between runs, so they can gate: a pull request fails when any count is
+  # more than 3% above its base's, counted on the same runner.
+  bench:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: simplehtml/bench
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends valgrind
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: simplehtml/bench
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: gungraun-runner@0.20.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      # Instruction counts depend on the CPU (glibc picks its memcpy by what
+      # the CPU has), so say which one this was.
+      - run: grep -m1 'model name' /proc/cpuinfo; grep -o -w 'avx2\|avx512f\|erms\|fsrm' /proc/cpuinfo | sort -u | tr '\n' ' '
+      - name: Count the base's instructions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          CARGO_TARGET_DIR: ${{ github.workspace }}/simplehtml/bench/target
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/base" "$BASE"
+          cd "$RUNNER_TEMP/base/simplehtml/bench"
+          cargo bench -- --parallel --save-baseline=main > /dev/null
+      - name: Count instructions, against the base's
+        run: cargo bench -- --parallel --baseline=main --callgrind-limits='ir=3%' --output-format=json > target/bench.jsonl
+      - if: always()
+        run: node ../../tools/bench-table.ts target/bench.jsonl | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gungraun
+          path: |
+            simplehtml/bench/target/gungraun/**/*.out
+            simplehtml/bench/target/gungraun/**/*.out.base@main
+            simplehtml/bench/target/bench.jsonl
+          retention-days: 7
