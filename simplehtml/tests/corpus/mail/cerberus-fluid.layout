@@ -56,7 +56,6 @@ text 190,1007 17px "Koduletu bis ruzu"
 text 190,1027 17px "wadikenajatu,"
 text 190,1047 17px "gafedoz vaz sa,"
 text 190,1067 17px "cafagesa jotul."
-text 0,1136 16px "\u{a0}"
 fill 0,1152 360x220 [255, 255, 255, 255]
 text 20,1187 17px "Koduletu bis ruzu wadikenajatu,"
 text 20,1207 17px "gafedoz vaz sa, cafagesa jotul. Toteb"
@@ -128,7 +127,6 @@ fill 345,595 200x200 [221, 221, 221, 255]
 image 345,595 200x200 node 64
 text 310,825 17px "Koduletu bis ruzu wadikenajatu,"
 text 310,845 17px "gafedoz vaz sa, cafagesa jotul."
-text 0,914 16px "\u{a0}"
 fill 0,930 600x140 [255, 255, 255, 255]
 text 20,965 17px "Koduletu bis ruzu wadikenajatu, gafedoz vaz sa, cafagesa jotul."
 text 20,985 17px "Toteb desoha kuguwa jihafocu ji kohafo jojezawu som cukodez"
@@ -192,7 +190,6 @@ fill 495,595 200x200 [221, 221, 221, 255]
 image 495,595 200x200 node 64
 text 460,824 15px "Koduletu bis ruzu wadikenajatu,"
 text 460,844 15px "gafedoz vaz sa, cafagesa jotul."
-text 150,914 16px "\u{a0}"
 fill 150,930 600x140 [255, 255, 255, 255]
 text 170,964 15px "Koduletu bis ruzu wadikenajatu, gafedoz vaz sa, cafagesa jotul. Toteb"
 text 170,984 15px "desoha kuguwa jihafocu ji kohafo jojezawu som cukodez ledote, som duwezoca"

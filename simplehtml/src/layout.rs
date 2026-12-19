@@ -1561,8 +1561,27 @@ impl<'a> Engine<'a> {
 
     /// `text`'s width in `font`, asked of the [`Measure`] and counted.
     fn measure(&mut self, text: &str, font: &Font) -> f32 {
+        if font.size == 0.0 {
+            return 0.0;
+        }
         self.stats.words += 1;
         self.m.width(text, font)
+    }
+
+    /// How far `font` reaches above its baseline (nothing at size 0, which a
+    /// [`Measure`] is never asked about).
+    fn ascent(&mut self, font: &Font) -> f32 {
+        if font.size == 0.0 { 0.0 } else { self.m.ascent(font) }
+    }
+
+    /// How far below.
+    fn descent(&mut self, font: &Font) -> f32 {
+        if font.size == 0.0 { 0.0 } else { self.m.descent(font) }
+    }
+
+    /// Its lower-case letters' height.
+    fn x_height(&mut self, font: &Font) -> f32 {
+        if font.size == 0.0 { 0.0 } else { self.m.x_height(font) }
     }
 
     /// Gives what this engine kept back to `kept`, for the next layout.
@@ -2234,8 +2253,11 @@ impl<'a> Engine<'a> {
             ListStyle::UpperRoman => format!("{}.", roman(index).to_uppercase()),
         };
         let font = Font::of(s);
+        if font.size == 0.0 {
+            return;
+        }
         let w = self.width(&text, &font);
-        let baseline = baseline.unwrap_or_else(|| y + self.m.ascent(&font));
+        let baseline = baseline.unwrap_or_else(|| y + self.ascent(&font));
         let gap = font.size * 0.5;
         self.sink.paints.push(Paint::Text {
             x: if s.rtl { right + gap } else { left - w - gap },
@@ -2792,6 +2814,11 @@ impl<'a> Engine<'a> {
         link: Option<(NodeId, u32)>,
         out: &mut Vec<Piece<'a>>,
     ) {
+        // Text at `font-size: 0` takes no room and isn't drawn, as in
+        // browsers: its spaces don't separate the inline-blocks around it.
+        if s.font_size == 0.0 {
+            return;
+        }
         self.stats.text_runs += 1;
         let style = self.style_index(id);
         let i = id as usize;
@@ -3445,13 +3472,13 @@ impl<'a> Engine<'a> {
     ) -> (f32, f32) {
         let cs = self.style(container);
         let strut = Font::of(cs);
-        let (sa, sd) = (self.m.ascent(&strut), self.m.descent(&strut));
+        let (sa, sd) = (self.ascent(&strut), self.descent(&strut));
         let slh = line_height(cs);
         let mut above = sa + (slh - sa - sd) / 2.0;
         let mut below = slh - above;
         // `vertical-align: middle` puts a box's middle half an x-height above
         // the baseline.
-        let mid = self.m.x_height(&strut) / 2.0;
+        let mid = self.x_height(&strut) / 2.0;
         // The tallest boxes aligned to the line's top and to its bottom,
         // which fit to the line rather than its baseline.
         let (mut to_top, mut to_bottom) = (0.0f32, 0.0f32);
@@ -3461,7 +3488,7 @@ impl<'a> Engine<'a> {
                 Piece::Word { node, .. } | Piece::Space { node, .. } => {
                     let s = self.style(*node);
                     let f = Font::of(s);
-                    let (a, d) = (self.m.ascent(&f), self.m.descent(&f));
+                    let (a, d) = (self.ascent(&f), self.descent(&f));
                     let lh = line_height(s);
                     let shift = self.shift(s);
                     let top = a + (lh - a - d) / 2.0 - shift;
@@ -3722,7 +3749,7 @@ impl<'a> Engine<'a> {
         for (node, x0, x1) in spans {
             let s = self.style(node);
             let f = Font::of(s);
-            let (a, d) = (self.m.ascent(&f), self.m.descent(&f));
+            let (a, d) = (self.ascent(&f), self.descent(&f));
             let (pt, pb) = (px(s.padding[0], of), px(s.padding[2], of));
             let (bt, bb) = (s.border[0].used_width(), s.border[2].used_width());
             // Negative letter-spacing can draw text back over itself, past
@@ -3859,17 +3886,19 @@ impl<'a> Engine<'a> {
                         radius: 4.0,
                     });
                     let font = Font::of(s);
-                    let a = self.m.ascent(&font);
-                    out.push(Paint::Text {
-                        x: rect.x + 8.0,
-                        y: rect.y + 4.0 + (line_height(s) - a - self.m.descent(&font)) / 2.0 + a,
-                        w: self.width(label, &font),
-                        text: label.clone(),
-                        font,
-                        color,
-                        letter_spacing: 0.0,
-                        node,
-                    });
+                    let a = self.ascent(&font);
+                    if font.size > 0.0 {
+                        out.push(Paint::Text {
+                            x: rect.x + 8.0,
+                            y: rect.y + 4.0 + (line_height(s) - a - self.descent(&font)) / 2.0 + a,
+                            w: self.width(label, &font),
+                            text: label.clone(),
+                            font,
+                            color,
+                            letter_spacing: 0.0,
+                            node,
+                        });
+                    }
                 }
             }
             _ => {

@@ -15,7 +15,7 @@ Document Block {bg #1e1e1e}
                   LayoutTable Table {align Start, width Px(600.0)}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
-                        Presentation cell 1x1 TableCell {width Px(600.0), valign Middle}
+                        Presentation cell 1x1 TableCell {size 0, width Px(600.0), valign Middle}
                           LayoutTable Table {width Percent(100.0)}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
@@ -50,7 +50,7 @@ Document Block {bg #1e1e1e}
           LayoutTable Table {align Start, width Px(600.0)}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
-                Presentation cell 1x1 TableCell {width Px(600.0), valign Middle}
+                Presentation cell 1x1 TableCell {size 0, width Px(600.0), valign Middle}
                   LayoutTable Table {width Percent(100.0)}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
@@ -181,7 +181,7 @@ Document Block {bg #1e1e1e}
                                                                 Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
                                                                   "\u{a0}"
                                                         Presentation cell 1x1 TableCell {bg #d2973b, valign Middle}
-                                                          Generic Block {color #ffffff, Arial, align Center}
+                                                          Generic Block {color #ffffff, size 16, Arial, align Center}
                                                             Link Inline -> #
                                                               Generic Inline
                                                                 "DI BADIF"
@@ -324,7 +324,7 @@ Document Block {bg #1e1e1e}
                                       Presentation TableRow
                                         Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
                                           "\u{a0}"
-                                  Generic Block {color #1e1e1e, Georgia, align Center}
+                                  Generic Block {color #1e1e1e, size 16, Georgia, align Center}
                                     Emphasis Inline {italic true}
                                       " Kavow vur peg daci sijumihu. "
                                       br
@@ -447,7 +447,7 @@ Document Block {bg #1e1e1e}
                                 Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
                                   "\u{a0}"
                         Presentation cell 1x1 TableCell {align Left, width Px(20.0), valign Middle}
-          Generic Block
+          Generic Block {size 0}
             img Remote("https://example.com/e7iu6lv5av7upykx02hzut8ccr64chw1q7101bs2ufiof12csoe4.gif") alt="" Some(600)xSome(1) {width Px(600.0)} hidden
 
 == from 481px
@@ -463,7 +463,7 @@ Document Block {bg #1e1e1e}
                   LayoutTable Table {align Start, width Px(600.0)}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
-                        Presentation cell 1x1 TableCell {width Px(600.0), valign Middle}
+                        Presentation cell 1x1 TableCell {size 0, width Px(600.0), valign Middle}
                           LayoutTable Table {width Percent(100.0)}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
@@ -498,7 +498,7 @@ Document Block {bg #1e1e1e}
           LayoutTable Table {align Start, width Px(600.0)}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
-                Presentation cell 1x1 TableCell {width Px(600.0), valign Middle}
+                Presentation cell 1x1 TableCell {size 0, width Px(600.0), valign Middle}
                   LayoutTable Table {width Percent(100.0)}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
@@ -629,7 +629,7 @@ Document Block {bg #1e1e1e}
                                                                 Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
                                                                   "\u{a0}"
                                                         Presentation cell 1x1 TableCell {bg #d2973b, valign Middle}
-                                                          Generic Block {color #ffffff, Arial, align Center}
+                                                          Generic Block {color #ffffff, size 16, Arial, align Center}
                                                             Link Inline -> #
                                                               Generic Inline
                                                                 "DI BADIF"
@@ -772,7 +772,7 @@ Document Block {bg #1e1e1e}
                                       Presentation TableRow
                                         Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
                                           "\u{a0}"
-                                  Generic Block {color #1e1e1e, Georgia, align Center}
+                                  Generic Block {color #1e1e1e, size 16, Georgia, align Center}
                                     Emphasis Inline {italic true}
                                       " Kavow vur peg daci sijumihu. "
                                       br
@@ -895,5 +895,5 @@ Document Block {bg #1e1e1e}
                                 Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
                                   "\u{a0}"
                         Presentation cell 1x1 TableCell {align Left, width Px(20.0), valign Middle}
-          Generic Block
+          Generic Block {size 0}
             img Remote("https://example.com/e7iu6lv5av7upykx02hzut8ccr64chw1q7101bs2ufiof12csoe4.gif") alt="" Some(600)xSome(1) {width Px(600.0)} hidden

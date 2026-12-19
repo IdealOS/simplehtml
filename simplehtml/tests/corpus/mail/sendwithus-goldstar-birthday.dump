@@ -15,7 +15,7 @@ Document Block {bg #1e1e1e}
                   LayoutTable Table {align Start, width Px(600.0)}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
-                        Presentation cell 1x1 TableCell {width Px(600.0), valign Middle}
+                        Presentation cell 1x1 TableCell {size 0, width Px(600.0), valign Middle}
                           LayoutTable Table {width Percent(100.0)}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
@@ -50,7 +50,7 @@ Document Block {bg #1e1e1e}
           LayoutTable Table {align Start, width Px(600.0)}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
-                Presentation cell 1x1 TableCell {width Px(600.0), valign Middle}
+                Presentation cell 1x1 TableCell {size 0, width Px(600.0), valign Middle}
                   LayoutTable Table {width Percent(100.0)}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
@@ -196,7 +196,7 @@ Document Block {bg #1e1e1e}
                                                                         Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
                                                                           "\u{a0}"
                                                                 Presentation cell 1x1 TableCell {bg #d2973b, valign Middle}
-                                                                  Generic Block {color #ffffff, Arial, align Center}
+                                                                  Generic Block {color #ffffff, size 16, Arial, align Center}
                                                                     Link Inline -> #
                                                                       Generic Inline
                                                                         "CAP'C KIPOKITUG"
@@ -318,7 +318,7 @@ Document Block {bg #1e1e1e}
                                 Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
                                   "\u{a0}"
                         Presentation cell 1x1 TableCell {align Left, width Px(20.0), valign Middle}
-          Generic Block
+          Generic Block {size 0}
             img Remote("https://example.com/jxj85fpfbsvzwjf7gzy5vfriuejl7uuhirbpr4c5653dp5mq5m41.gif") alt="" Some(600)xSome(1) {width Px(600.0)} hidden
 
 == from 481px
@@ -334,7 +334,7 @@ Document Block {bg #1e1e1e}
                   LayoutTable Table {align Start, width Px(600.0)}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
-                        Presentation cell 1x1 TableCell {width Px(600.0), valign Middle}
+                        Presentation cell 1x1 TableCell {size 0, width Px(600.0), valign Middle}
                           LayoutTable Table {width Percent(100.0)}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
@@ -369,7 +369,7 @@ Document Block {bg #1e1e1e}
           LayoutTable Table {align Start, width Px(600.0)}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
-                Presentation cell 1x1 TableCell {width Px(600.0), valign Middle}
+                Presentation cell 1x1 TableCell {size 0, width Px(600.0), valign Middle}
                   LayoutTable Table {width Percent(100.0)}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
@@ -515,7 +515,7 @@ Document Block {bg #1e1e1e}
                                                                         Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
                                                                           "\u{a0}"
                                                                 Presentation cell 1x1 TableCell {bg #d2973b, valign Middle}
-                                                                  Generic Block {color #ffffff, Arial, align Center}
+                                                                  Generic Block {color #ffffff, size 16, Arial, align Center}
                                                                     Link Inline -> #
                                                                       Generic Inline
                                                                         "CAP'C KIPOKITUG"
@@ -637,5 +637,5 @@ Document Block {bg #1e1e1e}
                                 Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
                                   "\u{a0}"
                         Presentation cell 1x1 TableCell {align Left, width Px(20.0), valign Middle}
-          Generic Block
+          Generic Block {size 0}
             img Remote("https://example.com/jxj85fpfbsvzwjf7gzy5vfriuejl7uuhirbpr4c5653dp5mq5m41.gif") alt="" Some(600)xSome(1) {width Px(600.0)} hidden

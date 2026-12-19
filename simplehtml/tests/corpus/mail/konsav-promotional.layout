@@ -1,27 +1,29 @@
 == 360px
-size 360x459
-fill 0,0 360x459 [45, 52, 69, 255]
-fill 0,0 500x459 [45, 52, 69, 255]
-image 200,20 100x30 node 10
-image 80,70 340x13 node 14
-text 200,125 14px "ZUCECUTIFAS"
-text 64,159 24px "Calohetipe ZIWI fidir fezujesuj"
-text 67,201 17px "Sore sipa 52%\u{a0}ha\u{a0}vozim fidir cigaw najijaje"
-text 59,228 17px "su\u{a0}l\u{a0}zakola jimose\u{a0}— l\u{a0}zakola-bamozazu dofuci"
-text 122,255 17px "po\u{a0}l\u{a0}koba cur\u{a0}fidir cekafuduc."
-fill 158,289 184x44 [233, 112, 62, 255]
-text 186,316 17px "Cowa su NucOsi"
-fill 186,318 128x1 [255, 255, 255, 255]
-border 31,368 440x2 [1.0, 1.0, 1.0, 1.0]
-text 58,394 13px "Leri fidir sazuwane gab tega va\u{a0}doh tarahel cu\u{a0}tugo va\u{a0}sihi"
-text 55,413 13px "pel\u{a0}derek l\u{a0}ruzici nuhef. Doh\u{a0}dofof giloca cuwe citifubolaca"
-fill 367,415 78x1 [130, 137, 153, 255]
-text 195,433 13px "begujiga dufocaf."
-fill 195,434 52x1 [130, 137, 153, 255]
-link 0 200,20 100x30
-link 0 80,70 340x13
-link 0 158,289 184x44
-link 0 367,400 78x20 195,419 52x20
+size 360x537
+fill 0,0 360x537 [45, 52, 69, 255]
+fill 0,0 360x537 [45, 52, 69, 255]
+image 130,20 100x30 node 10
+image 22,70 315x13 node 14
+text 130,125 14px "ZUCECUTIFAS"
+text 54,159 24px "Calohetipe ZIWI fidir"
+text 126,190 24px "fezujesuj"
+text 36,232 17px "Sore sipa 52%\u{a0}ha\u{a0}vozim fidir cigaw"
+text 57,259 17px "najijaje su\u{a0}l\u{a0}zakola jimose\u{a0}—"
+text 36,286 17px "l\u{a0}zakola-bamozazu dofuci po\u{a0}l\u{a0}koba"
+text 95,314 17px "cur\u{a0}fidir cekafuduc."
+fill 88,347 184x44 [233, 112, 62, 255]
+text 116,374 17px "Cowa su NucOsi"
+fill 116,377 128x1 [255, 255, 255, 255]
+border 22,427 317x2 [1.0, 1.0, 1.0, 1.0]
+text 40,452 13px "Leri fidir sazuwane gab tega va\u{a0}doh tarahel"
+text 47,472 13px "cu\u{a0}tugo va\u{a0}sihi pel\u{a0}derek l\u{a0}ruzici nuhef."
+text 40,491 13px "Doh\u{a0}dofof giloca cuwe citifubolaca begujiga"
+fill 183,493 136x1 [130, 137, 153, 255]
+text 154,511 13px "dufocaf."
+link 0 130,20 100x30
+link 0 22,70 315x13
+link 0 88,347 184x44
+link 0 183,478 78x20 261,478 6x20 268,478 52x20
 == 600px
 size 600x600
 fill 0,0 600x600 [45, 52, 69, 255]
