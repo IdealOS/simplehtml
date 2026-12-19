@@ -6,26 +6,26 @@ fill 9,0 342x35 [254, 254, 254, 255]
 fill 9,0 342x35 [240, 240, 240, 255]
 text 25,14 15px "\u{a0}"
 fill 9,35 342x1191 [254, 254, 254, 255]
-image 179,50 34x20 node 34
+image 163,50 34x20 node 34
 fill 9,86 342x139 [33, 33, 33, 255]
-text 94,153 34px "Pasu Duduhid"
-image 142,190 109x19 node 47
+text 78,153 34px "Pasu Duduhid"
+image 126,190 109x19 node 47
 text 25,239 15px "\u{a0}"
 text 25,279 20px "Me, Batuvo"
 text 25,310 15px "Parot dihib zudoh sep vufi, mabunovovak"
 text 25,329 15px "wabunediha fezi, fek ru voderel satuki"
-text 25,348 15px "fukarocehu le hilipa ja cizezo jilof lesuju."
-text 25,367 15px "Le zava la heluk lohese, romi redafeb"
-text 25,386 15px "luvubipelasi nimoraj cosonur jaba le menalig"
-text 25,405 15px "ci vu nupapof rasiburez."
-border 25,459 342x1 [0.0, 0.0, 1.0, 0.0]
+text 25,348 15px "fukarocehu le hilipa ja cizezo jilof"
+text 25,367 15px "lesuju. Le zava la heluk lohese, romi"
+text 25,386 15px "redafeb luvubipelasi nimoraj cosonur jaba"
+text 25,405 15px "le menalig ci vu nupapof rasiburez."
+border 25,459 310x1 [0.0, 0.0, 1.0, 0.0]
 text 25,510 15px "Motuma 1"
 text 25,545 15px "$9.30"
 text 25,580 15px "1"
 text 25,615 15px "$9.72"
 text 25,650 15px "$9.30"
 text 25,685 15px "\u{a0}"
-border 25,710 342x1 [0.0, 0.0, 1.0, 0.0]
+border 25,710 310x1 [0.0, 0.0, 1.0, 0.0]
 text 25,761 15px "Motuma 9"
 text 25,796 15px "$8.30"
 text 25,831 15px "1"
@@ -36,14 +36,14 @@ text 25,971 15px "\u{a0}"
 text 25,1006 15px "\u{a0}"
 text 25,1041 15px "Zumab"
 text 25,1076 15px "$8.54"
-fill 116,1135 160x40 [247, 147, 29, 255]
-text 128,1160 16px "Hotu Jeno Tacejid"
+fill 100,1135 160x40 [247, 147, 29, 255]
+text 112,1160 16px "Hotu Jeno Tacejid"
 text 25,1205 15px "\u{a0}"
 fill 0,1226 580x85 [254, 254, 254, 255]
 fill 0,1226 580x85 [240, 240, 240, 255]
 text 159,1259 12px "© Lukubivul 5895 Jusizigoja. Kis Civuwo Tutiruge."
-link 0 179,35 34x34
-link 1 128,1135 32x40 160,1135 8x40 168,1135 32x40 200,1135 8x40 208,1135 56x40 116,1135 160x40
+link 0 163,35 34x34
+link 1 112,1135 32x40 144,1135 8x40 152,1135 32x40 184,1135 8x40 192,1135 56x40 100,1135 160x40
 == 600px
 size 600x888
 fill 0,0 600x888 [240, 240, 240, 255]

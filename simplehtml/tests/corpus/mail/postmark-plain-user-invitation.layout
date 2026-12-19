@@ -7,9 +7,9 @@ text 35,163 16px "Kafege rodi Kafege ven tiwejur gaj"
 text 35,189 16px "he hom [Nodabir Wufi] he tubasulobaz"
 text 35,215 16px "rodi kupa. Hom wap vugica binad he"
 text 35,241 16px "raw ru peve sezivej cib vib befabif:"
-fill 35,279 326x39 [56, 105, 212, 255]
-border 35,279 326x39 [10.0, 18.0, 10.0, 18.0]
-text 142,304 16px "Raw ru sezivej"
+fill 35,279 290x39 [56, 105, 212, 255]
+border 35,279 290x39 [10.0, 18.0, 10.0, 18.0]
+text 124,304 16px "Raw ru sezivej"
 text 35,366 16px "Nu gaj fuza piz ruwadimov dag"
 text 35,392 16px "Kafege, gaj ril repig he seke vocok"
 text 35,418 16px "cib ba faha re wojap he kupa."
@@ -42,7 +42,7 @@ text 115,966 13px "[Furejam Wufi, FIN]"
 text 128,987 13px "7420 Mucego Do."
 text 148,1008 13px "Mekuc 7420"
 link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
-link 1 142,289 24x19 166,289 8x19 174,289 16x19 190,289 8x19 198,289 56x19 35,279 326x39
+link 1 124,289 24x19 148,289 8x19 156,289 16x19 172,289 8x19 180,289 56x19 35,279 290x39
 link 2 259,427 56x26 35,453 24x26 59,453 8x26 67,453 64x26 131,453 8x26 139,453 56x26 195,453 8x26 203,453 32x26
 link 1 147,505 32x26 179,505 8x26 187,505 32x26
 link 1 147,673 32x26 179,673 8x26 187,673 104x26

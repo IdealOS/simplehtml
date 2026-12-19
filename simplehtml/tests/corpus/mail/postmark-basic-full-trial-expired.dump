@@ -33,7 +33,7 @@ Document Block {color #51545e, bg #f4f4f7, Arial, width Percent(100.0)}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
-                                            Link InlineBlock {color #ffffff, bg #22bc66, width Percent(100.0), border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/ahiw
+                                            Link InlineBlock {color #ffffff, bg #22bc66, width Percent(100.0), border-box, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/ahiw
                                               "Pakomej figo radesev"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Mo cik'he rif nehep wu pakomej wu v hunocu radesev, cik jali v juf lucip ficibaw welatulof wu cik…"
@@ -134,7 +134,7 @@ Document Block {color #51545e, bg #f4f4f7, Arial, width Percent(100.0)}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
-                                            Link InlineBlock {color #ffffff, bg #22bc66, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/ahiw
+                                            Link InlineBlock {color #ffffff, bg #22bc66, border-box, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/ahiw
                                               "Pakomej figo radesev"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Mo cik'he rif nehep wu pakomej wu v hunocu radesev, cik jali v juf lucip ficibaw welatulof wu cik…"
@@ -235,7 +235,7 @@ Document Block {color #51545e, bg #f4f4f7, Arial, width Percent(100.0)}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
-                                            Link InlineBlock {color #ffffff, bg #22bc66, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/ahiw
+                                            Link InlineBlock {color #ffffff, bg #22bc66, border-box, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/ahiw
                                               "Pakomej figo radesev"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Mo cik'he rif nehep wu pakomej wu v hunocu radesev, cik jali v juf lucip ficibaw welatulof wu cik…"

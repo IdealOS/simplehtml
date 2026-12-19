@@ -10,9 +10,9 @@ text 35,163 16px "Rowomo duk kaguhu [Lametit Venu]."
 text 35,189 16px "Te’ka femolowi ja huce cuz lo wemew."
 text 35,215 16px "Ja tow ber cuvo buk fu [Lametit"
 text 35,241 16px "Venu], tu pevi mapocaf cire zosu:"
-fill 35,279 326x39 [56, 105, 212, 255]
-border 35,279 326x39 [10.0, 18.0, 10.0, 18.0]
-text 150,304 16px "Tu pevi Cire"
+fill 35,279 290x39 [56, 105, 212, 255]
+border 35,279 290x39 [10.0, 18.0, 10.0, 18.0]
+text 132,304 16px "Tu pevi Cire"
 text 35,366 16px "Duk lobipirek, kafa'v boco jemem"
 text 35,392 16px "womicatozir:"
 fill 35,420 290x70 [244, 244, 247, 255]
@@ -62,7 +62,7 @@ text 115,1369 13px "[Jocevom Venu, RAJ]"
 text 128,1390 13px "5910 Lugaja Hi."
 text 148,1411 13px "Kicib 5910"
 link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
-link 1 150,289 16x19 166,289 8x19 174,289 32x19 206,289 8x19 214,289 32x19 35,279 326x39
+link 1 132,289 16x19 148,289 8x19 156,289 32x19 188,289 8x19 196,289 32x19 35,279 290x39
 link 2 59,725 40x26 99,725 8x26 107,725 24x26 131,725 8x26 139,725 64x26 203,725 8x26 211,725 56x26 267,725 8x26 275,725 32x26
 link 1 147,777 32x26 179,777 8x26 187,777 32x26
 link 1 219,971 32x26 35,997 104x26

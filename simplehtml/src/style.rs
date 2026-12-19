@@ -540,6 +540,10 @@ pub struct Style {
     /// `border-spacing`, in CSS pixels: the room between a table's cells.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::border_spacing"))]
     pub border_spacing: f32,
+    /// `box-sizing: border-box`: `width`, `height` and their limits size the
+    /// border box (padding and borders included), not the content box.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::border_box"))]
+    pub border_box: bool,
     /// `direction: rtl`: right-to-left.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::rtl"))]
     pub rtl: bool,
@@ -690,6 +694,9 @@ mod initial {
     pub fn border_spacing(v: &f32) -> bool {
         *v == style().border_spacing
     }
+    pub fn border_box(v: &bool) -> bool {
+        *v == style().border_box
+    }
     pub fn rtl(v: &bool) -> bool {
         *v == style().rtl
     }
@@ -744,6 +751,7 @@ impl Default for Style {
             opacity: 1.0,
             border_collapse: false,
             border_spacing: 2.0,
+            border_box: false,
             rtl: false,
             flex: None,
         }
@@ -1113,6 +1121,14 @@ impl Style {
                     self.border_spacing = s.max(0.0);
                 }
             }
+            "box-sizing" => set(
+                &mut self.border_box,
+                match lower {
+                    "border-box" => Some(true),
+                    "content-box" => Some(false),
+                    _ => None,
+                },
+            ),
             "direction" => self.rtl = lower == "rtl",
             _ => self.apply_side(name, lower, v, size),
         }
@@ -1396,6 +1412,7 @@ const PROPERTIES: &[&str] = &[
     "opacity",
     "border-collapse",
     "border-spacing",
+    "box-sizing",
     "direction",
 ];
 
@@ -1485,6 +1502,7 @@ pub fn verdict(name: &str, value: &str) -> Verdict {
             ("opacity", "0.33"),
             ("border-collapse", "collapse"),
             ("border-spacing", "3px"),
+            ("box-sizing", "border-box"),
             ("direction", "rtl"),
         ] {
             s.apply(n, v, 16.0);
@@ -1960,6 +1978,7 @@ mod tests {
                 "display" => "inline",
                 "color" | "background-color" | "background" | "border-color" => "#abcdef",
                 "background-image" => "url(a.png)",
+                "box-sizing" => "border-box",
                 "background-repeat" => "no-repeat",
                 "background-position" => "center",
                 "background-size" => "cover",
@@ -1997,6 +2016,9 @@ mod tests {
         assert_eq!(verdict("border-top-left-radius", "4px"), Verdict::UnknownProperty);
         assert_eq!(verdict("display", "flex"), Verdict::Approximated);
         assert_eq!(verdict("display", "-webkit-box"), Verdict::UnusedValue);
+        assert_eq!(verdict("box-sizing", "border-box"), Verdict::Applied);
+        assert_eq!(verdict("box-sizing", "content-box"), Verdict::Applied);
+        assert_eq!(verdict("box-sizing", "padding-box"), Verdict::UnusedValue, "never in a browser");
         assert_eq!(verdict("width", "calc(100% - 2px)"), Verdict::UnusedValue);
         // A value the initial style has already is still a value it uses.
         assert_eq!(verdict("text-align", "left"), Verdict::Applied);

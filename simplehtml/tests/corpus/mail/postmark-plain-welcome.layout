@@ -7,9 +7,9 @@ text 35,163 16px "Sedomo wig socofi [Wogokoj Jipu]."
 text 35,189 16px "Pa’zi sopumaga do viku rig to hukap."
 text 35,215 16px "Do geb rok lipe kul ti [Wogokoj"
 text 35,241 16px "Jipu], gu sezo zosamuk ceza cevu:"
-fill 35,279 326x39 [56, 105, 212, 255]
-border 35,279 326x39 [10.0, 18.0, 10.0, 18.0]
-text 150,304 16px "Gu sezo Ceza"
+fill 35,279 290x39 [56, 105, 212, 255]
+border 35,279 290x39 [10.0, 18.0, 10.0, 18.0]
+text 132,304 16px "Gu sezo Ceza"
 text 35,366 16px "Wig hatalukik, boja'r rope nenam"
 text 35,392 16px "wirabocavaj:"
 fill 35,420 290x70 [244, 244, 247, 255]
@@ -59,7 +59,7 @@ text 115,1369 13px "[Vufetug Jipu, TUC]"
 text 128,1390 13px "8212 Gecago Ze."
 text 148,1411 13px "Ranem 8212"
 link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
-link 1 150,289 16x19 166,289 8x19 174,289 32x19 206,289 8x19 214,289 32x19 35,279 326x39
+link 1 132,289 16x19 148,289 8x19 156,289 32x19 188,289 8x19 196,289 32x19 35,279 290x39
 link 2 59,725 40x26 99,725 8x26 107,725 24x26 131,725 8x26 139,725 64x26 203,725 8x26 211,725 56x26 267,725 8x26 275,725 32x26
 link 1 147,777 32x26 179,777 8x26 187,777 32x26
 link 1 219,971 32x26 35,997 104x26

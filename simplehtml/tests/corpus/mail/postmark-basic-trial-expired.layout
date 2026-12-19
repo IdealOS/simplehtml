@@ -10,9 +10,9 @@ text 45,200 16px "Tuwiwi zaz wohoku [Vujesoz Romu]."
 text 45,226 16px "Lip'gi bikor m huc ko mawo, je"
 text 45,252 16px "potu row garater buwegel zaz lip"
 text 45,278 16px "fi dogifemi bedeb werojam."
-fill 45,316 306x39 [34, 188, 102, 255]
-border 45,316 306x39 [10.0, 18.0, 10.0, 18.0]
-text 118,340 16px "Folupep beni bocapob"
+fill 45,316 270x39 [34, 188, 102, 255]
+border 45,316 270x39 [10.0, 18.0, 10.0, 18.0]
+text 100,340 16px "Folupep beni bocapob"
 text 45,403 16px "Be lip'hu ric dabet fi folupep fi"
 text 45,429 16px "m dugiju bocapob, lip tese m lug"
 text 45,455 16px "jerav buwegel womecused fi lip…"
@@ -70,7 +70,7 @@ text 115,1622 13px "[Lofawoj Romu, KOM]"
 text 128,1644 13px "2825 Tekevi Go."
 text 148,1665 13px "Gajis 2825"
 link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
-link 1 118,326 56x19 174,326 8x19 182,326 32x19 214,326 8x19 222,326 56x19 45,316 306x39
+link 1 100,326 56x19 156,326 8x19 164,326 32x19 196,326 8x19 204,326 56x19 45,316 270x39
 link 1 61,498 56x19 117,498 8x19 125,498 32x19 157,498 8x19 165,498 40x19
 link 1 61,652 40x19 101,652 8x19 109,652 64x19
 link 1 61,805 48x19 109,805 8x19 117,805 32x19 149,805 8x19 157,805 32x19

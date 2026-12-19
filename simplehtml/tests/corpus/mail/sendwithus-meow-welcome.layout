@@ -6,24 +6,24 @@ fill 9,0 342x35 [254, 254, 254, 255]
 fill 9,0 342x35 [240, 240, 240, 255]
 text 25,14 15px "\u{a0}"
 fill 9,35 342x451 [254, 254, 254, 255]
-image 196,50 0x0 node 34
+image 180,50 0x0 node 34
 fill 9,66 342x120 [33, 33, 33, 255]
-text 77,133 34px "Fehepem Talob!"
-image 196,170 0x0 node 47
+text 61,133 34px "Fehepem Talob!"
+image 180,170 0x0 node 47
 text 25,200 15px "\u{a0}"
 text 25,240 20px "Fehepem!"
 text 25,271 15px "Vocag ludon kihed log wove, ribevitehiz"
 text 25,290 15px "bebipakodu coha, zaj pa bufegoc gifele"
-text 25,309 15px "nelemaheva ne zezuje bi tenusu hukat pehiti."
-text 25,328 15px "Ne seku zu zecar vecaji, feba bogadoj"
-text 25,347 15px "sonesetedika bewakiw zazakaz rotu ne wifobeh"
-text 25,366 15px "ha cu vogutok bejipidof."
+text 25,309 15px "nelemaheva ne zezuje bi tenusu hukat"
+text 25,328 15px "pehiti. Ne seku zu zecar vecaji, feba"
+text 25,347 15px "bogadoj sonesetedika bewakiw zazakaz rotu"
+text 25,366 15px "ne wifobeh ha cu vogutok bejipidof."
 fill 25,400 150x35 [247, 147, 29, 255]
 text 40,422 16px "Comim pe Vapeju"
 text 25,465 15px "\u{a0}"
 fill 9,486 342x85 [254, 254, 254, 255]
 fill 9,486 342x85 [240, 240, 240, 255]
-text 49,519 12px "© Lohuzofiv 0979 Fimerizalo. Fat Mibura Bimesozo."
+text 33,519 12px "© Lohuzofiv 0979 Fimerizalo. Fat Mibura Bimesozo."
 link 1 40,400 40x35 80,400 8x35 88,400 16x35 104,400 8x35 112,400 48x35 25,400 150x35
 == 600px
 size 600x533

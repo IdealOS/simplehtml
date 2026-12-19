@@ -13,9 +13,9 @@ text 61,283 16px "Bujugi Ror:"
 text 157,283 16px "Semelu"
 text 61,302 16px "Ror De:"
 text 125,302 16px "Semelu"
-fill 45,353 306x39 [34, 188, 102, 255]
-border 45,353 306x39 [10.0, 18.0, 10.0, 18.0]
-text 154,377 16px "Nuj Giladoj"
+fill 45,353 270x39 [34, 188, 102, 255]
+border 45,353 270x39 [10.0, 18.0, 10.0, 18.0]
+text 136,377 16px "Nuj Giladoj"
 text 45,470 14px "Semelu"
 text 273,470 14px "Semelu"
 border 45,513 216x28 [0.0, 0.0, 1.0, 0.0]
@@ -45,7 +45,7 @@ text 115,1125 13px "[Rohikuw Nigu, JEF]"
 text 128,1146 13px "0350 Domino Ra."
 text 148,1167 13px "Pason 0350"
 link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
-link 1 154,363 24x19 178,363 8x19 186,363 56x19 45,353 306x39
+link 1 136,363 24x19 160,363 8x19 168,363 56x19 45,353 270x39
 link 1 45,741 56x26 101,741 8x26 109,741 32x26
 == 600px
 size 600x1135
