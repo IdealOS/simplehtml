@@ -31,6 +31,7 @@ pub struct Pane {
     pictures: Pictures,
     /// Light pages shown dark ([`simplehtml::theme`]), first-party ones only.
     dark: bool,
+    dark_untrusted: bool,
     laid: Layout,
     /// What's drawn: `laid`, turned dark when it should be.
     shown: Layout,
@@ -56,6 +57,7 @@ impl Pane {
             doc,
             pictures: Pictures::default(),
             dark: false,
+            dark_untrusted: false,
             laid: Layout::default(),
             shown: Layout::default(),
             zoom: 1.0,
@@ -84,6 +86,13 @@ impl Pane {
         self.stale = true;
     }
 
+    /// Gives the page its pictures, which came later than the page: it's
+    /// laid out again with their sizes, where it was scrolled to.
+    pub fn set_pictures(&mut self, pictures: &HashMap<NodeId, Arc<Picture>>) {
+        self.pictures = Pictures::new(pictures);
+        self.stale = true;
+    }
+
     /// The page shown.
     pub fn doc(&self) -> &Doc {
         &self.doc
@@ -102,6 +111,21 @@ impl Pane {
         }
     }
 
+    /// Turns untrusted pages (the web's, email) dark too when dark, as a
+    /// browser's reader might. By default they're shown as their authors
+    /// made them.
+    pub fn set_dark_untrusted(&mut self, yes: bool) {
+        if yes != self.dark_untrusted {
+            self.dark_untrusted = yes;
+            self.stale = true;
+        }
+    }
+
+    /// Whether the page is shown dark.
+    fn is_dark(&self) -> bool {
+        self.dark && (self.dark_untrusted || self.doc.profile == Profile::FirstParty)
+    }
+
     /// Lays the page out for a pane `width` by `height` CSS pixels, if that
     /// or the page changed since it was last.
     pub fn resize(&mut self, painter: &mut Painter, width: f32, height: f32) {
@@ -116,8 +140,7 @@ impl Pane {
         let (laid, zoom) = painter.fit(&self.doc, width, &self.pictures);
         self.laid = laid;
         self.zoom = zoom;
-        let dark = self.dark && self.doc.profile == Profile::FirstParty;
-        self.shown = if dark {
+        self.shown = if self.is_dark() {
             Layout {
                 paints: self.laid.paints.iter().map(theme::dark_paint).collect(),
                 background: theme::dark_fill(self.laid.background),
@@ -334,8 +357,7 @@ impl Pane {
             },
         };
         let mut canvas = canvas;
-        let dark = self.dark && self.doc.profile == Profile::FirstParty;
-        let base = if dark { Rgba([30, 30, 32, 255]) } else { Rgba([255, 255, 255, 255]) };
+        let base = if self.is_dark() { Rgba([30, 30, 32, 255]) } else { Rgba([255, 255, 255, 255]) };
         let view = View { scale: scale * self.zoom, scroll: self.scroll / self.zoom, background: base };
         painter.paint(&self.shown, &self.pictures, view, &mut canvas.as_mut());
 
