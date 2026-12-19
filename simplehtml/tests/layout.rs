@@ -301,6 +301,67 @@ fn right_to_left_lists_indent_and_mark_on_the_right() {
 }
 
 #[test]
+fn fixed_table_layout_follows_the_first_row_not_the_content() {
+    // CSS 2.1 17.5.2.1: <col> widths, then the first row's cells; what's left
+    // is shared evenly among the other columns, whatever is in them.
+    let long = "word ".repeat(40);
+    let (doc, l) = lay(
+        &format!(
+            "<body style='margin:0'>\
+             <table style='table-layout:fixed;width:400px' cellspacing='0' cellpadding='0'>\
+             <tr><td style='width:100px'>a1</td><td>b1</td><td>c1</td></tr>\
+             <tr><td>a2</td><td>b2<br>{long}</td><td style='width:300px'>c2</td></tr></table>\
+             <table style='table-layout:fixed;width:400px' cellspacing='0' cellpadding='0'>\
+             <col style='width:50px'><tr><td style='width:200px'>d1</td><td colspan='2' style='width:100px'>e1</td>\
+             <td>f1</td></tr><tr><td>d2</td><td>e2</td><td>g2</td><td>f2</td></tr></table>\
+             <table style='table-layout:fixed;width:100px' cellspacing='0' cellpadding='0'>\
+             <tr><td style='width:80px'>h1</td><td style='width:80px'>i1</td></tr></table>\
+             <table style='table-layout:fixed' cellspacing='0' cellpadding='0'>\
+             <tr><td>j1</td><td>k1<br>{long}</td></tr></table>\
+             </body>"
+        ),
+        600.0,
+    );
+    let b = |t: &str| l.boxes[&node_with_text(&doc, t)];
+    let w = |t: &str| b(t).w;
+    assert_eq!((w("a1"), w("b1"), w("c1")), (100.0, 150.0, 150.0), "the rest shared evenly");
+    assert_eq!((w("b2"), w("c2")), (150.0, 150.0), "later rows and content change nothing");
+    assert_eq!(w("d1"), 50.0, "<col> beats the first row's cell");
+    assert_eq!((w("e2"), w("g2")), (50.0, 50.0), "a spanning cell's width is shared");
+    assert_eq!(w("f1"), 250.0);
+    assert_eq!((w("h1"), w("i1")), (80.0, 80.0), "columns wider than the table widen it");
+    assert!(w("k1") > w("j1") * 3.0, "with no width, the automatic layout");
+}
+
+#[test]
+fn a_fixed_table_sized_by_a_share_wants_all_the_room() {
+    // As in Chrome: shrink-to-fit around a fixed table 100% wide fills the
+    // room (mail's side-by-side columns then stack), and one with a width
+    // in px is that wide, whatever is in it.
+    let long = "word ".repeat(40);
+    let (doc, l) = lay(
+        &format!(
+            "<body style='margin:0'>\
+             <div style='display:inline-block;max-width:440px'>\
+             <table style='table-layout:fixed;width:100%'><tr><td>a<br>x</td></tr></table></div><br>\
+             <div style='display:inline-block'>\
+             <table style='table-layout:fixed;width:300px'><tr><td>b<br>{long}</td></tr></table></div>\
+             </body>"
+        ),
+        600.0,
+    );
+    let inline = |t: &str| {
+        let mut n = node_with_text(&doc, t);
+        while doc.style(n, 0).display != simplehtml::style::Display::InlineBlock {
+            n = doc.nodes.iter().position(|p| p.children.contains(&n)).unwrap() as NodeId;
+        }
+        l.boxes[&n].w
+    };
+    assert_eq!(inline("a"), 440.0, "all the room, within its max-width");
+    assert_eq!(inline("b"), 300.0);
+}
+
+#[test]
 fn border_box_sizes_take_in_padding_and_borders() {
     // `width` and `height` size the content box, or with `box-sizing:
     // border-box` the whole box; so do their limits, and a box is never

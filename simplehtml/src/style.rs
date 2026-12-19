@@ -543,6 +543,10 @@ pub struct Style {
     /// `border-spacing`, in CSS pixels: the room between a table's cells.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::border_spacing"))]
     pub border_spacing: f32,
+    /// `table-layout: fixed`: a table with a width sizes its columns from
+    /// its `<col>`s and first row alone, not from what's in its cells.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::table_fixed"))]
+    pub table_fixed: bool,
     /// `box-sizing: border-box`: `width`, `height` and their limits size the
     /// border box (padding and borders included), not the content box.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::border_box"))]
@@ -697,6 +701,9 @@ mod initial {
     pub fn border_spacing(v: &f32) -> bool {
         *v == style().border_spacing
     }
+    pub fn table_fixed(v: &bool) -> bool {
+        *v == style().table_fixed
+    }
     pub fn border_box(v: &bool) -> bool {
         *v == style().border_box
     }
@@ -754,6 +761,7 @@ impl Default for Style {
             opacity: 1.0,
             border_collapse: false,
             border_spacing: 2.0,
+            table_fixed: false,
             border_box: false,
             rtl: false,
             flex: None,
@@ -1126,6 +1134,14 @@ impl Style {
                     self.border_spacing = s.max(0.0);
                 }
             }
+            "table-layout" => set(
+                &mut self.table_fixed,
+                match lower {
+                    "fixed" => Some(true),
+                    "auto" => Some(false),
+                    _ => None,
+                },
+            ),
             "box-sizing" => set(
                 &mut self.border_box,
                 match lower {
@@ -1381,6 +1397,7 @@ impl Style {
             "border-spacing" => self.border_spacing = from.border_spacing,
             "direction" => self.rtl = from.rtl,
             "box-sizing" => self.border_box = from.border_box,
+            "table-layout" => self.table_fixed = from.table_fixed,
             _ => {
                 let rtl = self.rtl;
                 if let Some(i) = name.strip_prefix("margin-").and_then(|s| side_index(s, rtl)) {
@@ -1526,6 +1543,7 @@ const PROPERTIES: &[&str] = &[
     "opacity",
     "border-collapse",
     "border-spacing",
+    "table-layout",
     "box-sizing",
     "direction",
 ];
@@ -1657,6 +1675,7 @@ pub fn verdict(name: &str, value: &str) -> Verdict {
             ("opacity", "0.33"),
             ("border-collapse", "collapse"),
             ("border-spacing", "3px"),
+            ("table-layout", "fixed"),
             ("box-sizing", "border-box"),
             ("direction", "rtl"),
         ] {
@@ -2136,6 +2155,7 @@ mod tests {
                 "display" => "inline",
                 "color" | "background-color" | "background" | "border-color" => "#abcdef",
                 "background-image" => "url(a.png)",
+                "table-layout" => "fixed",
                 "box-sizing" => "border-box",
                 "background-repeat" => "no-repeat",
                 "background-position" => "center",
@@ -2174,6 +2194,8 @@ mod tests {
         assert_eq!(verdict("border-top-left-radius", "4px"), Verdict::UnknownProperty);
         assert_eq!(verdict("display", "flex"), Verdict::Approximated);
         assert_eq!(verdict("display", "-webkit-box"), Verdict::UnusedValue);
+        assert_eq!(verdict("table-layout", "fixed"), Verdict::Applied);
+        assert_eq!(verdict("table-layout", "auto"), Verdict::Applied);
         assert_eq!(verdict("font-size", "0px"), Verdict::Applied);
         assert_eq!(verdict("font-size", "0"), Verdict::Applied);
         for (p, value) in [
@@ -2185,6 +2207,7 @@ mod tests {
             ("text-align", "inherit"),
             ("color", "revert"),
             ("box-sizing", "inherit"),
+            ("table-layout", "initial"),
         ] {
             assert_eq!(verdict(p, value), Verdict::Applied, "{p}: {value}");
         }

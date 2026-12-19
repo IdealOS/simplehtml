@@ -4033,7 +4033,11 @@ impl<'a> Engine<'a> {
             let shape = self.table_shape(id, &self.shown_children(id));
             let Columns { min, max, .. } = &shape.columns;
             let spacing = self.spacing(id) * (shape.grid.ncols as f32 + 1.0);
-            (min.iter().sum::<f32>() + spacing, max.iter().sum::<f32>() + spacing)
+            let (min, max) = (min.iter().sum::<f32>() + spacing, max.iter().sum::<f32>() + spacing);
+            // A fixed table as wide as a share of its container asks for all
+            // the room there is, as in Chrome: what's in it doesn't say.
+            let share = matches!(self.style(id).width, Length::Percent(_));
+            if self.fixed_table(id) && share { (min, crate::style::MAX_LENGTH) } else { (min, max) }
         } else if self.display(id) == Display::Flex {
             self.flex_intrinsic(id)
         } else {
@@ -4582,6 +4586,9 @@ impl<'a> Engine<'a> {
     /// Each column's (min, max) widths, and fixed and percentage widths.
     fn columns(&mut self, grid: &Grid, table: NodeId) -> Columns {
         self.spend();
+        if self.fixed_table(table) {
+            return self.fixed_columns(grid);
+        }
         let n = grid.ncols;
         let mut min = vec![0.0f32; n];
         let mut max = vec![0.0f32; n];
@@ -4646,6 +4653,59 @@ impl<'a> Engine<'a> {
             max[i] = max[i].max(min[i]);
         }
         Columns { min, max, fixed, pct }
+    }
+
+    /// Whether `id` is a table with `table-layout: fixed` and a width (with
+    /// no width, the automatic layout is used, as in browsers).
+    fn fixed_table(&self, id: NodeId) -> bool {
+        let s = self.style(id);
+        self.display(id) == Display::Table && s.table_fixed && s.width != Length::Auto
+    }
+
+    /// The columns of a table with `table-layout: fixed` (CSS 2.1 17.5.2.1):
+    /// a `<col>`'s width, else a first-row cell's (shared evenly among the
+    /// columns it spans), with what's in the cells left out. The rest of the
+    /// table's width is shared evenly among the columns left without one
+    /// ([`share_columns`], their widths all 0); and columns that ask for more
+    /// than the table's width make it wider.
+    fn fixed_columns(&mut self, grid: &Grid) -> Columns {
+        let n = grid.ncols;
+        let mut fixed: Vec<Option<f32>> = vec![None; n];
+        let mut pct: Vec<Option<f32>> = vec![None; n];
+        let mut c = 0;
+        for &col in &grid.cols {
+            let span = match self.node(col).kind {
+                Kind::Column { span } => span as usize,
+                _ => 1,
+            };
+            for i in c..(c + span).min(n) {
+                match self.style(col).width {
+                    Length::Px(p) => fixed[i] = Some(p),
+                    Length::Percent(p) => pct[i] = Some(p),
+                    Length::Auto => {}
+                }
+            }
+            c += span;
+        }
+        for slot in grid.rows.first().map_or(&[][..], |r| &r.cells[..]) {
+            let Some(cell) = slot.node else { continue };
+            let s = self.style(cell);
+            let range = slot.col..(slot.col + slot.colspan).min(n);
+            if range.clone().any(|i| fixed[i].is_some() || pct[i].is_some()) {
+                continue;
+            }
+            let span = range.len().max(1) as f32;
+            match s.width {
+                Length::Px(p) => {
+                    let w = (p + self.h_padding_border(s, 0.0)) / span;
+                    range.for_each(|i| fixed[i] = Some(w));
+                }
+                Length::Percent(p) => range.for_each(|i| pct[i] = Some(p / span)),
+                Length::Auto => {}
+            }
+        }
+        let min: Vec<f32> = fixed.iter().map(|f| f.unwrap_or(0.0)).collect();
+        Columns { max: min.clone(), min, fixed, pct }
     }
 
     /// A cell's (min, max) border-box widths and its `width`.

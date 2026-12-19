@@ -241,6 +241,26 @@ fn box_sizing_inherit_and_initial() {
 }
 
 #[test]
+fn table_layout_inherit_and_initial() {
+    // `table-layout` isn't inherited, but `inherit` takes the parent's.
+    let doc = normalize(
+        "<style>table { table-layout: fixed }</style><table width='100'><tr><td>\
+         <table style='table-layout: initial' width='50'><tr><td>a</td></tr></table>\
+         <div style='table-layout: fixed'><table style='table-layout: auto; table-layout: inherit' width='50'>\
+         <tr><td>b</td></tr></table></div></td></tr></table>",
+    );
+    let table = |t: &str| {
+        let mut n = find_text(&doc, t);
+        while doc.style(n, 0).display != Display::Table {
+            n = parent_of(&doc, n);
+        }
+        doc.style(n, 0).clone()
+    };
+    assert!(!table("a").table_fixed, "initial: auto");
+    assert!(table("b").table_fixed, "inherit: the div's fixed");
+}
+
+#[test]
 fn a_zero_font_size_is_kept_and_em_follows_it() {
     let doc = normalize(
         "<div style='font-size: 0'>a<span style='font-size: 2em'>b</span><span style='font-size: 14px'>c</span></div>",
