@@ -17,6 +17,8 @@ mail, feed items, help pages and app store listings with it.
 | [`simplehtml-fonts`](simplehtml-fonts/) | Fonts metric-compatible with Arial, Times, Courier, Calibri, Cambria and Georgia, under the OFL. |
 | [`simplehtml-pictures`](simplehtml-pictures/) | A picture loader: `data:` URLs, email attachments, local files and, if you allow it, the web. |
 | [`examples/html2png`](examples/html2png/) | A command-line tool that draws an HTML file, a web page or an `.eml` email to a PNG. |
+| [`examples/help-viewer`](examples/help-viewer/) | A help viewer: a folder of HTML and Markdown pages with contents, find, search and dark mode. |
+| [`examples/viewer`](examples/viewer/) | What the windowed examples share: a scrolling page pane and a window. |
 
 ```sh
 cargo run --release -p html2png -- newsletter.eml

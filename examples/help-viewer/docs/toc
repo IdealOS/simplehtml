@@ -1,0 +1,7 @@
+# The contents: one page a line, `path | Title`, indented two spaces a level.
+index.md | Welcome
+details.html | Questions and answers
+layout.html | Layouts and figures
+dark.html | Dark mode
+writing/pages.md | Writing help pages
+  writing/links.md | Links to the program
