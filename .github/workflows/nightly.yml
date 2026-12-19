@@ -1,0 +1,63 @@
+# Each fuzz target for an hour, side by side, every night. The corpus each
+# grows is kept from night to night in the Actions cache (minimized first, so
+# it stays small), and a crash files an issue labeled `fuzzing` with its
+# input (simplehtml/fuzz/report-crash.sh), once per message. The minute-long
+# runs on every pull request are in ci.yml.
+name: Nightly
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # 09:17 UTC, 01:17 Pacific
+  workflow_dispatch:
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      issues: write
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [normalize, css, layout_doc, email, resize]
+    defaults:
+      run:
+        working-directory: simplehtml/fuzz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: simplehtml/fuzz
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-fuzz
+      - uses: actions/cache/restore@v4
+        with:
+          path: simplehtml/fuzz/corpus/${{ matrix.target }}
+          key: fuzz-corpus-${{ matrix.target }}-${{ github.run_id }}
+          restore-keys: fuzz-corpus-${{ matrix.target }}-
+      - run: ./fuzz.sh build ${{ matrix.target }}
+      - name: Fuzz for an hour
+        id: fuzz
+        run: ./run.sh ${{ matrix.target }} 3600
+      # Only the inputs that add coverage, for tomorrow.
+      - name: Minimize the corpus
+        if: always()
+        run: ./fuzz.sh cmin ${{ matrix.target }} || true
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: simplehtml/fuzz/corpus/${{ matrix.target }}
+          key: fuzz-corpus-${{ matrix.target }}-${{ github.run_id }}
+      - name: File an issue
+        if: failure() && steps.fuzz.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./report-crash.sh ${{ matrix.target }} "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: fuzz-${{ matrix.target }}
+          path: simplehtml/fuzz/artifacts/
