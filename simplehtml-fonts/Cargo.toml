@@ -10,7 +10,6 @@ readme = "README.md"
 keywords = ["fonts", "html", "email", "simplehtml"]
 categories = ["rendering"]
 include = ["/src/**/*.rs", "/fonts/*", "/Cargo.toml", "/README.md"]
-# Publishing waits for its own repo and #991.
 
 [dependencies]
 simplehtml = { version = "0.1", path = "../simplehtml", default-features = false }

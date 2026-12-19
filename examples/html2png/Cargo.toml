@@ -10,6 +10,8 @@ readme = "README.md"
 keywords = ["html", "email", "png", "screenshot", "simplehtml"]
 categories = ["command-line-utilities", "rendering"]
 include = ["/src/**/*.rs", "/Cargo.toml", "/README.md"]
+# An example, not published: the four library crates are.
+publish = false
 # Publishing waits for its own repo and #991.
 
 [dependencies]
