@@ -11,7 +11,6 @@ keywords = ["html", "css", "layout", "email", "renderer"]
 categories = ["parser-implementations", "rendering", "email"]
 # Only what the library needs: the corpus and its dumps stay in the repo.
 include = ["/src/**/*.rs", "/Cargo.toml", "/README.md", "/LICENSE-MIT", "/LICENSE-APACHE", "/PAINT.md"]
-# Publishing waits for its own repo and #991.
 
 [features]
 default = ["serde"]

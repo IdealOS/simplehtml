@@ -10,7 +10,6 @@ readme = "README.md"
 keywords = ["html", "email", "images", "simplehtml"]
 categories = ["multimedia::images"]
 include = ["/src/**/*.rs", "/Cargo.toml", "/README.md"]
-# Publishing waits for its own repo and #991.
 
 [features]
 default = []
