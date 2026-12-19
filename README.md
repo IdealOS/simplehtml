@@ -19,6 +19,7 @@ mail, feed items, help pages and app store listings with it.
 | [`examples/html2png`](examples/html2png/) | A command-line tool that draws an HTML file, a web page or an `.eml` email to a PNG. |
 | [`examples/help-viewer`](examples/help-viewer/) | A help viewer: a folder of HTML and Markdown pages with contents, find, search and dark mode. |
 | [`examples/markdown-preview`](examples/markdown-preview/) | A live Markdown preview, drawn again whenever the file is saved, or written to a PNG. |
+| [`examples/browser`](examples/browser/) | A small web browser: pages fetched off the window's thread, links, history, find and pictures. |
 | [`examples/viewer`](examples/viewer/) | What the windowed examples share: a scrolling page pane and a window. |
 
 ```sh

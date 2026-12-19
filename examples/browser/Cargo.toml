@@ -1,0 +1,18 @@
+[package]
+name = "browser"
+description = "A small web browser built on simplehtml: pages fetched off the window's thread, links, history, find and pictures. No JavaScript."
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+simplehtml = { path = "../../simplehtml" }
+simplehtml-paint = { path = "../../simplehtml-paint" }
+simplehtml-pictures = { path = "../../simplehtml-pictures", features = ["http"] }
+simplehtml-viewer = { path = "../viewer" }
+ureq.workspace = true
+
+[dev-dependencies]
+png.workspace = true
