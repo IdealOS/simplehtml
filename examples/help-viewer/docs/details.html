@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Questions and answers</title>
+<style>
+body { margin: 0; padding: 24px 32px; font-family: sans-serif; font-size: 15px; line-height: 1.5; color: #1f2328; background: #ffffff; }
+h1 { font-size: 28px; margin: 0 0 16px; }
+details { border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 14px; margin: 0 0 10px; background: #f6f8fa; }
+summary { font-weight: bold; }
+details p { margin: 8px 0 0; }
+</style></head>
+<body>
+<h1>Questions and answers</h1>
+<p>Each question is a <code>&lt;details&gt;</code> element. Click its
+<code>&lt;summary&gt;</code>, or Tab to it and press Enter, to open it.</p>
+
+<details open>
+<summary>Does a help page run scripts?</summary>
+<p>No. simplehtml runs no JavaScript, so a page can't do anything but be shown.
+Opening and closing these answers is done by the viewer.</p>
+</details>
+
+<details>
+<summary>Which pictures does it show?</summary>
+<p>A help page's pictures come from its own folder, as relative paths, and from
+<code>data:</code> URLs. Pictures on the web aren't fetched.</p>
+</details>
+
+<details>
+<summary>Can a page link to another one?</summary>
+<p>Yes: link to its file, as <a href="layout.html">layout.html</a>, with a
+<code>#fragment</code> to jump to a heading, as
+<a href="writing/pages.md#the-toc-file">the toc file</a>.</p>
+</details>
+
+<details>
+<summary>What does search look for?</summary>
+<p>Pages with every word you type in them, anywhere in their text, ignoring
+case. The page with the most matches comes first.</p>
+</details>
+</body></html>

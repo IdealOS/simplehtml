@@ -1,0 +1,16 @@
+[package]
+name = "simplehtml-viewer"
+description = "What the windowed simplehtml examples share: a scrolling page with links, focus and find, a window to show it in, and Markdown."
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+simplehtml = { path = "../../simplehtml" }
+simplehtml-paint = { path = "../../simplehtml-paint" }
+simplehtml-pictures = { path = "../../simplehtml-pictures" }
+winit = "0.30"
+softbuffer = "0.4"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }

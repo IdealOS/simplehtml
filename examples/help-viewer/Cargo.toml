@@ -1,0 +1,17 @@
+[package]
+name = "help-viewer"
+description = "A help viewer built on simplehtml: a folder of HTML and Markdown pages with contents, back and forward, find, search and app links."
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+simplehtml = { path = "../../simplehtml" }
+simplehtml-paint = { path = "../../simplehtml-paint" }
+simplehtml-pictures = { path = "../../simplehtml-pictures" }
+simplehtml-viewer = { path = "../viewer" }
+
+[dev-dependencies]
+png.workspace = true
