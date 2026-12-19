@@ -184,6 +184,39 @@ impl<'a, 'b> Canvas<'a, 'b> {
         }
     }
 
+    /// A disclosure triangle for text `size` px on a baseline at `y`, from
+    /// `x`: pointing right, or down when `open`.
+    fn triangle(&mut self, x: f32, y: f32, size: f32, open: bool, c: Rgba) {
+        if c.0[3] == 0 {
+            return;
+        }
+        // Half the font size, centred on the lower-case letters' middle.
+        let (side, mid) = (size * 0.5, y - size * 0.3);
+        let left = x + size * 0.08;
+        let points = if open {
+            [
+                (left, mid - side * 0.35),
+                (left + side, mid - side * 0.35),
+                (left + side * 0.5, mid + side * 0.5),
+            ]
+        } else {
+            [
+                (left + side * 0.1, mid - side * 0.5),
+                (left + side * 0.95, mid),
+                (left + side * 0.1, mid + side * 0.5),
+            ]
+        };
+        let mut pb = tiny_skia::PathBuilder::new();
+        for (i, (px, py)) in points.into_iter().enumerate() {
+            let a = self.area(Rect { x: px, y: py, w: 0.0, h: 0.0 });
+            if i == 0 { pb.move_to(a.x, a.y) } else { pb.line_to(a.x, a.y) }
+        }
+        pb.close();
+        if let Some(path) = pb.finish() {
+            self.fill_path(&path, FillRule::Winding, &brush(c));
+        }
+    }
+
     fn fill(&mut self, a: Area, c: Rgba, radius: f32) {
         if c.0[3] == 0 {
             return;
@@ -370,10 +403,21 @@ impl<'a, 'b> Canvas<'a, 'b> {
                     x1: (clip.x + clip.w).round() as i32,
                     y1: (clip.y + clip.h).round() as i32,
                 };
+                // A <summary>'s disclosure triangle, which few fonts have
+                // (the built-in ones don't): drawn as a shape, in the room
+                // layout measured for the character.
+                let (x, run) = match run.chars().next() {
+                    Some(c @ ('▸' | '▾')) => {
+                        let (marker, rest) = run.split_at(c.len_utf8());
+                        self.triangle(*x, *y, font.size, c == '▾', *color);
+                        (x + text.width(fonts, marker, font), rest)
+                    }
+                    _ => (*x, run.as_str()),
+                };
                 let width = self.pixmap.width();
                 text.draw(
                     fonts,
-                    (*x, *y, run),
+                    (x, *y, run),
                     font,
                     *color,
                     *letter_spacing,
