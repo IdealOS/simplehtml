@@ -84,10 +84,15 @@ fn check(name: &str, width: f32, scale: f32) -> Option<String> {
 
 #[test]
 fn pages_draw_as_their_golden_pictures() {
-    let wrong: Vec<String> =
-        [("boxes", 320.0, 1.0), ("text", 360.0, 1.0), ("pictures", 320.0, 1.0), ("pictures", 320.0, 2.0)]
-            .into_iter()
-            .filter_map(|(name, width, scale)| check(name, width, scale))
-            .collect();
+    let wrong: Vec<String> = [
+        ("boxes", 320.0, 1.0),
+        ("text", 360.0, 1.0),
+        ("pictures", 320.0, 1.0),
+        ("pictures", 320.0, 2.0),
+        ("details", 280.0, 2.0),
+    ]
+    .into_iter()
+    .filter_map(|(name, width, scale)| check(name, width, scale))
+    .collect();
     assert!(wrong.is_empty(), "pictures in target/paint-golden/:\n{}", wrong.join("\n"));
 }
