@@ -15,7 +15,10 @@ use crate::css::split_number;
 /// Lengths past this many pixels are clamped: nothing in a message needs more,
 /// and it keeps layout arithmetic finite.
 pub const MAX_LENGTH: f32 = 10_000.0;
-/// The smallest font size, in CSS pixels: smaller ones are raised to it.
+/// The smallest font size, in CSS pixels: smaller ones are raised to it. A size
+/// of exactly 0 stays 0, as in browsers: its text takes no room and isn't drawn
+/// (email puts `font-size: 0` around side-by-side columns to close the gaps the
+/// spaces between them would leave).
 pub const MIN_FONT_SIZE: f32 = 6.0;
 /// The largest font size, in CSS pixels: larger ones are lowered to it.
 pub const MAX_FONT_SIZE: f32 = 96.0;
@@ -426,7 +429,7 @@ pub struct Style {
     /// `font-family`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::family"))]
     pub family: Family,
-    /// `font-size`, in CSS pixels, from [`MIN_FONT_SIZE`] to [`MAX_FONT_SIZE`].
+    /// `font-size`, in CSS pixels: 0, or from [`MIN_FONT_SIZE`] to [`MAX_FONT_SIZE`].
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::font_size"))]
     pub font_size: f32,
     /// `font-weight`: 1 to 1000, 400 normal and 700 bold.
@@ -776,7 +779,9 @@ impl Style {
             Length::Px(v) => within(what, v, least..=MAX_LENGTH),
             Length::Percent(v) => within(what, v, least.max(-MAX_PERCENT)..=MAX_PERCENT),
         };
-        within("font size", self.font_size, MIN_FONT_SIZE..=MAX_FONT_SIZE)?;
+        if self.font_size != 0.0 {
+            within("font size", self.font_size, MIN_FONT_SIZE..=MAX_FONT_SIZE)?;
+        }
         within("letter spacing", self.letter_spacing, -MAX_LENGTH..=MAX_LENGTH)?;
         within("border radius", self.border_radius, 0.0..=MAX_LENGTH)?;
         within("opacity", self.opacity, 0.0..=1.0)?;
@@ -1262,20 +1267,128 @@ impl Style {
         }
     }
 
+    /// Applies a CSS-wide keyword to property `name`: `inherit` takes the
+    /// parent's value, `initial` the initial one, and `unset` (and `revert`,
+    /// read the same way) the parent's for an inherited property and the
+    /// initial one for the rest. A shorthand takes all of its longhands.
+    /// Properties [`Style::take`] doesn't know keep what they had.
+    pub fn apply_wide(&mut self, name: &str, wide: Wide, parent: &Style) {
+        let initial;
+        let unset;
+        let from = match wide {
+            Wide::Inherit => parent,
+            Wide::Initial => {
+                initial = Style::default();
+                &initial
+            }
+            Wide::Unset => {
+                // A child's style before its own rules: the inherited
+                // properties are the parent's, the rest initial.
+                unset = parent.inherit();
+                &unset
+            }
+        };
+        self.take(name, from);
+    }
+
+    /// Sets what property `name` (a longhand or a shorthand) decides to
+    /// `from`'s values.
+    pub fn take(&mut self, name: &str, from: &Style) {
+        match name {
+            "display" => self.display = from.display,
+            "color" => self.color = from.color,
+            "background-color" => self.background = from.background,
+            "background" => {
+                self.background = from.background;
+                // The picture is the element's own (normalize keeps its
+                // address apart), so it isn't taken from the parent.
+                self.background_image = false;
+                self.background_size = from.background_size;
+                self.background_position = from.background_position;
+                self.background_repeat = from.background_repeat;
+            }
+            "background-image" => self.background_image = false,
+            "background-repeat" => self.background_repeat = from.background_repeat,
+            "background-position" => self.background_position = from.background_position,
+            "background-size" => self.background_size = from.background_size,
+            "font-family" => self.family = from.family,
+            "font-size" => self.font_size = from.font_size,
+            "font-weight" => self.font_weight = from.font_weight,
+            "font-style" => self.italic = from.italic,
+            "font" => {
+                self.family = from.family;
+                self.font_size = from.font_size;
+                self.font_weight = from.font_weight;
+                self.italic = from.italic;
+                self.line_height = from.line_height;
+            }
+            "line-height" => self.line_height = from.line_height,
+            "letter-spacing" => self.letter_spacing = from.letter_spacing,
+            "text-align" => self.text_align = from.text_align,
+            "vertical-align" => self.vertical_align = from.vertical_align,
+            "text-decoration" | "text-decoration-line" => {
+                (self.underline, self.line_through, self.overline) =
+                    (from.underline, from.line_through, from.overline);
+                if name == "text-decoration" {
+                    self.decoration_color = from.decoration_color;
+                    self.decoration_style = from.decoration_style;
+                }
+            }
+            "text-decoration-color" => self.decoration_color = from.decoration_color,
+            "text-decoration-style" => self.decoration_style = from.decoration_style,
+            "text-overflow" => self.text_overflow = from.text_overflow,
+            "text-transform" => self.text_transform = from.text_transform,
+            "white-space" => self.white_space = from.white_space,
+            "overflow-wrap" | "word-wrap" => self.overflow_wrap = from.overflow_wrap,
+            "word-break" => self.break_all = from.break_all,
+            "text-indent" => self.text_indent = from.text_indent,
+            "margin" => self.margin = from.margin,
+            "padding" => self.padding = from.padding,
+            "border" => self.border = from.border,
+            "border-width" => (0..4).for_each(|i| self.border[i].width = from.border[i].width),
+            "border-style" => (0..4).for_each(|i| self.border[i].style = from.border[i].style),
+            "border-color" => (0..4).for_each(|i| self.border[i].color = from.border[i].color),
+            "border-radius" => self.border_radius = from.border_radius,
+            "width" => self.width = from.width,
+            "height" => self.height = from.height,
+            "min-width" => self.min_width = from.min_width,
+            "max-width" => self.max_width = from.max_width,
+            "min-height" => self.min_height = from.min_height,
+            "max-height" => self.max_height = from.max_height,
+            "list-style-type" | "list-style" => self.list_style = from.list_style,
+            "visibility" => self.visible = from.visible,
+            "overflow" | "overflow-x" | "overflow-y" => self.overflow_hidden = from.overflow_hidden,
+            "float" => self.float = from.float,
+            "clear" => self.clear = from.clear,
+            "opacity" => self.opacity = from.opacity,
+            "border-collapse" => self.border_collapse = from.border_collapse,
+            "border-spacing" => self.border_spacing = from.border_spacing,
+            "direction" => self.rtl = from.rtl,
+            _ => {
+                let rtl = self.rtl;
+                if let Some(i) = name.strip_prefix("margin-").and_then(|s| side_index(s, rtl)) {
+                    self.margin[i] = from.margin[i];
+                } else if let Some(i) = name.strip_prefix("padding-").and_then(|s| side_index(s, rtl)) {
+                    self.padding[i] = from.padding[i];
+                } else if let Some(rest) = name.strip_prefix("border-") {
+                    let (s, part) = rest.split_once('-').unwrap_or((rest, ""));
+                    let Some(i) = side_index(s, rtl) else { return };
+                    match part {
+                        "" => self.border[i] = from.border[i],
+                        "width" => self.border[i].width = from.border[i].width,
+                        "style" => self.border[i].style = from.border[i].style,
+                        "color" => self.border[i].color = from.border[i].color,
+                        _ => {}
+                    }
+                }
+            }
+        }
+    }
+
     /// The per-side longhands: `margin-top`, `border-left-color`, ...
     fn apply_side(&mut self, name: &str, lower: &str, original: &str, size: f32) {
         let rtl = self.rtl;
-        let side = |s: &str| match s {
-            "top" => Some(0),
-            "right" => Some(1),
-            "bottom" => Some(2),
-            "left" => Some(3),
-            // Logical sides, by the direction set so far (`direction` is
-            // applied before the rest).
-            "inline-start" => Some(if rtl { 1 } else { 3 }),
-            "inline-end" => Some(if rtl { 3 } else { 1 }),
-            _ => None,
-        };
+        let side = |s: &str| side_index(s, rtl);
         if let Some(rest) = name.strip_prefix("margin-") {
             if let (Some(i), Some(l)) = (side(rest), length(lower, size)) {
                 self.margin[i] = l;
@@ -1415,6 +1528,43 @@ pub fn known_property(name: &str) -> bool {
     false
 }
 
+/// A side's index in [`Sides`] (top, right, bottom, left), with the logical
+/// sides (`inline-start`) by the direction set so far (`direction` is applied
+/// before the rest).
+fn side_index(s: &str, rtl: bool) -> Option<usize> {
+    match s {
+        "top" => Some(0),
+        "right" => Some(1),
+        "bottom" => Some(2),
+        "left" => Some(3),
+        "inline-start" => Some(if rtl { 1 } else { 3 }),
+        "inline-end" => Some(if rtl { 3 } else { 1 }),
+        _ => None,
+    }
+}
+
+/// A CSS-wide keyword, which any property takes: see [`Style::apply_wide`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Wide {
+    /// `inherit`: the parent's value.
+    Inherit,
+    /// `initial`: the property's initial value.
+    Initial,
+    /// `unset`, and `revert`: `inherit` for an inherited property, `initial`
+    /// for the rest. (`revert` goes back to the browser's own style, which
+    /// is read as the same here.)
+    Unset,
+}
+
+/// `value` as a CSS-wide keyword, if it is one.
+pub fn wide_keyword(value: &str) -> Option<Wide> {
+    let v = value.trim();
+    [("inherit", Wide::Inherit), ("initial", Wide::Initial), ("unset", Wide::Unset), ("revert", Wide::Unset)]
+        .into_iter()
+        .find(|(k, _)| v.eq_ignore_ascii_case(k))
+        .map(|(_, w)| w)
+}
+
 /// What [`Style::apply`] makes of a declaration, for the dropped-feature census.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Verdict {
@@ -1435,6 +1585,10 @@ pub fn verdict(name: &str, value: &str) -> Verdict {
     static OTHER: std::sync::OnceLock<Style> = std::sync::OnceLock::new();
     if !known_property(name) {
         return Verdict::UnknownProperty;
+    }
+    // Normalize applies these with the parent's style (Style::apply_wide).
+    if wide_keyword(value).is_some() {
+        return Verdict::Applied;
     }
     let approximated = ["flex", "grid", "inline-flex", "inline-grid", "inline-table", "contents"];
     if name == "display" && approximated.contains(&value.trim().to_ascii_lowercase().as_str()) {
@@ -1738,6 +1892,9 @@ fn font_size(v: &str, parent: f32) -> Option<f32> {
             None => px(v, parent)?,
         },
     };
+    if px == 0.0 {
+        return Some(0.0);
+    }
     (px > 0.0).then(|| px.clamp(MIN_FONT_SIZE, MAX_FONT_SIZE))
 }
 
@@ -1997,6 +2154,20 @@ mod tests {
         assert_eq!(verdict("border-top-left-radius", "4px"), Verdict::UnknownProperty);
         assert_eq!(verdict("display", "flex"), Verdict::Approximated);
         assert_eq!(verdict("display", "-webkit-box"), Verdict::UnusedValue);
+        assert_eq!(verdict("font-size", "0px"), Verdict::Applied);
+        assert_eq!(verdict("font-size", "0"), Verdict::Applied);
+        for (p, value) in [
+            ("color", "inherit"),
+            ("font-size", "INHERIT"),
+            ("background-color", "unset"),
+            ("font", "initial"),
+            ("width", "inherit"),
+            ("text-align", "inherit"),
+            ("color", "revert"),
+        ] {
+            assert_eq!(verdict(p, value), Verdict::Applied, "{p}: {value}");
+        }
+        assert_eq!(verdict("position", "inherit"), Verdict::UnknownProperty);
         assert_eq!(verdict("width", "calc(100% - 2px)"), Verdict::UnusedValue);
         // A value the initial style has already is still a value it uses.
         assert_eq!(verdict("text-align", "left"), Verdict::Applied);
@@ -2031,7 +2202,13 @@ mod tests {
         assert_eq!(styled(&[("font-size", "200%")]).font_size, 32.0);
         assert_eq!(styled(&[("font-size", "small")]).font_size, 13.0);
         assert_eq!(styled(&[("font-size", "1000px")]).font_size, MAX_FONT_SIZE, "clamped");
-        assert_eq!(styled(&[("font-size", "0")]).font_size, 16.0, "zero is refused");
+        assert_eq!(styled(&[("font-size", "0")]).font_size, 0.0, "zero is kept, as in browsers");
+        assert_eq!(styled(&[("font-size", "0pt")]).font_size, 0.0);
+        assert_eq!(styled(&[("font", "0/0 a")]).font_size, 0.0, "the image-replacement hack");
+        assert!(styled(&[("font-size", "0")]).check().is_ok());
+        assert_eq!(styled(&[("font-size", "1px")]).font_size, MIN_FONT_SIZE, "raised");
+        assert_eq!(styled(&[("font-size", "-3px")]).font_size, 16.0, "negative is refused");
+        assert_eq!(styled(&[("font-size", "14")]).font_size, 16.0, "a bare number needs quirks mode");
     }
 
     #[test]

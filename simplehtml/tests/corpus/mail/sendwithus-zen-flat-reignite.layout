@@ -19,7 +19,6 @@ fill 20,235 200x40 [0, 128, 0, 255]
 fill 20,235 200x40 [0, 128, 0, 255]
 text 62,260 18px "Sazehe Fumida"
 fill 220,235 360x40 [255, 255, 255, 255]
-text 220,239 15px "\u{a0}"
 fill 20,275 560x65 [255, 255, 255, 255]
 text 20,311 15px "Ger nal ruvi!"
 text 20,333 15px "Gijo Kerures Co tehi"
@@ -48,7 +47,6 @@ fill 20,235 200x40 [0, 128, 0, 255]
 fill 20,235 200x40 [0, 128, 0, 255]
 text 62,260 18px "Sazehe Fumida"
 fill 220,235 360x40 [255, 255, 255, 255]
-text 220,239 15px "\u{a0}"
 fill 20,275 560x65 [255, 255, 255, 255]
 text 20,311 15px "Ger nal ruvi!"
 text 20,333 15px "Gijo Kerures Co tehi"
@@ -77,7 +75,6 @@ fill 170,235 200x40 [0, 128, 0, 255]
 fill 170,235 200x40 [0, 128, 0, 255]
 text 212,260 18px "Sazehe Fumida"
 fill 370,235 360x40 [255, 255, 255, 255]
-text 370,239 15px "\u{a0}"
 fill 170,275 560x65 [255, 255, 255, 255]
 text 170,311 15px "Ger nal ruvi!"
 text 170,333 15px "Gijo Kerures Co tehi"

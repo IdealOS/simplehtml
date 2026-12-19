@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant};
 
-use simplehtml::style::{Display, Length};
+use simplehtml::style::{Display, Length, TextAlign};
 use simplehtml::{
     Doc, ImageSrc, Kind, Limits, NodeId, Profile, Rgba, Role, normalize, normalize_at, normalize_with,
 };
@@ -162,6 +162,79 @@ fn a_unitless_font_size_is_px_in_quirks_mode_only() {
     // A standards doctype: the declaration is invalid and ignored.
     let standards = normalize(&format!("<!DOCTYPE html>{page}"));
     assert_eq!((size(&standards, "a"), size(&standards, "b")), (16.0, 16.0));
+}
+
+#[test]
+fn inherit_initial_and_unset_for_colour_and_fonts() {
+    // Mail resets links with `color: inherit` so they take the text's colour.
+    let doc = normalize(
+        "<style>a { color: inherit; font-weight: inherit } .u { color: unset } .i { color: initial }</style>\
+         <p style='color: #008000; font: italic 700 20px/30px monospace'>\
+         <a href='https://x'>link</a> <a class='u' href='https://x'>unset</a> <a class='i' href='https://x'>initial</a>\
+         <span style='font-size: 10px; font-family: serif; font-size: inherit'>size</span>\
+         <span style='font: 12px serif; font: inherit'>font</span>\
+         <span style='font-style: normal; font-style: inherit'>style</span>\
+         <span style='background-color: red; background-color: inherit'>bg</span></p>\
+         <div style='background-color: #0000ff'><span style='background-color: inherit'>blue</span>\
+         <span style='background-color: red; background-color: unset'>none</span></div>",
+    );
+    let style = |t: &str| doc.style(parent_of(&doc, find_text(&doc, t)), 0).clone();
+    let green = Rgba([0, 128, 0, 255]);
+    let p = doc.style(parent_of(&doc, parent_of(&doc, find_text(&doc, "link"))), 0).clone();
+    assert_eq!((p.color, p.font_size, p.font_weight, p.italic), (green, 20.0, 700, true));
+    assert_eq!(style("link").color, green, "not the browser's link blue");
+    assert_eq!(style("link").font_weight, 700);
+    assert_eq!(style("unset").color, green, "unset inherits colour");
+    assert_eq!(style("initial").color, Rgba([0, 0, 0, 255]));
+    assert_eq!(style("size").font_size, 20.0);
+    let font = style("font");
+    assert_eq!((font.font_size, font.family, font.line_height), (20.0, p.family, p.line_height));
+    assert!(style("style").italic);
+    assert_eq!(style("bg").background, p.background, "background-color: inherit takes the parent's");
+    assert_eq!(style("blue").background, Rgba([0, 0, 255, 255]));
+    assert_eq!(style("none").background, Rgba::TRANSPARENT, "unset: background isn't inherited");
+}
+
+#[test]
+fn css_wide_keywords_work_for_every_property() {
+    // Not only the inherited ones: `inherit` takes the parent's value of any
+    // property, and `initial` (or `unset`, for one that isn't inherited)
+    // its initial value, beating what lower rules set.
+    let doc = normalize(
+        "<style>.k { width: 50px; margin: 7px; text-align: right }</style>\
+         <div style='width: 300px; margin: 3px 4px; padding: 5px; border: 2px solid #ff0000; \
+         text-align: center; line-height: 30px; max-height: 99px; display: block'>\
+         <div class='k' style='width: inherit; margin: inherit; padding-left: inherit; \
+         border-top: inherit; max-height: inherit'>a</div>\
+         <div class='k' style='text-align: initial; width: unset; margin-left: revert'>b</div>\
+         <span style='display: inline-block; display: initial; line-height: INHERIT'>c</span></div>",
+    );
+    let style = |t: &str| doc.style(parent_of(&doc, find_text(&doc, t)), 0).clone();
+    let a = style("a");
+    assert_eq!(a.width, Length::Px(300.0));
+    assert_eq!(a.margin, [Length::Px(3.0), Length::Px(4.0), Length::Px(3.0), Length::Px(4.0)]);
+    assert_eq!(a.padding[3], Length::Px(5.0));
+    assert_eq!(a.padding[1], Length::Px(0.0), "only the side named");
+    assert_eq!((a.border[0].used_width(), a.border[1].used_width()), (2.0, 0.0));
+    assert_eq!(a.max_height, Length::Px(99.0));
+    assert_eq!(a.text_align, TextAlign::Right, "the rule's: nothing reset it");
+    let b = style("b");
+    assert_eq!(b.text_align, TextAlign::Start, "initial, not the parent's centre or the rule's right");
+    assert_eq!(b.width, Length::Auto, "unset: width isn't inherited");
+    assert_eq!(b.margin[3], Length::Px(0.0));
+    assert_eq!(b.margin[1], Length::Px(7.0), "the rule's, for the sides not reset");
+    let c = style("c");
+    assert_eq!(c.display, Display::Inline, "display: initial");
+    assert_eq!(c.line_height, style("a").line_height);
+}
+
+#[test]
+fn a_zero_font_size_is_kept_and_em_follows_it() {
+    let doc = normalize(
+        "<div style='font-size: 0'>a<span style='font-size: 2em'>b</span><span style='font-size: 14px'>c</span></div>",
+    );
+    let size = |t: &str| doc.style(parent_of(&doc, find_text(&doc, t)), 0).font_size;
+    assert_eq!((size("a"), size("b"), size("c")), (0.0, 0.0, 14.0));
 }
 
 #[test]
@@ -386,6 +459,12 @@ fn the_census_counts_what_normalizing_leaves_out() {
     // Not counted: what it does read, the browser's own defaults (h1's), and
     // what no page shows anyway (scripts).
     assert_eq!(census.dropped.len(), 7, "{census:?}");
+
+    // Zero font sizes and the CSS-wide keywords are used now, so not counted.
+    let html = "<div style='font-size: 0px'><a style='color: inherit' href='https://x'>a</a></div>\
+                <p style='font-size: 0; background-color: inherit; width: initial; margin: unset'>b</p>";
+    let (_, census) = normalize_census(html, &Limits::default());
+    assert!(census.dropped.is_empty(), "{census:?}");
 }
 
 // Profiles (#707): untrusted documents are as they were, first-party ones

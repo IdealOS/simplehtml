@@ -318,6 +318,27 @@ fn inline_blocks_keep_to_their_max_and_min_widths() {
 }
 
 #[test]
+fn text_at_font_size_zero_takes_no_room_and_isnt_drawn() {
+    // Mail sets `font-size: 0` on a wrapper so the spaces between its
+    // inline blocks take no room; the blocks set their own size again.
+    let (doc, l) = lay(
+        "<body style='margin:0'><div style='font-size:0'>\
+         <span style='display:inline-block;width:100px;font-size:16px'>one</span>\
+         <span style='display:inline-block;width:100px;font-size:16px'>two</span>\
+         hidden</div><p style='font-size:0px'>gone too</p><p style='margin:0'>after</p></body>",
+        400.0,
+    );
+    let (one, two) = (l.boxes[&node_with_text(&doc, "one")], l.boxes[&node_with_text(&doc, "two")]);
+    assert_eq!((one.x, two.x), (0.0, 100.0), "no space between them");
+    let words: Vec<String> = texts(&l).into_iter().map(|(_, _, t)| t).collect();
+    assert!(!words.iter().any(|t| t.contains("hidden") || t.contains("gone")), "{words:?}");
+    let gone = l.boxes[&node_with_text(&doc, "gone too")];
+    assert_eq!(gone.h, 0.0, "its lines are 0 high");
+    let after = l.boxes[&node_with_text(&doc, "after")];
+    assert_eq!(after.y, one.y + one.h, "and its em margins are 0 too");
+}
+
+#[test]
 fn inline_blocks_and_images_sit_on_the_line() {
     let (doc, l) = lay(
         "<body style='margin:0'><a href='https://x' style='display:inline-block;padding:10px 20px;background:#e63946'>Go</a>\

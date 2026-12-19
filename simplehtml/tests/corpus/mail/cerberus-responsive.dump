@@ -163,7 +163,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                                     Link Block {color #ffffff, bg #222222, padding [Px(13.0), Px(17.0), Px(13.0), Px(17.0)], border [1.0, 1.0, 1.0, 1.0]} -> https://example.com/u44n
                                       "Gafubep Cihili"
         Presentation TableRow
-          Presentation cell 1x1 TableCell {valign Middle} hidden
+          Presentation cell 1x1 TableCell {size 0, valign Middle} hidden
             " \u{a0} "
         Presentation TableRow
           Presentation cell 1x1 TableCell {bg #ffffff, valign Middle}
@@ -367,7 +367,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                                     Link Block {color #ffffff, bg #222222, padding [Px(13.0), Px(17.0), Px(13.0), Px(17.0)], border [1.0, 1.0, 1.0, 1.0]} -> https://example.com/u44n
                                       "Gafubep Cihili"
         Presentation TableRow
-          Presentation cell 1x1 TableCell {valign Middle} hidden
+          Presentation cell 1x1 TableCell {size 0, valign Middle} hidden
             " \u{a0} "
         Presentation TableRow
           Presentation cell 1x1 TableCell {bg #ffffff, valign Middle}

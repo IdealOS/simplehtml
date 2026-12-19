@@ -18,7 +18,6 @@ fill 20,257 200x40 [0, 128, 0, 255]
 fill 20,257 200x40 [0, 128, 0, 255]
 text 48,283 18px "Hefeniru Bigecoz"
 fill 220,257 360x40 [255, 255, 255, 255]
-text 220,262 15px "\u{a0}"
 fill 20,297 560x65 [255, 255, 255, 255]
 text 20,333 15px "Fidog wiz ku cara,"
 text 20,356 15px "Gava Diwicuz No sawu"
@@ -46,7 +45,6 @@ fill 20,257 200x40 [0, 128, 0, 255]
 fill 20,257 200x40 [0, 128, 0, 255]
 text 48,283 18px "Hefeniru Bigecoz"
 fill 220,257 360x40 [255, 255, 255, 255]
-text 220,262 15px "\u{a0}"
 fill 20,297 560x65 [255, 255, 255, 255]
 text 20,333 15px "Fidog wiz ku cara,"
 text 20,356 15px "Gava Diwicuz No sawu"
@@ -74,7 +72,6 @@ fill 170,257 200x40 [0, 128, 0, 255]
 fill 170,257 200x40 [0, 128, 0, 255]
 text 198,283 18px "Hefeniru Bigecoz"
 fill 370,257 360x40 [255, 255, 255, 255]
-text 370,262 15px "\u{a0}"
 fill 170,297 560x65 [255, 255, 255, 255]
 text 170,333 15px "Fidog wiz ku cara,"
 text 170,356 15px "Gava Diwicuz No sawu"

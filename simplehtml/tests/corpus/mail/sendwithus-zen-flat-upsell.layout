@@ -20,7 +20,6 @@ fill 20,257 187x40 [0, 128, 0, 255]
 fill 20,257 180x40 [0, 128, 0, 255]
 text 56,283 18px "Sinegiw Cel!"
 fill 207,257 373x40 [255, 255, 255, 255]
-text 207,262 15px "\u{a0}"
 fill 20,297 560x65 [255, 255, 255, 255]
 text 20,333 15px "Nazov nog!"
 text 20,356 15px "Pela Jihiven Ja zaho"
@@ -50,7 +49,6 @@ fill 20,257 187x40 [0, 128, 0, 255]
 fill 20,257 180x40 [0, 128, 0, 255]
 text 56,283 18px "Sinegiw Cel!"
 fill 207,257 373x40 [255, 255, 255, 255]
-text 207,262 15px "\u{a0}"
 fill 20,297 560x65 [255, 255, 255, 255]
 text 20,333 15px "Nazov nog!"
 text 20,356 15px "Pela Jihiven Ja zaho"
@@ -80,7 +78,6 @@ fill 170,257 187x40 [0, 128, 0, 255]
 fill 170,257 180x40 [0, 128, 0, 255]
 text 206,283 18px "Sinegiw Cel!"
 fill 357,257 373x40 [255, 255, 255, 255]
-text 357,262 15px "\u{a0}"
 fill 170,297 560x65 [255, 255, 255, 255]
 text 170,333 15px "Nazov nog!"
 text 170,356 15px "Pela Jihiven Ja zaho"
