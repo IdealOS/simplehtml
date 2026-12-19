@@ -362,6 +362,54 @@ fn a_fixed_table_sized_by_a_share_wants_all_the_room() {
 }
 
 #[test]
+fn border_box_sizes_take_in_padding_and_borders() {
+    // `width` and `height` size the content box, or with `box-sizing:
+    // border-box` the whole box; so do their limits, and a box is never
+    // smaller than its padding and borders.
+    let edges = "padding:10px;border:5px solid #000";
+    let (doc, l) = lay(
+        &format!(
+            "<body style='margin:0'>\
+             <div style='width:200px;height:50px;{edges}'>content</div>\
+             <div style='box-sizing:border-box;width:200px;height:50px;{edges}'>border</div>\
+             <div style='box-sizing:border-box;width:50%;{edges}'>half</div>\
+             <div style='box-sizing:border-box;width:10px;height:10px;overflow:hidden;{edges}'>tiny</div>\
+             <div style='box-sizing:border-box;max-width:100px;min-height:80px;{edges}'>limits</div>\
+             <div style='box-sizing:border-box;width:400px;max-width:100%;{edges}'>fluid</div>\
+             <span style='display:inline-block;box-sizing:border-box;width:120px;{edges}'>inline</span>\
+             <span style='display:inline-block;box-sizing:content-box;width:120px;{edges}'>back</span>\
+             </body>"
+        ),
+        300.0,
+    );
+    let b = |t: &str| l.boxes[&node_with_text(&doc, t)];
+    assert_eq!((b("content").w, b("content").h), (230.0, 80.0), "content-box: plus 30 each way");
+    assert_eq!((b("border").w, b("border").h), (200.0, 50.0));
+    assert_eq!(b("half").w, 150.0, "a percentage sizes the border box too");
+    assert_eq!((b("tiny").w, b("tiny").h), (30.0, 30.0), "no smaller than its padding and borders");
+    assert_eq!((b("limits").w, b("limits").h), (100.0, 80.0));
+    assert_eq!(b("fluid").w, 300.0, "max-width: 100% keeps a padded box inside its parent");
+    assert_eq!(b("inline").w, 120.0);
+    assert_eq!(b("back").w, 150.0);
+}
+
+#[test]
+fn border_box_table_cells_and_pictures() {
+    let (doc, l) = lay(
+        "<body style='margin:0'><table cellspacing='0' cellpadding='0'><tr>\
+         <td style='box-sizing:border-box;width:100px;padding:0 20px'>a</td>\
+         <td style='width:100px;padding:0 20px'>b</td></tr></table>\
+         <img style='display:block;box-sizing:border-box;width:100px;height:60px;padding:10px;border:5px solid #000' alt=''>\
+         <p style='margin:0'>after</p></body>",
+        400.0,
+    );
+    let b = |t: &str| l.boxes[&node_with_text(&doc, t)];
+    assert_eq!(b("a").w, 100.0, "the cell's border box");
+    assert_eq!(b("b").w, 140.0);
+    assert_eq!(b("after").y, b("a").h + 60.0, "the picture's border box is 60 high");
+}
+
+#[test]
 fn inline_blocks_keep_to_their_max_and_min_widths() {
     // #527: the fluid-hybrid email's columns, `width:100%; max-width:...`,
     // sit side by side where there's room, instead of each taking the line.
@@ -376,6 +424,27 @@ fn inline_blocks_keep_to_their_max_and_min_widths() {
     assert_eq!((left.x, left.w, right.x, right.w), (0.0, 150.0, 150.0, 150.0));
     assert_eq!(left.y, right.y, "on one line");
     assert_eq!(l.boxes[&node_with_text(&doc, "min")].w, 50.0);
+}
+
+#[test]
+fn text_at_font_size_zero_takes_no_room_and_isnt_drawn() {
+    // Mail sets `font-size: 0` on a wrapper so the spaces between its
+    // inline blocks take no room; the blocks set their own size again.
+    let (doc, l) = lay(
+        "<body style='margin:0'><div style='font-size:0'>\
+         <span style='display:inline-block;width:100px;font-size:16px'>one</span>\
+         <span style='display:inline-block;width:100px;font-size:16px'>two</span>\
+         hidden</div><p style='font-size:0px'>gone too</p><p style='margin:0'>after</p></body>",
+        400.0,
+    );
+    let (one, two) = (l.boxes[&node_with_text(&doc, "one")], l.boxes[&node_with_text(&doc, "two")]);
+    assert_eq!((one.x, two.x), (0.0, 100.0), "no space between them");
+    let words: Vec<String> = texts(&l).into_iter().map(|(_, _, t)| t).collect();
+    assert!(!words.iter().any(|t| t.contains("hidden") || t.contains("gone")), "{words:?}");
+    let gone = l.boxes[&node_with_text(&doc, "gone too")];
+    assert_eq!(gone.h, 0.0, "its lines are 0 high");
+    let after = l.boxes[&node_with_text(&doc, "after")];
+    assert_eq!(after.y, one.y + one.h, "and its em margins are 0 too");
 }
 
 #[test]

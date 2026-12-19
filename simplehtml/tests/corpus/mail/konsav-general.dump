@@ -8,13 +8,13 @@ Document Block {bg #f0f0f0, width Percent(100.0)}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #f0f0f0, align Center, valign Top}
-          LayoutTable Table {align Start, width Px(560.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(20.0), Percent(6.25), Px(20.0), Percent(6.25)], valign Top}
                   Link Inline {color #127db3} -> https://example.com/sn4syubkf0cvpvim8erml9
                     img Remote("https://example.com/jaic19kdtyb3381eeq1j0c8l2ok84otosb5q93sblucvta4383p8ljsgrigl0zzut.png") alt="Seso" Some(100)xSome(30) {color #000000, size 10, width Px(100.0)}
-          LayoutTable Table {bg #ffffff, align Start, width Px(560.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {bg #ffffff, align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 24, weight 700, Sans, align Center, width Percent(87.5), padding [Px(25.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}
@@ -69,7 +69,7 @@ Document Block {bg #f0f0f0, width Percent(100.0)}
                   " Cami l\u{a0}fuginime? "
                   Link Inline {color #127db3, underline true} -> mailto:someone@example.com
                     "nezutez@jibikil.ted"
-          LayoutTable Table {align Start, width Px(560.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(25.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}
@@ -101,13 +101,13 @@ Document Block {bg #f0f0f0, width Percent(100.0)}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #f0f0f0, align Center, valign Top}
-          LayoutTable Table {align Start, width Px(560.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(20.0), Percent(6.25), Px(20.0), Percent(6.25)], valign Top}
                   Link Inline {color #127db3} -> https://example.com/sn4syubkf0cvpvim8erml9
                     img Remote("https://example.com/jaic19kdtyb3381eeq1j0c8l2ok84otosb5q93sblucvta4383p8ljsgrigl0zzut.png") alt="Seso" Some(100)xSome(30) {color #000000, size 10, width Px(100.0)}
-          LayoutTable Table {bg #ffffff, align Start, width Px(560.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {bg #ffffff, align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 24, weight 700, Sans, align Center, width Percent(87.5), padding [Px(25.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}
@@ -162,7 +162,7 @@ Document Block {bg #f0f0f0, width Percent(100.0)}
                   " Cami l\u{a0}fuginime? "
                   Link Inline {color #127db3, underline true} -> mailto:someone@example.com
                     "nezutez@jibikil.ted"
-          LayoutTable Table {align Start, width Px(560.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(25.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}

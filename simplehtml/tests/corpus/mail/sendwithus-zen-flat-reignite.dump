@@ -41,7 +41,7 @@ Document Block {color #333333, bg #333333, size 15, Arial}
                                             Generic Block
                                               Link InlineBlock {color #ffffff, bg #008000, size 18, Sans, align Center, width Px(200.0)} -> #
                                                 "Sazehe Fumida"
-                                          Presentation cell 1x1 TableCell {bg #ffffff, width Px(360.0), valign Top}
+                                          Presentation cell 1x1 TableCell {bg #ffffff, size 0, width Px(360.0), valign Top}
                                             "\u{a0}"
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {bg #ffffff, padding [Px(20.0), Px(0.0), Px(0.0), Px(0.0)], valign Top}
@@ -93,7 +93,7 @@ Document Block {color #333333, bg #333333, size 15, Arial}
                                             Generic Block
                                               Link InlineBlock {color #ffffff, bg #008000, size 18, Sans, align Center, width Px(200.0)} -> #
                                                 "Sazehe Fumida"
-                                          Presentation cell 1x1 TableCell {bg #ffffff, width Px(360.0), valign Top}
+                                          Presentation cell 1x1 TableCell {bg #ffffff, size 0, width Px(360.0), valign Top}
                                             "\u{a0}"
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {bg #ffffff, padding [Px(20.0), Px(0.0), Px(0.0), Px(0.0)], valign Top}

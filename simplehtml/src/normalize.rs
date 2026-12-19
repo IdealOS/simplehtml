@@ -1049,11 +1049,15 @@ impl<'a> Builder<'a> {
         // untrusted content in it, and untrusted documents, don't.
         let first_party =
             self.profile == Profile::FirstParty && !self.untrusted && dom.attr(i, "data-untrusted").is_none();
-        let apply = |s: &mut Style, d: &Declared, size: f32| {
-            if first_party {
-                s.apply_first_party(&d.name, &d.value, size)
+        // `parent` is the parent's style in the same width band: for `em` and
+        // percentages of its font size, and for `inherit` and `unset`.
+        let apply = |s: &mut Style, d: &Declared, parent: &Style| {
+            if let Some(wide) = style::wide_keyword(&d.value) {
+                s.apply_wide(&d.name, wide, parent)
+            } else if first_party {
+                s.apply_first_party(&d.name, &d.value, parent.font_size)
             } else {
-                s.apply(&d.name, &d.value, size)
+                s.apply(&d.name, &d.value, parent.font_size)
             }
         };
         let parent_legacy = self.legacy_align.last().copied().unwrap_or(0);
@@ -1073,11 +1077,11 @@ impl<'a> Builder<'a> {
                 // Font sizes first: other lengths in `em` depend on them. And
                 // the direction: logical sides (`padding-inline-start`) do.
                 for d in decls.iter().filter(applies).filter(sizes) {
-                    apply(&mut s, d, p.font_size);
+                    apply(&mut s, d, p);
                 }
                 let mut picture = None;
                 for d in decls.iter().filter(applies).filter(|d| !sizes(d)) {
-                    apply(&mut s, d, p.font_size);
+                    apply(&mut s, d, p);
                     if let Some(u) = style::background_url(&d.name, &d.value) {
                         picture = u;
                     }

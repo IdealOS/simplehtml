@@ -14,7 +14,7 @@ Document Block {bg #eef2f1}
             Presentation cell 1x1 None {size 13, Arial, align Right, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Middle}
               Link Inline {color #0000ee, underline true} -> https://walks.example.org/view
                 "View online"
-      Generic Block
+      Generic Block {size 0}
         Generic InlineBlock {width Percent(100.0), valign Top}
           LayoutTable Table {width Percent(100.0)}
             Generic TableRowGroup {valign Middle}
@@ -62,7 +62,7 @@ Document Block {bg #eef2f1}
             Presentation cell 1x1 TableCell {size 13, Arial, align Right, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Middle}
               Link Inline {color #0000ee, underline true} -> https://walks.example.org/view
                 "View online"
-      Generic Block
+      Generic Block {size 0}
         Generic InlineBlock {width Percent(100.0), valign Top}
           LayoutTable Table {width Percent(100.0)}
             Generic TableRowGroup {valign Middle}

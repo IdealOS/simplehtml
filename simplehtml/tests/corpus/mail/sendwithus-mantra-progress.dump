@@ -11,7 +11,7 @@ Document Block {bg #ffffff}
           LayoutTable Table {align Start, width Px(600.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
-                Presentation cell 1x1 TableCell {bg #30373b, width Px(600.0), valign Middle}
+                Presentation cell 1x1 TableCell {bg #30373b, size 0, width Px(600.0), valign Middle}
                   img Remote("https://example.com/qf8gi91e0e8k66zq4i0zan50sr157xn87r6lvsnyhrb7xhzswdjb0ggs9.gif") alt="" Some(600)xSome(1) {width Px(600.0)} hidden
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Top}
@@ -55,7 +55,7 @@ Document Block {bg #ffffff}
                 Presentation cell 1x1 TableCell {valign Middle}
                   "\u{a0}"
               Presentation TableRow
-                Presentation cell 1x1 TableCell {bg #fed69c, valign Middle}
+                Presentation cell 1x1 TableCell {bg #fed69c, size 0, valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 6, valign Middle}
                   "\u{a0}"
@@ -78,7 +78,7 @@ Document Block {bg #ffffff}
                 Presentation cell 1x1 TableCell {size 6, valign Middle}
                   "\u{a0}"
               Presentation TableRow
-                Presentation cell 1x1 TableCell {bg #fed69c, valign Middle}
+                Presentation cell 1x1 TableCell {bg #fed69c, size 0, valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Top}
                   LayoutTable Table {width Percent(100.0)}
@@ -99,7 +99,7 @@ Document Block {bg #ffffff}
                         Presentation cell 1x1 TableCell {valign Middle}
                           "\u{a0}"
                       Presentation TableRow
-                        Presentation cell 1x1 TableCell {bg #d6d7d8, valign Middle}
+                        Presentation cell 1x1 TableCell {bg #d6d7d8, size 0, valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {valign Middle}
                           "\u{a0}"
@@ -136,7 +136,7 @@ Document Block {bg #ffffff}
                                           LayoutTable Table {width Px(181.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
                                             Generic TableRowGroup {valign Middle}
                                               Presentation TableRow
-                                                Presentation cell 1x1 TableCell {bg #30373b, valign Middle}
+                                                Presentation cell 1x1 TableCell {bg #30373b, size 0, valign Middle}
                                               Presentation TableRow
                                                 Presentation cell 1x1 TableCell {valign Top}
                                                   LayoutTable Table {width Percent(100.0)}
@@ -147,7 +147,7 @@ Document Block {bg #ffffff}
                                                           Link Block -> #
                                                             "5. Sinusa Cacu"
                                               Presentation TableRow
-                                                Presentation cell 1x1 TableCell {bg #30373b, valign Middle}
+                                                Presentation cell 1x1 TableCell {bg #30373b, size 0, valign Middle}
                                         Presentation cell 1x1 TableCell {align Left, width Px(4.0), valign Top}
                                           img Remote("https://example.com/lksobbio4g0zp5xenxzkrfdwwmqif9iz8oyjxqbvs55deudn4uamxmvr.jpg") alt="" Some(11)xSome(43) {width Px(11.0)} hidden
                                   LayoutTable Table {float Right, width Px(193.0)}
@@ -276,7 +276,7 @@ Document Block {bg #ffffff}
           LayoutTable Table {align Start, width Px(600.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
-                Presentation cell 1x1 TableCell {bg #30373b, width Px(600.0), valign Middle}
+                Presentation cell 1x1 TableCell {bg #30373b, size 0, width Px(600.0), valign Middle}
                   img Remote("https://example.com/qf8gi91e0e8k66zq4i0zan50sr157xn87r6lvsnyhrb7xhzswdjb0ggs9.gif") alt="" Some(600)xSome(1) {width Px(600.0)} hidden
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Top}
@@ -320,7 +320,7 @@ Document Block {bg #ffffff}
                 Presentation cell 1x1 TableCell {valign Middle}
                   "\u{a0}"
               Presentation TableRow
-                Presentation cell 1x1 TableCell {bg #fed69c, valign Middle}
+                Presentation cell 1x1 TableCell {bg #fed69c, size 0, valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 6, valign Middle}
                   "\u{a0}"
@@ -343,7 +343,7 @@ Document Block {bg #ffffff}
                 Presentation cell 1x1 TableCell {size 6, valign Middle}
                   "\u{a0}"
               Presentation TableRow
-                Presentation cell 1x1 TableCell {bg #fed69c, valign Middle}
+                Presentation cell 1x1 TableCell {bg #fed69c, size 0, valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Top}
                   LayoutTable Table {width Percent(100.0)}
@@ -364,7 +364,7 @@ Document Block {bg #ffffff}
                         Presentation cell 1x1 TableCell {valign Middle}
                           "\u{a0}"
                       Presentation TableRow
-                        Presentation cell 1x1 TableCell {bg #d6d7d8, valign Middle}
+                        Presentation cell 1x1 TableCell {bg #d6d7d8, size 0, valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {valign Middle}
                           "\u{a0}"
@@ -401,7 +401,7 @@ Document Block {bg #ffffff}
                                           LayoutTable Table {width Px(181.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
                                             Generic TableRowGroup {valign Middle}
                                               Presentation TableRow
-                                                Presentation cell 1x1 TableCell {bg #30373b, valign Middle}
+                                                Presentation cell 1x1 TableCell {bg #30373b, size 0, valign Middle}
                                               Presentation TableRow
                                                 Presentation cell 1x1 TableCell {valign Top}
                                                   LayoutTable Table {width Percent(100.0)}
@@ -412,7 +412,7 @@ Document Block {bg #ffffff}
                                                           Link Block -> #
                                                             "5. Sinusa Cacu"
                                               Presentation TableRow
-                                                Presentation cell 1x1 TableCell {bg #30373b, valign Middle}
+                                                Presentation cell 1x1 TableCell {bg #30373b, size 0, valign Middle}
                                         Presentation cell 1x1 TableCell {align Left, width Px(4.0), valign Top}
                                           img Remote("https://example.com/lksobbio4g0zp5xenxzkrfdwwmqif9iz8oyjxqbvs55deudn4uamxmvr.jpg") alt="" Some(11)xSome(43) {width Px(11.0)} hidden
                                   LayoutTable Table {float Right, width Px(193.0)}
@@ -541,7 +541,7 @@ Document Block {bg #ffffff}
           LayoutTable Table {align Start, width Px(600.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
-                Presentation cell 1x1 TableCell {bg #30373b, width Px(600.0), valign Middle}
+                Presentation cell 1x1 TableCell {bg #30373b, size 0, width Px(600.0), valign Middle}
                   img Remote("https://example.com/qf8gi91e0e8k66zq4i0zan50sr157xn87r6lvsnyhrb7xhzswdjb0ggs9.gif") alt="" Some(600)xSome(1) {width Px(600.0)} hidden
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Top}
@@ -585,7 +585,7 @@ Document Block {bg #ffffff}
                 Presentation cell 1x1 TableCell {valign Middle}
                   "\u{a0}"
               Presentation TableRow
-                Presentation cell 1x1 TableCell {bg #fed69c, valign Middle}
+                Presentation cell 1x1 TableCell {bg #fed69c, size 0, valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 6, valign Middle}
                   "\u{a0}"
@@ -608,7 +608,7 @@ Document Block {bg #ffffff}
                 Presentation cell 1x1 TableCell {size 6, valign Middle}
                   "\u{a0}"
               Presentation TableRow
-                Presentation cell 1x1 TableCell {bg #fed69c, valign Middle}
+                Presentation cell 1x1 TableCell {bg #fed69c, size 0, valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Top}
                   LayoutTable Table {width Percent(100.0)}
@@ -629,7 +629,7 @@ Document Block {bg #ffffff}
                         Presentation cell 1x1 TableCell {valign Middle}
                           "\u{a0}"
                       Presentation TableRow
-                        Presentation cell 1x1 TableCell {bg #d6d7d8, valign Middle}
+                        Presentation cell 1x1 TableCell {bg #d6d7d8, size 0, valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {valign Middle}
                           "\u{a0}"
@@ -666,7 +666,7 @@ Document Block {bg #ffffff}
                                           LayoutTable Table {width Px(181.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
                                             Generic TableRowGroup {valign Middle}
                                               Presentation TableRow
-                                                Presentation cell 1x1 TableCell {bg #30373b, valign Middle}
+                                                Presentation cell 1x1 TableCell {bg #30373b, size 0, valign Middle}
                                               Presentation TableRow
                                                 Presentation cell 1x1 TableCell {valign Top}
                                                   LayoutTable Table {width Percent(100.0)}
@@ -677,7 +677,7 @@ Document Block {bg #ffffff}
                                                           Link Block -> #
                                                             "5. Sinusa Cacu"
                                               Presentation TableRow
-                                                Presentation cell 1x1 TableCell {bg #30373b, valign Middle}
+                                                Presentation cell 1x1 TableCell {bg #30373b, size 0, valign Middle}
                                         Presentation cell 1x1 TableCell {align Left, width Px(4.0), valign Top}
                                           img Remote("https://example.com/lksobbio4g0zp5xenxzkrfdwwmqif9iz8oyjxqbvs55deudn4uamxmvr.jpg") alt="" Some(11)xSome(43) {width Px(11.0)} hidden
                                   LayoutTable Table {float Right, width Px(193.0)}

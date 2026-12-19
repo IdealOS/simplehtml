@@ -3,7 +3,7 @@ lang: Some("en")
 bands: [0, 597]
 
 == from 0px
-Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Percent(100.0)}
+Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Percent(100.0), border-box}
   LayoutTable Table {bg #f0f0f0, width Percent(100.0), valign Top}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow {valign Top}
@@ -16,7 +16,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                     Table Table {bg #f0f0f0, width Percent(100.0), valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -30,7 +30,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                     Table Table {width Percent(100.0), valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -42,7 +42,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                     Table Table {bg #212121, width Percent(100.0), valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -55,7 +55,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                     Table Table {width Percent(100.0), valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -65,7 +65,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                     Table Table {width Percent(100.0), valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -79,14 +79,14 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                     Table Table {width Percent(100.0), valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
-                          ColumnHeader cell 1x1 None {width Percent(8.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 None {width Percent(8.33333), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     br
                                     " \u{a0} "
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -94,9 +94,9 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "6"
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -104,9 +104,9 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "2"
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -114,9 +114,9 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "0"
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -124,9 +124,9 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "3"
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -134,9 +134,9 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "9"
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -144,9 +144,9 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "2"
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -154,9 +154,9 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "9"
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -164,9 +164,9 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "5"
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -174,9 +174,9 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "1"
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -184,9 +184,9 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "04"
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(8.33333), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -196,7 +196,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                     Table Table {width Percent(100.0), valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -210,7 +210,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                     Table Table {width Percent(100.0), valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -220,7 +220,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                     Table Table {width Percent(100.0), valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -234,7 +234,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                     Table Table {bg #f0f0f0, width Percent(100.0), valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
-                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
+                          ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
@@ -244,7 +244,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
 
 == from 597px
-Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Percent(100.0)}
+Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Percent(100.0), border-box}
   LayoutTable Table {bg #f0f0f0, width Percent(100.0), valign Top}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow {valign Top}
@@ -335,7 +335,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "6"
                           ColumnHeader cell 1x1 TableCell {width Px(32.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
@@ -345,7 +345,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "2"
                           ColumnHeader cell 1x1 TableCell {width Px(32.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
@@ -355,7 +355,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "0"
                           ColumnHeader cell 1x1 TableCell {width Px(32.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
@@ -365,7 +365,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "3"
                           ColumnHeader cell 1x1 TableCell {width Px(32.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
@@ -375,7 +375,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "9"
                           ColumnHeader cell 1x1 TableCell {width Px(32.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
@@ -385,7 +385,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "2"
                           ColumnHeader cell 1x1 TableCell {width Px(32.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
@@ -395,7 +395,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "9"
                           ColumnHeader cell 1x1 TableCell {width Px(32.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
@@ -405,7 +405,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "5"
                           ColumnHeader cell 1x1 TableCell {width Px(32.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
@@ -415,7 +415,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "1"
                           ColumnHeader cell 1x1 TableCell {width Px(32.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}
@@ -425,7 +425,7 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     " "
                                     Link Inline {color #f7931d} -> #
-                                      Heading(3) Block {color #0a0a0a, size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
+                                      Heading(3) Block {size 28, align Center, wrap Normal, margin [Px(0.0), Px(0.0), Px(10.0), Px(0.0)]}
                                         "04"
                           ColumnHeader cell 1x1 TableCell {width Px(32.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(8.0)], valign Middle}
                             Table Table {width Percent(100.0), valign Top}

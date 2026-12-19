@@ -677,6 +677,9 @@ fn style_diff(s: &Style, p: &Style) -> String {
     if s.table_fixed {
         parts.push("table-layout fixed".into());
     }
+    if s.border_box {
+        parts.push("border-box".into());
+    }
     if s.margin != [crate::style::Length::Px(0.0); 4] {
         parts.push(format!("margin {:?}", s.margin));
     }

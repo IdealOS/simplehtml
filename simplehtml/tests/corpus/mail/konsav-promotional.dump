@@ -8,7 +8,7 @@ Document Block {color #ffffff, bg #2d3445, width Percent(100.0)}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #2d3445, align Center, valign Top}
-          LayoutTable Table {align Start, width Px(500.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(20.0), Percent(6.25), Px(20.0), Percent(6.25)], valign Top}
@@ -52,7 +52,7 @@ Document Block {color #ffffff, bg #2d3445, width Percent(100.0)}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #2d3445, align Center, valign Top}
-          LayoutTable Table {align Start, width Px(500.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(20.0), Percent(6.25), Px(20.0), Percent(6.25)], valign Top}

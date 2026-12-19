@@ -8,7 +8,7 @@ Document Block {bg #ffffff, width Percent(100.0)}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #127db3, align Center, valign Top}
-          LayoutTable Table {align Start, width Px(600.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(20.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}
@@ -38,7 +38,7 @@ Document Block {bg #ffffff, width Percent(100.0)}
                               " Pimefec dobamarig "
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #ffffff, align Center, padding [Px(5.0), Px(0.0), Px(0.0), Px(0.0)], valign Top}
-          LayoutTable Table {align Start, width Px(600.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, padding [Px(0.0), Px(10.0), Px(0.0), Px(10.0)], valign Top}
@@ -95,7 +95,7 @@ Document Block {bg #ffffff, width Percent(100.0)}
                               " Zuv vopa dobamarig "
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #f0f0f0, align Center, valign Top}
-          LayoutTable Table {align Start, width Px(600.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(25.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}
@@ -129,7 +129,7 @@ Document Block {bg #ffffff, width Percent(100.0)}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #127db3, align Center, valign Top}
-          LayoutTable Table {align Start, width Px(600.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(20.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}
@@ -159,7 +159,7 @@ Document Block {bg #ffffff, width Percent(100.0)}
                               " Pimefec dobamarig "
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #ffffff, align Center, padding [Px(5.0), Px(0.0), Px(0.0), Px(0.0)], valign Top}
-          LayoutTable Table {align Start, width Px(600.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, padding [Px(0.0), Px(10.0), Px(0.0), Px(10.0)], valign Top}
@@ -216,7 +216,7 @@ Document Block {bg #ffffff, width Percent(100.0)}
                               " Zuv vopa dobamarig "
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #f0f0f0, align Center, valign Top}
-          LayoutTable Table {align Start, width Px(600.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(25.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}

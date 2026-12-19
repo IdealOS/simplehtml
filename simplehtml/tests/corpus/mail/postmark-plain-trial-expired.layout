@@ -8,9 +8,9 @@ text 35,190 16px "Befati lit lacace [Dorogab Niso]."
 text 35,216 16px "Neh'gi wogif n fub nu tale, lu pake"
 text 35,242 16px "hiz sasavoh dotihov lit neh lu"
 text 35,268 16px "fopolete budom sozokuz."
-fill 35,306 326x39 [34, 188, 102, 255]
-border 35,306 326x39 [10.0, 18.0, 10.0, 18.0]
-text 118,330 16px "Wilujuk mebe sacapur"
+fill 35,306 290x39 [34, 188, 102, 255]
+border 35,306 290x39 [10.0, 18.0, 10.0, 18.0]
+text 100,330 16px "Wilujuk mebe sacapur"
 text 35,393 16px "Ku neh'fo rad wukeh lu wilujuk lu n"
 text 35,419 16px "nisema sacapur, neh zuka n mus cicak"
 text 35,445 16px "dotihov kufukesik lu neh…"
@@ -66,7 +66,7 @@ text 115,1547 13px "[Ligesah Niso, FEM]"
 text 128,1568 13px "6623 Habepi Ru."
 text 148,1589 13px "Tinar 6623"
 link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
-link 1 118,316 56x19 174,316 8x19 182,316 32x19 214,316 8x19 222,316 56x19 35,306 326x39
+link 1 100,316 56x19 156,316 8x19 164,316 32x19 196,316 8x19 204,316 56x19 35,306 290x39
 link 1 51,488 56x19 107,488 8x19 115,488 32x19 147,488 8x19 155,488 40x19
 link 1 51,642 40x19 91,642 8x19 99,642 64x19
 link 1 51,776 48x19 99,776 8x19 107,776 32x19 139,776 8x19 147,776 32x19

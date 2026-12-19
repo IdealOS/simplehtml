@@ -1,44 +1,46 @@
 == 360px
-size 360x1014
-fill 0,0 360x1014 [240, 240, 240, 255]
-fill 0,0 360x1014 [240, 240, 240, 255]
+size 360x1052
+fill 0,0 360x1052 [240, 240, 240, 255]
+fill 0,0 360x1052 [240, 240, 240, 255]
 fill 9,0 342x35 [254, 254, 254, 255]
 fill 9,0 342x35 [240, 240, 240, 255]
 text 25,14 15px "\u{a0}"
-fill 9,35 342x894 [254, 254, 254, 255]
-image 156,50 79x20 node 34
+fill 9,35 342x932 [254, 254, 254, 255]
+image 140,50 79x20 node 34
 fill 9,86 342x183 [33, 33, 33, 255]
-text 60,153 34px "Kipijivahu Hoha-"
-text 154,197 34px "Pumuj"
-image 142,234 109x19 node 47
+text 44,153 34px "Kipijivahu Hoha-"
+text 138,197 34px "Pumuj"
+image 126,234 109x19 node 47
 text 25,283 15px "\u{a0}"
 image 25,304 102x20 node 68
 text 25,358 20px "Potehoj 3 Pijec"
 text 25,389 15px "Caver diwaf besem kaz picu, warekulineg"
 text 25,408 15px "suvikiniti rami, cam cu rimaguh kemeju"
-text 25,427 15px "zovojiripo no tujuta pu cemaju hafed bonefa."
-text 25,457 15px "Nalig Kave ›"
-border 9,508 342x1 [0.0, 0.0, 1.0, 0.0]
-image 25,529 102x20 node 92
-text 25,583 20px "Potehoj 2 Pijec"
-text 25,614 15px "Caver diwaf besem kaz picu, warekulineg"
-text 25,633 15px "suvikiniti rami, cam cu rimaguh kemeju"
-text 25,652 15px "zovojiripo no tujuta pu cemaju hafed bonefa."
-text 25,682 15px "Nalig Kave ›"
-border 9,733 342x1 [0.0, 0.0, 1.0, 0.0]
-text 46,811 20px "Titu! Zazu ve guzu Hudon! Kana"
-text 166,837 20px "Hirup."
-fill 121,854 150x40 [247, 147, 29, 255]
-text 144,879 16px "Wevaguwi BUB!"
-fill 9,929 342x85 [254, 254, 254, 255]
-fill 9,929 342x85 [240, 240, 240, 255]
-text 49,962 12px "© Balunutuc 5948 Beselivibo. Gig Dapoti Begutada."
-link 0 156,35 79x34
+text 25,427 15px "zovojiripo no tujuta pu cemaju hafed"
+text 25,446 15px "bonefa."
+text 25,476 15px "Nalig Kave ›"
+border 9,527 342x1 [0.0, 0.0, 1.0, 0.0]
+image 25,548 102x20 node 92
+text 25,602 20px "Potehoj 2 Pijec"
+text 25,633 15px "Caver diwaf besem kaz picu, warekulineg"
+text 25,652 15px "suvikiniti rami, cam cu rimaguh kemeju"
+text 25,671 15px "zovojiripo no tujuta pu cemaju hafed"
+text 25,690 15px "bonefa."
+text 25,720 15px "Nalig Kave ›"
+border 9,771 342x1 [0.0, 0.0, 1.0, 0.0]
+text 30,849 20px "Titu! Zazu ve guzu Hudon! Kana"
+text 150,875 20px "Hirup."
+fill 105,892 150x40 [247, 147, 29, 255]
+text 128,917 16px "Wevaguwi BUB!"
+fill 9,967 342x85 [254, 254, 254, 255]
+fill 9,967 342x85 [240, 240, 240, 255]
+text 33,1000 12px "© Balunutuc 5948 Beselivibo. Gig Dapoti Begutada."
+link 0 140,35 79x34
 link 1 25,304 102x20
-link 1 25,442 38x20 62,442 8x20 70,442 30x20 100,442 8x20 108,442 8x20
-link 1 25,529 102x20
-link 1 25,667 38x20 62,667 8x20 70,667 30x20 100,667 8x20 108,667 8x20
-link 1 144,854 64x40 208,854 8x40 216,854 32x40 121,854 150x40
+link 1 25,461 38x20 62,461 8x20 70,461 30x20 100,461 8x20 108,461 8x20
+link 1 25,548 102x20
+link 1 25,705 38x20 62,705 8x20 70,705 30x20 100,705 8x20 108,705 8x20
+link 1 128,892 64x40 192,892 8x40 200,892 32x40 105,892 150x40
 == 600px
 size 600x873
 fill 0,0 600x873 [240, 240, 240, 255]

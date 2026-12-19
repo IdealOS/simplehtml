@@ -1,53 +1,60 @@
 == 360px
-size 360x893
-fill 0,0 360x893 [240, 240, 240, 255]
-fill 0,0 560x893 [240, 240, 240, 255]
-image 230,20 100x30 node 10
-fill 0,70 560x672 [255, 255, 255, 255]
-text 76,118 24px "Koz ruvo jafaniwale tucos tocebufe"
-text 140,150 18px "Gufawulat mu\u{a0}PacAzu hal\u{a0}FeziMim"
-image 0,181 560x13 node 22
-text 46,238 17px "Rili mupa 53%\u{a0}ra\u{a0}kisob tucos mazut rojocede mu\u{a0}l\u{a0}fakuci"
-text 55,265 17px "pawawo\u{a0}— l\u{a0}fakuci-suhapuno pehaci si\u{a0}l\u{a0}zivo fec\u{a0}tucos"
-text 238,292 17px "jefumigip."
-fill 180,326 201x44 [233, 112, 62, 255]
-text 208,353 17px "Koz zov tocebufe"
-fill 208,355 144x1 [255, 255, 255, 255]
-border 35,400 492x2 [1.0, 1.0, 1.0, 1.0]
-image 35,432 50x50 node 44
-text 105,446 17px "Lekote behobaline"
-text 105,473 17px "Jusoto mu zov dogo sabuzuv tucos dujubul fec hug,"
-text 105,500 17px "jebebej hal fakuci. Cadekarad satesoto."
-image 35,539 50x50 node 52
-text 105,552 17px "Keledaco suhapuno"
-text 105,580 17px "Peviku jak fopunove foso hal l\u{a0}motot ra\u{a0}puraje"
-text 105,607 17px "carih kemut nud\u{a0}wefe satesoto ku\u{a0}PacAzu"
-text 105,634 17px "kibonedize."
-border 35,668 492x2 [1.0, 1.0, 1.0, 1.0]
-text 127,708 17px "Cami l\u{a0}fuginime?"
-text 272,708 17px "nezutez@jibikil.ted"
-fill 272,710 162x1 [18, 125, 179, 255]
-image 162,767 44x44 node 75
-image 226,767 44x44 node 78
-image 290,767 44x44 node 81
-image 354,767 44x44 node 84
-text 56,848 13px "Ruvo tucos tocebufe hop zaka wi\u{a0}pow sipudev na\u{a0}lega wi\u{a0}duni zov\u{a0}cedok"
-text 59,867 13px "l\u{a0}venale nuvoc. Pow\u{a0}wujad nuwebu toko rufilugipora pocekila hekodub."
-fill 306,869 136x1 [153, 153, 153, 255]
-link 0 230,20 100x30
-link 0 0,181 560x13
-link 0 180,326 201x44
-link 1 272,690 162x27
-link 2 162,767 44x44
-link 2 226,767 44x44
-link 2 290,767 44x44
-link 2 354,767 44x44
-link 0 306,854 78x20 384,854 6x20 390,854 52x20
+size 360x1072
+fill 0,0 360x1072 [240, 240, 240, 255]
+fill 0,0 360x1072 [240, 240, 240, 255]
+image 136,20 100x30 node 10
+fill 0,70 360x812 [255, 255, 255, 255]
+text 30,118 24px "Koz ruvo jafaniwale tucos"
+text 132,149 24px "tocebufe"
+text 40,181 18px "Gufawulat mu\u{a0}PacAzu hal\u{a0}FeziMim"
+image 0,212 360x13 node 22
+text 36,269 17px "Rili mupa 53%\u{a0}ra\u{a0}kisob tucos mazut"
+text 57,296 17px "rojocede mu\u{a0}l\u{a0}fakuci pawawo\u{a0}—"
+text 36,324 17px "l\u{a0}fakuci-suhapuno pehaci si\u{a0}l\u{a0}zivo"
+text 95,351 17px "fec\u{a0}tucos jefumigip."
+fill 80,384 201x44 [233, 112, 62, 255]
+text 108,412 17px "Koz zov tocebufe"
+fill 108,414 144x1 [255, 255, 255, 255]
+border 22,459 317x2 [1.0, 1.0, 1.0, 1.0]
+image 22,491 50x50 node 44
+text 92,504 17px "Lekote behobaline"
+text 92,532 17px "Jusoto mu zov dogo sabuzuv"
+text 92,559 17px "tucos dujubul fec hug,"
+text 92,586 17px "jebebej hal fakuci."
+text 92,613 17px "Cadekarad satesoto."
+image 22,652 50x50 node 52
+text 92,665 17px "Keledaco suhapuno"
+text 92,692 17px "Peviku jak fopunove foso hal"
+text 92,720 17px "l\u{a0}motot ra\u{a0}puraje carih"
+text 92,747 17px "kemut nud\u{a0}wefe satesoto"
+text 92,774 17px "ku\u{a0}PacAzu kibonedize."
+border 22,808 317x2 [1.0, 1.0, 1.0, 1.0]
+text 27,848 17px "Cami l\u{a0}fuginime?"
+text 172,848 17px "nezutez@jibikil.ted"
+fill 172,850 162x1 [18, 125, 179, 255]
+image 62,907 44x44 node 75
+image 126,907 44x44 node 78
+image 190,907 44x44 node 81
+image 254,907 44x44 node 84
+text 40,988 13px "Ruvo tucos tocebufe hop zaka wi\u{a0}pow sipudev"
+text 47,1007 13px "na\u{a0}lega wi\u{a0}duni zov\u{a0}cedok l\u{a0}venale nuvoc."
+text 40,1027 13px "Pow\u{a0}wujad nuwebu toko rufilugipora pocekila"
+fill 183,1028 136x1 [153, 153, 153, 255]
+text 154,1046 13px "hekodub."
+link 0 136,20 100x30
+link 0 0,212 360x13
+link 0 80,384 201x44
+link 1 172,830 162x27
+link 2 62,907 44x44
+link 2 126,907 44x44
+link 2 190,907 44x44
+link 2 254,907 44x44
+link 0 183,1013 78x20 261,1013 6x20 268,1013 52x20
 == 600px
 size 600x893
 fill 0,0 600x893 [240, 240, 240, 255]
 fill 0,0 600x893 [240, 240, 240, 255]
-image 250,20 100x30 node 10
+image 256,20 100x30 node 10
 fill 20,70 560x672 [255, 255, 255, 255]
 text 96,118 24px "Koz ruvo jafaniwale tucos tocebufe"
 text 160,150 18px "Gufawulat mu\u{a0}PacAzu hal\u{a0}FeziMim"
@@ -79,7 +86,7 @@ image 374,767 44x44 node 84
 text 76,848 13px "Ruvo tucos tocebufe hop zaka wi\u{a0}pow sipudev na\u{a0}lega wi\u{a0}duni zov\u{a0}cedok"
 text 79,867 13px "l\u{a0}venale nuvoc. Pow\u{a0}wujad nuwebu toko rufilugipora pocekila hekodub."
 fill 326,869 136x1 [153, 153, 153, 255]
-link 0 250,20 100x30
+link 0 256,20 100x30
 link 0 20,181 560x13
 link 0 200,326 201x44
 link 1 292,690 162x27
@@ -92,7 +99,7 @@ link 0 326,854 78x20 404,854 6x20 410,854 52x20
 size 900x900
 fill 0,0 900x900 [240, 240, 240, 255]
 fill 0,0 900x893 [240, 240, 240, 255]
-image 400,20 100x30 node 10
+image 406,20 100x30 node 10
 fill 170,70 560x672 [255, 255, 255, 255]
 text 246,118 24px "Koz ruvo jafaniwale tucos tocebufe"
 text 310,150 18px "Gufawulat mu\u{a0}PacAzu hal\u{a0}FeziMim"
@@ -124,7 +131,7 @@ image 524,767 44x44 node 84
 text 226,848 13px "Ruvo tucos tocebufe hop zaka wi\u{a0}pow sipudev na\u{a0}lega wi\u{a0}duni zov\u{a0}cedok"
 text 229,867 13px "l\u{a0}venale nuvoc. Pow\u{a0}wujad nuwebu toko rufilugipora pocekila hekodub."
 fill 476,869 136x1 [153, 153, 153, 255]
-link 0 400,20 100x30
+link 0 406,20 100x30
 link 0 170,181 560x13
 link 0 350,326 201x44
 link 1 442,690 162x27

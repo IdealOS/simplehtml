@@ -1096,6 +1096,19 @@ struct Engine<'a> {
 /// table in a 900% table, and so on down) would otherwise grow without end.
 ///
 /// [`MAX_LENGTH`]: crate::style::MAX_LENGTH
+/// The border-box size a `width`-like length `l` (a percentage of `of`)
+/// gives box `s`, whose padding and borders on that axis come to `edges`:
+/// `l` sizes the content box, or with `box-sizing: border-box` the whole
+/// box, which is never smaller than its padding and borders.
+fn sized(s: &Style, l: Length, of: f32, edges: f32) -> f32 {
+    if s.border_box { px(l, of).max(edges) } else { px(l, of) + edges }
+}
+
+/// The content-box size it gives.
+fn content_size(s: &Style, l: Length, of: f32, edges: f32) -> f32 {
+    if s.border_box { (px(l, of) - edges).max(0.0) } else { px(l, of) }
+}
+
 fn px(l: Length, of: f32) -> f32 {
     let max = crate::style::MAX_LENGTH;
     match l {
@@ -1548,8 +1561,27 @@ impl<'a> Engine<'a> {
 
     /// `text`'s width in `font`, asked of the [`Measure`] and counted.
     fn measure(&mut self, text: &str, font: &Font) -> f32 {
+        if font.size == 0.0 {
+            return 0.0;
+        }
         self.stats.words += 1;
         self.m.width(text, font)
+    }
+
+    /// How far `font` reaches above its baseline (nothing at size 0, which a
+    /// [`Measure`] is never asked about).
+    fn ascent(&mut self, font: &Font) -> f32 {
+        if font.size == 0.0 { 0.0 } else { self.m.ascent(font) }
+    }
+
+    /// How far below.
+    fn descent(&mut self, font: &Font) -> f32 {
+        if font.size == 0.0 { 0.0 } else { self.m.descent(font) }
+    }
+
+    /// Its lower-case letters' height.
+    fn x_height(&mut self, font: &Font) -> f32 {
+        if font.size == 0.0 { 0.0 } else { self.m.x_height(font) }
     }
 
     /// Gives what this engine kept back to `kept`, for the next layout.
@@ -1828,7 +1860,7 @@ impl<'a> Engine<'a> {
             || s.border[2].used_width() > 0.0
             || px(s.padding[2], cw) > 0.0
             || s.height != Length::Auto
-            || height_limits(s).0 > 0.0
+            || height_limits(s, 0.0).0 > 0.0
             || depth >= MAX_DEPTH
         {
             return own;
@@ -1876,13 +1908,13 @@ impl<'a> Engine<'a> {
             (Kind::Image(img), _) => self.image_box(id, img, cw).0 + pb,
             (_, Length::Auto) if is_table => self.table_auto_width(id, cw - px(ml, cw) - px(mr, cw)),
             (_, Length::Auto) => cw - px(ml, cw) - px(mr, cw),
-            (_, l) => px(l, cw) + pb,
+            (_, l) => sized(s, l, cw, pb),
         };
         if let Length::Px(_) | Length::Percent(_) = s.max_width {
-            w = w.min(px(s.max_width, cw) + pb);
+            w = w.min(sized(s, s.max_width, cw, pb));
         }
         if let Length::Px(_) | Length::Percent(_) = s.min_width {
-            w = w.max(px(s.min_width, cw) + pb);
+            w = w.max(sized(s, s.min_width, cw, pb));
         }
         if is_table {
             // A table is never narrower than its content can go.
@@ -1922,6 +1954,12 @@ impl<'a> Engine<'a> {
         px(s.padding[1], cw) + px(s.padding[3], cw) + s.border[1].used_width() + s.border[3].used_width()
     }
 
+    /// Its padding and borders above and below (percentages of `cw`, as
+    /// vertical padding's are).
+    fn v_padding_border(&self, s: &Style, cw: f32) -> f32 {
+        px(s.padding[0], cw) + px(s.padding[2], cw) + s.border[0].used_width() + s.border[2].used_width()
+    }
+
     /// Lays out block-level `id` with its border box at (`x`, `y`), `w` wide.
     fn block_box(&mut self, id: NodeId, x: f32, y: f32, w: f32, opacity: f32) -> Laid {
         self.stats.boxes += 1;
@@ -1957,9 +1995,10 @@ impl<'a> Engine<'a> {
         // email's preheader. Content that isn't clipped is never cut short,
         // as with `height` (where Chrome lets it overflow the box).
         let cell = self.display(id) == Display::TableCell;
-        let (lo, hi) = if cell { (0.0, f32::INFINITY) } else { height_limits(s) };
+        let edges = pt + pb + b[0] + b[2];
+        let (lo, hi) = if cell { (0.0, f32::INFINITY) } else { height_limits(s, edges) };
         let cap = match s.height {
-            Length::Px(_) | Length::Percent(_) => px(s.height, w).min(hi).max(lo),
+            Length::Px(_) | Length::Percent(_) => content_size(s, s.height, w, edges).min(hi).max(lo),
             _ => hi.max(lo),
         };
         // Clipped to nothing (a preheader), with no padding below for it to
@@ -1969,7 +2008,7 @@ impl<'a> Engine<'a> {
         let link = self.link_of(id).map(|l| (id, l));
         let flow = if self.display(id) == Display::Flex {
             let given = match s.height {
-                Length::Px(h) => Some(h),
+                Length::Px(_) => Some(content_size(s, s.height, w, edges)),
                 _ => forced.map(|f| (f - pt - pb - b[0] - b[2]).max(0.0)),
             };
             let outer = std::mem::take(&mut self.floats);
@@ -1981,13 +2020,12 @@ impl<'a> Engine<'a> {
         };
         // Children's negative margins can add up to less than nothing, but a
         // box's content is never less than empty.
-        let edges = pt + pb + b[0] + b[2];
         let mut height = flow.height.max(0.0) + edges;
         if let Some(f) = forced {
             height = height.max(f);
         }
         if let Length::Px(_) | Length::Percent(_) = s.height {
-            let want = px(s.height, w).min(hi).max(lo) + edges;
+            let want = content_size(s, s.height, w, edges).min(hi).max(lo) + edges;
             height = if clip { want } else { height.max(want) };
         } else {
             if clip {
@@ -2022,7 +2060,7 @@ impl<'a> Engine<'a> {
         // The width it asked for: where max-width made it narrower, a height
         // it gives shrinks with it, as an inline picture's does.
         let asked = match s.width {
-            Length::Px(w) => Some(w),
+            Length::Px(_) => Some(content_size(s, s.width, w, self.h_padding_border(s, w))),
             Length::Auto => img.width.map(|w| w as f32),
             _ => None,
         };
@@ -2030,8 +2068,9 @@ impl<'a> Engine<'a> {
             Some(a) if a > inner && a > 0.0 => h * inner / a,
             _ => h,
         };
+        let edges = pt + pb + b[0] + b[2];
         let h = match (s.height, img.height, self.image_ratio(id, img)) {
-            (Length::Px(h), ..) => shrunk(h),
+            (Length::Px(_), ..) => shrunk(content_size(s, s.height, w, edges)),
             (Length::Auto, Some(h), _) if asked.is_some() || s.width != Length::Auto => shrunk(h as f32),
             (_, _, Some(ratio)) => inner * ratio,
             // No picture yet and no height: a line for its alt text, as a
@@ -2039,8 +2078,8 @@ impl<'a> Engine<'a> {
             _ if img.alt.is_empty() => 0.0,
             _ => line_height(s),
         };
-        let (lo, hi) = height_limits(s);
-        let height = h.min(hi).max(lo).clamp(0.0, crate::style::MAX_LENGTH) + pt + pb + b[0] + b[2];
+        let (lo, hi) = height_limits(s, edges);
+        let height = h.min(hi).max(lo).clamp(0.0, crate::style::MAX_LENGTH) + edges;
         let rect = Rect { x, y, w, h: height };
         // Painted straight into the sink: a list of its own for each picture
         // cost an allocation per picture per layout.
@@ -2214,8 +2253,11 @@ impl<'a> Engine<'a> {
             ListStyle::UpperRoman => format!("{}.", roman(index).to_uppercase()),
         };
         let font = Font::of(s);
+        if font.size == 0.0 {
+            return;
+        }
         let w = self.width(&text, &font);
-        let baseline = baseline.unwrap_or_else(|| y + self.m.ascent(&font));
+        let baseline = baseline.unwrap_or_else(|| y + self.ascent(&font));
         let gap = font.size * 0.5;
         self.sink.paints.push(Paint::Text {
             x: if s.rtl { right + gap } else { left - w - gap },
@@ -2455,7 +2497,7 @@ impl<'a> Engine<'a> {
             (_, Display::Table) => {
                 let pb = self.h_padding_border(s, w);
                 let min = self.intrinsic_of(c).0 + pb;
-                if let Length::Px(p) = s.width { min.max(p + pb) } else { min }
+                if let Length::Px(_) = s.width { min.max(sized(s, s.width, w, pb)) } else { min }
             }
             _ => 0.0,
         };
@@ -2716,14 +2758,14 @@ impl<'a> Engine<'a> {
                 let edges = self.h_padding_border(s, avail);
                 let mut w = match s.width {
                     Length::Auto => (max + edges).min(avail).max(min + edges),
-                    l => px(l, avail) + edges,
+                    l => sized(s, l, avail, edges),
                 };
                 // `max-width` and then `min-width`, as for a block (#527: the
                 // fluid-hybrid email's columns, `width:100%; max-width:290px`).
                 // A percentage of nothing, while measuring, is left out.
                 let limit = |l: Length| match l {
-                    Length::Px(_) => Some(px(l, avail) + edges),
-                    Length::Percent(_) if !self.widths_only => Some(px(l, avail) + edges),
+                    Length::Px(_) => Some(sized(s, l, avail, edges)),
+                    Length::Percent(_) if !self.widths_only => Some(sized(s, l, avail, edges)),
                     _ => None,
                 };
                 if let Some(m) = limit(s.max_width) {
@@ -2772,6 +2814,11 @@ impl<'a> Engine<'a> {
         link: Option<(NodeId, u32)>,
         out: &mut Vec<Piece<'a>>,
     ) {
+        // Text at `font-size: 0` takes no room and isn't drawn, as in
+        // browsers: its spaces don't separate the inline-blocks around it.
+        if s.font_size == 0.0 {
+            return;
+        }
         self.stats.text_runs += 1;
         let style = self.style_index(id);
         let i = id as usize;
@@ -3425,13 +3472,13 @@ impl<'a> Engine<'a> {
     ) -> (f32, f32) {
         let cs = self.style(container);
         let strut = Font::of(cs);
-        let (sa, sd) = (self.m.ascent(&strut), self.m.descent(&strut));
+        let (sa, sd) = (self.ascent(&strut), self.descent(&strut));
         let slh = line_height(cs);
         let mut above = sa + (slh - sa - sd) / 2.0;
         let mut below = slh - above;
         // `vertical-align: middle` puts a box's middle half an x-height above
         // the baseline.
-        let mid = self.m.x_height(&strut) / 2.0;
+        let mid = self.x_height(&strut) / 2.0;
         // The tallest boxes aligned to the line's top and to its bottom,
         // which fit to the line rather than its baseline.
         let (mut to_top, mut to_bottom) = (0.0f32, 0.0f32);
@@ -3441,7 +3488,7 @@ impl<'a> Engine<'a> {
                 Piece::Word { node, .. } | Piece::Space { node, .. } => {
                     let s = self.style(*node);
                     let f = Font::of(s);
-                    let (a, d) = (self.m.ascent(&f), self.m.descent(&f));
+                    let (a, d) = (self.ascent(&f), self.descent(&f));
                     let lh = line_height(s);
                     let shift = self.shift(s);
                     let top = a + (lh - a - d) / 2.0 - shift;
@@ -3702,7 +3749,7 @@ impl<'a> Engine<'a> {
         for (node, x0, x1) in spans {
             let s = self.style(node);
             let f = Font::of(s);
-            let (a, d) = (self.m.ascent(&f), self.m.descent(&f));
+            let (a, d) = (self.ascent(&f), self.descent(&f));
             let (pt, pb) = (px(s.padding[0], of), px(s.padding[2], of));
             let (bt, bb) = (s.border[0].used_width(), s.border[2].used_width());
             // Negative letter-spacing can draw text back over itself, past
@@ -3839,17 +3886,19 @@ impl<'a> Engine<'a> {
                         radius: 4.0,
                     });
                     let font = Font::of(s);
-                    let a = self.m.ascent(&font);
-                    out.push(Paint::Text {
-                        x: rect.x + 8.0,
-                        y: rect.y + 4.0 + (line_height(s) - a - self.m.descent(&font)) / 2.0 + a,
-                        w: self.width(label, &font),
-                        text: label.clone(),
-                        font,
-                        color,
-                        letter_spacing: 0.0,
-                        node,
-                    });
+                    let a = self.ascent(&font);
+                    if font.size > 0.0 {
+                        out.push(Paint::Text {
+                            x: rect.x + 8.0,
+                            y: rect.y + 4.0 + (line_height(s) - a - self.descent(&font)) / 2.0 + a,
+                            w: self.width(label, &font),
+                            text: label.clone(),
+                            font,
+                            color,
+                            letter_spacing: 0.0,
+                            node,
+                        });
+                    }
                 }
             }
             _ => {
@@ -3919,14 +3968,15 @@ impl<'a> Engine<'a> {
         let natural = (self.image_size)(id);
         let attr_w = img.width.map(|w| w as f32);
         let attr_h = img.height.map(|h| h as f32);
+        let (hpb, vpb) = (self.h_padding_border(s, avail), self.v_padding_border(s, avail));
         let w = match s.width {
             Length::Auto => attr_w,
-            l => Some(px(l, avail)),
+            l => Some(content_size(s, l, avail, hpb)),
         };
         let h = match s.height {
             Length::Auto => attr_h,
             Length::Percent(_) => None,
-            l => Some(px(l, avail)),
+            l => Some(content_size(s, l, avail, vpb)),
         };
         let ratio = ratio_of(natural, img);
         let (mut w, mut h) = match (w, h) {
@@ -3947,7 +3997,7 @@ impl<'a> Engine<'a> {
             },
         };
         if let Length::Px(_) | Length::Percent(_) = s.max_width {
-            let max = px(s.max_width, avail);
+            let max = content_size(s, s.max_width, avail, hpb);
             if w > max {
                 h *= max / w;
                 w = max;
@@ -3955,7 +4005,7 @@ impl<'a> Engine<'a> {
         }
         // Then its height's limits, its width following where only the
         // height was given (CSS 2.1 10.4).
-        let (lo, hi) = height_limits(s);
+        let (lo, hi) = height_limits(s, vpb);
         let limited = h.min(hi).max(lo);
         if limited != h {
             if s.width == Length::Auto && attr_w.is_none() && h > 0.0 {
@@ -4113,13 +4163,10 @@ impl<'a> Engine<'a> {
     /// with its padding, border and fixed margins, or its fixed width.
     fn contribution(&mut self, id: NodeId) -> (f32, f32) {
         let s = self.style(id);
-        let edges = px(s.padding[1], 0.0)
-            + px(s.padding[3], 0.0)
-            + s.border[1].used_width()
-            + s.border[3].used_width()
-            + px(s.margin[1], 0.0).max(0.0)
-            + px(s.margin[3], 0.0).max(0.0);
-        if let Length::Px(w) = s.width {
+        let pb = self.h_padding_border(s, 0.0);
+        let edges = pb + px(s.margin[1], 0.0).max(0.0) + px(s.margin[3], 0.0).max(0.0);
+        if let Length::Px(_) = s.width {
+            let w = content_size(s, s.width, 0.0, pb);
             let min = if self.display(id) == Display::Table { self.intrinsic_of(id).0.max(w) } else { w };
             return (min + edges, min.max(w) + edges);
         }
@@ -4132,7 +4179,8 @@ impl<'a> Engine<'a> {
             _ => self.intrinsic_of(id),
         };
         let mut v = (min + edges, max + edges);
-        if let Length::Px(m) = s.max_width {
+        if let Length::Px(_) = s.max_width {
+            let m = content_size(s, s.max_width, 0.0, pb);
             v.1 = v.1.min(m + edges).max(v.0);
         }
         v
@@ -4408,13 +4456,13 @@ impl<'a> Engine<'a> {
         let Some(n) = slot.node else { return laid.height };
         let s = self.style(n);
         match s.height {
-            Length::Px(h) => {
+            Length::Px(_) => {
                 // Collapsed borders are shared with the next cell's: half each.
                 let share = if s.border_collapse { 0.5 } else { 1.0 };
                 let edges = px(s.padding[0], w)
                     + px(s.padding[2], w)
                     + (s.border[0].used_width() + s.border[2].used_width()) * share;
-                laid.height.max(h + edges)
+                laid.height.max(sized(s, s.height, w, edges))
             }
             _ => laid.height,
         }
@@ -4671,7 +4719,7 @@ impl<'a> Engine<'a> {
                     + s.border[3].used_width();
                 let (min, max) = self.intrinsic_of(n);
                 let w = match s.width {
-                    Length::Px(p) => Length::Px(p + edges),
+                    Length::Px(_) => Length::Px(sized(s, s.width, 0.0, edges)),
                     l => l,
                 };
                 (min + edges, max + edges, w)
@@ -4861,14 +4909,15 @@ fn roman(mut n: usize) -> String {
 
 /// A box's (`min-height`, `max-height`) content heights. Lengths only: a
 /// percentage of a containing block whose height is its content's is no
-/// limit, as in a browser.
-fn height_limits(s: &Style) -> (f32, f32) {
+/// limit, as in a browser. `edges` are its padding and borders above and
+/// below, which `box-sizing: border-box` limits take in.
+fn height_limits(s: &Style, edges: f32) -> (f32, f32) {
     let lo = match s.min_height {
-        Length::Px(p) => p,
+        Length::Px(_) => content_size(s, s.min_height, 0.0, edges),
         _ => 0.0,
     };
     let hi = match s.max_height {
-        Length::Px(p) => p,
+        Length::Px(_) => content_size(s, s.max_height, 0.0, edges),
         _ => f32::INFINITY,
     };
     (lo, hi)

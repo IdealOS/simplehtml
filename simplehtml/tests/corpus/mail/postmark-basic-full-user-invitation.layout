@@ -10,9 +10,9 @@ text 35,163 16px "Wikumi jali Wikumi mef fewonum ter"
 text 35,189 16px "fi zib [Radefiv Doce] fi patiniluton"
 text 35,215 16px "jali bula. Zib wel wocika fujop fi"
 text 35,241 16px "sad sa gozo ducerig zav nuf dokojaf:"
-fill 35,279 326x39 [56, 105, 212, 255]
-border 35,279 326x39 [10.0, 18.0, 10.0, 18.0]
-text 142,304 16px "Sad sa ducerig"
+fill 35,279 290x39 [56, 105, 212, 255]
+border 35,279 290x39 [10.0, 18.0, 10.0, 18.0]
+text 124,304 16px "Sad sa ducerig"
 text 35,366 16px "Ku ter towa wis gumibudiv bos"
 text 35,392 16px "Wikumi, ter mov pezoj fi ceba kurew"
 text 35,418 16px "zav mu pudu ro fador fi bula."
@@ -45,7 +45,7 @@ text 115,966 13px "[Perepih Doce, NIW]"
 text 128,987 13px "2117 Gufeca Le."
 text 148,1008 13px "Pazan 2117"
 link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
-link 1 142,289 24x19 166,289 8x19 174,289 16x19 190,289 8x19 198,289 56x19 35,279 326x39
+link 1 124,289 24x19 148,289 8x19 156,289 16x19 172,289 8x19 180,289 56x19 35,279 290x39
 link 2 259,427 56x26 35,453 24x26 59,453 8x26 67,453 64x26 131,453 8x26 139,453 56x26 195,453 8x26 203,453 32x26
 link 1 147,505 32x26 179,505 8x26 187,505 32x26
 link 1 147,673 32x26 179,673 8x26 187,673 104x26

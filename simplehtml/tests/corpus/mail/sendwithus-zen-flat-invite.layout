@@ -26,7 +26,6 @@ fill 20,302 200x40 [0, 128, 0, 255]
 fill 20,302 200x40 [0, 128, 0, 255]
 text 66,328 18px "Feka wu zaj!"
 fill 220,302 360x40 [255, 255, 255, 255]
-text 220,307 15px "\u{a0}"
 fill 20,342 560x65 [255, 255, 255, 255]
 text 20,378 15px "Jig fac mohi,"
 text 20,401 15px "Nisa Fojabob Ve jire"
@@ -62,7 +61,6 @@ fill 20,302 200x40 [0, 128, 0, 255]
 fill 20,302 200x40 [0, 128, 0, 255]
 text 66,328 18px "Feka wu zaj!"
 fill 220,302 360x40 [255, 255, 255, 255]
-text 220,307 15px "\u{a0}"
 fill 20,342 560x65 [255, 255, 255, 255]
 text 20,378 15px "Jig fac mohi,"
 text 20,401 15px "Nisa Fojabob Ve jire"
@@ -98,7 +96,6 @@ fill 170,302 200x40 [0, 128, 0, 255]
 fill 170,302 200x40 [0, 128, 0, 255]
 text 216,328 18px "Feka wu zaj!"
 fill 370,302 360x40 [255, 255, 255, 255]
-text 370,307 15px "\u{a0}"
 fill 170,342 560x65 [255, 255, 255, 255]
 text 170,378 15px "Jig fac mohi,"
 text 170,401 15px "Nisa Fojabob Ve jire"
