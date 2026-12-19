@@ -1,27 +1,27 @@
 == 360px
-size 360x1990
-fill 0,0 360x1990 [244, 244, 244, 255]
-fill 0,0 602x1990 [244, 244, 244, 255]
-fill 0,0 602x65 [85, 85, 85, 255]
-text 150,10 16px "\u{a0}"
-image 1,10 200x40 node 16
-text 409,37 16px "Sibe 9"
-text 457,37 16px "\u{a0}\u{a0}"
-text 481,37 16px "Sibe 9"
-text 529,37 16px "\u{a0}\u{a0}"
-text 553,37 16px "Sibe 0"
-text 150,65 16px "\u{a0}"
-text 1,85 16px "\u{a0}"
-image 1,115 300x75 node 36
-text 409,160 16px "Sibe 9"
-fill 409,161 48x1 [68, 68, 68, 255]
-text 457,160 16px "\u{a0}\u{a0}"
-text 481,160 16px "Sibe 9"
-fill 481,161 48x1 [68, 68, 68, 255]
-text 529,160 16px "\u{a0}\u{a0}"
-text 553,160 16px "Sibe 0"
-fill 553,161 48x1 [68, 68, 68, 255]
-text 1,234 16px "\u{a0}"
+size 360x2026
+fill 0,0 360x2026 [244, 244, 244, 255]
+fill 0,0 360x2026 [244, 244, 244, 255]
+fill 0,0 600x65 [85, 85, 85, 255]
+text 149,10 16px "\u{a0}"
+image 0,10 200x40 node 16
+text 408,37 16px "Sibe 9"
+text 456,37 16px "\u{a0}\u{a0}"
+text 480,37 16px "Sibe 9"
+text 528,37 16px "\u{a0}\u{a0}"
+text 552,37 16px "Sibe 0"
+text 149,65 16px "\u{a0}"
+text 0,85 16px "\u{a0}"
+image 0,115 300x75 node 36
+text 408,160 16px "Sibe 9"
+fill 408,161 48x1 [68, 68, 68, 255]
+text 456,160 16px "\u{a0}\u{a0}"
+text 480,160 16px "Sibe 9"
+fill 480,161 48x1 [68, 68, 68, 255]
+text 528,160 16px "\u{a0}\u{a0}"
+text 552,160 16px "Sibe 0"
+fill 552,161 48x1 [68, 68, 68, 255]
+text 0,234 16px "\u{a0}"
 fill 0,245 602x1651 [255, 255, 255, 255]
 border 0,245 602x1651 [1.0, 1.0, 1.0, 1.0]
 image 1,246 600x350 node 53
@@ -83,16 +83,18 @@ text 411,1748 16px "...rej sanikaw"
 text 411,1770 16px "huwejabeje lefazi"
 text 411,1792 16px "rej bomamiv ke"
 text 411,1814 16px "heboga rilihin."
-text 100,1928 12px "Me soj bo fuluje nusu fi dubivoj zevas tipuwu, soj foh"
-text 430,1928 12px "wuvuzemihov"
-fill 430,1930 66x1 [68, 68, 68, 255]
-text 496,1928 12px "."
-text 70,1946 12px "Wujepag Refu • 385 Refu Tigowi, DavudoJecis, Losusi 94940 BO •"
-text 448,1946 12px "(385) 478-8573"
-fill 448,1948 84x1 [34, 34, 34, 255]
-link 0 409,145 32x19 441,145 8x19 449,145 8x19
-link 0 481,145 32x19 513,145 8x19 521,145 8x19
-link 0 553,145 32x19 585,145 8x19 593,145 8x19
+text 30,1928 12px "Me soj bo fuluje nusu fi dubivoj zevas tipuwu, soj"
+text 132,1946 12px "foh"
+text 156,1946 12px "wuvuzemihov"
+fill 156,1948 66x1 [68, 68, 68, 255]
+text 222,1946 12px "."
+text 27,1964 12px "Wujepag Refu • 385 Refu Tigowi, DavudoJecis, Losusi"
+text 105,1982 12px "94940 BO •"
+text 171,1982 12px "(385) 478-8573"
+fill 171,1984 84x1 [34, 34, 34, 255]
+link 0 408,145 32x19 440,145 8x19 448,145 8x19
+link 0 480,145 32x19 512,145 8x19 520,145 8x19
+link 0 552,145 32x19 584,145 8x19 592,145 8x19
 link 1 282,1077 8x15 290,1077 8x15 297,1077 45x15
 link 1 52,1404 52x15 104,1404 8x15 112,1404 45x15
 link 0 31,1711 8x22 39,1711 8x22 47,1711 16x22 63,1711 8x22 71,1711 8x22 79,1711 8x22 87,1711 48x22
@@ -102,27 +104,27 @@ anchor xvvrdhbrvl 0
 == 600px
 size 600x1990
 fill 0,0 600x1990 [244, 244, 244, 255]
-fill 0,0 602x1990 [244, 244, 244, 255]
-fill 0,0 602x65 [85, 85, 85, 255]
-text 150,10 16px "\u{a0}"
-image 1,10 200x40 node 16
-text 409,37 16px "Sibe 9"
-text 457,37 16px "\u{a0}\u{a0}"
-text 481,37 16px "Sibe 9"
-text 529,37 16px "\u{a0}\u{a0}"
-text 553,37 16px "Sibe 0"
-text 150,65 16px "\u{a0}"
-text 1,85 16px "\u{a0}"
-image 1,115 300x75 node 36
-text 409,160 16px "Sibe 9"
-fill 409,161 48x1 [68, 68, 68, 255]
-text 457,160 16px "\u{a0}\u{a0}"
-text 481,160 16px "Sibe 9"
-fill 481,161 48x1 [68, 68, 68, 255]
-text 529,160 16px "\u{a0}\u{a0}"
-text 553,160 16px "Sibe 0"
-fill 553,161 48x1 [68, 68, 68, 255]
-text 1,234 16px "\u{a0}"
+fill 0,0 600x1990 [244, 244, 244, 255]
+fill 0,0 600x65 [85, 85, 85, 255]
+text 149,10 16px "\u{a0}"
+image 0,10 200x40 node 16
+text 408,37 16px "Sibe 9"
+text 456,37 16px "\u{a0}\u{a0}"
+text 480,37 16px "Sibe 9"
+text 528,37 16px "\u{a0}\u{a0}"
+text 552,37 16px "Sibe 0"
+text 149,65 16px "\u{a0}"
+text 0,85 16px "\u{a0}"
+image 0,115 300x75 node 36
+text 408,160 16px "Sibe 9"
+fill 408,161 48x1 [68, 68, 68, 255]
+text 456,160 16px "\u{a0}\u{a0}"
+text 480,160 16px "Sibe 9"
+fill 480,161 48x1 [68, 68, 68, 255]
+text 528,160 16px "\u{a0}\u{a0}"
+text 552,160 16px "Sibe 0"
+fill 552,161 48x1 [68, 68, 68, 255]
+text 0,234 16px "\u{a0}"
 fill 0,245 602x1651 [255, 255, 255, 255]
 border 0,245 602x1651 [1.0, 1.0, 1.0, 1.0]
 image 1,246 600x350 node 53
@@ -184,16 +186,16 @@ text 411,1748 16px "...rej sanikaw"
 text 411,1770 16px "huwejabeje lefazi"
 text 411,1792 16px "rej bomamiv ke"
 text 411,1814 16px "heboga rilihin."
-text 100,1928 12px "Me soj bo fuluje nusu fi dubivoj zevas tipuwu, soj foh"
-text 430,1928 12px "wuvuzemihov"
-fill 430,1930 66x1 [68, 68, 68, 255]
-text 496,1928 12px "."
-text 70,1946 12px "Wujepag Refu • 385 Refu Tigowi, DavudoJecis, Losusi 94940 BO •"
-text 448,1946 12px "(385) 478-8573"
-fill 448,1948 84x1 [34, 34, 34, 255]
-link 0 409,145 32x19 441,145 8x19 449,145 8x19
-link 0 481,145 32x19 513,145 8x19 521,145 8x19
-link 0 553,145 32x19 585,145 8x19 593,145 8x19
+text 99,1928 12px "Me soj bo fuluje nusu fi dubivoj zevas tipuwu, soj foh"
+text 429,1928 12px "wuvuzemihov"
+fill 429,1930 66x1 [68, 68, 68, 255]
+text 495,1928 12px "."
+text 69,1946 12px "Wujepag Refu • 385 Refu Tigowi, DavudoJecis, Losusi 94940 BO •"
+text 447,1946 12px "(385) 478-8573"
+fill 447,1948 84x1 [34, 34, 34, 255]
+link 0 408,145 32x19 440,145 8x19 448,145 8x19
+link 0 480,145 32x19 512,145 8x19 520,145 8x19
+link 0 552,145 32x19 584,145 8x19 592,145 8x19
 link 1 282,1077 8x15 290,1077 8x15 297,1077 45x15
 link 1 52,1404 52x15 104,1404 8x15 112,1404 45x15
 link 0 31,1711 8x22 39,1711 8x22 47,1711 16x22 63,1711 8x22 71,1711 8x22 79,1711 8x22 87,1711 48x22

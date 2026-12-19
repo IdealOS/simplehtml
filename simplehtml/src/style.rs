@@ -540,6 +540,10 @@ pub struct Style {
     /// `border-spacing`, in CSS pixels: the room between a table's cells.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::border_spacing"))]
     pub border_spacing: f32,
+    /// `table-layout: fixed`: a table with a width sizes its columns from
+    /// its `<col>`s and first row alone, not from what's in its cells.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::table_fixed"))]
+    pub table_fixed: bool,
     /// `direction: rtl`: right-to-left.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::rtl"))]
     pub rtl: bool,
@@ -690,6 +694,9 @@ mod initial {
     pub fn border_spacing(v: &f32) -> bool {
         *v == style().border_spacing
     }
+    pub fn table_fixed(v: &bool) -> bool {
+        *v == style().table_fixed
+    }
     pub fn rtl(v: &bool) -> bool {
         *v == style().rtl
     }
@@ -744,6 +751,7 @@ impl Default for Style {
             opacity: 1.0,
             border_collapse: false,
             border_spacing: 2.0,
+            table_fixed: false,
             rtl: false,
             flex: None,
         }
@@ -1113,6 +1121,14 @@ impl Style {
                     self.border_spacing = s.max(0.0);
                 }
             }
+            "table-layout" => set(
+                &mut self.table_fixed,
+                match lower {
+                    "fixed" => Some(true),
+                    "auto" => Some(false),
+                    _ => None,
+                },
+            ),
             "direction" => self.rtl = lower == "rtl",
             _ => self.apply_side(name, lower, v, size),
         }
@@ -1396,6 +1412,7 @@ const PROPERTIES: &[&str] = &[
     "opacity",
     "border-collapse",
     "border-spacing",
+    "table-layout",
     "direction",
 ];
 
@@ -1485,6 +1502,7 @@ pub fn verdict(name: &str, value: &str) -> Verdict {
             ("opacity", "0.33"),
             ("border-collapse", "collapse"),
             ("border-spacing", "3px"),
+            ("table-layout", "fixed"),
             ("direction", "rtl"),
         ] {
             s.apply(n, v, 16.0);
@@ -1960,6 +1978,7 @@ mod tests {
                 "display" => "inline",
                 "color" | "background-color" | "background" | "border-color" => "#abcdef",
                 "background-image" => "url(a.png)",
+                "table-layout" => "fixed",
                 "background-repeat" => "no-repeat",
                 "background-position" => "center",
                 "background-size" => "cover",
@@ -1997,6 +2016,8 @@ mod tests {
         assert_eq!(verdict("border-top-left-radius", "4px"), Verdict::UnknownProperty);
         assert_eq!(verdict("display", "flex"), Verdict::Approximated);
         assert_eq!(verdict("display", "-webkit-box"), Verdict::UnusedValue);
+        assert_eq!(verdict("table-layout", "fixed"), Verdict::Applied);
+        assert_eq!(verdict("table-layout", "auto"), Verdict::Applied);
         assert_eq!(verdict("width", "calc(100% - 2px)"), Verdict::UnusedValue);
         // A value the initial style has already is still a value it uses.
         assert_eq!(verdict("text-align", "left"), Verdict::Applied);

@@ -674,6 +674,9 @@ fn style_diff(s: &Style, p: &Style) -> String {
     if s.width != crate::style::Length::Auto {
         parts.push(format!("width {:?}", s.width));
     }
+    if s.table_fixed {
+        parts.push("table-layout fixed".into());
+    }
     if s.margin != [crate::style::Length::Px(0.0); 4] {
         parts.push(format!("margin {:?}", s.margin));
     }
