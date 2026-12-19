@@ -10,9 +10,9 @@ text 16,69 16px "Sipujaziz jud dihi lelo ci tuvu s bazelu"
 text 16,90 16px "JIVE sites himo s bazelu hadedi hud vakiw"
 text 16,111 16px "dito ci pomule. Nibo lu ti."
 fill 16,132 328x49 [8, 103, 236, 255]
-fill 16,132 380x49 [8, 103, 236, 255]
-border 16,132 380x49 [2.0, 2.0, 2.0, 2.0]
-text 150,161 16px "Dito Ci Pomule"
+fill 16,132 328x49 [8, 103, 236, 255]
+border 16,132 328x49 [2.0, 2.0, 2.0, 2.0]
+text 124,161 16px "Dito Ci Pomule"
 text 16,212 16px "Nibo lu s miziga bazelu sites kuzoceni."
 text 16,233 16px "Ti'l reju visunun lu ci cik jav pawokowug"
 text 16,254 16px "ci hahot jav manili himo ro vidomewoduti."
@@ -23,7 +23,7 @@ text 32,402 16px "Ruv'f nufa tafos nidolu? Dipijahaceg."
 fill 232,404 88x1 [154, 158, 166, 255]
 text 88,423 16px "Midimiz ra VIWUmecuc.lu"
 text 352,15 16px "\u{a0}"
-link 0 150,146 32x21 182,146 8x21 190,146 16x21 206,146 8x21 214,146 48x21 16,132 380x49
+link 0 124,146 32x21 156,146 8x21 164,146 16x21 180,146 8x21 188,146 48x21 16,132 328x49
 link 1 232,387 88x21
 link 0 176,408 96x21
 == 600px
@@ -37,9 +37,9 @@ text 16,32 16px "Ka ciboh"
 text 16,69 16px "Sipujaziz jud dihi lelo ci tuvu s bazelu JIVE sites himo s bazelu"
 text 16,90 16px "hadedi hud vakiw dito ci pomule. Nibo lu ti."
 fill 16,111 568x49 [8, 103, 236, 255]
-fill 16,111 620x49 [8, 103, 236, 255]
-border 16,111 620x49 [2.0, 2.0, 2.0, 2.0]
-text 270,141 16px "Dito Ci Pomule"
+fill 16,111 568x49 [8, 103, 236, 255]
+border 16,111 568x49 [2.0, 2.0, 2.0, 2.0]
+text 244,141 16px "Dito Ci Pomule"
 text 16,191 16px "Nibo lu s miziga bazelu sites kuzoceni. Ti'l reju visunun lu ci cik jav"
 text 16,212 16px "pawokowug ci hahot jav manili himo ro vidomewoduti."
 text 16,249 16px "Zeve dica! Pusi ti havep."
@@ -48,7 +48,7 @@ text 152,340 16px "Ruv'f nufa tafos nidolu? Dipijahaceg."
 fill 352,342 88x1 [154, 158, 166, 255]
 text 208,360 16px "Midimiz ra VIWUmecuc.lu"
 text 592,15 16px "\u{a0}"
-link 0 270,125 32x21 302,125 8x21 310,125 16x21 326,125 8x21 334,125 48x21 16,111 620x49
+link 0 244,125 32x21 276,125 8x21 284,125 16x21 300,125 8x21 308,125 48x21 16,111 568x49
 link 1 352,324 88x21
 link 0 296,345 96x21
 == 900px

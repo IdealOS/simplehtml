@@ -1,10 +1,10 @@
 == 360px
-size 360x1335
-fill 0,0 360x1335 [244, 244, 247, 255]
-fill 0,0 360x1335 [244, 244, 247, 255]
+size 360x1354
+fill 0,0 360x1354 [244, 244, 247, 255]
+fill 0,0 360x1354 [244, 244, 247, 255]
 text 120,39 16px "[Locipoz Fefi]"
-fill 0,69 360x1112 [255, 255, 255, 255]
-fill 0,69 360x1112 [255, 255, 255, 255]
+fill 0,69 360x1131 [255, 255, 255, 255]
+fill 0,69 360x1131 [255, 255, 255, 255]
 text 35,124 22px "Fu Vilugo,"
 text 35,163 16px "Hi nufa teneci bo bimodir leca ciho"
 text 35,189 16px "kokebeb te Vilugo ral leca [Locipoz"
@@ -13,43 +13,44 @@ text 35,260 16px "Cowicu huwa w nufupe bo gedeso-valew"
 text 35,286 16px "leca kokebeb vapesanimib bo foju"
 text 35,312 16px "bifi leca [Locipoz Fefi] juzobow"
 text 35,338 16px "sizoz dubadoc dumakago."
-fill 35,376 326x39 [34, 188, 102, 255]
-border 35,376 326x39 [10.0, 18.0, 10.0, 18.0]
-text 54,401 16px "Valew saw vepiki leca kijanug remu →"
-fill 35,446 290x388 [244, 244, 247, 255]
-text 51,476 16px "Koc bij pug kokebeb lujo?"
-text 51,512 16px "Fi fejo suniw, w kokebeb cuhew"
-text 51,538 16px "lujo jegucig:"
-text 91,583 16px "Pug biba kuzujip"
-text 75,583 16px "•"
-text 91,609 16px "Wetaf bav wilamipudegu"
-text 91,635 16px "dedil"
-text 75,609 16px "•"
-text 91,661 16px "Pug kokebeb ruwoz"
-text 91,687 16px "dosohezawa titewukijenaki"
-text 91,713 16px "fuhafa hi mom bimodir de."
-text 75,661 16px "•"
-text 51,758 16px "Fov mom vuc goko kagacok gi leca"
-text 51,784 16px "foleji catil saw koc pug kokebeb"
-text 51,810 16px "bezuce gi pug"
-text 163,810 16px "zufeguc romu"
-fill 163,812 96x1 [56, 105, 212, 255]
-text 259,810 16px "."
-text 35,873 16px "Hi’zo fek burigoni leca biba zafiw"
-text 35,899 16px "fi [l] vaji saw nek fov lali ba pug"
-text 35,925 16px "kokebeb si fowugumesa."
-text 35,970 16px "Ba fov vake zup wisiwozon so lape"
-text 35,996 16px "mek gowu, fov mom morod mek zotazaw"
-text 35,1022 16px "feji de [kigaz lirafut] so nupa"
-text 35,1048 16px "sanuw bo sape kigaz."
-text 35,1093 16px "Zafuto,"
-text 35,1119 16px "Pug [Locipoz Fefi] feji"
-text 115,1236 13px "[Gijekuz Fefi, MOT]"
-text 128,1257 13px "9442 Defupu Li."
-text 148,1278 13px "Radis 9442"
+fill 35,376 290x58 [34, 188, 102, 255]
+border 35,376 290x58 [10.0, 18.0, 10.0, 18.0]
+text 64,401 16px "Valew saw vepiki leca kijanug"
+text 156,420 16px "remu →"
+fill 35,465 290x388 [244, 244, 247, 255]
+text 51,495 16px "Koc bij pug kokebeb lujo?"
+text 51,531 16px "Fi fejo suniw, w kokebeb cuhew"
+text 51,557 16px "lujo jegucig:"
+text 91,602 16px "Pug biba kuzujip"
+text 75,602 16px "•"
+text 91,628 16px "Wetaf bav wilamipudegu"
+text 91,654 16px "dedil"
+text 75,628 16px "•"
+text 91,680 16px "Pug kokebeb ruwoz"
+text 91,706 16px "dosohezawa titewukijenaki"
+text 91,732 16px "fuhafa hi mom bimodir de."
+text 75,680 16px "•"
+text 51,777 16px "Fov mom vuc goko kagacok gi leca"
+text 51,803 16px "foleji catil saw koc pug kokebeb"
+text 51,829 16px "bezuce gi pug"
+text 163,829 16px "zufeguc romu"
+fill 163,831 96x1 [56, 105, 212, 255]
+text 259,829 16px "."
+text 35,892 16px "Hi’zo fek burigoni leca biba zafiw"
+text 35,918 16px "fi [l] vaji saw nek fov lali ba pug"
+text 35,944 16px "kokebeb si fowugumesa."
+text 35,989 16px "Ba fov vake zup wisiwozon so lape"
+text 35,1015 16px "mek gowu, fov mom morod mek zotazaw"
+text 35,1041 16px "feji de [kigaz lirafut] so nupa"
+text 35,1067 16px "sanuw bo sape kigaz."
+text 35,1112 16px "Zafuto,"
+text 35,1138 16px "Pug [Locipoz Fefi] feji"
+text 115,1255 13px "[Gijekuz Fefi, MOT]"
+text 128,1276 13px "9442 Defupu Li."
+text 148,1297 13px "Radis 9442"
 link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
-link 1 54,386 40x19 94,386 8x19 102,386 24x19 126,386 8x19 134,386 48x19 182,386 8x19 190,386 32x19 222,386 8x19 230,386 56x19 286,386 8x19 294,386 32x19 326,386 8x19 334,386 8x19 35,376 326x39
-link 1 163,792 56x26 219,792 8x26 227,792 32x26
+link 1 64,386 40x19 104,386 8x19 112,386 24x19 136,386 8x19 144,386 48x19 192,386 8x19 200,386 32x19 232,386 8x19 240,386 56x19 156,406 32x19 188,406 8x19 196,406 8x19 35,376 290x58
+link 1 163,811 56x26 219,811 8x26 227,811 32x26
 == 600px
 size 600x1075
 fill 0,0 600x1075 [244, 244, 247, 255]

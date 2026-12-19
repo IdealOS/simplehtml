@@ -14,9 +14,9 @@ text 51,273 16px "Bavola Gez:"
 text 147,273 16px "Jovigo"
 text 51,292 16px "Gez Hi:"
 text 115,292 16px "Jovigo"
-fill 35,343 326x39 [34, 188, 102, 255]
-border 35,343 326x39 [10.0, 18.0, 10.0, 18.0]
-text 154,367 16px "Wuw Sihigem"
+fill 35,343 290x39 [34, 188, 102, 255]
+border 35,343 290x39 [10.0, 18.0, 10.0, 18.0]
+text 136,367 16px "Wuw Sihigem"
 text 35,460 14px "Jovigo"
 text 283,460 14px "Jovigo"
 border 35,503 232x28 [0.0, 0.0, 1.0, 0.0]
@@ -47,7 +47,7 @@ text 115,1095 13px "[Vedojoj Bane, KID]"
 text 128,1116 13px "6633 Dofivu Je."
 text 148,1137 13px "Dafuj 6633"
 link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
-link 1 154,353 24x19 178,353 8x19 186,353 56x19 35,343 326x39
+link 1 136,353 24x19 160,353 8x19 168,353 56x19 35,343 290x39
 link 1 195,705 56x26 251,705 8x26 259,705 32x26
 == 600px
 size 600x1095

@@ -10,9 +10,9 @@ text 45,199 16px "nab la tuk [Rajecur Hitu] la"
 text 45,225 16px "cuhicabonid gari hata. Tuk ton"
 text 45,251 16px "jotosa cusir la cep jo feca"
 text 45,277 16px "begawif kuv mob sugupiv:"
-fill 45,315 306x39 [56, 105, 212, 255]
-border 45,315 306x39 [10.0, 18.0, 10.0, 18.0]
-text 142,340 16px "Cep jo begawif"
+fill 45,315 270x39 [56, 105, 212, 255]
+border 45,315 270x39 [10.0, 18.0, 10.0, 18.0]
+text 124,340 16px "Cep jo begawif"
 text 45,402 16px "Ra nab vudi hir tigusojaj log"
 text 45,428 16px "Sodafo, nab kig tifew la futu"
 text 45,454 16px "dasuf kuv ze kofi ku pizod la"
@@ -43,7 +43,7 @@ text 115,1022 13px "[Heneham Hitu, FOR]"
 text 128,1043 13px "9263 Dakuva Zo."
 text 148,1064 13px "Caher 9263"
 link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
-link 1 142,325 24x19 166,325 8x19 174,325 16x19 190,325 8x19 198,325 56x19 45,315 306x39
+link 1 124,325 24x19 148,325 8x19 156,325 16x19 172,325 8x19 180,325 56x19 45,315 270x39
 link 2 45,489 56x26 101,489 8x26 109,489 24x26 133,489 8x26 141,489 64x26 205,489 8x26 213,489 56x26 269,489 8x26 277,489 32x26
 link 1 269,541 32x26 45,567 32x26
 link 1 157,709 32x26 189,709 8x26 197,709 104x26
