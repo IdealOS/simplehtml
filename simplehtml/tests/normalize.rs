@@ -229,6 +229,18 @@ fn css_wide_keywords_work_for_every_property() {
 }
 
 #[test]
+fn box_sizing_inherit_and_initial() {
+    // `box-sizing` isn't inherited, but `inherit` takes the parent's.
+    let doc = normalize(
+        "<style>* { box-sizing: border-box }</style><div>\
+         <p style='box-sizing: inherit'>a</p><p style='box-sizing: initial'>b</p></div>",
+    );
+    let style = |t: &str| doc.style(parent_of(&doc, find_text(&doc, t)), 0).clone();
+    assert!(style("a").border_box);
+    assert!(!style("b").border_box);
+}
+
+#[test]
 fn a_zero_font_size_is_kept_and_em_follows_it() {
     let doc = normalize(
         "<div style='font-size: 0'>a<span style='font-size: 2em'>b</span><span style='font-size: 14px'>c</span></div>",

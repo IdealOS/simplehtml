@@ -674,6 +674,9 @@ fn style_diff(s: &Style, p: &Style) -> String {
     if s.width != crate::style::Length::Auto {
         parts.push(format!("width {:?}", s.width));
     }
+    if s.border_box {
+        parts.push("border-box".into());
+    }
     if s.margin != [crate::style::Length::Px(0.0); 4] {
         parts.push(format!("margin {:?}", s.margin));
     }

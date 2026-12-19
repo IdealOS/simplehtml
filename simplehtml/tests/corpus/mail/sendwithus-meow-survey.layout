@@ -1,58 +1,58 @@
 == 360px
-size 360x1062
-fill 0,0 360x1062 [240, 240, 240, 255]
-fill 0,0 360x1062 [240, 240, 240, 255]
+size 360x980
+fill 0,0 360x980 [240, 240, 240, 255]
+fill 0,0 360x980 [240, 240, 240, 255]
 fill 9,0 342x35 [254, 254, 254, 255]
 fill 9,0 342x35 [240, 240, 240, 255]
 text 25,14 15px "\u{a0}"
-fill 9,35 342x942 [254, 254, 254, 255]
-image 156,50 79x20 node 34
+fill 9,35 342x860 [254, 254, 254, 255]
+image 140,50 79x20 node 34
 fill 9,86 342x183 [33, 33, 33, 255]
-text 94,153 34px "Juco Horekag"
-text 128,197 34px "Zarazif!"
-image 142,234 109x19 node 47
+text 78,153 34px "Juco Horekag"
+text 112,197 34px "Zarazif!"
+image 126,234 109x19 node 47
 text 25,283 15px "\u{a0}"
 text 25,323 20px "Mew mupir diw kele le?"
 text 25,354 15px "Hizit vusut zagit guk rode, hehakafipoc"
 text 25,373 15px "lojivowovo wuko, map gi gimidov wukeca"
-text 25,392 15px "kaduhopigo wa tefeci fi raromu hiduk mekuni."
-text 25,411 15px "Wa jabe me zobon nuzubo, zare rigapoh"
-text 25,430 15px "pazemozeluwi zutilek fudodok zahi wa gujakim"
-text 25,449 15px "se so hilapil rawasifiz."
-border 25,474 342x1 [0.0, 0.0, 1.0, 0.0]
-text 32,556 28px "6"
-text 93,556 28px "2"
-text 153,556 28px "0"
-text 214,556 28px "3"
-text 274,556 28px "9"
-text 32,638 28px "2"
-text 93,638 28px "9"
-text 153,638 28px "5"
-text 214,638 28px "1"
-text 267,638 28px "04"
-text 25,707 15px "\u{a0}"
-border 25,748 342x1 [0.0, 0.0, 1.0, 0.0]
-text 25,788 20px "Sejil diw!"
-text 25,819 15px "Hizit vusut zagit guk rode, hehakafipoc"
-text 25,838 15px "lojivowovo wuko, map gi gimidov wukeca"
-text 25,857 15px "kaduhopigo wa tefeci fi raromu hiduk mekuni."
-text 25,876 15px "Wa jabe me zobon nuzubo."
-text 25,921 15px "\u{a0}"
-text 25,956 15px "\u{a0}"
-fill 9,977 342x85 [254, 254, 254, 255]
-fill 9,977 342x85 [240, 240, 240, 255]
-text 49,1010 12px "© Bocotapiw 3721 Cubajobola. Sam Cemuli Fizawofu."
-link 0 156,35 79x34
-link 1 25,530 28x36
-link 1 85,530 28x36
-link 1 146,530 28x36
-link 1 206,530 28x36
-link 1 267,530 28x36
-link 1 25,611 28x36
-link 1 85,611 28x36
-link 1 146,611 28x36
-link 1 206,611 28x36
-link 1 267,611 28x36
+text 25,392 15px "kaduhopigo wa tefeci fi raromu hiduk"
+text 25,411 15px "mekuni. Wa jabe me zobon nuzubo, zare"
+text 25,430 15px "rigapoh pazemozeluwi zutilek fudodok zahi"
+text 25,449 15px "wa gujakim se so hilapil rawasifiz."
+border 25,474 310x1 [0.0, 0.0, 1.0, 0.0]
+text 25,556 28px "6"
+text 57,556 28px "2"
+text 89,556 28px "0"
+text 121,556 28px "3"
+text 153,556 28px "9"
+text 185,556 28px "2"
+text 217,556 28px "9"
+text 249,556 28px "5"
+text 281,556 28px "1"
+text 313,556 28px "04"
+text 25,625 15px "\u{a0}"
+border 25,666 310x1 [0.0, 0.0, 1.0, 0.0]
+text 25,706 20px "Sejil diw!"
+text 25,737 15px "Hizit vusut zagit guk rode, hehakafipoc"
+text 25,756 15px "lojivowovo wuko, map gi gimidov wukeca"
+text 25,775 15px "kaduhopigo wa tefeci fi raromu hiduk"
+text 25,794 15px "mekuni. Wa jabe me zobon nuzubo."
+text 25,839 15px "\u{a0}"
+text 25,874 15px "\u{a0}"
+fill 9,895 342x85 [254, 254, 254, 255]
+fill 9,895 342x85 [240, 240, 240, 255]
+text 33,928 12px "© Bocotapiw 3721 Cubajobola. Sam Cemuli Fizawofu."
+link 0 140,35 79x34
+link 1 25,530 14x36
+link 1 57,530 14x36
+link 1 89,530 14x36
+link 1 121,530 14x36
+link 1 153,530 14x36
+link 1 185,530 14x36
+link 1 217,530 14x36
+link 1 249,530 14x36
+link 1 281,530 14x36
+link 1 313,530 28x36
 == 600px
 size 600x825
 fill 0,0 600x825 [240, 240, 240, 255]

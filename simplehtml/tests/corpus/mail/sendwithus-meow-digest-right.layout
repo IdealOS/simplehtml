@@ -1,44 +1,46 @@
 == 360px
-size 360x1014
-fill 0,0 360x1014 [240, 240, 240, 255]
-fill 0,0 360x1014 [240, 240, 240, 255]
+size 360x1052
+fill 0,0 360x1052 [240, 240, 240, 255]
+fill 0,0 360x1052 [240, 240, 240, 255]
 fill 9,0 342x35 [254, 254, 254, 255]
 fill 9,0 342x35 [240, 240, 240, 255]
 text 25,14 15px "\u{a0}"
-fill 9,35 342x894 [254, 254, 254, 255]
-image 156,50 79x20 node 34
+fill 9,35 342x932 [254, 254, 254, 255]
+image 140,50 79x20 node 34
 fill 9,86 342x183 [33, 33, 33, 255]
-text 52,153 34px "Bipenorere Bekug-"
-text 154,197 34px "Topup"
-image 142,234 109x19 node 47
+text 36,153 34px "Bipenorere Bekug-"
+text 138,197 34px "Topup"
+image 126,234 109x19 node 47
 text 25,283 15px "\u{a0}"
 text 25,323 20px "Pobizor 5 Powom"
 text 25,354 15px "Jimuw ledew tirok pac cagu, bowejiwuzog"
 text 25,373 15px "negukajozi leco, rak cu rowejic sepota"
-text 25,392 15px "cedawiguje fe gotode ba neboga tejot miwide."
-text 25,421 15px "Pewen Diwi ›"
-image 25,452 102x20 node 81
-border 9,508 342x1 [0.0, 0.0, 1.0, 0.0]
-text 25,548 20px "Pobizor 2 Powom"
-text 25,579 15px "Jimuw ledew tirok pac cagu, bowejiwuzog"
-text 25,598 15px "negukajozi leco, rak cu rowejic sepota"
-text 25,617 15px "cedawiguje fe gotode ba neboga tejot miwide."
-text 25,646 15px "Pewen Diwi ›"
-image 25,677 102x20 node 105
-border 9,733 342x1 [0.0, 0.0, 1.0, 0.0]
-text 46,811 20px "Wade! Newi fu cero Nazam! Nudu"
-text 166,837 20px "Pomeg."
-fill 121,854 150x40 [247, 147, 29, 255]
-text 144,879 16px "Cetebuvi GIL!"
-fill 9,929 342x85 [254, 254, 254, 255]
-fill 9,929 342x85 [240, 240, 240, 255]
-text 49,962 12px "© Bijopukir 6988 Gezojoruga. Nig Folofi Gakifusu."
-link 0 156,35 79x34
-link 1 25,407 38x20 62,407 8x20 70,407 30x20 100,407 8x20 108,407 8x20
-link 1 25,452 102x20
-link 1 25,632 38x20 62,632 8x20 70,632 30x20 100,632 8x20 108,632 8x20
-link 1 25,677 102x20
-link 1 144,854 64x40 208,854 8x40 216,854 32x40 121,854 150x40
+text 25,392 15px "cedawiguje fe gotode ba neboga tejot"
+text 25,411 15px "miwide."
+text 25,440 15px "Pewen Diwi ›"
+image 25,471 102x20 node 81
+border 9,527 342x1 [0.0, 0.0, 1.0, 0.0]
+text 25,567 20px "Pobizor 2 Powom"
+text 25,598 15px "Jimuw ledew tirok pac cagu, bowejiwuzog"
+text 25,617 15px "negukajozi leco, rak cu rowejic sepota"
+text 25,636 15px "cedawiguje fe gotode ba neboga tejot"
+text 25,655 15px "miwide."
+text 25,684 15px "Pewen Diwi ›"
+image 25,715 102x20 node 105
+border 9,771 342x1 [0.0, 0.0, 1.0, 0.0]
+text 30,849 20px "Wade! Newi fu cero Nazam! Nudu"
+text 150,875 20px "Pomeg."
+fill 105,892 150x40 [247, 147, 29, 255]
+text 128,917 16px "Cetebuvi GIL!"
+fill 9,967 342x85 [254, 254, 254, 255]
+fill 9,967 342x85 [240, 240, 240, 255]
+text 33,1000 12px "© Bijopukir 6988 Gezojoruga. Nig Folofi Gakifusu."
+link 0 140,35 79x34
+link 1 25,426 38x20 62,426 8x20 70,426 30x20 100,426 8x20 108,426 8x20
+link 1 25,471 102x20
+link 1 25,670 38x20 62,670 8x20 70,670 30x20 100,670 8x20 108,670 8x20
+link 1 25,715 102x20
+link 1 128,892 64x40 192,892 8x40 200,892 32x40 105,892 150x40
 == 600px
 size 600x873
 fill 0,0 600x873 [240, 240, 240, 255]

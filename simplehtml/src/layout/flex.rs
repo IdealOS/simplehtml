@@ -478,10 +478,10 @@ impl Engine<'_> {
         (it.cross_before, it.cross_after) = (px(s.margin[0], cw), px(s.margin[2], cw));
         it.stretch = s.height == Length::Auto;
         let (width, min_width, max_width, hidden) = (s.width, s.min_width, s.max_width, s.overflow_hidden);
-        let given = |l: Length| matches!(l, Length::Px(_) | Length::Percent(_)).then(|| px(l, cw) + pb);
+        let given = |l: Length| matches!(l, Length::Px(_) | Length::Percent(_)).then(|| sized(s, l, cw, pb));
         let (min_content, max_content) = self.flex_item_widths(c, cw);
         it.base = match basis {
-            Length::Px(_) | Length::Percent(_) => px(basis, cw) + pb,
+            Length::Px(_) | Length::Percent(_) => sized(s, basis, cw, pb),
             Length::Auto => given(width).unwrap_or(max_content),
         };
         it.max = given(max_width).unwrap_or(f32::INFINITY);
@@ -608,16 +608,17 @@ impl Engine<'_> {
                 + px(s.padding[2], cw)
                 + s.border[0].used_width()
                 + s.border[2].used_width();
-            if let Length::Px(h) = s.height {
-                given_height = Some(h + pbv);
+            if let Length::Px(_) = s.height {
+                given_height = Some(sized(s, s.height, cw, pbv));
             }
-            if let Length::Px(b) = basis {
-                basis = Length::Px(b + pbv);
+            if let Length::Px(_) = basis {
+                basis = Length::Px(sized(s, basis, cw, pbv));
             }
             hidden = s.overflow_hidden;
             let (width, min_width, max_width) = (s.width, s.min_width, s.max_width);
             let room = (cw - it.cross_before - it.cross_after).max(0.0);
-            let given = |l: Length| matches!(l, Length::Px(_) | Length::Percent(_)).then(|| px(l, cw) + pb);
+            let given =
+                |l: Length| matches!(l, Length::Px(_) | Length::Percent(_)).then(|| sized(s, l, cw, pb));
             it.cross = match given(width) {
                 Some(w) => w,
                 None if it.align == Align::Stretch => room,

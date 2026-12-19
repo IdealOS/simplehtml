@@ -33,7 +33,7 @@ Document Block {color #51545e, bg #f4f4f7, Arial, width Percent(100.0)}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
-                                            Link InlineBlock {color #ffffff, bg #3869d4, width Percent(100.0), border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/kl0n
+                                            Link InlineBlock {color #ffffff, bg #3869d4, width Percent(100.0), border-box, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/kl0n
                                               "Sad sa ducerig"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Ku ter towa wis gumibudiv bos Wikumi, ter mov pezoj fi ceba kurew zav mu pudu ro fador fi bula. Fidopibedenud, rafo miwu fi "
@@ -106,7 +106,7 @@ Document Block {color #51545e, bg #f4f4f7, Arial, width Percent(100.0)}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
-                                            Link InlineBlock {color #ffffff, bg #3869d4, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/kl0n
+                                            Link InlineBlock {color #ffffff, bg #3869d4, border-box, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/kl0n
                                               "Sad sa ducerig"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Ku ter towa wis gumibudiv bos Wikumi, ter mov pezoj fi ceba kurew zav mu pudu ro fador fi bula. Fidopibedenud, rafo miwu fi "
@@ -179,7 +179,7 @@ Document Block {color #51545e, bg #f4f4f7, Arial, width Percent(100.0)}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
-                                            Link InlineBlock {color #ffffff, bg #3869d4, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/kl0n
+                                            Link InlineBlock {color #ffffff, bg #3869d4, border-box, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/kl0n
                                               "Sad sa ducerig"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Ku ter towa wis gumibudiv bos Wikumi, ter mov pezoj fi ceba kurew zav mu pudu ro fador fi bula. Fidopibedenud, rafo miwu fi "

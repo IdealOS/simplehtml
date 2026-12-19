@@ -10,9 +10,9 @@ text 45,199 16px "Li’nu kinivebe la kohu bor ra"
 text 45,225 16px "kozac. La hed wud tota dah fa"
 text 45,251 16px "[Perudet Facu], ca nati rafazor"
 text 45,277 16px "goci jahi:"
-fill 45,315 306x39 [56, 105, 212, 255]
-border 45,315 306x39 [10.0, 18.0, 10.0, 18.0]
-text 150,340 16px "Ca nati Goci"
+fill 45,315 270x39 [56, 105, 212, 255]
+border 45,315 270x39 [10.0, 18.0, 10.0, 18.0]
+text 132,340 16px "Ca nati Goci"
 text 45,402 16px "Rup retazuvaf, zeda'c koso ripav"
 text 45,428 16px "tejuranahod:"
 fill 45,456 270x70 [244, 244, 247, 255]
@@ -63,7 +63,7 @@ text 115,1451 13px "[Pododig Facu, DAV]"
 text 128,1472 13px "8584 Zijive Le."
 text 148,1493 13px "Hahag 8584"
 link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
-link 1 150,325 16x19 166,325 8x19 174,325 32x19 206,325 8x19 214,325 32x19 45,315 306x39
+link 1 132,325 16x19 148,325 8x19 156,325 32x19 188,325 8x19 196,325 32x19 45,315 270x39
 link 2 109,787 40x26 149,787 8x26 157,787 24x26 181,787 8x26 189,787 64x26 45,813 56x26 101,813 8x26 109,813 32x26
 link 1 45,865 32x26 77,865 8x26 85,865 32x26
 link 1 229,1033 32x26 45,1059 104x26
