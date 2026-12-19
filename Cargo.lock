@@ -915,6 +915,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "markdown-preview"
+version = "0.0.0"
+dependencies = [
+ "png",
+ "simplehtml",
+ "simplehtml-paint",
+ "simplehtml-pictures",
+ "simplehtml-viewer",
+]
+
+[[package]]
 name = "markup5ever"
 version = "0.40.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

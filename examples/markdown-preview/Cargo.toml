@@ -1,0 +1,17 @@
+[package]
+name = "markdown-preview"
+description = "A live Markdown preview built on simplehtml: a .md file in a window, drawn again whenever it's saved, or written to a PNG."
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+simplehtml = { path = "../../simplehtml" }
+simplehtml-paint = { path = "../../simplehtml-paint" }
+simplehtml-pictures = { path = "../../simplehtml-pictures" }
+simplehtml-viewer = { path = "../viewer" }
+
+[dev-dependencies]
+png.workspace = true

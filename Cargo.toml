@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["simplehtml", "simplehtml-fonts", "simplehtml-paint", "simplehtml-pictures", "examples/html2png", "examples/viewer", "examples/help-viewer"]
+members = ["simplehtml", "simplehtml-fonts", "simplehtml-paint", "simplehtml-pictures", "examples/html2png", "examples/viewer", "examples/help-viewer", "examples/markdown-preview"]
 # Each builds on its own: the fuzzer with nightly and cargo-fuzz, the
 # benchmarks under Valgrind.
 exclude = ["simplehtml/fuzz", "simplehtml/bench"]
