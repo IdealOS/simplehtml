@@ -1520,9 +1520,10 @@ fn line_height(s: &Style) -> f32 {
 /// would overlap are shrunk together, keeping their shape, until they meet
 /// (CSS Backgrounds 3, 5.5), so a large radius makes a pill.
 fn corner_radii(radii: &Radii, rect: Rect) -> Corners {
-    if radii.iter().flatten().all(|r| *r == Length::Px(0.0)) {
+    if *radii == Radii::SQUARE {
         return Corners::SQUARE;
     }
+    let radii = radii.get();
     let of = |l: Length, side: f32| match l {
         Length::Px(r) => r,
         Length::Percent(p) => side * p / 100.0,

@@ -241,9 +241,12 @@ fn style(u: &mut Unstructured) -> Result<Style> {
                 let r = u.int_in_range(0..=100)? as f32;
                 let r = if u.arbitrary()? { Length::Percent(r) } else { Length::Px(r) };
                 if u.arbitrary()? {
-                    s.border_radius[u.int_in_range(0..=3)?][u.int_in_range(0..=1)?] = r;
+                    let (i, axis) = (u.int_in_range(0..=3)?, u.int_in_range(0..=1)?);
+                    let mut c = s.border_radius.corner(i);
+                    c[axis] = r;
+                    s.border_radius = s.border_radius.with_corner(i, c);
                 } else {
-                    s.border_radius = [[r; 2]; 4];
+                    s.border_radius = simplehtml::style::Radii::each(r);
                 }
             }
             18 => s.width = length(u)?,
