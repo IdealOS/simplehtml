@@ -138,6 +138,23 @@ pub struct Extras {
     /// `object-position`, unless it's `50% 50%`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub object_position: Option<[Length; 2]>,
+    /// `position`, unless it's `static`.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub position: Option<Position>,
+    /// `top`, `right`, `bottom` and `left` (`inset`), unless all are `auto`.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub inset: Option<[Length; 4]>,
+}
+
+/// How a box is positioned (`position`), other than in the flow.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub enum Position {
+    /// Laid out in the flow, then moved by its offsets (`top`, `left`...).
+    Relative,
+    /// Out of the flow, placed by its offsets in its containing block: its
+    /// nearest positioned ancestor's padding box, or the page.
+    Absolute,
 }
 
 /// How a picture fits its box (`object-fit`), other than stretched to it.
@@ -1036,6 +1053,11 @@ impl Style {
                 length("object position", at[0], -MAX_LENGTH)?;
                 length("object position", at[1], -MAX_LENGTH)?;
             }
+            if let Some(inset) = x.inset {
+                for l in inset {
+                    length("inset", l, -MAX_LENGTH)?;
+                }
+            }
             if let Some(a) = x.aspect_ratio {
                 within("aspect ratio", a.ratio, 1.0 / MAX_ASPECT_RATIO..=MAX_ASPECT_RATIO)?;
             }
@@ -1172,6 +1194,24 @@ impl Style {
                 self.extras().object_position = p;
             }
         }
+        if name == "position" {
+            let p = from.position();
+            if p.is_some() || self.extras.is_some() {
+                self.extras().position = p;
+            }
+        }
+        if matches!(name, "top" | "right" | "bottom" | "left" | "inset") {
+            let mut inset = self.inset();
+            for (i, side) in ["top", "right", "bottom", "left"].iter().enumerate() {
+                if name == "inset" || name == *side {
+                    inset[i] = from.inset()[i];
+                }
+            }
+            let inset = Some(inset).filter(|i| *i != [Length::Auto; 4]);
+            if inset.is_some() || self.extras.is_some() {
+                self.extras().inset = inset;
+            }
+        }
         if name == "aspect-ratio" {
             let a = from.aspect_ratio();
             if a.is_some() || self.extras.is_some() {
@@ -1214,6 +1254,16 @@ impl Style {
             }
         }
         s
+    }
+
+    /// Its `position`, unless it's `static`.
+    pub fn position(&self) -> Option<Position> {
+        self.extras.as_ref().and_then(|x| x.position)
+    }
+
+    /// Its `top`, `right`, `bottom` and `left`.
+    pub fn inset(&self) -> [Length; 4] {
+        self.extras.as_ref().and_then(|x| x.inset).unwrap_or([Length::Auto; 4])
     }
 
     /// Its `object-fit`, if it isn't `fill`.
@@ -1677,6 +1727,39 @@ impl Style {
                     && (p.is_some() || self.extras.is_some())
                 {
                     self.extras().object_position = p;
+                }
+            }
+            "position" => {
+                let p = match lower {
+                    "static" => None,
+                    "relative" => Some(Position::Relative),
+                    "absolute" => Some(Position::Absolute),
+                    // `fixed` and `sticky` aren't laid out: as if not given.
+                    _ => return,
+                };
+                if p.is_some() || self.extras.is_some() {
+                    self.extras().position = p;
+                }
+            }
+            "top" | "right" | "bottom" | "left" | "inset" => {
+                let mut inset = self.inset();
+                if name == "inset" {
+                    let v: Vec<Length> = tokens(lower).map_while(|t| length(t, size)).collect();
+                    if v.is_empty() || v.len() > 4 || v.len() != tokens(lower).count() {
+                        return;
+                    }
+                    // As `margin` takes them: top, right, bottom, left.
+                    let at = |i: usize| v[i.min(v.len() - 1)];
+                    let left = if v.len() == 4 { v[3] } else { at(1) };
+                    inset = [v[0], at(1), if v.len() >= 3 { v[2] } else { v[0] }, left];
+                } else {
+                    let Some(l) = length(lower, size) else { return };
+                    inset[["top", "right", "bottom", "left"].iter().position(|n| *n == name).unwrap_or(0)] =
+                        l;
+                }
+                let inset = Some(inset).filter(|i| *i != [Length::Auto; 4]);
+                if inset.is_some() || self.extras.is_some() {
+                    self.extras().inset = inset;
                 }
             }
             "aspect-ratio" => {

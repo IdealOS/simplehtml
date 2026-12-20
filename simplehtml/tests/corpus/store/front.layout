@@ -19,8 +19,6 @@ text 24,355 20px "New and updated"
 shadow 24,373 312x90 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,373 312x90 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,373 312x90 [255, 255, 255, 255]
-gradient 40,389 56x56 at 57,406 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,389 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,404 16px "Calculator"
 text 108,423 14px "Sums, scientific and"
 text 108,442 14px "money"
@@ -29,8 +27,6 @@ text 282,423 16px "Get"
 shadow 24,479 312x90 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,479 312x90 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,479 312x90 [255, 255, 255, 255]
-gradient 40,495 56x56 at 57,512 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,495 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,509 16px "Weather"
 text 108,528 14px "Forecasts for where"
 text 108,548 14px "you are"
@@ -39,8 +35,6 @@ text 282,528 16px "Get"
 shadow 24,584 312x90 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,584 312x90 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,584 312x90 [255, 255, 255, 255]
-gradient 40,600 56x56 at 57,617 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,600 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,615 16px "Podcasts"
 text 108,634 14px "Listen to the shows"
 text 108,653 14px "you follow"
@@ -49,8 +43,6 @@ text 282,634 16px "Get"
 shadow 24,690 312x90 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,690 312x90 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,690 312x90 [255, 255, 255, 255]
-gradient 40,706 56x56 at 57,723 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,706 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,720 16px "Shortwave"
 text 108,740 14px "Internet radio from"
 text 108,759 14px "everywhere"
@@ -59,8 +51,6 @@ text 282,740 16px "Get"
 shadow 24,796 312x90 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,796 312x90 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,796 312x90 [255, 255, 255, 255]
-gradient 40,812 56x56 at 57,828 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,812 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,826 16px "Text Editor"
 text 108,845 14px "Write without getting"
 text 108,864 14px "in your way"
@@ -69,12 +59,24 @@ text 282,845 16px "Get"
 shadow 24,901 312x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,901 312x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,901 312x88 [255, 255, 255, 255]
-gradient 40,917 56x56 at 57,934 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,917 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,932 16px "Loupe"
 text 108,951 14px "Look at your pictures"
 fill 268,932 52x27 [232, 232, 237, 255]
 text 282,950 16px "Get"
+gradient 40,389 56x56 at 57,406 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,389 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+gradient 40,495 56x56 at 57,512 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,495 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+fill 78,489 28x18 [229, 65, 58, 255]
+text 84,501 11px "New"
+gradient 40,600 56x56 at 57,617 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,600 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+gradient 40,706 56x56 at 57,723 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,706 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+gradient 40,812 56x56 at 57,828 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,812 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+gradient 40,917 56x56 at 57,934 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,917 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 anchor weather 479
 == 600px
 size 600x940
@@ -95,8 +97,6 @@ text 24,290 20px "New and updated"
 shadow 24,308 552x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,308 552x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,308 552x88 [255, 255, 255, 255]
-gradient 40,324 56x56 at 57,340 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,324 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,338 16px "Calculator"
 text 108,357 14px "Sums, scientific and money"
 fill 508,338 52x27 [232, 232, 237, 255]
@@ -104,8 +104,6 @@ text 522,356 16px "Get"
 shadow 24,412 552x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,412 552x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,412 552x88 [255, 255, 255, 255]
-gradient 40,428 56x56 at 57,444 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,428 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,442 16px "Weather"
 text 108,461 14px "Forecasts for where you are"
 fill 508,442 52x27 [232, 232, 237, 255]
@@ -113,8 +111,6 @@ text 522,460 16px "Get"
 shadow 24,516 552x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,516 552x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,516 552x88 [255, 255, 255, 255]
-gradient 40,532 56x56 at 57,548 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,532 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,546 16px "Podcasts"
 text 108,565 14px "Listen to the shows you follow"
 fill 508,546 52x27 [232, 232, 237, 255]
@@ -122,8 +118,6 @@ text 522,564 16px "Get"
 shadow 24,620 552x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,620 552x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,620 552x88 [255, 255, 255, 255]
-gradient 40,636 56x56 at 57,652 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,636 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,650 16px "Shortwave"
 text 108,669 14px "Internet radio from everywhere"
 fill 508,650 52x27 [232, 232, 237, 255]
@@ -131,8 +125,6 @@ text 522,668 16px "Get"
 shadow 24,724 552x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,724 552x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,724 552x88 [255, 255, 255, 255]
-gradient 40,740 56x56 at 57,756 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,740 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,754 16px "Text Editor"
 text 108,773 14px "Write without getting in your way"
 fill 508,754 52x27 [232, 232, 237, 255]
@@ -140,12 +132,24 @@ text 522,772 16px "Get"
 shadow 24,828 552x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,828 552x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,828 552x88 [255, 255, 255, 255]
-gradient 40,844 56x56 at 57,860 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,844 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,858 16px "Loupe"
 text 108,877 14px "Look at your pictures"
 fill 508,858 52x27 [232, 232, 237, 255]
 text 522,876 16px "Get"
+gradient 40,324 56x56 at 57,340 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,324 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+gradient 40,428 56x56 at 57,444 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,428 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+fill 78,422 28x18 [229, 65, 58, 255]
+text 84,434 11px "New"
+gradient 40,532 56x56 at 57,548 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,532 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+gradient 40,636 56x56 at 57,652 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,636 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+gradient 40,740 56x56 at 57,756 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,740 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+gradient 40,844 56x56 at 57,860 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,844 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 anchor weather 412
 == 900px
 size 900x565
@@ -166,8 +170,6 @@ text 24,290 20px "New and updated"
 shadow 24,308 273x109 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,308 273x109 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,308 273x109 [255, 255, 255, 255]
-gradient 40,324 56x56 at 57,340 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,324 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,338 16px "Calculator"
 text 108,357 14px "Sums,"
 text 108,376 14px "scientific and"
@@ -177,8 +179,6 @@ text 243,367 16px "Get"
 shadow 313,308 273x109 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 313,308 273x109 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 313,308 273x109 [255, 255, 255, 255]
-gradient 329,324 56x56 at 346,340 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 329,324 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 397,338 16px "Weather"
 text 397,357 14px "Forecasts for"
 text 397,376 14px "where you are"
@@ -187,8 +187,6 @@ text 533,367 16px "Get"
 shadow 603,308 273x109 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 603,308 273x109 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 603,308 273x109 [255, 255, 255, 255]
-gradient 619,324 56x56 at 635,340 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 619,324 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 687,338 16px "Podcasts"
 text 687,357 14px "Listen to the"
 text 687,376 14px "shows you"
@@ -198,8 +196,6 @@ text 822,367 16px "Get"
 shadow 24,432 273x109 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 24,432 273x109 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 24,432 273x109 [255, 255, 255, 255]
-gradient 40,448 56x56 at 57,465 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 40,448 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 108,463 16px "Shortwave"
 text 108,482 14px "Internet radio"
 text 108,501 14px "from everywhere"
@@ -208,8 +204,6 @@ text 243,492 16px "Get"
 shadow 313,432 273x109 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 313,432 273x109 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 313,432 273x109 [255, 255, 255, 255]
-gradient 329,448 56x56 at 346,465 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 329,448 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 397,463 16px "Text Editor"
 text 397,482 14px "Write without"
 text 397,501 14px "getting in your"
@@ -219,11 +213,23 @@ text 533,492 16px "Get"
 shadow 603,432 273x109 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
 shadow 603,432 273x109 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
 fill 603,432 273x109 [255, 255, 255, 255]
-gradient 619,448 56x56 at 635,465 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
-shadow inset 619,448 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 text 687,463 16px "Loupe"
 text 687,482 14px "Look at your"
 text 687,501 14px "pictures"
 fill 808,473 52x27 [232, 232, 237, 255]
 text 822,492 16px "Get"
+gradient 40,324 56x56 at 57,340 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,324 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+gradient 329,324 56x56 at 346,340 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 329,324 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+fill 367,318 28x18 [229, 65, 58, 255]
+text 373,330 11px "New"
+gradient 619,324 56x56 at 635,340 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 619,324 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+gradient 40,448 56x56 at 57,465 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 40,448 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+gradient 329,448 56x56 at 346,465 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 329,448 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+gradient 619,448 56x56 at 635,465 radii 39,39 [[255, 255, 255, 255] 0%, [158, 197, 255, 255] 100%]
+shadow inset 619,448 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
 anchor weather 308

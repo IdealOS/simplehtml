@@ -3,3 +3,4 @@
 shadows: pass
 gradients: pass
 object-fit: pass
+position: pass

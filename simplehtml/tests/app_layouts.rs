@@ -6,7 +6,7 @@
 
 use simplehtml::layout::{FixedMeasure as Fixed, GradientShape, Layout, Paint, Rect, layout};
 use simplehtml::style::{
-    AspectRatio, ColorStop, Gradient, GradientKind, Length, ObjectFit, RadialSize, Shadow,
+    AspectRatio, ColorStop, Gradient, GradientKind, Length, ObjectFit, Position, RadialSize, Shadow,
 };
 use simplehtml::{Doc, NodeId, Rgba, normalize, normalize_first_party};
 
@@ -555,4 +555,108 @@ fn untrusted_documents_and_content_have_no_states() {
     doc.demote();
     assert!(doc.states.is_empty());
     doc.validate(&simplehtml::Limits::of(doc.profile)).unwrap();
+}
+
+// ---- position ----
+
+#[test]
+fn positions_and_offsets_parse_in_first_party_pages() {
+    let doc = normalize_first_party(
+        "<div id=a style='position: relative; top: 4px; left: 2em'>a</div>\
+         <div id=b style='position: absolute; inset: 1px 2px'>b</div>\
+         <div id=c style='position: absolute; inset: 1px 2px 3px'>c</div>\
+         <div id=d style='position: fixed; right: 10%'>d</div>\
+         <div id=e style='position: relative; position: static; bottom: auto'>e</div>\
+         <div id=f style='position: absolute; top: 1px; top: nonsense'>f</div>\
+         <div id=g style='position: relative'><p id=h style='position: inherit; left: inherit'>h</p></div>",
+    );
+    let of = |id| {
+        let s = doc.style(by_id(&doc, id), 0);
+        (s.position(), s.inset())
+    };
+    let (auto, px, pc) = (Length::Auto, Length::Px, Length::Percent);
+    assert_eq!(of("a"), (Some(Position::Relative), [px(4.0), auto, auto, px(32.0)]));
+    assert_eq!(of("b"), (Some(Position::Absolute), [px(1.0), px(2.0), px(1.0), px(2.0)]));
+    assert_eq!(of("c"), (Some(Position::Absolute), [px(1.0), px(2.0), px(3.0), px(2.0)]));
+    assert_eq!(of("d"), (None, [auto, pc(10.0), auto, auto]), "fixed isn't laid out");
+    assert_eq!(of("e"), (None, [auto; 4]));
+    assert_eq!(of("f"), (Some(Position::Absolute), [px(1.0), auto, auto, auto]), "a bad value is dropped");
+    assert_eq!(of("h"), (Some(Position::Relative), [auto; 4]));
+}
+
+#[test]
+fn untrusted_documents_and_content_are_not_positioned() {
+    let html = "<div style='position: absolute; top: 50px; left: 50px; width: 10px; height: 10px'></div>";
+    let l = layout(&normalize(html), 300.0, &mut Fixed, &|_| None);
+    assert!(l.boxes.values().all(|b| b.y == 8.0), "in the flow: {:?}", l.boxes);
+    let doc = normalize_first_party(
+        "<div style='position: relative'><div data-untrusted>\
+         <p style='position: absolute; top: 9px'>x</p><p style='position: inherit'>y</p></div></div>",
+    );
+    let theirs: Vec<NodeId> =
+        (0..doc.nodes.len() as NodeId).filter(|&n| doc.nodes[n as usize].untrusted).collect();
+    assert!(!theirs.is_empty() && theirs.iter().all(|&n| doc.style(n, 0).position().is_none()));
+}
+
+#[test]
+fn an_absolute_box_is_out_of_the_flow_and_over_its_containing_block() {
+    let (doc, l) = first_party(
+        "<style>body { margin: 0 } div { height: 20px }</style>\
+         <section id=card style='position: relative; margin: 10px; padding: 5px'>\
+         <div id=one>one</div><div id=badge style='position: absolute; top: 0; right: 0; width: 8px'></div>\
+         <div id=two>two</div></section><div id=after>after</div>",
+        200.0,
+    );
+    let at = |id| l.boxes[&by_id(&doc, id)];
+    assert_eq!(at("card").h, 50.0, "the badge takes no room");
+    assert_eq!(at("two").y, 35.0);
+    assert_eq!(at("badge"), Rect { x: 182.0, y: 10.0, w: 8.0, h: 20.0 }, "in the card's padding box");
+    assert_eq!(at("after").y, 70.0);
+}
+
+#[test]
+fn an_absolute_box_with_auto_offsets_stays_where_it_would_have_been() {
+    let (doc, l) = first_party(
+        "<style>body { margin: 0 }</style><div style='position: relative; padding: 4px'>\
+         <div id=first style='height: 30px'></div>\
+         <div id=floating style='position: absolute; width: 10px; height: 10px'></div></div>",
+        100.0,
+    );
+    let r = l.boxes[&by_id(&doc, "floating")];
+    assert_eq!((r.x, r.y), (4.0, 34.0));
+}
+
+#[test]
+fn a_hidden_absolute_box_is_not_laid_out() {
+    let (doc, l) = first_party(
+        "<div style='position: relative'><div style='display: none'>\
+         <div id=a style='position: absolute; width: 5px; height: 5px'></div></div>\
+         <details><summary>s</summary><div id=b style='position: absolute; width: 5px; height: 5px'></div></details>\
+         <div id=c style='position: absolute; display: none; width: 5px; height: 5px'></div></div>",
+        200.0,
+    );
+    // (The hidden ones may have been dropped from the tree.)
+    let laid = |id: &str| doc.nodes.iter().position(|n| n.anchor.as_deref() == Some(id));
+    for id in ["a", "b", "c"] {
+        assert!(laid(id).is_none_or(|n| !l.boxes.contains_key(&(n as NodeId))), "#{id}");
+    }
+    assert!(l.boxes.values().all(|b| b.w != 5.0));
+}
+
+#[test]
+fn positioned_boxes_are_painted_over_the_flow_in_page_order() {
+    let (_, l) = first_party(
+        "<style>body { margin: 0 } div { height: 10px }</style>\
+         <div style='position: relative; top: 5px; background: #ff0000'></div>\
+         <div style='background: #00ff00'></div>\
+         <div style='position: relative; overflow: hidden; height: 20px'>\
+         <div style='position: absolute; top: 15px; height: 30px; width: 10px; background: #0000ff'></div></div>",
+        100.0,
+    );
+    let (red, green, blue) = (Rgba([255, 0, 0, 255]), Rgba([0, 255, 0, 255]), Rgba([0, 0, 255, 255]));
+    assert_eq!(fill_colors(&l), vec![green, red, blue], "the moved box over the one after it");
+    // The blue box is still cut to its clipping containing block.
+    let clipped =
+        l.paints.iter().position(|p| matches!(p, Paint::Fill { color, .. } if *color == blue)).unwrap();
+    assert!(matches!(l.paints[clipped - 1], Paint::Clip { rect } if rect.h == 20.0), "{:?}", l.paints);
 }

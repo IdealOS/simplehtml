@@ -908,6 +908,12 @@ fn style_diff(s: &Style, p: &Style) -> String {
     if let Some(a) = s.aspect_ratio() {
         parts.push(format!("aspect ratio {}{}", if a.auto { "auto " } else { "" }, a.ratio));
     }
+    if let Some(p) = s.position() {
+        parts.push(format!("position {p:?}"));
+    }
+    if s.inset() != [crate::style::Length::Auto; 4] {
+        parts.push(format!("inset {:?}", s.inset()));
+    }
     if let Some(g) = s.gradient() {
         let stops: Vec<String> = g
             .stops
