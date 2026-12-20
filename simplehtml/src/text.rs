@@ -38,11 +38,13 @@ fn text_under(doc: &Doc, root: NodeId) -> String {
                 .and_then(|set| set.first())
                 .and_then(|&s| doc.styles.get(s as usize))
                 .map(|s| {
-                    matches!(n.kind, Kind::Element | Kind::Details { .. })
-                        && !matches!(
-                            s.display,
-                            Display::Inline | Display::InlineBlock | Display::None | Display::TableCell
-                        )
+                    matches!(
+                        n.kind,
+                        Kind::Element | Kind::Details { .. } | Kind::Dialog { .. } | Kind::Popover { .. }
+                    ) && !matches!(
+                        s.display,
+                        Display::Inline | Display::InlineBlock | Display::None | Display::TableCell
+                    )
                 })
         };
         if leaving {
@@ -58,7 +60,10 @@ fn text_under(doc: &Doc, root: NodeId) -> String {
             .and_then(|set| set.first())
             .and_then(|&s| doc.styles.get(s as usize))
             .is_some_and(|s| s.display == Display::None);
-        if hidden || doc.command(id).is_some() {
+        // A closed dialog or popover isn't shown, unless it's what's asked for.
+        let closed = id != root
+            && matches!(n.kind, Kind::Dialog { open: false, .. } | Kind::Popover { open: false, .. });
+        if hidden || closed || doc.command(id).is_some() {
             continue;
         }
         match &n.kind {

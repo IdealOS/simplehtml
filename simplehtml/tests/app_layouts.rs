@@ -8,7 +8,7 @@ use simplehtml::layout::{FixedMeasure as Fixed, GradientShape, Layout, Paint, Re
 use simplehtml::style::{
     AspectRatio, ColorStop, Gradient, GradientKind, Length, ObjectFit, Position, RadialSize, Shadow,
 };
-use simplehtml::{Doc, NodeId, Rgba, normalize, normalize_first_party};
+use simplehtml::{Doc, Kind, NodeId, Rgba, normalize, normalize_first_party};
 
 fn first_party(html: &str, width: f32) -> (Doc, Layout) {
     let doc = normalize_first_party(html);
@@ -659,4 +659,122 @@ fn positioned_boxes_are_painted_over_the_flow_in_page_order() {
     let clipped =
         l.paints.iter().position(|p| matches!(p, Paint::Fill { color, .. } if *color == blue)).unwrap();
     assert!(matches!(l.paints[clipped - 1], Paint::Clip { rect } if rect.h == 20.0), "{:?}", l.paints);
+// ---- dialogs and popovers (m7 #1043) ----
+
+const DIALOGS: &str = "<style>body { margin: 0 } p { margin: 0; height: 20px }</style>\
+    <p id=before>a</p>\
+    <button id=open command=show-modal commandfor=d>Open</button>\
+    <button id=pop command=toggle-popover commandfor=menu>Menu</button>\
+    <dialog id=d style='width: 100px; padding: 0; border: 0'><p>in</p><button id=shut command=close>Close</button></dialog>\
+    <div id=menu popover style='width: 60px; padding: 0; border: 0'><p>item</p></div>\
+    <div id=other popover style='width: 40px'><p>x</p></div>\
+    <div id=keep popover=manual style='width: 40px'><p>y</p></div>\
+    <p id=after>b</p>";
+
+fn laid(doc: &Doc, width: f32) -> Layout {
+    layout(doc, width, &mut Fixed, &|_| None)
+}
+
+#[test]
+fn dialogs_and_popovers_are_kept_only_in_first_party_content() {
+    let doc = normalize_first_party(DIALOGS);
+    assert!(matches!(doc.nodes[by_id(&doc, "d") as usize].kind, Kind::Dialog { open: false, modal: false }));
+    assert!(matches!(
+        doc.nodes[by_id(&doc, "menu") as usize].kind,
+        Kind::Popover { open: false, manual: false }
+    ));
+    assert!(matches!(doc.nodes[by_id(&doc, "keep") as usize].kind, Kind::Popover { manual: true, .. }));
+    let c = doc.command(by_id(&doc, "open")).unwrap();
+    assert!(c.is_built_in() && c.name == "show-modal" && c.target.as_deref() == Some("d"));
+    let mail = normalize(DIALOGS);
+    assert!(mail.nodes.iter().all(|n| !matches!(n.kind, Kind::Dialog { .. } | Kind::Popover { .. })));
+    assert!(mail.commands.is_empty());
+    let inner =
+        normalize_first_party("<div data-untrusted><dialog open>x</dialog><div popover>y</div></div>");
+    assert!(inner.nodes.iter().all(|n| !matches!(n.kind, Kind::Dialog { .. } | Kind::Popover { .. })));
+}
+
+#[test]
+fn commands_open_and_close_dialogs_and_popovers() {
+    let mut doc = normalize_first_party(DIALOGS);
+    let kind = |doc: &Doc, id| doc.nodes[by_id(doc, id) as usize].kind.clone();
+    assert!(doc.run_command(by_id(&doc, "open")));
+    assert_eq!(kind(&doc, "d"), Kind::Dialog { open: true, modal: true });
+    assert!(!doc.run_command(by_id(&doc, "open")), "already open");
+    // `close` with no commandfor is for the dialog it's in.
+    assert!(doc.run_command(by_id(&doc, "shut")));
+    assert_eq!(kind(&doc, "d"), Kind::Dialog { open: false, modal: false });
+    assert!(doc.run_command(by_id(&doc, "pop")));
+    assert_eq!(kind(&doc, "menu"), Kind::Popover { open: true, manual: false });
+    assert!(doc.run_command(by_id(&doc, "pop")));
+    assert_eq!(kind(&doc, "menu"), Kind::Popover { open: false, manual: false });
+    // Showing an auto popover hides the other auto ones, not manual ones.
+    for (id, open) in [("other", true), ("keep", true)] {
+        let i = by_id(&doc, id) as usize;
+        doc.nodes[i].kind = match doc.nodes[i].kind {
+            Kind::Popover { manual, .. } => Kind::Popover { open, manual },
+            ref k => k.clone(),
+        };
+    }
+    doc.run_command(by_id(&doc, "pop"));
+    assert_eq!(kind(&doc, "other"), Kind::Popover { open: false, manual: false });
+    assert_eq!(kind(&doc, "keep"), Kind::Popover { open: true, manual: true });
+    assert!(doc.hide_popovers());
+    assert_eq!(kind(&doc, "menu"), Kind::Popover { open: false, manual: false });
+    assert_eq!(kind(&doc, "keep"), Kind::Popover { open: true, manual: true });
+    doc.run_command(by_id(&doc, "open"));
+    assert!(doc.dismiss(), "Escape closes the modal");
+    assert!(!doc.dismiss(), "and then there's nothing to close");
+}
+
+#[test]
+fn closed_ones_take_no_room_and_open_ones_go_on_top() {
+    let mut doc = normalize_first_party(DIALOGS);
+    let before = laid(&doc, 400.0);
+    assert!(before.top_layer.is_empty());
+    assert!(
+        !before.boxes.contains_key(&by_id(&doc, "d")) && !before.boxes.contains_key(&by_id(&doc, "menu"))
+    );
+    let after_y = before.boxes[&by_id(&doc, "after")].y;
+    doc.viewport = Some([300.0, 200.0]);
+    doc.run_command(by_id(&doc, "open"));
+    let l = laid(&doc, 400.0);
+    assert_eq!(l.boxes[&by_id(&doc, "after")].y, after_y, "the page stays where it was");
+    assert_eq!(l.top_layer.len(), 1);
+    let t = &l.top_layer[0];
+    assert!(t.modal && t.node == by_id(&doc, "d"));
+    // 100 wide, centred across 400; a 20px row and a button, in the middle of the view.
+    assert_eq!((t.rect.x, t.rect.w), (150.0, 100.0));
+    assert!((t.rect.y - (300.0 + (200.0 - t.rect.h) / 2.0)).abs() < 0.01 && t.rect.h > 40.0, "{:?}", t.rect);
+    let shut = l.boxes[&by_id(&doc, "shut")];
+    assert!(
+        shut.y >= t.rect.y + 20.0 && shut.y + shut.h <= t.rect.y + t.rect.h + 0.01,
+        "{shut:?} in {:?}",
+        t.rect
+    );
+    // Under a modal only its own buttons can be chosen.
+    let links: Vec<NodeId> = l.links.iter().map(|a| a.node).collect();
+    assert_eq!(links, vec![by_id(&doc, "shut")]);
+    // The backdrop, then the dialog, come last.
+    let backdrop = l.paints.iter().position(|p| matches!(p, Paint::Fill { color, .. } if color.0[3] == 26));
+    assert!(backdrop.is_some_and(|i| i > l.paints.len() / 2), "{:?}", l.paints);
+    // A shown popover: no backdrop, as wide as asked.
+    doc.dismiss();
+    doc.run_command(by_id(&doc, "pop"));
+    let l = laid(&doc, 400.0);
+    assert_eq!(l.top_layer.len(), 1);
+    assert!(!l.top_layer[0].modal);
+    assert_eq!((l.top_layer[0].rect.x, l.top_layer[0].rect.w), (170.0, 60.0));
+}
+
+#[test]
+fn an_open_dialog_that_isnt_modal_is_in_the_flow() {
+    let (doc, l) = first_party(
+        "<style>body { margin: 0 } p { margin: 0; height: 20px }</style><p>a</p>\
+         <dialog open id=d style='padding: 0; border: 0'><p>in</p></dialog><p id=after>b</p>",
+        400.0,
+    );
+    assert!(l.top_layer.is_empty());
+    assert_eq!(l.boxes[&by_id(&doc, "d")].y, 20.0);
+    assert_eq!(l.boxes[&by_id(&doc, "after")].y, 40.0);
 }

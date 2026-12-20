@@ -67,6 +67,7 @@ pub fn tree(doc: &Doc, layout: &Layout) -> Vec<A11yNode> {
             Kind::Break | Kind::Column { .. } => continue,
             Kind::Image(_) => Some(Role::Image),
             Kind::Details { .. } => Some(Role::Group),
+            Kind::Dialog { .. } => Some(Role::Dialog),
             _ => match n.role {
                 Role::Generic | Role::Presentation | Role::LayoutTable => None,
                 r => Some(r),
@@ -141,7 +142,9 @@ impl Builder<'_> {
             return true;
         }
         let s = self.doc.style(id, self.band);
-        s.display == Display::None || (!s.visible && !matches!(n.kind, Kind::Element))
+        s.display == Display::None
+            || (!s.visible && !matches!(n.kind, Kind::Element))
+            || matches!(n.kind, Kind::Dialog { open: false, .. } | Kind::Popover { open: false, .. })
     }
 
     fn node(&self, id: NodeId, role: Role) -> A11yNode {

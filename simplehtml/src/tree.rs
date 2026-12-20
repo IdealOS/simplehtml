@@ -169,6 +169,12 @@ pub struct Doc {
     pub states: Vec<StateStyle>,
     /// Something was left out to stay within the limits.
     pub truncated: bool,
+    /// Where the host shows the page: the top of what's in view and its
+    /// height, in CSS pixels from the page's top. An open modal dialog or
+    /// popover is laid out in the middle of it (see [`Doc::run_command`]).
+    /// The host sets it on its copy before laying the page out.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+    pub viewport: Option<[f32; 2]>,
 }
 
 /// A state an element can be in that a first-party page styles.
@@ -273,16 +279,31 @@ impl Command {
     /// The longest name a command may have, its `--` included.
     pub const MAX: usize = 64;
 
+    /// The commands the renderer carries out itself, on a `<dialog>` or a
+    /// `popover` (see [`Doc::run_command`]); any other is `--` and a name,
+    /// for the app.
+    pub const BUILT_IN: [&'static str; 6] =
+        ["show-modal", "close", "request-close", "toggle-popover", "show-popover", "hide-popover"];
+
     /// A command named `name` for the element with id `target`: `None` unless
-    /// `name` is `--` then letters, digits and hyphens.
+    /// `name` is one of [`Command::BUILT_IN`] (in any case) or `--` then
+    /// letters, digits and hyphens.
     pub fn new(name: &str, target: Option<&str>) -> Option<Command> {
         let name = name.trim();
+        let target = target.map(str::trim).filter(|t| !t.is_empty() && t.len() <= Command::MAX);
+        if let Some(b) = Command::BUILT_IN.iter().find(|b| b.eq_ignore_ascii_case(name)) {
+            return Some(Command { name: b.to_string(), target: target.map(str::to_string) });
+        }
         let rest = name.strip_prefix("--")?;
         let good = !rest.is_empty()
             && name.len() <= Command::MAX
             && rest.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-');
-        let target = target.map(str::trim).filter(|t| !t.is_empty() && t.len() <= Command::MAX);
         good.then(|| Command { name: name.to_string(), target: target.map(str::to_string) })
+    }
+
+    /// Whether the renderer carries it out itself, rather than the app.
+    pub fn is_built_in(&self) -> bool {
+        !self.name.starts_with("--")
     }
 }
 
@@ -315,6 +336,24 @@ pub enum Kind {
     Details {
         /// Whether it is open (the `open` attribute).
         open: bool,
+    },
+    /// A `<dialog>`, in a first-party page's own content.
+    Dialog {
+        /// Whether it is open (the `open` attribute, or a command).
+        open: bool,
+        /// Opened as a modal (`show-modal`): drawn over the page, which it
+        /// makes inert, in the middle of the view.
+        modal: bool,
+    },
+    /// An element with the `popover` attribute, in a first-party page's own
+    /// content: hidden until a command shows it, then drawn over the page in
+    /// the middle of the view.
+    Popover {
+        /// Whether it is shown.
+        open: bool,
+        /// `popover="manual"`: a click elsewhere doesn't close it, and showing
+        /// another doesn't either.
+        manual: bool,
     },
     /// Content that isn't shown (a video, a frame): a box with this label.
     Placeholder(String),
@@ -422,6 +461,8 @@ pub enum Role {
     Figure,
     /// A group of things (`<details>`).
     Group,
+    /// A dialog (`<dialog>`), in a first-party page.
+    Dialog,
     /// A button (`<summary>`, a first-party `<button>`).
     Button,
     /// Emphasis (`<em>`).
@@ -537,6 +578,95 @@ impl Doc {
     /// Whether the page styles `node` focused.
     pub fn styles_focus(&self, node: NodeId) -> bool {
         self.states.iter().any(|s| s.state == State::Focus && s.node == node)
+    /// Carries out button `button`'s built-in command, as choosing it does:
+    /// `show-modal` opens the `<dialog>` it's for as a modal, `close` (or
+    /// `request-close`) closes it, and `toggle-popover`, `show-popover` and
+    /// `hide-popover` show or hide the popover it's for. Showing a popover
+    /// hides the other shown ones that aren't `manual`. Whether anything
+    /// changed: if so, lay the page out again. A custom (`--`) command, or
+    /// one for an element of the wrong kind, changes nothing.
+    pub fn run_command(&mut self, button: NodeId) -> bool {
+        let Some(c) = self.command(button).filter(|c| c.is_built_in()).cloned() else { return false };
+        // A command without a target is for the dialog the button is in,
+        // as `close` in a dialog's own button is.
+        let target = match &c.target {
+            Some(t) => self.nodes.iter().position(|n| n.anchor.as_deref() == Some(t.as_str())),
+            None => self.ancestors(button).find(|&a| matches!(self.nodes[a].kind, Kind::Dialog { .. })),
+        };
+        let Some(t) = target else { return false };
+        match (c.name.as_str(), self.nodes[t].kind.clone()) {
+            ("show-modal", Kind::Dialog { open: false, .. }) => {
+                self.nodes[t].kind = Kind::Dialog { open: true, modal: true };
+                true
+            }
+            ("close" | "request-close", Kind::Dialog { open: true, .. }) => {
+                self.nodes[t].kind = Kind::Dialog { open: false, modal: false };
+                true
+            }
+            ("toggle-popover", Kind::Popover { open, manual }) => self.show_popover(t, !open, manual),
+            ("show-popover", Kind::Popover { open: false, manual }) => self.show_popover(t, true, manual),
+            ("hide-popover", Kind::Popover { open: true, manual }) => self.show_popover(t, false, manual),
+            _ => false,
+        }
+    }
+
+    fn show_popover(&mut self, t: usize, open: bool, manual: bool) -> bool {
+        if open && !manual {
+            // Showing one hides the others, but not one it's inside.
+            let around: Vec<usize> = self.ancestors(t as NodeId).collect();
+            for (i, n) in self.nodes.iter_mut().enumerate() {
+                if i != t
+                    && !around.contains(&i)
+                    && matches!(n.kind, Kind::Popover { open: true, manual: false })
+                {
+                    n.kind = Kind::Popover { open: false, manual: false };
+                }
+            }
+        }
+        self.nodes[t].kind = Kind::Popover { open, manual };
+        true
+    }
+
+    /// Node `id`'s ancestors, nearest first.
+    fn ancestors(&self, id: NodeId) -> impl Iterator<Item = usize> + '_ {
+        let mut parents = vec![usize::MAX; self.nodes.len()];
+        for (i, n) in self.nodes.iter().enumerate() {
+            for &c in &n.children {
+                if let Some(p) = parents.get_mut(c as usize) {
+                    *p = i;
+                }
+            }
+        }
+        std::iter::successors(parents.get(id as usize).copied().filter(|&p| p != usize::MAX), move |&p| {
+            parents.get(p).copied().filter(|&p| p != usize::MAX)
+        })
+    }
+
+    /// Closes what's on top, as Escape does: the shown popovers that aren't
+    /// `manual`, or else the last modal dialog open. Whether anything changed.
+    pub fn dismiss(&mut self) -> bool {
+        if self.hide_popovers() {
+            return true;
+        }
+        let last =
+            self.nodes.iter().rposition(|n| matches!(n.kind, Kind::Dialog { open: true, modal: true }));
+        if let Some(i) = last {
+            self.nodes[i].kind = Kind::Dialog { open: false, modal: false };
+        }
+        last.is_some()
+    }
+
+    /// Hides the shown popovers that aren't `manual`, as a click outside
+    /// them does. Whether any was shown.
+    pub fn hide_popovers(&mut self) -> bool {
+        let mut any = false;
+        for n in &mut self.nodes {
+            if matches!(n.kind, Kind::Popover { open: true, manual: false }) {
+                n.kind = Kind::Popover { open: false, manual: false };
+                any = true;
+            }
+        }
+        any
     }
 
     /// Button `id`'s command, if it has one.
@@ -737,6 +867,8 @@ impl Doc {
             }
             Kind::Column { span } => out.push_str(&format!("col {span}")),
             Kind::Details { open } => out.push_str(&format!("details open={open}")),
+            Kind::Dialog { open, modal } => out.push_str(&format!("dialog open={open} modal={modal}")),
+            Kind::Popover { open, manual } => out.push_str(&format!("popover open={open} manual={manual}")),
             Kind::Placeholder(label) => out.push_str(&format!("placeholder {label:?}")),
             Kind::Element => out.push_str(&format!("{:?} {:?}", n.role, s.display)),
         }

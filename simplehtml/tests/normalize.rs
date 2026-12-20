@@ -753,11 +753,13 @@ fn first_party_buttons_keep_custom_commands_and_untrusted_ones_dont() {
     let open = doc.command(button(&doc, "Open Terminal")).unwrap();
     assert_eq!((open.name.as_str(), open.target.as_deref()), ("--open-terminal", None));
     // Only custom commands; a bad name is none.
-    assert_eq!(doc.command(button(&doc, "Standard")), None);
+    // A built-in command is kept, for the renderer to carry out (m7 #1043).
+    let standard = doc.command(button(&doc, "Standard")).unwrap();
+    assert!(standard.is_built_in() && standard.name == "show-modal");
     assert_eq!(doc.command(button(&doc, "Bad")), None);
     let theirs = button(&doc, "Theirs");
     assert_eq!((doc.nodes[theirs as usize].role, doc.command(theirs)), (Role::Generic, None));
-    assert_eq!(doc.commands.len(), 2);
+    assert_eq!(doc.commands.len(), 3);
 
     let doc = normalize(page);
     assert!(doc.commands.is_empty() && doc.nodes.iter().all(|n| n.role != Role::Button));

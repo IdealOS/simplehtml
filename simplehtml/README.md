@@ -42,6 +42,15 @@ for a GPU, a CPU rasterizer, a PDF or a terminal.
   images, borders, backgrounds, right-to-left text and media queries.
   First-party pages (`Profile::FirstParty`, for content that ships with your
   app) also get flexbox, box shadows, gradients, `aspect-ratio`, `object-fit`, `:hover` and `:focus` styles (`Doc::set_state`), `position: relative` and `absolute` (painted over the flow, `z-index` not read) and buttons that send commands.
+  Their buttons' built-in invoker commands open and close a `<dialog>`
+  (`show-modal`, `close`) and show or hide a `popover` (`toggle-popover`,
+  `show-popover`, `hide-popover`), with no script: the host calls
+  `Doc::run_command` when one is chosen, `Doc::dismiss` for Escape and
+  `Doc::hide_popovers` for a click outside, and lays the page out again.
+  Open modals and popovers are drawn on top, centred in `Doc::viewport`, and
+  listed in `Layout::top_layer`; under a modal only its own links remain.
+  An open dialog that isn't modal is laid out in the flow, where a browser
+  would draw it over what follows.
 - There's no positioning, grid or forms beyond links.
 
 ## Example

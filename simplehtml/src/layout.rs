@@ -357,6 +357,18 @@ pub const TOGGLE: u32 = u32::MAX;
 /// `command`), chosen like a link: choosing it sends the command to the app.
 pub const COMMAND: u32 = u32::MAX - 1;
 
+/// A box drawn over the page (see [`Layout::top_layer`]).
+#[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+pub struct TopLayer {
+    /// The `<dialog>` or popover.
+    pub node: NodeId,
+    /// Its border box.
+    pub rect: Rect,
+    /// A modal dialog: the rest of the page, under its backdrop, is inert.
+    pub modal: bool,
+}
+
 /// Which of `links` is under (`x`, `y`), by its index: the innermost, which
 /// comes last, as a link inside a `<summary>` lies over the summary's row.
 /// For an embedder that keeps a layout's links apart from the rest of it.
@@ -430,6 +442,11 @@ pub struct Layout {
     /// left out, and `height` is the page's height when last laid out whole
     /// (or as far as it got, if that's more).
     pub partial: bool,
+    /// The open modal dialogs and shown popovers, drawn over the rest of the
+    /// page in this order (their paints come last): for the host to make
+    /// what's under a modal inert, and close popovers on a click outside.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Vec::is_empty"))]
+    pub top_layer: Vec<TopLayer>,
 }
 
 /// What a layout did, counted: the same for the same page, width and
@@ -1056,14 +1073,22 @@ pub fn layout_until(
     let top = e.collapsed_top(0, width);
     let laid = e.block_box(0, left, top, w, 1.0);
     let margins = top + e.collapsed_bottom(0, width);
+    // The open dialogs and popovers, over the rest.
+    let flow_end = e.sink.paints.len();
+    let top_layer = e.top_layer(width, (laid.height + margins).max(0.0));
     let mut sink = std::mem::take(&mut e.sink);
     if e.layered {
+        // Positioned boxes over the flow, and the top layer over them: each
+        // part lifted on its own.
+        let top = sink.paints.split_off(flow_end);
         sink.paints = lift_positioned(std::mem::take(&mut sink.paints));
+        sink.paints.extend(lift_positioned(top));
     }
     e.keep(kept);
     // Negative margins can pull the content up past the top, but a page is
     // never less than empty.
-    let mut height = (laid.height + margins).max(0.0);
+    let mut height =
+        top_layer.iter().fold((laid.height + margins).max(0.0), |h, t| h.max(t.rect.y + t.rect.h));
     let partial = e.cuts > 0;
     if partial {
         height = height.max(kept.height);
@@ -1084,6 +1109,7 @@ pub fn layout_until(
         fuel_used: e.budget - e.fuel,
         stats: e.stats,
         partial,
+        top_layer,
     };
     out.links = group_links(sink.links);
     out.boxes = box_map(sink.boxes);
@@ -2092,6 +2118,95 @@ impl<'a> Engine<'a> {
             )
     }
 
+    /// A first-party dialog or popover that isn't in the flow: closed, or on
+    /// the top layer (see [`Engine::top_layer`]). Elsewhere these are
+    /// elements like any other.
+    fn off_flow(&self, id: NodeId) -> bool {
+        matches!(
+            self.node(id).kind,
+            Kind::Dialog { open: false, .. } | Kind::Popover { .. } | Kind::Dialog { modal: true, .. }
+        ) && self.doc.first_party(id)
+    }
+
+    /// Whether node `id` is drawn on the top layer: an open modal dialog or a
+    /// shown popover, nothing it's in hidden.
+    fn on_top(&self, id: NodeId) -> bool {
+        if !matches!(
+            self.node(id).kind,
+            Kind::Dialog { open: true, modal: true } | Kind::Popover { open: true, .. }
+        ) || !self.doc.first_party(id)
+        {
+            return false;
+        }
+        let mut at = id;
+        while at != 0 {
+            at = self.parents[at as usize];
+            let hidden = self.display(at) == Display::None
+                || (self.off_flow(at)
+                    && !matches!(
+                        self.node(at).kind,
+                        Kind::Dialog { open: true, .. } | Kind::Popover { open: true, .. }
+                    ))
+                || matches!(self.node(at).kind, Kind::Details { open: false });
+            if hidden {
+                return false;
+            }
+        }
+        true
+    }
+
+    /// Lays out the open modal dialogs and shown popovers over a page
+    /// `page_w` wide and `page_h` high, in page order: each as wide as its
+    /// content (or its width), centred across the page and in the middle of
+    /// the host's view ([`Doc::viewport`]), a modal over a backdrop.
+    fn top_layer(&mut self, page_w: f32, page_h: f32) -> Vec<TopLayer> {
+        if self.doc.profile != crate::Profile::FirstParty {
+            return Vec::new();
+        }
+        let ids: Vec<NodeId> = (0..self.doc.nodes.len() as NodeId).filter(|&i| self.on_top(i)).collect();
+        if ids.is_empty() {
+            return Vec::new();
+        }
+        let until = std::mem::replace(&mut self.until, f32::INFINITY);
+        let [top, view_h] = self.doc.viewport.unwrap_or([0.0, 600.0]);
+        let (top, view_h) = (top.clamp(0.0, MAX_LENGTH), view_h.clamp(0.0, MAX_LENGTH));
+        let room = (page_w - 32.0).max(1.0);
+        let mut out = Vec::with_capacity(ids.len());
+        // Where the last modal's links start: what's under it is inert.
+        let mut inert = 0;
+        for id in ids {
+            let modal = matches!(self.node(id).kind, Kind::Dialog { .. });
+            if modal {
+                inert = self.sink.links.len();
+                // As Chrome's ::backdrop: a light shade over the page.
+                let h = page_h.max(top + view_h);
+                self.sink.paints.push(Paint::Fill {
+                    rect: Rect { x: 0.0, y: 0.0, w: page_w, h },
+                    color: Rgba([0, 0, 0, 26]),
+                    radius: [0.0, 0.0],
+                });
+            }
+            let s = self.style(id);
+            let w = if s.width == Length::Auto {
+                let pb = self.h_padding_border(s, room);
+                let (min, max) = self.intrinsic_of(id);
+                (max + pb).min(room).max(min + pb)
+            } else {
+                self.block_width(id, room, TextAlign::Start).0
+            };
+            let x = ((page_w - w) / 2.0).max(0.0);
+            let from = self.sink.mark();
+            let laid = self.block_box(id, x, 0.0, w, 1.0);
+            let y = top + ((view_h - laid.height) / 2.0).max(8.0);
+            let to = self.sink.mark();
+            self.sink.offset_between(from, to, 0.0, y);
+            out.push(TopLayer { node: id, rect: Rect { x, y, w, h: laid.height }, modal });
+        }
+        self.sink.links.drain(..inert);
+        self.until = until;
+        out
+    }
+
     /// The children a node shows: a closed `<details>` shows only its summary.
     fn shown_children(&self, id: NodeId) -> Vec<NodeId> {
         // Made the size of all the children at once: collected from a filter,
@@ -2105,10 +2220,12 @@ impl<'a> Engine<'a> {
     fn shown(&self, id: NodeId) -> impl DoubleEndedIterator<Item = NodeId> + '_ {
         let n = self.node(id);
         // Absolute boxes are out of the flow: their containing blocks lay
-        // them out ([`Self::place_absolutes`]).
+        // them out ([`Self::place_absolutes`]). So are closed dialogs and
+        // popovers, and open modal ones ([`Self::top_layer`]).
         let absolutes = !self.absolutes.is_empty();
-        let shows =
-            move |c: &NodeId| self.display(*c) != Display::None && !(absolutes && self.is_absolute(*c));
+        let shows = move |c: &NodeId| {
+            self.display(*c) != Display::None && !(absolutes && self.is_absolute(*c)) && !self.off_flow(*c)
+        };
         // A closed <details> shows its first summary only.
         let only = match n.kind {
             Kind::Details { open: false } => {

@@ -1,0 +1,17 @@
+Document
+  Heading(1) "Apps"
+    Text "Apps"
+  Heading(2) "Mahjong"
+    Text "Mahjong"
+  Paragraph
+    Text "Tile solitaire with solvable deals."
+  Button "Install"
+    Text "Install"
+  Button "More…"
+    Text "More…"
+  Heading(2) "Synth Lab"
+    Text "Synth Lab"
+  Paragraph
+    Text "Make sounds and alarms."
+  Button "Install"
+    Text "Install"
