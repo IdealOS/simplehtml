@@ -154,7 +154,7 @@ fn gradients(l: &Layout) -> Vec<Drawn> {
         .iter()
         .filter_map(|p| match p {
             Paint::Gradient { clip, shape, stops, repeating, .. } => {
-                Some((*clip, *shape, stops.clone(), *repeating))
+                Some((*clip, *shape, stops.to_vec(), *repeating))
             }
             _ => None,
         })
