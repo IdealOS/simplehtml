@@ -5161,37 +5161,43 @@ fn gradient_stops(
     // Where each stop is, in pixels along the line: the first is at 0 and
     // the last at the end, unless they say; none is before the one before;
     // and ones without a place share the room between those that have one.
-    let mut at: Vec<Option<f32>> =
-        g.stops.iter().map(|c| c.at.map(|l| px(l, line).clamp(-MAX_LENGTH, MAX_LENGTH))).collect();
-    if at[0].is_none() {
-        at[0] = Some(0.0);
+    // (One list, made at its final size: a paint keeps it as a boxed slice,
+    // and this runs for every gradient on every layout. NaN marks a stop
+    // without a place yet.)
+    let mut stops: Vec<(f32, Rgba)> = Vec::with_capacity(n);
+    stops.extend(g.stops.iter().map(|c| {
+        let at = c.at.map_or(f32::NAN, |l| {
+            let v = px(l, line).clamp(-MAX_LENGTH, MAX_LENGTH);
+            if v.is_nan() { 0.0 } else { v }
+        });
+        (at, faded(c.color, opacity))
+    }));
+    if stops[0].0.is_nan() {
+        stops[0].0 = 0.0;
     }
-    if at[n - 1].is_none() {
-        at[n - 1] = Some(line);
+    if stops[n - 1].0.is_nan() {
+        stops[n - 1].0 = line;
     }
     let mut most = f32::MIN;
-    for a in at.iter_mut().flatten() {
-        most = most.max(*a);
-        *a = most;
+    for st in stops.iter_mut().filter(|st| !st.0.is_nan()) {
+        most = most.max(st.0);
+        st.0 = most;
     }
-    let mut placed: Vec<f32> = Vec::with_capacity(n);
     let mut i = 0;
     while i < n {
-        if let Some(a) = at[i] {
-            placed.push(a);
+        if !stops[i].0.is_nan() {
             i += 1;
             continue;
         }
-        let start = placed[i - 1];
-        let j = (i..n).find(|&j| at[j].is_some()).unwrap_or(n - 1);
-        let end = at[j].unwrap_or(start);
-        for k in i..j {
-            placed.push(start + (end - start) * (k + 1 - i) as f32 / (j + 1 - i) as f32);
+        let start = stops[i - 1].0;
+        // The last stop has a place, so there's one.
+        let j = (i..n).find(|&j| !stops[j].0.is_nan()).unwrap_or(n - 1);
+        let end = stops[j].0;
+        for (k, st) in stops[i..j].iter_mut().enumerate() {
+            st.0 = start + (end - start) * (k + 1) as f32 / (j + 1 - i) as f32;
         }
         i = j;
     }
-    let colors: Vec<Rgba> = g.stops.iter().map(|c| faded(c.color, opacity)).collect();
-    let mut stops: Vec<(f32, Rgba)> = placed.into_iter().zip(colors).collect();
     let (first, last) = (stops[0].0, stops[n - 1].0);
     let span = last - first;
     if span < 0.01 {
