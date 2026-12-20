@@ -589,8 +589,12 @@ impl Radii {
 
     /// These radii.
     pub fn new(r: [[Length; 2]; 4]) -> Radii {
+        thread_local! {
+            static RECENT: std::cell::RefCell<crate::recent::Recent<[[Length; 2]; 4]>> =
+                const { std::cell::RefCell::new(crate::recent::Recent::new()) };
+        }
         let square = r.iter().flatten().all(|l| *l == Length::Px(0.0));
-        Radii((!square).then(|| std::sync::Arc::new(r)))
+        Radii((!square).then(|| crate::recent::share(&RECENT, r)))
     }
 
     /// The same radius, across and down, at every corner.

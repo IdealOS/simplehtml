@@ -32,8 +32,8 @@ use crate::tree::{Doc, Image, Kind, NodeId, Role};
 /// A box's corners' radii, in CSS pixels: top-left, top-right,
 /// bottom-right, bottom-left (CSS's order), each across and down. A
 /// corner with a radius of 0 either way is square. Square corners, most
-/// boxes', keep nothing, so a paint is no bigger for having them; a
-/// rounded box's paints (its fill, border, shadows) share one copy.
+/// boxes', keep nothing, so a paint is no bigger for having them; boxes
+/// rounded alike share one copy (see `recent`).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Corners(Option<Arc<[[f32; 2]; 4]>>);
 
@@ -43,8 +43,12 @@ impl Corners {
 
     /// These radii (none where a corner is square).
     pub fn new(radii: [[f32; 2]; 4]) -> Corners {
+        thread_local! {
+            static RECENT: std::cell::RefCell<crate::recent::Recent<[[f32; 2]; 4]>> =
+                const { std::cell::RefCell::new(crate::recent::Recent::new()) };
+        }
         let square = radii.iter().all(|&[x, y]| !(x > 0.0 && y > 0.0));
-        Corners((!square).then(|| Arc::new(radii)))
+        Corners((!square).then(|| crate::recent::share(&RECENT, radii)))
     }
 
     /// The same radii at every corner, across and down.
