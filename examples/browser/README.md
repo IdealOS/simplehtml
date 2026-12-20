@@ -1,8 +1,8 @@
 # browser
 
 A small web browser built on simplehtml, to show it embedded in an
-interactive program. It's a demo: it runs no JavaScript, sends no forms, and
-reads no external style sheets, so most of today's web looks plain.
+interactive program. It's a demo: it runs no JavaScript and sends no
+forms, so much of today's web looks plainer than in a full browser.
 
 ```sh
 cargo run --release -p browser                    # the start page
@@ -13,6 +13,11 @@ cargo run --release -p browser -- https://example.com/
   and normalized on a thread of its own, which then loads its pictures and
   wakes the window (`fetch.rs`). A slow, huge or hostile page can't freeze
   the window, and a newer request makes an older one's reply stale.
+- **Style sheets:** a web page's `<link rel="stylesheet">`s for the screen
+  are fetched at once, on threads of their own, before it's normalized, and
+  each goes in a `<style>` where its link was, so the cascade keeps their
+  order. At most 16, each at most 1 MB and 10 seconds; one that fails, is
+  too big or isn't CSS is left out. `@import`s aren't followed.
 - **Addresses:** redirects are followed, and the bar shows where they
   ended. Relative links and pictures resolve against the page's address.
   Cmd-L types an address (`example.com` becomes `https://example.com`).

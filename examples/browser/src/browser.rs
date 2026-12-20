@@ -626,6 +626,20 @@ mod tests {
             "/old" => (301, "Location: /two\r\n", "text/html", Vec::new()),
             "/red.png" => (200, "", "image/png", red()),
             "/notes.txt" => (200, "", "text/plain", b"a <b> plain note".to_vec()),
+            "/styled" => (200, "", "text/html", br#"<title>Styled</title>
+<link rel="stylesheet" href="css/hide.css">
+<link rel=stylesheet media=print href="/print.css">
+<link rel="stylesheet" href="/big.css">
+<link rel="stylesheet" href="/notcss.css">
+<link rel="stylesheet" href="/escape.css">
+<!-- <link rel="stylesheet" href="/print.css"> -->
+<p class="gone">hidden by the sheet</p><p class="kept">shown</p>"#
+                .to_vec()),
+            "/css/hide.css" => (200, "", "text/css; charset=utf-8", b".gone { display: none }".to_vec()),
+            "/print.css" => (200, "", "text/css", b"p { display: none }".to_vec()),
+            "/big.css" => (200, "", "text/css", [b"p{display:none}".as_slice(), &vec![b' '; 2 << 20]].concat()),
+            "/notcss.css" => (200, "", "text/html", b"p { display: none }".to_vec()),
+            "/escape.css" => (200, "", "text/css", b".x{}</style><p>broke out</p><style>".to_vec()),
             "/slow" => {
                 std::thread::sleep(Duration::from_millis(1500));
                 (200, "", "text/html", b"<title>Slow</title>".to_vec())
@@ -708,6 +722,19 @@ mod tests {
         std::thread::sleep(Duration::from_millis(1700));
         b.event(Event::Wake);
         assert_eq!(b.title(), "Two", "the slow page's reply is stale");
+    }
+
+    /// A page's linked stylesheets apply, in their place; print, too big,
+    /// not CSS and commented-out ones don't, and none ends its element early.
+    #[test]
+    fn linked_stylesheets_apply() {
+        let at = serve(site);
+        let b = browser(&format!("{at}/styled"));
+        assert_eq!(b.title(), "Styled");
+        let text = simplehtml::text::plain_text(b.page.doc());
+        assert!(text.contains("shown"), "{text}");
+        assert!(!text.contains("hidden by the sheet"), "{text}");
+        assert!(!text.contains("broke out"), "{text}");
     }
 
     #[test]
