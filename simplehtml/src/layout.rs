@@ -4904,7 +4904,6 @@ struct Slot {
     rowspan: usize,
 }
 
-/// Fades paints laid out at full opacity.
 /// Box `s`'s outer shadows (or, `inset`, its inset ones) for its border box
 /// `rect`, the last first, so the first is drawn on top. An inset shadow
 /// is of the padding box, with the corners the border leaves inside.
@@ -4937,6 +4936,7 @@ fn shadow_paints(s: &Style, rect: Rect, opacity: f32, inset: bool, put: &mut imp
     }
 }
 
+/// Fades paints laid out at full opacity.
 fn fade_all(paints: &mut [Paint], opacity: f32) {
     for p in paints {
         match p {
