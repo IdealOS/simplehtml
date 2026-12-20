@@ -70,25 +70,28 @@ fn brush(c: Rgba) -> Brush<'static> {
     b
 }
 
-/// A rectangle with corners rounded by `radius` (at most half a side).
-fn rounded(a: Area, radius: f32) -> Option<Path> {
-    let r = radius.min(a.w / 2.0).min(a.h / 2.0);
-    if r <= 0.0 || !r.is_finite() {
+/// A rectangle with corners rounded by `radius` (across, down): quarter
+/// ellipses, shrunk together until they meet if they'd overlap.
+fn rounded(a: Area, radius: [f32; 2]) -> Option<Path> {
+    let [rx, ry] = radius;
+    if !(rx > 0.0 && ry > 0.0 && rx.is_finite() && ry.is_finite() && a.w > 0.0 && a.h > 0.0) {
         return Some(PathBuilder::from_rect(a.skia()?));
     }
-    // How far a cubic's handles reach to look like a quarter circle.
-    let k = r * 0.552_284_8;
+    let f = (a.w / (2.0 * rx)).min(a.h / (2.0 * ry)).min(1.0);
+    let (rx, ry) = (rx * f, ry * f);
+    // How far a cubic's handles reach to look like a quarter ellipse.
+    let (kx, ky) = (rx * 0.552_284_8, ry * 0.552_284_8);
     let (x, y, right, bottom) = (a.x, a.y, a.x + a.w, a.y + a.h);
     let mut p = PathBuilder::new();
-    p.move_to(x + r, y);
-    p.line_to(right - r, y);
-    p.cubic_to(right - r + k, y, right, y + r - k, right, y + r);
-    p.line_to(right, bottom - r);
-    p.cubic_to(right, bottom - r + k, right - r + k, bottom, right - r, bottom);
-    p.line_to(x + r, bottom);
-    p.cubic_to(x + r - k, bottom, x, bottom - r + k, x, bottom - r);
-    p.line_to(x, y + r);
-    p.cubic_to(x, y + r - k, x + r - k, y, x + r, y);
+    p.move_to(x + rx, y);
+    p.line_to(right - rx, y);
+    p.cubic_to(right - rx + kx, y, right, y + ry - ky, right, y + ry);
+    p.line_to(right, bottom - ry);
+    p.cubic_to(right, bottom - ry + ky, right - rx + kx, bottom, right - rx, bottom);
+    p.line_to(x + rx, bottom);
+    p.cubic_to(x + rx - kx, bottom, x, bottom - ry + ky, x, bottom - ry);
+    p.line_to(x, y + ry);
+    p.cubic_to(x, y + ry - ky, x + rx - kx, y, x + rx, y);
     p.close();
     p.finish()
 }
@@ -217,13 +220,14 @@ impl<'a, 'b> Canvas<'a, 'b> {
         }
     }
 
-    fn fill(&mut self, a: Area, c: Rgba, radius: f32) {
+    fn fill(&mut self, a: Area, c: Rgba, radius: [f32; 2]) {
         if c.0[3] == 0 {
             return;
         }
         let b = brush(c);
-        if radius * self.scale > 0.0 {
-            if let Some(path) = rounded(a, radius * self.scale) {
+        let radius = radius.map(|r| r * self.scale);
+        if radius[0] > 0.0 && radius[1] > 0.0 {
+            if let Some(path) = rounded(a, radius) {
                 self.fill_path(&path, FillRule::Winding, &b);
             }
         } else {
@@ -236,10 +240,10 @@ impl<'a, 'b> Canvas<'a, 'b> {
         let across = a.w >= a.h;
         let w = if across { a.h } else { a.w };
         let Some((dash, cap)) = dash(style, w) else {
-            return self.fill(a, c, 0.0);
+            return self.fill(a, c, [0.0; 2]);
         };
         if (if across { a.w } else { a.h }) / (w * 2.0) > MOST_DASHES {
-            return self.fill(a, c, 0.0);
+            return self.fill(a, c, [0.0; 2]);
         }
         let mut p = PathBuilder::new();
         if across {
@@ -264,9 +268,11 @@ impl<'a, 'b> Canvas<'a, 'b> {
         widths: [f32; 4],
         colors: [Rgba; 4],
         styles: [BorderStyle; 4],
-        radius: f32,
+        radius: [f32; 2],
     ) {
         let s = self.scale;
+        // The radii of the line's middle, and of the border's inner edge.
+        let less = |d: f32| radius.map(|r| r * s - d);
         let shown: [bool; 4] = std::array::from_fn(|i| shown(widths, colors, styles, i));
         let even = shown.iter().all(|&s| s)
             && widths.iter().all(|&w| w == widths[0])
@@ -277,7 +283,7 @@ impl<'a, 'b> Canvas<'a, 'b> {
             match dash(style, w).filter(|_| same_style) {
                 Some((dash, cap)) => {
                     let mid = Area { x: a.x + w / 2.0, y: a.y + w / 2.0, w: a.w - w, h: a.h - w };
-                    if let Some(path) = rounded(mid, radius * s - w / 2.0) {
+                    if let Some(path) = rounded(mid, less(w / 2.0)) {
                         let stroke =
                             Stroke { width: w, line_cap: cap, dash: Some(dash), ..Stroke::default() };
                         self.stroke_path(&path, &stroke, &brush(c));
@@ -287,12 +293,12 @@ impl<'a, 'b> Canvas<'a, 'b> {
                     // The outer edge, and the inner one cut out of it.
                     let inner = Area { x: a.x + w, y: a.y + w, w: a.w - 2.0 * w, h: a.h - 2.0 * w };
                     let mut p = PathBuilder::new();
-                    if let Some(outer) = rounded(a, radius * s) {
+                    if let Some(outer) = rounded(a, less(0.0)) {
                         p.push_path(&outer);
                     }
                     if inner.w > 0.0
                         && inner.h > 0.0
-                        && let Some(inner) = rounded(inner, radius * s - w)
+                        && let Some(inner) = rounded(inner, less(w))
                     {
                         p.push_path(&inner);
                     }
@@ -321,11 +327,11 @@ impl<'a, 'b> Canvas<'a, 'b> {
     /// `a` filled in dashes `dash` long with gaps as long, from its left.
     fn dashes(&mut self, a: Area, c: Rgba, dash: f32) {
         if dash.is_nan() || dash <= 0.0 || a.w / (dash * 2.0) > MOST_DASHES {
-            return self.fill(a, c, 0.0);
+            return self.fill(a, c, [0.0; 2]);
         }
         let mut x = a.x;
         while x < a.x + a.w {
-            self.fill(Area { x, w: dash.min(a.x + a.w - x), ..a }, c, 0.0);
+            self.fill(Area { x, w: dash.min(a.x + a.w - x), ..a }, c, [0.0; 2]);
             x += dash * 2.0;
         }
     }
@@ -364,10 +370,10 @@ impl<'a, 'b> Canvas<'a, 'b> {
         let edge = self.scale;
         let inner = Area { x: a.x + edge, y: a.y + edge, w: a.w - 2.0 * edge, h: a.h - 2.0 * edge };
         if inner.w > 0.0 && inner.h > 0.0 {
-            self.fill(inner, IMAGE_FILL, 0.0);
+            self.fill(inner, IMAGE_FILL, [0.0; 2]);
         }
         let c = [IMAGE_EDGE; 4];
-        self.border(a, [1.0; 4], c, [BorderStyle::Solid; 4], 0.0);
+        self.border(a, [1.0; 4], c, [BorderStyle::Solid; 4], [0.0; 2]);
     }
 
     pub(crate) fn paint(
