@@ -721,6 +721,12 @@ fn style_diff(s: &Style, p: &Style) -> String {
             sh.color.map_or("currentcolor".into(), hex)
         ));
     }
+    if let Some(f) = s.object_fit() {
+        parts.push(format!("object fit {f:?}"));
+    }
+    if let Some(at) = s.extras.as_ref().and_then(|x| x.object_position) {
+        parts.push(format!("object position {:?} {:?}", at[0], at[1]));
+    }
     if let Some(a) = s.aspect_ratio() {
         parts.push(format!("aspect ratio {}{}", if a.auto { "auto " } else { "" }, a.ratio));
     }

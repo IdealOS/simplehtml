@@ -5,7 +5,9 @@
 //! be left out of untrusted documents.
 
 use simplehtml::layout::{FixedMeasure as Fixed, GradientShape, Layout, Paint, Rect, layout};
-use simplehtml::style::{AspectRatio, ColorStop, Gradient, GradientKind, Length, RadialSize, Shadow};
+use simplehtml::style::{
+    AspectRatio, ColorStop, Gradient, GradientKind, Length, ObjectFit, RadialSize, Shadow,
+};
 use simplehtml::{Doc, NodeId, Rgba, normalize, normalize_first_party};
 
 fn first_party(html: &str, width: f32) -> (Doc, Layout) {
@@ -367,4 +369,68 @@ fn a_picture_without_its_size_yet_keeps_the_room_its_ratio_gives() {
         let l = layout(&doc, 320.0, &mut Fixed, &|n| (n == id).then_some((50.0, 50.0)));
         assert_eq!(l.boxes[&id].h, want, "{ratio}");
     }
+}
+
+// ---- object-fit (simplehtml#15; pixels against Chrome in simplehtml-paint/tests/chromium/object-fit.html) ----
+
+/// Image `a`'s paints, its picture 200 x 100, in a 100 x 100 box.
+fn fitted(style: &str) -> Vec<Paint> {
+    let doc = normalize_first_party(&format!(
+        "<body style='margin:0'><img id=a src='https://example.com/a.png' \
+         style='display:block; width: 100px; height: 100px; {style}' alt=''>"
+    ));
+    let id = by_id(&doc, "a");
+    let l = layout(&doc, 300.0, &mut Fixed, &|n| (n == id).then_some((200.0, 100.0)));
+    l.check(&doc).unwrap();
+    l.paints
+}
+
+#[test]
+fn object_fit_places_the_picture_in_its_box() {
+    let image = |paints: &[Paint]| {
+        paints.iter().find_map(|p| match p {
+            Paint::Image { rect, .. } => Some(*rect),
+            _ => None,
+        })
+    };
+    let clipped = |paints: &[Paint]| paints.iter().any(|p| matches!(p, Paint::Clip { .. }));
+    let rect = |x, y, w, h| Some(Rect { x, y, w, h });
+    for (style, want, clip) in [
+        ("", rect(0.0, 0.0, 100.0, 100.0), false),
+        ("object-fit: fill", rect(0.0, 0.0, 100.0, 100.0), false),
+        ("object-fit: contain", rect(0.0, 25.0, 100.0, 50.0), false),
+        ("object-fit: cover", rect(-50.0, 0.0, 200.0, 100.0), true),
+        ("object-fit: none", rect(-50.0, 0.0, 200.0, 100.0), true),
+        ("object-fit: scale-down", rect(0.0, 25.0, 100.0, 50.0), false),
+        ("object-fit: cover; object-position: left top", rect(0.0, 0.0, 200.0, 100.0), true),
+        ("object-fit: contain; object-position: 0 100%", rect(0.0, 50.0, 100.0, 50.0), false),
+        ("object-fit: none; object-position: 10px 20%", rect(10.0, 0.0, 200.0, 100.0), true),
+        ("object-fit: contain; padding: 10px", rect(10.0, 35.0, 100.0, 50.0), false),
+    ] {
+        let paints = fitted(style);
+        assert_eq!(image(&paints), want, "{style}");
+        assert_eq!(clipped(&paints), clip, "{style}");
+    }
+    // Clipped to the content box.
+    let paints = fitted("object-fit: cover; padding: 5px; border: 2px solid red");
+    assert!(paints.contains(&Paint::Clip { rect: Rect { x: 7.0, y: 7.0, w: 100.0, h: 100.0 } }));
+}
+
+#[test]
+fn object_fit_waits_for_the_picture_and_is_first_party_only() {
+    // No picture yet: its box, as before.
+    let doc = normalize_first_party(
+        "<img src='https://example.com/a.png' style='width:100px;height:50px;object-fit:cover' alt=''>",
+    );
+    let l = layout(&doc, 300.0, &mut Fixed, &|_| None);
+    assert!(!l.paints.iter().any(|p| matches!(p, Paint::Clip { .. })));
+    let doc =
+        normalize("<img src='https://example.com/a.png' style='object-fit:cover; object-position: left'>");
+    assert!(doc.styles.iter().all(|s| s.extras.is_none()));
+    let doc = normalize_first_party(
+        "<img style='object-fit: cover; object-fit: bogus; object-position: 1px 2px; object-position: nonsense'>",
+    );
+    let s = doc.styles.iter().find(|s| s.extras.is_some()).unwrap();
+    assert_eq!(s.object_fit(), Some(ObjectFit::Cover));
+    assert_eq!(s.object_position(), [Length::Px(1.0), Length::Px(2.0)]);
 }

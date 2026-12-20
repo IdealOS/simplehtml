@@ -41,7 +41,7 @@ for a GPU, a CPU rasterizer, a PDF or a terminal.
 - Untrusted documents get block and inline flow, tables, floats, lists,
   images, borders, backgrounds, right-to-left text and media queries.
   First-party pages (`Profile::FirstParty`, for content that ships with your
-  app) also get flexbox, box shadows, gradients, `aspect-ratio` and buttons that send commands.
+  app) also get flexbox, box shadows, gradients, `aspect-ratio`, `object-fit` and buttons that send commands.
 - There's no positioning, grid or forms beyond links.
 
 ## Example
