@@ -706,7 +706,17 @@ pub type Sides<T> = [T; 4];
 /// nothing, and styles share one copy of the rest, so a style is no bigger
 /// for them: normalize copies and compares styles all the time.
 #[derive(Clone, Default, PartialEq)]
-pub struct Radii(Option<std::sync::Arc<[[Length; 2]; 4]>>);
+pub struct Radii(Option<std::sync::Arc<Rounded>>);
+
+/// A rounded box's radii, and, when all are in pixels (most pages'), their
+/// [`Corners`](crate::layout::Corners) ready made: layout then only checks
+/// they fit, every time it lays the box out, instead of making them anew.
+#[derive(PartialEq)]
+struct Rounded {
+    lengths: [[Length; 2]; 4],
+    /// The corners, and the smallest box (wide, tall) they fit as they are.
+    px: Option<(crate::layout::Corners, [f32; 2])>,
+}
 
 /// Short: normalize keys styles by their `Debug` text (`Builder::intern`),
 /// so a corner's eight lengths printed in full would cost every rounded
@@ -716,8 +726,10 @@ impl std::fmt::Debug for Radii {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match &self.0 {
             None => f.write_str("square"),
-            Some(all) if all.iter().flatten().all(|l| l == &all[0][0]) => write!(f, "{:?}", all[0][0]),
-            Some(all) => write!(f, "{:?}", **all),
+            Some(r) if r.lengths.iter().flatten().all(|l| l == &r.lengths[0][0]) => {
+                write!(f, "{:?}", r.lengths[0][0])
+            }
+            Some(r) => write!(f, "{:?}", r.lengths),
         }
     }
 }
@@ -729,11 +741,29 @@ impl Radii {
     /// These radii.
     pub fn new(r: [[Length; 2]; 4]) -> Radii {
         thread_local! {
-            static RECENT: std::cell::RefCell<crate::recent::Recent<[[Length; 2]; 4]>> =
+            static RECENT: std::cell::RefCell<crate::recent::Recent<Rounded>> =
                 const { std::cell::RefCell::new(crate::recent::Recent::new()) };
         }
         let square = r.iter().flatten().all(|l| *l == Length::Px(0.0));
-        Radii((!square).then(|| crate::recent::share(&RECENT, r)))
+        Radii((!square).then(|| {
+            let px = |l: Length| match l {
+                Length::Px(v) => Some(v),
+                _ => None,
+            };
+            let px = r.iter().flatten().all(|l| px(*l).is_some()).then(|| {
+                let c = crate::layout::Corners::new(r.map(|c| c.map(|l| px(l).unwrap_or(0.0))));
+                let fits = c.fits();
+                (c, fits)
+            });
+            crate::recent::share(&RECENT, Rounded { lengths: r, px })
+        }))
+    }
+
+    /// The radii as [`Corners`](crate::layout::Corners), when all are in
+    /// pixels: what a box of any size has before they're fitted to it.
+    /// With them, the smallest box (wide, tall) they fit as they are.
+    pub(crate) fn px(&self) -> Option<&(crate::layout::Corners, [f32; 2])> {
+        self.0.as_ref()?.px.as_ref()
     }
 
     /// The same radius, across and down, at every corner.
@@ -743,7 +773,7 @@ impl Radii {
 
     /// The radii, `0px` for a square corner.
     pub fn get(&self) -> [[Length; 2]; 4] {
-        self.0.as_deref().copied().unwrap_or([[Length::Px(0.0); 2]; 4])
+        self.0.as_ref().map_or([[Length::Px(0.0); 2]; 4], |r| r.lengths)
     }
 
     /// Corner `i`'s radii, across and down.

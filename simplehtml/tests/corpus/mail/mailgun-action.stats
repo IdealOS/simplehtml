@@ -1,8 +1,8 @@
-normalize: 2251 allocations
+normalize: 2252 allocations
 
 == 360px
 fuel 62
-allocations 215
+allocations 214
 boxes 19
 text_runs 14
 words 45

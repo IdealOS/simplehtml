@@ -76,6 +76,13 @@ impl Corners {
         Corners::new(self.get().map(|c| c.map(|r| r * k)))
     }
 
+    /// The smallest box (wide, tall) the corners fit as they are: where
+    /// [`Corners::fitted`] leaves them be.
+    pub fn fits(&self) -> [f32; 2] {
+        let c = self.get();
+        [(c[0][0] + c[1][0]).max(c[3][0] + c[2][0]), (c[0][1] + c[3][1]).max(c[1][1] + c[2][1])]
+    }
+
     /// These corners fitted to a `w` by `h` rectangle: shrunk together, as
     /// CSS does, where two on one side would overlap.
     pub fn fitted(&self, w: f32, h: f32) -> Corners {
@@ -95,8 +102,8 @@ impl Corners {
     /// each radius less the width of the side it meets, as CSS rounds a
     /// box's padding and content edges inside its border.
     pub fn inside(&self, widths: [f32; 4]) -> Corners {
-        if self.is_square() {
-            return Corners::SQUARE;
+        if self.is_square() || widths == [0.0; 4] {
+            return self.clone();
         }
         let [t, r, b, l] = widths;
         let c = self.get();
@@ -107,6 +114,9 @@ impl Corners {
     /// The corners grown by `by` either way (shrunk, if it's negative), as
     /// a shadow's spread grows them: square ones stay square.
     pub fn grown(&self, by: f32) -> Corners {
+        if by == 0.0 || self.is_square() {
+            return self.clone();
+        }
         Corners::new(self.get().map(|c| if c[0] > 0.0 { c.map(|r| (r + by).max(0.0)) } else { c }))
     }
 }
@@ -1673,6 +1683,9 @@ fn line_height(s: &Style) -> f32 {
 fn corner_radii(radii: &Radii, rect: Rect) -> Corners {
     if *radii == Radii::SQUARE {
         return Corners::SQUARE;
+    }
+    if let Some((px, [w, h])) = radii.px() {
+        return if rect.w >= *w && rect.h >= *h { px.clone() } else { px.fitted(rect.w, rect.h) };
     }
     let radii = radii.get();
     let of = |l: Length, side: f32| match l {
@@ -6146,6 +6159,18 @@ fn ratio_of(natural: Option<(f32, f32)>, img: &Image) -> Option<f32> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn corners_fit_a_box_their_size_and_shrink_in_a_smaller_one() {
+        use super::Corners;
+        let c = Corners::new([[10.0, 4.0], [6.0, 8.0], [2.0, 12.0], [20.0, 3.0]]);
+        // Across: 10 + 6 on top, 20 + 2 below; down: 4 + 3 left, 8 + 12 right.
+        assert_eq!(c.fits(), [22.0, 20.0]);
+        assert_eq!(c.fitted(22.0, 20.0), c);
+        assert_ne!(c.fitted(21.0, 20.0), c);
+        assert_ne!(c.fitted(22.0, 19.0), c);
+        assert_eq!(Corners::SQUARE.fits(), [0.0, 0.0]);
+    }
+
     /// The quick levels (see `simple_levels`) are the whole algorithm's,
     /// wherever they're used, for text built from letters of both
     /// directions, spaces, punctuation, marks, brackets and digits.
