@@ -1,9 +1,8 @@
 //! Getting pages, off the window's thread: each request on a thread of its
 //! own, which fetches the page and its linked style sheets, normalizes it,
-//! then loads its pictures, and
-//! wakes the window after each. A page that's slow, huge or hostile holds
-//! only its own thread; the window goes on drawing and taking input, and a
-//! newer request makes its result stale.
+//! then loads its pictures, and wakes the window after each. A page that's
+//! slow, huge or hostile holds only its own thread; the window goes on
+//! drawing and taking input, and a newer request makes its result stale.
 
 use std::collections::HashMap;
 use std::sync::Arc;
