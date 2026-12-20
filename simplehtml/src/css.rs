@@ -3,9 +3,11 @@
 //! layouts on narrow screens.
 //!
 //! Selectors: type, `*`, `.class`, `#id`, `[attr]` and `[attr=value]`,
-//! combined with descendant (` `) and child (`>`) combinators. A selector
-//! with anything else (pseudo-classes, sibling combinators, `:hover`) can never
-//! match here, so it is dropped, and a rule left with no selectors is dropped.
+//! combined with descendant (` `) and child (`>`) combinators, and the
+//! states `:hover` and `:focus` (`:focus-visible` is taken as `:focus`),
+//! which only first-party pages use. A selector with anything else (other
+//! pseudo-classes, sibling combinators) can never match here, so it is
+//! dropped, and a rule left with no selectors is dropped.
 //! Mistakes leave out only what they're in, as CSS's error recovery does.
 
 use crate::dom::Dom;
@@ -60,6 +62,20 @@ pub struct Compound {
     pub classes: Vec<String>,
     /// Attribute name (lower case) and the value it must equal, if any.
     pub attrs: Vec<(String, Option<String>)>,
+    /// The states it must be in: [`HOVER`] and [`FOCUS`] bits.
+    pub states: u8,
+}
+
+/// `:hover`: the pointer is over the element, or over something in it.
+pub const HOVER: u8 = 1;
+/// `:focus`: the element has the keyboard's focus.
+pub const FOCUS: u8 = 2;
+
+impl Compound {
+    /// Whether element `el` matches it, whatever state it's in.
+    pub fn matches_ignoring_state(&self, dom: &Dom, el: usize) -> bool {
+        compound_matches(dom, el, self, &|_| self.states)
+    }
 }
 
 /// The most rules kept from one document's sheets, and the most selectors in a rule.
@@ -103,20 +119,33 @@ impl Selector {
         let (mut a, mut b, mut c) = (0u32, 0u32, 0u32);
         for (_, p) in &self.parts {
             a += p.id.is_some() as u32;
-            b += (p.classes.len() + p.attrs.len()) as u32;
+            b += (p.classes.len() + p.attrs.len() + p.states.count_ones() as usize) as u32;
             c += p.tag.is_some() as u32;
         }
         a.min(99) * 10_000 + b.min(99) * 100 + c.min(99)
     }
 
-    /// Whether element `el` matches. `parents` walks up from an element.
-    pub fn matches(&self, dom: &Dom, el: usize, parent: &dyn Fn(usize) -> Option<usize>) -> bool {
+    /// Whether element `el` matches. `parents` walks up from an element;
+    /// `state` gives the states an element is in.
+    pub fn matches(
+        &self,
+        dom: &Dom,
+        el: usize,
+        parent: &dyn Fn(usize) -> Option<usize>,
+        state: &dyn Fn(usize) -> u8,
+    ) -> bool {
         let Some(((_, last), rest)) = self.parts.split_last() else { return false };
-        if !compound_matches(dom, el, last) {
+        if !compound_matches(dom, el, last, state) {
             return false;
         }
         // Each part's combinator says how it joins to the part before it.
-        match_rest(dom, el, rest, self.parts.last().map(|p| p.0).unwrap_or(Combinator::Descendant), parent)
+        let join = self.parts.last().map(|p| p.0).unwrap_or(Combinator::Descendant);
+        match_rest(dom, el, rest, join, parent, state)
+    }
+
+    /// The states any of its compounds asks for.
+    pub fn states(&self) -> u8 {
+        self.parts.iter().fold(0, |s, (_, c)| s | c.states)
     }
 }
 
@@ -128,11 +157,12 @@ fn match_rest(
     rest: &[(Combinator, Compound)],
     join: Combinator,
     parent: &dyn Fn(usize) -> Option<usize>,
+    state: &dyn Fn(usize) -> u8,
 ) -> bool {
     let Some(((next_join, want), before)) = rest.split_last() else { return true };
     let mut up = parent(el);
     while let Some(p) = up {
-        if compound_matches(dom, p, want) && match_rest(dom, p, before, *next_join, parent) {
+        if compound_matches(dom, p, want, state) && match_rest(dom, p, before, *next_join, parent, state) {
             return true;
         }
         if join == Combinator::Child {
@@ -143,7 +173,10 @@ fn match_rest(
     false
 }
 
-fn compound_matches(dom: &Dom, el: usize, c: &Compound) -> bool {
+fn compound_matches(dom: &Dom, el: usize, c: &Compound, state: &dyn Fn(usize) -> u8) -> bool {
+    if c.states != 0 && c.states & !state(el) != 0 {
+        return false;
+    }
     if let Some(tag) = &c.tag {
         match dom.tag(el) {
             Some(t) if &**t == tag.as_str() => {}
@@ -170,13 +203,22 @@ fn compound_matches(dom: &Dom, el: usize, c: &Compound) -> bool {
     })
 }
 
-/// Parses a style sheet. `media` is the condition of an enclosing `@media`.
+/// Parses a style sheet. Its `:hover` and `:focus` selectors are dropped,
+/// as they can't match: see [`parse_sheet_with_states`].
+#[cfg(test)]
 pub fn parse_sheet(css: &str, rules: &mut Vec<Rule>) {
-    let css = strip_comments(css);
-    parse_rules(&css, None, rules);
+    parse_sheet_with_states(css, rules, false);
 }
 
-fn parse_rules(css: &str, media: Option<&Media>, rules: &mut Vec<Rule>) {
+/// Parses a style sheet, keeping `:hover` and `:focus` selectors when
+/// `states` (in a first-party page).
+pub fn parse_sheet_with_states(css: &str, rules: &mut Vec<Rule>, states: bool) {
+    let css = strip_comments(css);
+    parse_rules(&css, None, rules, states);
+}
+
+/// `media` is the condition of an enclosing `@media`.
+fn parse_rules(css: &str, media: Option<&Media>, rules: &mut Vec<Rule>, states: bool) {
     let mut rest = css;
     loop {
         rest = rest.trim_start_matches(|c: char| c.is_whitespace() || c == ';');
@@ -209,13 +251,13 @@ fn parse_rules(css: &str, media: Option<&Media>, rules: &mut Vec<Rule>) {
                     Some(outer) => intersect(outer, &inner),
                     None => inner,
                 };
-                parse_rules(body, Some(&both), rules);
+                parse_rules(body, Some(&both), rules, states);
             }
             // Other at-rules (@font-face, @supports, @keyframes, @page) are skipped.
             continue;
         }
         let selectors: Vec<Selector> =
-            prelude.split(',').filter_map(parse_selector).take(MAX_SELECTORS).collect();
+            prelude.split(',').filter_map(|s| parse_selector(s, states)).take(MAX_SELECTORS).collect();
         if selectors.is_empty() {
             continue;
         }
@@ -249,7 +291,7 @@ pub fn parse_decls(block: &str) -> Vec<Decl> {
     out
 }
 
-fn parse_selector(text: &str) -> Option<Selector> {
+fn parse_selector(text: &str, states: bool) -> Option<Selector> {
     let text = text.trim();
     if text.is_empty() {
         return None;
@@ -321,7 +363,21 @@ fn parse_selector(text: &str) -> Option<Selector> {
                 current.tag = Some(take_ident(text, &mut chars).to_ascii_lowercase());
                 has_current = true;
             }
-            // Pseudo-classes, pseudo-elements, `+`, `~` and anything else.
+            ':' if states => {
+                chars.next();
+                // `::` starts a pseudo-element, which never matches.
+                let name = take_ident(text, &mut chars);
+                let is = |n: &str| name.eq_ignore_ascii_case(n);
+                current.states |= if is("hover") {
+                    HOVER
+                } else if is("focus") || is("focus-visible") {
+                    FOCUS
+                } else {
+                    return None;
+                };
+                has_current = true;
+            }
+            // Other pseudo-classes, pseudo-elements, `+`, `~` and anything else.
             _ => return None,
         }
     }
@@ -533,10 +589,42 @@ mod tests {
 
     #[test]
     fn selectors_that_cant_match_here_are_dropped_not_the_rule() {
-        let rules = sheet("a:hover, p { color: red } u + .body { x: y } p::before { content: 'x' }");
+        let rules = sheet(
+            "a:visited, p { color: red } u + .body { x: y } p::before { content: 'x' } a:hover::after { x: y }",
+        );
         assert_eq!(rules.len(), 1, "only the rule with a usable selector stays");
         assert_eq!(rules[0].selectors.len(), 1);
         assert_eq!(rules[0].selectors[0].parts[0].1.tag.as_deref(), Some("p"));
+    }
+
+    #[test]
+    fn hover_and_focus_are_states_a_compound_asks_for() {
+        let mut rules = Vec::new();
+        parse_sheet_with_states(
+            ".card:hover .title, a:focus-visible, button:hover:focus { color: red }",
+            &mut rules,
+            true,
+        );
+        let mut without = Vec::new();
+        parse_sheet(".card:hover .title { color: red }", &mut without);
+        assert!(without.is_empty(), "dropped where they can't match");
+        let s = &rules[0].selectors;
+        assert_eq!(s.len(), 3);
+        assert_eq!(s[0].parts[0].1.states, HOVER);
+        assert_eq!(s[0].parts[1].1.states, 0);
+        assert_eq!(s[0].states(), HOVER);
+        assert_eq!(s[1].states(), FOCUS);
+        assert_eq!(s[2].states(), HOVER | FOCUS);
+        // A state counts as a class does.
+        assert_eq!(s[0].specificity(), 300);
+        let dom = Dom::parse("<div class=card><p class=title>x</p></div>");
+        let p =
+            dom.descendants(crate::dom::DOCUMENT).find(|&i| dom.attr(i, "class") == Some("title")).unwrap();
+        let card = dom.nodes[p].parent.unwrap();
+        let parent = |n: usize| dom.nodes[n].parent;
+        assert!(!s[0].matches(&dom, p, &parent, &|_| 0));
+        assert!(s[0].matches(&dom, p, &parent, &|e| if e == card { HOVER } else { 0 }));
+        assert!(!s[0].matches(&dom, p, &parent, &|e| if e == p { HOVER } else { 0 }));
     }
 
     #[test]
@@ -579,7 +667,7 @@ mod tests {
         }
         let parent = |i: usize| parents[i];
         let a = (0..dom.nodes.len()).find(|&i| dom.tag(i).is_some_and(|t| &**t == "a")).unwrap();
-        let check = |sel: &str| parse_selector(sel).unwrap().matches(&dom, a, &parent);
+        let check = |sel: &str| parse_selector(sel, false).unwrap().matches(&dom, a, &parent, &|_| 0);
         assert!(check(".x a"));
         assert!(check("div td > a#go[href]"));
         assert!(check("*"));

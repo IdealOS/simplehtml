@@ -1186,6 +1186,36 @@ impl Style {
         }
     }
 
+    /// This style with `other`'s paint: its colours, background (colour and
+    /// gradient), border colours, shadows, opacity and text decoration.
+    /// What a `:hover` or `:focus` rule may change: nothing that moves a
+    /// box, so a page's layout holds whatever state it's in.
+    pub fn with_paint_of(&self, other: &Style) -> Style {
+        let mut s = self.clone();
+        s.color = other.color;
+        s.background = other.background;
+        for i in 0..4 {
+            s.border[i].color = other.border[i].color;
+        }
+        s.opacity = other.opacity;
+        s.underline = other.underline;
+        s.line_through = other.line_through;
+        s.overline = other.overline;
+        s.decoration_color = other.decoration_color;
+        s.decoration_style = other.decoration_style;
+        let shadows = other.shadows().to_vec();
+        let gradient = other.gradient().cloned();
+        if !shadows.is_empty() || gradient.is_some() || s.extras.is_some() {
+            let x = s.extras();
+            x.shadows = shadows;
+            x.gradient = gradient;
+            if x.is_empty() {
+                s.extras = None;
+            }
+        }
+        s
+    }
+
     /// Its `object-fit`, if it isn't `fill`.
     pub fn object_fit(&self) -> Option<ObjectFit> {
         self.extras.as_ref().and_then(|x| x.object_fit)

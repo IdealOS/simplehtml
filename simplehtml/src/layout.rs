@@ -771,6 +771,31 @@ pub fn check_widths(
             }
         }
     }
+    // A first-party page's states (the first few): each a valid tree,
+    // laid out the same with caches kept from the state before, and with
+    // every box where it was.
+    if let (false, Some(&width)) = (doc.states.is_empty(), widths.first()) {
+        let base = layout(doc, width, measure, image_size);
+        let mut d = doc.clone();
+        for s in doc.states.iter().take(8) {
+            let at = |what: &str| format!("at {width}px, {:?} on node {}: {what}", s.state, s.node);
+            match s.state {
+                crate::tree::State::Hover => d.set_state(Some(s.node), None),
+                crate::tree::State::Focus => d.set_state(None, Some(s.node)),
+            }
+            d.validate(&crate::Limits::of(d.profile))
+                .map_err(|e| at(&format!("tree fails validation: {e}")))?;
+            let fresh = layout(&d, width, measure, image_size);
+            fresh.check(&d).map_err(|e| at(&e))?;
+            if fresh.boxes != base.boxes {
+                return Err(at("a state moved a box"));
+            }
+            let kept_layout = layout_keeping(&d, width, measure, image_size, &mut kept);
+            if result(kept_layout) != result(fresh) {
+                return Err(at("kept caches changed the layout"));
+            }
+        }
+    }
     Ok(())
 }
 
@@ -844,6 +869,11 @@ pub struct Intrinsics {
     /// Which inlines hold blocks (laid out as blocks among the text), as
     /// found so far in this band: 0 not known yet, 1 no, 2 yes.
     holds: Vec<Cell<u8>>,
+    /// The style sets of the nodes a first-party page's states change
+    /// ([`Doc::states`]), as last laid out: when they differ, what's kept
+    /// with paint in it is dropped (widths, which states don't change,
+    /// are kept).
+    state_sets: Vec<u16>,
 }
 
 /// A table cell (or a flex row's item) as last laid out: only the width and
@@ -1667,6 +1697,20 @@ impl<'a> Engine<'a> {
         kept: &mut Intrinsics,
     ) -> Engine<'a> {
         let band = doc.band(view);
+        // Shown in another state (Doc::set_state): the same sizes, but
+        // other paint, which kept cells and asides hold.
+        let restyled = !doc.states.is_empty() && {
+            let now = doc.states.iter().flat_map(|s| &s.changes).map(|c| doc.nodes[c.0 as usize].style);
+            let same = now.clone().eq(kept.state_sets.iter().copied());
+            if !same {
+                kept.state_sets = now.collect();
+            }
+            !same
+        };
+        if restyled {
+            kept.cells.iter_mut().for_each(|c| *c = None);
+            kept.asides.clear();
+        }
         let new_band = kept.band != Some(band);
         if new_band {
             // Intrinsic widths depend on the band's styles; text's widths
@@ -1708,7 +1752,7 @@ impl<'a> Engine<'a> {
         let rtl_nodes = std::mem::take(&mut kept.rtl_nodes);
         let bidi_levels = std::mem::take(&mut kept.bidi_levels);
         let mut styles = std::mem::take(&mut kept.styles);
-        if new_band || styles.len() != doc.nodes.len() {
+        if new_band || restyled || styles.len() != doc.nodes.len() {
             styles.clear();
             styles.extend(doc.nodes.iter().map(|n| {
                 let set = &doc.sets[n.style as usize];

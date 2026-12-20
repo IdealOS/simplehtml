@@ -29,4 +29,6 @@ pub use normalize::{
     Census, Dropped, clean_url, normalize, normalize_at, normalize_census, normalize_first_party,
     normalize_profile, normalize_profile_with, normalize_with, scheme_link,
 };
-pub use tree::{Command, Doc, Image, ImageSrc, Kind, Limits, Node, NodeId, Profile, Role, VERSION};
+pub use tree::{
+    Command, Doc, Image, ImageSrc, Kind, Limits, Node, NodeId, Profile, Role, State, StateStyle, VERSION,
+};

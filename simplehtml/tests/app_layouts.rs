@@ -434,3 +434,125 @@ fn object_fit_waits_for_the_picture_and_is_first_party_only() {
     assert_eq!(s.object_fit(), Some(ObjectFit::Cover));
     assert_eq!(s.object_position(), [Length::Px(1.0), Length::Px(2.0)]);
 }
+
+// ---- :hover and :focus (simplehtml#16) ----
+
+/// The colour node `id`'s text is painted in.
+fn text_color(l: &Layout, text: &str) -> Rgba {
+    l.paints
+        .iter()
+        .find_map(|p| match p {
+            Paint::Text { text: t, color, .. } if t.trim() == text => Some(*color),
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("no text {text:?}"))
+}
+
+fn fill_colors(l: &Layout) -> Vec<Rgba> {
+    l.paints
+        .iter()
+        .filter_map(|p| match p {
+            Paint::Fill { color, .. } => Some(*color),
+            _ => None,
+        })
+        .collect()
+}
+
+const STORE: &str = "<style>\
+    .card { padding: 8px; background: #fff }\
+    .card:hover { background: #eef; box-shadow: 0 2px 4px #000; padding: 40px }\
+    .list:hover .title { color: green }\
+    .card:hover .title { color: blue }\
+    .title { color: black }\
+    a:focus { color: red; text-decoration: underline }\
+    </style><div class=list><div class=card id=one><p class=title>One</p><p id=deep><b>Deep</b></p></div>\
+    <div class=card id=two><p class=title>Two</p></div></div><a href='https://x.test/' id=go>Go</a>";
+
+#[test]
+fn hovering_an_element_restyles_it_and_what_is_in_it() {
+    let (mut doc, base) = first_party(STORE, 400.0);
+    let (blue, green, black) = (Rgba([0, 0, 255, 255]), Rgba([0, 128, 0, 255]), Rgba::BLACK);
+    assert_eq!(text_color(&base, "One"), black);
+    // The pointer over a word deep in the first card: it, and the list it's in, are hovered.
+    let deep = by_id(&doc, "deep") + 2;
+    assert!(matches!(doc.nodes[deep as usize].kind, simplehtml::Kind::Text(_)));
+    assert_eq!(doc.hover_target(deep), Some(by_id(&doc, "one")));
+    doc.set_state(Some(deep), None);
+    doc.validate(&simplehtml::Limits::of(doc.profile)).unwrap();
+    let l = layout(&doc, 400.0, &mut Fixed, &|_| None);
+    l.check(&doc).unwrap();
+    assert_eq!(text_color(&l, "One"), blue, "the hovered card's rule is more specific");
+    assert_eq!(text_color(&l, "Two"), green, "the list is hovered too");
+    assert!(fill_colors(&l).contains(&Rgba([0xee, 0xee, 0xff, 255])));
+    assert_eq!(l.paints.iter().filter(|p| matches!(p, Paint::Shadow { .. })).count(), 1);
+    // Only paint changes: padding in a :hover rule moves nothing.
+    let boxes = |l: &Layout| l.boxes.values().map(|b| (b.x, b.y, b.w, b.h)).collect::<Vec<_>>();
+    assert_eq!(boxes(&l), boxes(&base));
+    // The pointer gone: as before.
+    doc.set_state(None, None);
+    let l = layout(&doc, 400.0, &mut Fixed, &|_| None);
+    assert_eq!(l.paints, base.paints);
+}
+
+#[test]
+fn focusing_a_link_restyles_it() {
+    let (mut doc, _) = first_party(STORE, 400.0);
+    let go = by_id(&doc, "go");
+    assert!(doc.styles_focus(go));
+    assert!(!doc.styles_focus(by_id(&doc, "one")));
+    doc.set_state(None, Some(go));
+    let l = layout(&doc, 400.0, &mut Fixed, &|_| None);
+    assert_eq!(text_color(&l, "Go"), Rgba([255, 0, 0, 255]));
+    // A solid underline is a thin fill.
+    let red = Rgba([255, 0, 0, 255]);
+    assert!(
+        l.paints
+            .iter()
+            .any(|p| matches!(p, Paint::Fill { rect, color, .. } if *color == red && rect.h <= 2.0))
+    );
+}
+
+#[test]
+fn a_kept_layout_shows_the_new_state() {
+    let (mut doc, _) = first_party(STORE, 400.0);
+    let mut kept = simplehtml::layout::Intrinsics::default();
+    let mut lay =
+        |doc: &Doc| simplehtml::layout::layout_keeping(doc, 400.0, &mut Fixed, &|_| None, &mut kept);
+    let before = lay(&doc);
+    let _ = lay(&doc);
+    doc.set_state(Some(by_id(&doc, "two")), None);
+    let hovered = lay(&doc);
+    let fresh = layout(&doc, 400.0, &mut Fixed, &|_| None);
+    assert_eq!(hovered.paints, fresh.paints);
+    assert_ne!(hovered.paints, before.paints);
+    doc.set_state(None, None);
+    assert_eq!(lay(&doc).paints, before.paints);
+}
+
+#[test]
+fn untrusted_documents_and_content_have_no_states() {
+    let doc = normalize(STORE);
+    assert!(doc.states.is_empty());
+    let doc = normalize_first_party(
+        "<style>p:hover { color: red } .u p { color: blue }</style><p>mine</p>\
+         <div data-untrusted class=u><p>theirs</p><style>p:hover { color: green }</style></div>",
+    );
+    assert_eq!(doc.states.len(), 1, "only the page's own paragraph");
+    // A tree from elsewhere whose state changes layout is refused.
+    let (mut doc, _) = first_party(STORE, 400.0);
+    let (_, base, set) = doc.states[0].changes[0];
+    let mut s = doc.styles[doc.sets[set as usize][0] as usize].clone();
+    s.padding[0] = Length::Px(99.0);
+    doc.styles.push(s);
+    let mut bad = doc.sets[base as usize].clone();
+    bad[0] = (doc.styles.len() - 1) as u16;
+    doc.sets.push(bad);
+    doc.states[0].changes[0].2 = (doc.sets.len() - 1) as u16;
+    assert!(doc.validate(&simplehtml::Limits::of(doc.profile)).is_err());
+    // And demoted, it has none.
+    let (mut doc, _) = first_party(STORE, 400.0);
+    doc.set_state(Some(by_id(&doc, "one")), None);
+    doc.demote();
+    assert!(doc.states.is_empty());
+    doc.validate(&simplehtml::Limits::of(doc.profile)).unwrap();
+}

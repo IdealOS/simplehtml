@@ -162,8 +162,41 @@ pub struct Doc {
     /// pages without any (every untrusted one) pay nothing for them.
     #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
     pub commands: Vec<(NodeId, Command)>,
+    /// First-party pages' `:hover` and `:focus` styles: what changes with
+    /// the pointer over an element, or with it focused, in node order. See
+    /// [`Doc::set_state`].
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
+    pub states: Vec<StateStyle>,
     /// Something was left out to stay within the limits.
     pub truncated: bool,
+}
+
+/// A state an element can be in that a first-party page styles.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub enum State {
+    /// The pointer is over it (`:hover`), or over something in it.
+    Hover,
+    /// It has the keyboard's focus (`:focus`).
+    Focus,
+}
+
+/// How a first-party page looks with one element in a [`State`]: with
+/// the pointer over `node` (and so over the elements it's in), or with
+/// `node` focused. Only paint changes (colours, backgrounds, borders'
+/// colours, shadows, opacity, text decoration), never where anything is.
+#[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct StateStyle {
+    /// The element in the state.
+    pub node: NodeId,
+    /// Where its subtree ends: the first node after it.
+    pub end: NodeId,
+    /// Which state.
+    pub state: State,
+    /// Each node that looks different, in node order and all in the
+    /// subtree: its style set, and its set in this state.
+    pub changes: Vec<(NodeId, u16, u16)>,
 }
 
 /// A node's index in [`Doc::nodes`].
@@ -447,6 +480,8 @@ impl Doc {
     /// tree from an embedder that didn't ask for one: what made it can't
     /// choose its own profile.
     pub fn demote(&mut self) {
+        self.set_state(None, None);
+        self.states.clear();
         self.profile = Profile::Untrusted;
         for n in &mut self.nodes {
             n.untrusted = false;
@@ -457,10 +492,102 @@ impl Doc {
         }
     }
 
+    /// Shows the page with the pointer over `hover` (and the elements it's
+    /// in) and the keyboard's focus on `focus`, as its `:hover` and `:focus`
+    /// rules say; `None` for neither. Only nodes' style sets change, and
+    /// only in what they paint, so a layout kept from before (with its
+    /// [`crate::layout::Intrinsics`]) needs no measuring again. Where a node
+    /// looks different both hovered and focused, the focus wins.
+    pub fn set_state(&mut self, hover: Option<NodeId>, focus: Option<NodeId>) {
+        for s in &self.states {
+            for &(n, base, _) in &s.changes {
+                self.nodes[n as usize].style = base;
+            }
+        }
+        for s in &self.states {
+            let on = match s.state {
+                State::Hover => hover.is_some_and(|h| s.node <= h && h < s.end),
+                State::Focus => focus == Some(s.node),
+            };
+            // Outer elements first, so those in them win.
+            if on && s.state == State::Hover {
+                for &(n, _, set) in &s.changes {
+                    self.nodes[n as usize].style = set;
+                }
+            }
+        }
+        for s in self.states.iter().filter(|s| s.state == State::Focus && focus == Some(s.node)) {
+            for &(n, _, set) in &s.changes {
+                self.nodes[n as usize].style = set;
+            }
+        }
+    }
+
+    /// The innermost element whose `:hover` styles apply with the pointer
+    /// over `node`, if any: the page looks the same for every node with the
+    /// same one, so a host needs to lay it out again only when this changes.
+    pub fn hover_target(&self, node: NodeId) -> Option<NodeId> {
+        self.states
+            .iter()
+            .rev()
+            .find(|s| s.state == State::Hover && s.node <= node && node < s.end)
+            .map(|s| s.node)
+    }
+
+    /// Whether the page styles `node` focused.
+    pub fn styles_focus(&self, node: NodeId) -> bool {
+        self.states.iter().any(|s| s.state == State::Focus && s.node == node)
+    }
+
     /// Button `id`'s command, if it has one.
     pub fn command(&self, id: NodeId) -> Option<&Command> {
         let i = self.commands.binary_search_by_key(&id, |c| c.0).ok()?;
         Some(&self.commands[i].1)
+    }
+
+    /// [`Self::validate`] for [`Self::states`]: only a first-party tree has
+    /// them, each points at nodes in the element's subtree and at sets
+    /// there are, a node is in one of the two sets, and the two differ only
+    /// in paint ([`Style::with_paint_of`]).
+    fn validate_states(&self) -> Result<(), String> {
+        if self.states.is_empty() {
+            return Ok(());
+        }
+        if self.profile != Profile::FirstParty {
+            return Err("states in an untrusted tree".into());
+        }
+        let len = self.nodes.len();
+        let changes: usize = self.states.iter().map(|s| s.changes.len()).sum();
+        if changes > 4 * len {
+            return Err(format!("{changes} state changes"));
+        }
+        for s in &self.states {
+            if s.node as usize >= len || s.end <= s.node || s.end as usize > len {
+                return Err(format!("state of node {} to {}", s.node, s.end));
+            }
+            for &(n, base, set) in &s.changes {
+                if n < s.node
+                    || n >= s.end
+                    || base as usize >= self.sets.len()
+                    || set as usize >= self.sets.len()
+                {
+                    return Err(format!("state change of node {n}"));
+                }
+                let now = self.nodes[n as usize].style;
+                if now != base
+                    && !self.states.iter().any(|o| o.changes.iter().any(|c| c.0 == n && c.2 == now))
+                {
+                    return Err(format!("node {n} has a style no state gives"));
+                }
+                for (&b, &v) in self.sets[base as usize].iter().zip(&self.sets[set as usize]) {
+                    let (b, v) = (&self.styles[b as usize], &self.styles[v as usize]);
+                    if b.with_paint_of(v) != *v {
+                        return Err(format!("node {n}'s state style changes more than paint"));
+                    }
+                }
+            }
+        }
+        Ok(())
     }
 
     /// Whether node `id` gets first-party features: it's in a first-party
@@ -501,6 +628,7 @@ impl Doc {
         if self.links.len() > limits.links {
             return Err(format!("{} links", self.links.len()));
         }
+        self.validate_states()?;
         for (i, s) in self.styles.iter().enumerate() {
             s.check().map_err(|e| format!("style {i}: {e}"))?;
         }
@@ -572,6 +700,17 @@ impl Doc {
     pub fn dump(&self, band: usize) -> String {
         let mut out = String::new();
         self.dump_node(0, band, &Style::default(), false, 0, &mut out);
+        // A first-party page's states: what each changes, in this band.
+        for st in &self.states {
+            out.push_str(&format!("{:?} on node {}:\n", st.state, st.node));
+            for &(n, base, set) in &st.changes {
+                let style = |set: u16| {
+                    let set = &self.sets[set as usize];
+                    &self.styles[set[band.min(set.len() - 1)] as usize]
+                };
+                out.push_str(&format!("  node {n}{}\n", paint_diff(style(set), style(base))));
+            }
+        }
         out
     }
 
@@ -633,17 +772,56 @@ impl Doc {
 }
 
 /// The properties worth seeing in a dump, where they differ from the parent's.
+/// A colour as `#rrggbb`, and `/alpha` when it isn't opaque.
+fn hex(c: crate::Rgba) -> String {
+    format!(
+        "#{:02x}{:02x}{:02x}{}",
+        c.0[0],
+        c.0[1],
+        c.0[2],
+        if c.0[3] == 255 { String::new() } else { format!("/{}", c.0[3]) }
+    )
+}
+
+/// What `s` paints differently from `base`, for [`Doc::dump`]'s states.
+fn paint_diff(s: &Style, base: &Style) -> String {
+    let mut parts = Vec::new();
+    if s.color != base.color {
+        parts.push(format!("color {}", hex(s.color)));
+    }
+    if s.background != base.background {
+        parts.push(format!("bg {}", hex(s.background)));
+    }
+    let colors = |s: &Style| s.border.map(|b| b.color);
+    if colors(s) != colors(base) {
+        parts.push(format!("border colors {:?}", colors(s).map(|c| c.map(hex))));
+    }
+    if s.opacity != base.opacity {
+        parts.push(format!("opacity {}", s.opacity));
+    }
+    if (s.underline, s.line_through, s.overline, s.decoration_color, s.decoration_style)
+        != (base.underline, base.line_through, base.overline, base.decoration_color, base.decoration_style)
+    {
+        parts.push(format!(
+            "decoration {}{}{} {:?} {:?}",
+            if s.underline { "underline " } else { "" },
+            if s.line_through { "line-through " } else { "" },
+            if s.overline { "overline" } else { "" },
+            s.decoration_color.map(hex),
+            s.decoration_style
+        ));
+    }
+    if s.shadows() != base.shadows() {
+        parts.push(format!("{} shadows", s.shadows().len()));
+    }
+    if s.gradient() != base.gradient() {
+        parts.push(format!("gradient {:?}", s.gradient().map(|g| g.kind)));
+    }
+    format!(" {{{}}}", parts.join(", "))
+}
+
 fn style_diff(s: &Style, p: &Style) -> String {
     let mut parts = Vec::new();
-    let hex = |c: crate::Rgba| {
-        format!(
-            "#{:02x}{:02x}{:02x}{}",
-            c.0[0],
-            c.0[1],
-            c.0[2],
-            if c.0[3] == 255 { String::new() } else { format!("/{}", c.0[3]) }
-        )
-    };
     if s.color != p.color {
         parts.push(format!("color {}", hex(s.color)));
     }

@@ -478,6 +478,9 @@ pub fn doc(u: &mut Unstructured) -> Result<Doc> {
         bands,
         styles,
         sets,
+        // States (:hover, :focus) come from normalize, which the css
+        // target fuzzes: a tree's must keep to subtrees and paint.
+        states: Vec::new(),
         // Now and then a command on a node, as a first-party page's button
         // has (layout ignores it here, in an untrusted tree).
         commands: if count > 1 && u.ratio(1, 8)? {

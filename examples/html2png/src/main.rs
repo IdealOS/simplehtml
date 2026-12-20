@@ -6,7 +6,7 @@ use std::process::ExitCode;
 
 use mail_parser::MimeHeaders;
 use simplehtml::pictures::load_all;
-use simplehtml::{Doc, Limits, Profile, Rgba};
+use simplehtml::{Doc, Limits, NodeId, Profile, Rgba};
 use simplehtml_paint::{Painter, Pictures, View, encode_png};
 use simplehtml_pictures::{Loader, MOST_PICTURES, Remote};
 
@@ -36,6 +36,9 @@ Options:
   --profile P         untrusted (the default: email, the web) or
                       first-party (your own pages: their local pictures
                       load, and app: links are kept)
+  --hover ID          Draw a first-party page with the pointer over the
+                      element with that id (its :hover styles)
+  --focus ID          Draw it with that element focused (its :focus styles)
   --dump              Print the page's box tree (nodes and their styles)
   --dump-paints       Print the layout's paint list
   -h, --help          This help
@@ -65,6 +68,8 @@ struct Options {
     profile: Profile,
     dump: bool,
     dump_paints: bool,
+    hover: Option<String>,
+    focus: Option<String>,
 }
 
 fn parse(args: impl IntoIterator<Item = String>) -> Result<Options, String> {
@@ -79,6 +84,8 @@ fn parse(args: impl IntoIterator<Item = String>) -> Result<Options, String> {
         profile: Profile::Untrusted,
         dump: false,
         dump_paints: false,
+        hover: None,
+        focus: None,
     };
     let mut input = None;
     let mut args = args.into_iter();
@@ -100,6 +107,8 @@ fn parse(args: impl IntoIterator<Item = String>) -> Result<Options, String> {
             "--dark" => o.dark = true,
             "--dump" => o.dump = true,
             "--dump-paints" => o.dump_paints = true,
+            "--hover" => o.hover = Some(args.next().ok_or("--hover needs an id")?),
+            "--focus" => o.focus = Some(args.next().ok_or("--focus needs an id")?),
             "--pictures" => {
                 o.pictures = match args.next().as_deref() {
                     Some("off") => PictureMode::Off,
@@ -230,7 +239,14 @@ fn output(o: &Options) -> PathBuf {
 
 fn run(o: &Options) -> Result<(), String> {
     let page = read(&o.input)?;
-    let doc = normalize(&page, o.profile);
+    let mut doc = normalize(&page, o.profile);
+    let by_id = |doc: &Doc, id: &Option<String>| -> Result<Option<NodeId>, String> {
+        let Some(id) = id else { return Ok(None) };
+        let found = doc.nodes.iter().position(|n| n.anchor.as_deref() == Some(id.as_str()));
+        found.map(|n| Some(n as NodeId)).ok_or(format!("no element with id {id:?}"))
+    };
+    let (hover, focus) = (by_id(&doc, &o.hover)?, by_id(&doc, &o.focus)?);
+    doc.set_state(hover, focus);
     if o.dump {
         print!("{}", doc.dump(doc.band(o.width)));
     }
@@ -304,6 +320,9 @@ mod tests {
             (o.pictures, o.profile, o.input.as_str()),
             (PictureMode::Off, Profile::FirstParty, "in.html")
         );
+        let o = args("--hover card --focus go in.html").unwrap();
+        assert_eq!((o.hover.as_deref(), o.focus.as_deref()), (Some("card"), Some("go")));
+        assert!(args("--hover").is_err());
         let o = args("mail.eml").unwrap();
         assert_eq!((o.width, o.pictures, o.profile), (600.0, PictureMode::Embedded, Profile::Untrusted));
         assert_eq!(output(&o), PathBuf::from("mail.png"));

@@ -247,3 +247,6 @@
 "contain"
 "scale-down"
 "object-position:"
+":hover"
+":focus"
+":focus-visible"
