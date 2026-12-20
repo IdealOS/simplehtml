@@ -1052,12 +1052,16 @@ impl Paint {
             }
             Paint::Gradient { clip, shape, .. } => {
                 clip.offset(dx, dy);
-                for p in match shape {
-                    GradientShape::Linear { from, to } => vec![from, to],
-                    GradientShape::Radial { center, .. } => vec![center],
-                } {
-                    p[0] += dx;
-                    p[1] += dy;
+                // (No list of the points: an allocation here, in a function
+                // every paint moved goes through, slows them all.)
+                match shape {
+                    GradientShape::Linear { from, to } => {
+                        (from[0], from[1], to[0], to[1]) =
+                            (from[0] + dx, from[1] + dy, to[0] + dx, to[1] + dy);
+                    }
+                    GradientShape::Radial { center, .. } => {
+                        (center[0], center[1]) = (center[0] + dx, center[1] + dy);
+                    }
                 }
             }
             Paint::Text { x, y, .. } => {
@@ -2255,7 +2259,8 @@ impl<'a> Engine<'a> {
     /// as [`Self::box_paints`] makes for this style, whatever the rect.
     fn reserve_box_paints(&mut self, id: Option<NodeId>, s: &Style) -> usize {
         let n = self.box_paint_count(id, s);
-        self.sink.paints.extend(std::iter::repeat_n(Paint::EndClip, n));
+        // Made, not cloned: cloning a paint is a match on its kind.
+        self.sink.paints.extend((0..n).map(|_| Paint::EndClip));
         n
     }
 
