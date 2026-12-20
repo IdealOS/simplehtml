@@ -236,7 +236,10 @@ fn style(u: &mut Unstructured) -> Result<Style> {
                     color: if u.arbitrary()? { Some(rgba(u)?) } else { Option::None },
                 }
             }
-            17 => s.border_radius = u.int_in_range(0..=100)? as f32,
+            17 => {
+                let r = u.int_in_range(0..=100)? as f32;
+                s.border_radius = if u.arbitrary()? { Length::Percent(r) } else { Length::Px(r) };
+            }
             18 => s.width = length(u)?,
             19 => s.height = length(u)?,
             20 => s.min_width = length(u)?,
