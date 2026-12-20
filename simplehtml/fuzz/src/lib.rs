@@ -578,6 +578,7 @@ pub fn doc(u: &mut Unstructured) -> Result<Doc> {
         Vec::new()
     };
     let hosted = u.arbitrary::<bool>()?;
+    let hosted_form = u.arbitrary::<bool>()?;
     let mut doc = Doc {
         version: VERSION,
         // First-party, half the time, so its styles (flexbox) are laid out.
@@ -609,6 +610,8 @@ pub fn doc(u: &mut Unstructured) -> Result<Doc> {
         // time: its fallback sizes its box but isn't drawn.
         hosts: Vec::new(),
         hosted: Vec::new(),
+        forms: Vec::new(),
+        controls: Vec::new(),
         viewport: if u.arbitrary()? {
             Some([u.int_in_range(-100..=20_000)? as f32, u.int_in_range(0..=4000)? as f32])
         } else {
@@ -616,7 +619,36 @@ pub fn doc(u: &mut Unstructured) -> Result<Doc> {
         },
     };
     if doc.profile == simplehtml::Profile::FirstParty {
-        doc.hosts = hosts_at.iter().map(|&node| simplehtml::Host { node, name: "x".into() }).collect();
+        // Now and then the first is a form, and each host one of its
+        // controls (#1044), as normalize makes them.
+        let form = hosts_at.first().copied().filter(|_| hosted_form);
+        let kinds = [simplehtml::ControlKind::Text, simplehtml::ControlKind::Checkbox, simplehtml::ControlKind::Select];
+        doc.hosts = hosts_at
+            .iter()
+            .enumerate()
+            .map(|(i, &node)| {
+                let name = if form.is_some() { kinds[i % 3].host_name().unwrap_or("x") } else { "x" };
+                simplehtml::Host { node, name: name.into() }
+            })
+            .collect();
+        if let Some(form) = form {
+            doc.forms = vec![simplehtml::Form { node: form, action: "--go".into(), hidden: Vec::new() }];
+            doc.controls = hosts_at
+                .iter()
+                .enumerate()
+                .map(|(i, &node)| simplehtml::Control {
+                    node,
+                    form,
+                    kind: kinds[i % 3],
+                    name: "q".into(),
+                    value: String::new(),
+                    checked: false,
+                    placeholder: None,
+                    options: Vec::new(),
+                    multiple: false,
+                })
+                .collect();
+        }
         if hosted {
             doc.set_hosted(hosts_at);
         }

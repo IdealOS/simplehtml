@@ -1,0 +1,55 @@
+title: Some("Write a review")
+lang: Some("en")
+bands: [0]
+profile: FirstParty
+
+== from 0px
+Document Block {color #1d1d1f, bg #f5f5f7, Sans}
+  Generic Block {margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)]}
+    Generic Block {bg #ffffff, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)]}
+      Heading(1) Block {size 24, weight 700, margin [Px(0.0), Px(0.0), Px(4.0), Px(0.0)]}
+        "Write a review"
+      Paragraph Block {color #6e6e73, margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)]}
+        "Gopulog 96.2, from the listing above"
+      Generic Block form --send-review hidden app="org.gnome.Weather"
+        Generic Flex {margin [Px(12.0), Px(0.0), Px(12.0), Px(0.0)]}
+          Generic Inline {color #6e6e73, size 14, width Px(110.0)}
+            "Rating"
+          " "
+          Generic Inline {size 14, margin [Px(0.0), Px(10.0), Px(0.0), Px(0.0)]}
+            Generic InlineBlock {bg #ffffff, width Px(13.0), border-box, margin [Px(3.0), Px(3.0), Px(3.0), Px(4.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle} host radio control Radio name="stars" value="1"
+            " 1"
+          " "
+          Generic Inline {size 14, margin [Px(0.0), Px(10.0), Px(0.0), Px(0.0)]}
+            Generic InlineBlock {bg #ffffff, width Px(13.0), border-box, margin [Px(3.0), Px(3.0), Px(3.0), Px(4.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle} host radio control Radio name="stars" value="2"
+            " 2"
+          " "
+          Generic Inline {size 14, margin [Px(0.0), Px(10.0), Px(0.0), Px(0.0)]}
+            Generic InlineBlock {bg #ffffff, width Px(13.0), border-box, margin [Px(3.0), Px(3.0), Px(3.0), Px(4.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle} host radio control Radio name="stars" value="3"
+            " 3"
+          " "
+          Generic Inline {size 14, margin [Px(0.0), Px(10.0), Px(0.0), Px(0.0)]}
+            Generic InlineBlock {bg #ffffff, width Px(13.0), border-box, margin [Px(3.0), Px(3.0), Px(3.0), Px(4.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle} host radio control Radio name="stars" value="4" checked
+            " 4"
+          " "
+          Generic Inline {size 14, margin [Px(0.0), Px(10.0), Px(0.0), Px(0.0)]}
+            Generic InlineBlock {bg #ffffff, width Px(13.0), border-box, margin [Px(3.0), Px(3.0), Px(3.0), Px(4.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle} host radio control Radio name="stars" value="5"
+            " 5"
+        Generic Flex {margin [Px(12.0), Px(0.0), Px(12.0), Px(0.0)]}
+          Generic Inline {color #6e6e73, size 14, width Px(110.0)}
+            "Title"
+          Generic InlineBlock {bg #ffffff, size 13.333, width Px(160.0), border-box, border [1.0, 1.0, 1.0, 1.0], valign Middle} host text control Text name="title" value=""
+        Generic Flex {margin [Px(12.0), Px(0.0), Px(12.0), Px(0.0)]}
+          Generic Inline {color #6e6e73, size 14, width Px(110.0)}
+            "Version"
+          Generic InlineBlock {bg #ffffff, size 13.333, width Px(160.0), border-box, border [1.0, 1.0, 1.0, 1.0], valign Middle} host select control Select name="version" value="" option "96.2" option "11.2" option "older"
+        Generic InlineBlock {bg #ffffff, size 13.333, PreWrap, width Percent(100.0), border-box, border [1.0, 1.0, 1.0, 1.0]} host textarea control TextArea name="body" value=""
+        Generic Flex {margin [Px(12.0), Px(0.0), Px(12.0), Px(0.0)]}
+          Generic Inline
+            Generic InlineBlock {bg #ffffff, width Px(13.0), border-box, margin [Px(3.0), Px(3.0), Px(3.0), Px(4.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle} host checkbox control Checkbox name="recommend" value="on" checked
+            " I'd recommend it"
+        Generic Flex {margin [Px(16.0), Px(0.0), Px(0.0), Px(0.0)]}
+          Button InlineBlock {bg #e8e8ed, size 15, align Center, padding [Px(8.0), Px(20.0), Px(8.0), Px(20.0)]} command --close
+            "Not now"
+          Button InlineBlock {color #ffffff, bg #0071e3, size 15, weight 600, align Center, padding [Px(8.0), Px(20.0), Px(8.0), Px(20.0)]} command --send-review control Submit name="" value=""
+            "Send review"

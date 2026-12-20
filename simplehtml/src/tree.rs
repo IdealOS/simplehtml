@@ -187,6 +187,141 @@ pub struct Doc {
     /// page out.
     #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
     pub hosted: Vec<NodeId>,
+    /// A first-party page's forms (`<form action="--name">`), in node
+    /// order: sent to the app, never to an address. Untrusted pages have
+    /// none.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
+    pub forms: Vec<Form>,
+    /// Their controls, in node order. Each but a submit button is a host
+    /// element ([`Doc::hosts`]) named for its kind, for the embedder to
+    /// draw as a native widget; what's here is how the markup starts it.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
+    pub controls: Vec<Control>,
+}
+
+/// A form in a first-party page (see [`Doc::forms`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct Form {
+    /// The `<form>` element.
+    pub node: NodeId,
+    /// Its `action`: a custom command (`--save`), which its submit buttons
+    /// send.
+    pub action: String,
+    /// Its hidden inputs' names and values, which have no box.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
+    pub hidden: Vec<(String, String)>,
+}
+
+/// What kind of control a form's element is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize), serde(rename_all = "snake_case"))]
+pub enum ControlKind {
+    /// `<input type="text">` (and a missing type).
+    Text,
+    /// `<input type="search">`.
+    Search,
+    /// `<input type="email">`.
+    Email,
+    /// `<input type="number">`.
+    Number,
+    /// `<input type="checkbox">`.
+    Checkbox,
+    /// `<input type="radio">`.
+    Radio,
+    /// `<textarea>`.
+    TextArea,
+    /// `<select>`.
+    Select,
+    /// A `<button>` that sends its form: not a host, drawn by the page.
+    Submit,
+}
+
+impl ControlKind {
+    /// Its host's name ([`Host::name`]), for all but [`ControlKind::Submit`].
+    pub fn host_name(self) -> Option<&'static str> {
+        Some(match self {
+            ControlKind::Text => "text",
+            ControlKind::Search => "search",
+            ControlKind::Email => "email",
+            ControlKind::Number => "number",
+            ControlKind::Checkbox => "checkbox",
+            ControlKind::Radio => "radio",
+            ControlKind::TextArea => "textarea",
+            ControlKind::Select => "select",
+            ControlKind::Submit => return None,
+        })
+    }
+}
+
+/// A form's control (see [`Doc::controls`]), as its markup starts it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct Control {
+    /// The element.
+    pub node: NodeId,
+    /// Its form's element ([`Form::node`]).
+    pub form: NodeId,
+    /// What kind it is.
+    pub kind: ControlKind,
+    /// What it's sent as (`name`); one without isn't sent.
+    #[cfg_attr(feature = "serde", serde(default))]
+    pub name: String,
+    /// A text field's text, or what a checked box or radio sends (`on` if
+    /// the markup gives none).
+    #[cfg_attr(feature = "serde", serde(default))]
+    pub value: String,
+    /// A checkbox or radio that starts checked.
+    #[cfg_attr(feature = "serde", serde(default))]
+    pub checked: bool,
+    /// A text field's `placeholder`.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+    pub placeholder: Option<String>,
+    /// A select's options.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
+    pub options: Vec<SelectOption>,
+    /// A select that takes more than one.
+    #[cfg_attr(feature = "serde", serde(default))]
+    pub multiple: bool,
+}
+
+/// One of a select's choices.
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct SelectOption {
+    /// What it sends.
+    pub value: String,
+    /// What it shows.
+    pub label: String,
+    /// Whether it starts chosen.
+    pub selected: bool,
+}
+
+impl Control {
+    /// The longest name, value, label or placeholder kept, in bytes.
+    pub const MAX_TEXT: usize = 4096;
+    /// The most options a select keeps, and hidden inputs a form keeps.
+    pub const MAX_OPTIONS: usize = 256;
+
+    /// What the form sends for it as the markup starts it: its name and
+    /// each value (none for an unchecked box, one per selected option).
+    pub fn initial(&self) -> Vec<(&str, &str)> {
+        if self.name.is_empty() {
+            return Vec::new();
+        }
+        match self.kind {
+            ControlKind::Submit => Vec::new(),
+            ControlKind::Checkbox | ControlKind::Radio if !self.checked => Vec::new(),
+            ControlKind::Select => {
+                let mut chosen: Vec<&SelectOption> = self.options.iter().filter(|o| o.selected).collect();
+                if chosen.is_empty() && !self.multiple {
+                    chosen.extend(self.options.first());
+                }
+                chosen.into_iter().map(|o| (self.name.as_str(), o.value.as_str())).collect()
+            }
+            _ => vec![(self.name.as_str(), self.value.as_str())],
+        }
+    }
 }
 
 /// An element a first-party page leaves for its host to draw
@@ -564,6 +699,8 @@ impl Doc {
         self.profile = Profile::Untrusted;
         self.hosts.clear();
         self.hosted.clear();
+        self.forms.clear();
+        self.controls.clear();
         for n in &mut self.nodes {
             n.untrusted = false;
         }
@@ -711,6 +848,29 @@ impl Doc {
         any
     }
 
+    /// Form `id` ([`Self::forms`]), if it's one.
+    pub fn form(&self, id: NodeId) -> Option<&Form> {
+        let i = self.forms.binary_search_by_key(&id, |f| f.node).ok()?;
+        Some(&self.forms[i])
+    }
+
+    /// Control `id` ([`Self::controls`]), if it's one.
+    pub fn control(&self, id: NodeId) -> Option<&Control> {
+        let i = self.controls.binary_search_by_key(&id, |c| c.node).ok()?;
+        Some(&self.controls[i])
+    }
+
+    /// What form `form` sends as the markup starts it: its hidden inputs,
+    /// then each control's [`Control::initial`] values, in page order.
+    pub fn form_values(&self, form: NodeId) -> Vec<(&str, &str)> {
+        let Some(f) = self.form(form) else { return Vec::new() };
+        let mut out: Vec<(&str, &str)> = f.hidden.iter().map(|(n, v)| (n.as_str(), v.as_str())).collect();
+        for c in self.controls.iter().filter(|c| c.form == form) {
+            out.extend(c.initial());
+        }
+        out
+    }
+
     /// What host element `id` is called, if it's one ([`Self::hosts`]).
     pub fn host(&self, id: NodeId) -> Option<&str> {
         let i = self.hosts.binary_search_by_key(&id, |h| h.node).ok()?;
@@ -735,6 +895,49 @@ impl Doc {
     pub fn command(&self, id: NodeId) -> Option<&Command> {
         let i = self.commands.binary_search_by_key(&id, |c| c.0).ok()?;
         Some(&self.commands[i].1)
+    }
+
+    /// [`Self::validate`] for [`Self::forms`] and [`Self::controls`].
+    fn validate_forms(&self) -> Result<(), String> {
+        if self.profile != Profile::FirstParty && !(self.forms.is_empty() && self.controls.is_empty()) {
+            return Err("a form in an untrusted page".into());
+        }
+        let text = |t: &str| t.len() <= Control::MAX_TEXT;
+        if !self.forms.windows(2).all(|w| w[0].node < w[1].node) {
+            return Err("forms out of order".into());
+        }
+        for f in &self.forms {
+            let custom =
+                Command::new(&f.action, None).is_some_and(|c| !c.is_built_in() && c.name == f.action);
+            if f.node as usize >= self.nodes.len() || !custom || f.hidden.len() > Control::MAX_OPTIONS {
+                return Err(format!("form {:?}", f.action));
+            }
+            if !f.hidden.iter().all(|(n, v)| text(n) && text(v)) {
+                return Err("a hidden input too long".into());
+            }
+        }
+        if !self.controls.windows(2).all(|w| w[0].node < w[1].node) {
+            return Err("controls out of order".into());
+        }
+        for c in &self.controls {
+            let Some(form) = self.form(c.form) else { return Err("a control with no form".into()) };
+            let fits = (c.node as usize) < self.nodes.len()
+                && text(&c.name)
+                && text(&c.value)
+                && c.placeholder.as_deref().is_none_or(text)
+                && c.options.len() <= Control::MAX_OPTIONS
+                && c.options.iter().all(|o| text(&o.value) && text(&o.label));
+            // Each drawn by its host, named for its kind; a submit button
+            // sends its form's action.
+            let made = match c.kind.host_name() {
+                Some(name) => self.host(c.node) == Some(name),
+                None => self.command(c.node).is_some_and(|m| m.name == form.action && m.target.is_none()),
+            };
+            if !fits || !made {
+                return Err(format!("control {:?}", c.kind));
+            }
+        }
+        Ok(())
     }
 
     /// [`Self::validate`] for [`Self::states`]: only a first-party tree has
@@ -825,6 +1028,7 @@ impl Doc {
         {
             return Err("bad hosted list".into());
         }
+        self.validate_forms()?;
         for (id, c) in &self.commands {
             if *id as usize >= self.nodes.len()
                 || Command::new(&c.name, c.target.as_deref()).as_ref() != Some(c)
@@ -963,6 +1167,21 @@ impl Doc {
         }
         if let Some(h) = self.host(id) {
             out.push_str(&format!(" host {h}"));
+        }
+        if let Some(f) = self.form(id) {
+            out.push_str(&format!(" form {}", f.action));
+            for (n, v) in &f.hidden {
+                out.push_str(&format!(" hidden {n}={v:?}"));
+            }
+        }
+        if let Some(c) = self.control(id) {
+            out.push_str(&format!(" control {:?} name={:?} value={:?}", c.kind, c.name, c.value));
+            if c.checked {
+                out.push_str(" checked");
+            }
+            for o in &c.options {
+                out.push_str(&format!(" option {:?}{}", o.value, if o.selected { "*" } else { "" }));
+            }
         }
         if let Some(a) = &n.anchor {
             out.push_str(&format!(" #{a}"));

@@ -56,7 +56,13 @@ for a GPU, a CPU rasterizer, a PDF or a terminal.
   button, a rating). Its contents are fallback: listed in `Doc::set_hosted`,
   they still size the box but aren't drawn, and `Layout::hosts` says where
   each box went.
-- Untrusted pages get no positioning or grid, and no page gets forms beyond links.
+  A `<form action="--name">` keeps its text, search, email and number
+  fields, checkboxes, radios, textareas and selects (`Doc::forms`,
+  `Doc::controls`): each a host named for its kind, which the host draws as
+  its own widget, starting from what the markup says (`Doc::form_values`).
+  Its submit buttons send `--name`, for the host to send the values to its
+  app. Password, file and other fields are left out, as they are in mail.
+- Untrusted pages get no positioning, grid or forms.
 
 ## Example
 
