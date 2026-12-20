@@ -42,3 +42,4 @@ store/calculator
 store/fractal
 store/weather
 editor/sample
+store/front

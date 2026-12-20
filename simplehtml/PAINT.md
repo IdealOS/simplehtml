@@ -82,6 +82,20 @@ A box's background picture, whose source is `node`, as for `Image`.
   down. Copies go in both directions from the first one.
 - Cut everything to `clip`, the area the box's background covers.
 
+### `Shadow { rect, radius, offset, blur, spread, color, inset }`
+A box's shadow, from `box-shadow` (first-party pages only). Its shape is
+`rect` with its corners rounded by `radius`, grown by `spread` on every side
+(shrunk where `spread` is negative; a rounded corner's radius grows with it),
+then moved `offset[0]` right and `offset[1]` down, and blurred: a Gaussian
+blur whose standard deviation is half of `blur`, as in browsers.
+- An outer shadow comes before the box's own fill, and `rect` is the box's
+  border box. Draw it only **outside** `rect`: a box with no background
+  doesn't show its shadow through it.
+- An `inset` shadow comes after the box's fill and background picture,
+  before its border, and `rect` is the box's padding box. It's everything
+  inside `rect` but the shape, blurred, and drawn only **inside** `rect`.
+- A box's shadows come last first, so its first shadow is drawn on top.
+
 ### `Clip { rect }` … `EndClip`
 Everything between a `Clip` and its matching `EndClip` is cut to `rect`.
 Clips nest: inside two of them, draw only where both rects allow. A clip is a

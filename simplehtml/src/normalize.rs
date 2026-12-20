@@ -1102,6 +1102,11 @@ impl<'a> Builder<'a> {
                     legacy_bands |= bit;
                 }
                 background = background.or(picture);
+                if !first_party && s.extras.is_some() {
+                    // `box-shadow: inherit` in untrusted content in a
+                    // first-party page: what it would take isn't its to have.
+                    s.extras = None;
+                }
                 s.finish();
                 s
             })
