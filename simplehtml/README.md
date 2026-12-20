@@ -51,6 +51,11 @@ for a GPU, a CPU rasterizer, a PDF or a terminal.
   listed in `Layout::top_layer`; under a modal only its own links remain.
   An open dialog that isn't modal is laid out in the flow, where a browser
   would draw it over what follows.
+  An element with `data-host="NAME"` is a host element (`Doc::hosts`): a box
+  the page lays out, where the host draws a widget of its own (an Install
+  button, a rating). Its contents are fallback: listed in `Doc::set_hosted`,
+  they still size the box but aren't drawn, and `Layout::hosts` says where
+  each box went.
 - Untrusted pages get no positioning or grid, and no page gets forms beyond links.
 
 ## Example

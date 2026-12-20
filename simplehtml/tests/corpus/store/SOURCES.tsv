@@ -12,3 +12,4 @@ front.html	A store front page made for this corpus (IdealOS/m7#713), with app na
 front-badges.html	A store front page made for this corpus (IdealOS/m7#713), with app names from the listings above (with a New badge placed by position: absolute)	CC0-1.0
 install-dialog.html	Written for this corpus: a listing with an install dialog and a popover menu (m7 #1043)	CC0-1.0
 front-grid.html	A store front page made for this corpus (IdealOS/m7#713), with app names from the listings above (with its cards in a grid of auto-fill columns and a New badge)	CC0-1.0
+listing-hosts.html	https://flathub.org/api/v2/appstream/org.gnome.Weather (AppStream description and releases, fetched 2026-12-10) in a listing layout made for this corpus (with its install button and a rating as host elements, m7 #1042)	CC0-1.0

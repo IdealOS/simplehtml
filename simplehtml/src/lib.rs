@@ -30,5 +30,6 @@ pub use normalize::{
     normalize_profile, normalize_profile_with, normalize_with, scheme_link,
 };
 pub use tree::{
-    Command, Doc, Image, ImageSrc, Kind, Limits, Node, NodeId, Profile, Role, State, StateStyle, VERSION,
+    Command, Doc, Host, Image, ImageSrc, Kind, Limits, Node, NodeId, Profile, Role, State, StateStyle,
+    VERSION,
 };

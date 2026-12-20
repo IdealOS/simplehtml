@@ -89,6 +89,7 @@
 " popover=manual"
 " command=show-modal"
 " command=close"
+" data-host=x"
 " command=toggle-popover"
 " commandfor="
 "</details>"

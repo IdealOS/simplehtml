@@ -42,6 +42,9 @@ Options:
   --press ID          Choose the button with id ID first, as a click does:
                       its command opens a dialog or shows a popover
                       (first-party pages; may be given more than once)
+  --hosts             Draw each host element (data-host) as an embedder
+                      would: a stand-in box where its widget goes, and
+                      not its fallback
   --dump              Print the page's box tree (nodes and their styles)
   --dump-paints       Print the layout's paint list
   -h, --help          This help
@@ -74,6 +77,7 @@ struct Options {
     hover: Option<String>,
     focus: Option<String>,
     press: Vec<String>,
+    hosts: bool,
 }
 
 fn parse(args: impl IntoIterator<Item = String>) -> Result<Options, String> {
@@ -91,6 +95,7 @@ fn parse(args: impl IntoIterator<Item = String>) -> Result<Options, String> {
         hover: None,
         focus: None,
         press: Vec::new(),
+        hosts: false,
     };
     let mut input = None;
     let mut args = args.into_iter();
@@ -115,6 +120,7 @@ fn parse(args: impl IntoIterator<Item = String>) -> Result<Options, String> {
             "--hover" => o.hover = Some(args.next().ok_or("--hover needs an id")?),
             "--focus" => o.focus = Some(args.next().ok_or("--focus needs an id")?),
             "--press" => o.press.push(args.next().ok_or("--press needs an id")?),
+            "--hosts" => o.hosts = true,
             "--pictures" => {
                 o.pictures = match args.next().as_deref() {
                     Some("off") => PictureMode::Off,
@@ -262,6 +268,10 @@ fn run(o: &Options) -> Result<(), String> {
             eprintln!("html2png: pressing #{id} changed nothing");
         }
     }
+    if o.hosts {
+        let all: Vec<_> = doc.hosts.iter().map(|h| h.node).collect();
+        doc.set_hosted(all);
+    }
     if o.dump {
         print!("{}", doc.dump(doc.band(o.width)));
     }
@@ -273,6 +283,13 @@ fn run(o: &Options) -> Result<(), String> {
     }
     if laid.truncated {
         eprintln!("html2png: the page is too big to lay out whole; the rest is left out");
+    }
+    if o.hosts {
+        // Where each widget would go.
+        for h in &laid.hosts {
+            let color = Rgba([90, 140, 255, 90]);
+            laid.paints.push(simplehtml::layout::Paint::Fill { rect: h.rect, color, radius: [6.0, 6.0] });
+        }
     }
     let mut view = View { scale: o.scale * zoom, ..View::default() };
     if o.dark {
