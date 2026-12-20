@@ -30,7 +30,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
             "Sums, scientific and money"
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
-      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15} #weather
         Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
@@ -75,6 +75,51 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
             "Look at your pictures"
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
+Hover on node 12:
+  node 12 {bg #eef4ff}
+  node 13 {bg #eef4ff}
+Hover on node 17:
+  node 17 {2 shadows}
+  node 24 {color #ffffff, bg #0071e3}
+  node 25 {color #ffffff, bg #0071e3}
+Focus on node 24:
+  node 24 {color #ffffff, bg #0071e3}
+  node 25 {color #ffffff, bg #0071e3}
+Hover on node 26:
+  node 26 {2 shadows}
+  node 33 {color #ffffff, bg #0071e3}
+  node 34 {color #ffffff, bg #0071e3}
+Focus on node 33:
+  node 33 {color #ffffff, bg #0071e3}
+  node 34 {color #ffffff, bg #0071e3}
+Hover on node 35:
+  node 35 {2 shadows}
+  node 42 {color #ffffff, bg #0071e3}
+  node 43 {color #ffffff, bg #0071e3}
+Focus on node 42:
+  node 42 {color #ffffff, bg #0071e3}
+  node 43 {color #ffffff, bg #0071e3}
+Hover on node 44:
+  node 44 {2 shadows}
+  node 51 {color #ffffff, bg #0071e3}
+  node 52 {color #ffffff, bg #0071e3}
+Focus on node 51:
+  node 51 {color #ffffff, bg #0071e3}
+  node 52 {color #ffffff, bg #0071e3}
+Hover on node 53:
+  node 53 {2 shadows}
+  node 60 {color #ffffff, bg #0071e3}
+  node 61 {color #ffffff, bg #0071e3}
+Focus on node 60:
+  node 60 {color #ffffff, bg #0071e3}
+  node 61 {color #ffffff, bg #0071e3}
+Hover on node 62:
+  node 62 {2 shadows}
+  node 69 {color #ffffff, bg #0071e3}
+  node 70 {color #ffffff, bg #0071e3}
+Focus on node 69:
+  node 69 {color #ffffff, bg #0071e3}
+  node 70 {color #ffffff, bg #0071e3}
 
 == from 481px
 Document Block {color #1d1d1f, bg #f5f5f7, Sans}
@@ -103,7 +148,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
             "Sums, scientific and money"
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
-      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15} #weather
         Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
@@ -148,3 +193,48 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
             "Look at your pictures"
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
+Hover on node 12:
+  node 12 {bg #eef4ff}
+  node 13 {bg #eef4ff}
+Hover on node 17:
+  node 17 {2 shadows}
+  node 24 {color #ffffff, bg #0071e3}
+  node 25 {color #ffffff, bg #0071e3}
+Focus on node 24:
+  node 24 {color #ffffff, bg #0071e3}
+  node 25 {color #ffffff, bg #0071e3}
+Hover on node 26:
+  node 26 {2 shadows}
+  node 33 {color #ffffff, bg #0071e3}
+  node 34 {color #ffffff, bg #0071e3}
+Focus on node 33:
+  node 33 {color #ffffff, bg #0071e3}
+  node 34 {color #ffffff, bg #0071e3}
+Hover on node 35:
+  node 35 {2 shadows}
+  node 42 {color #ffffff, bg #0071e3}
+  node 43 {color #ffffff, bg #0071e3}
+Focus on node 42:
+  node 42 {color #ffffff, bg #0071e3}
+  node 43 {color #ffffff, bg #0071e3}
+Hover on node 44:
+  node 44 {2 shadows}
+  node 51 {color #ffffff, bg #0071e3}
+  node 52 {color #ffffff, bg #0071e3}
+Focus on node 51:
+  node 51 {color #ffffff, bg #0071e3}
+  node 52 {color #ffffff, bg #0071e3}
+Hover on node 53:
+  node 53 {2 shadows}
+  node 60 {color #ffffff, bg #0071e3}
+  node 61 {color #ffffff, bg #0071e3}
+Focus on node 60:
+  node 60 {color #ffffff, bg #0071e3}
+  node 61 {color #ffffff, bg #0071e3}
+Hover on node 62:
+  node 62 {2 shadows}
+  node 69 {color #ffffff, bg #0071e3}
+  node 70 {color #ffffff, bg #0071e3}
+Focus on node 69:
+  node 69 {color #ffffff, bg #0071e3}
+  node 70 {color #ffffff, bg #0071e3}

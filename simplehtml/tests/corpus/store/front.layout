@@ -75,6 +75,7 @@ text 108,932 16px "Loupe"
 text 108,951 14px "Look at your pictures"
 fill 268,932 52x27 [232, 232, 237, 255]
 text 282,950 16px "Get"
+anchor weather 479
 == 600px
 size 600x940
 fill 0,0 600x940 [245, 245, 247, 255]
@@ -145,6 +146,7 @@ text 108,858 16px "Loupe"
 text 108,877 14px "Look at your pictures"
 fill 508,858 52x27 [232, 232, 237, 255]
 text 522,876 16px "Get"
+anchor weather 412
 == 900px
 size 900x565
 fill 0,0 900x565 [245, 245, 247, 255]
@@ -224,3 +226,4 @@ text 687,482 14px "Look at your"
 text 687,501 14px "pictures"
 fill 808,473 52x27 [232, 232, 237, 255]
 text 822,492 16px "Get"
+anchor weather 308

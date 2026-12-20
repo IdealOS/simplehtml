@@ -15,7 +15,9 @@ use crate::css::{self, Media, Rule, Selector};
 use crate::dom::{DOCUMENT, Data, Dom};
 use crate::srcset;
 use crate::style::{self, Display, Length, Style, TextAlign, WhiteSpace};
-use crate::tree::{Command, Doc, Image, ImageSrc, Kind, Limits, Node, NodeId, Profile, Role, VERSION};
+use crate::tree::{
+    Command, Doc, Image, ImageSrc, Kind, Limits, Node, NodeId, Profile, Role, State, StateStyle, VERSION,
+};
 
 /// Something normalizing a page left out, for the dropped-feature census.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -160,6 +162,8 @@ fn normalize_inner(html: &str, base: Option<&str>, profile: Profile, limits: &Li
     });
     let mut b = Builder::new(&dom, rules, bands, limits);
     b.profile = profile;
+    b.states =
+        profile == Profile::FirstParty && b.rules.iter().any(|r| r.selectors.iter().any(|s| s.states() != 0));
     b.base = base.and_then(crate::url::Base::parse);
     // The cascade, as each element's computed style, and the tree built with it.
     tracing::info_span!("normalize.cascade").in_scope(|| b.build());
@@ -214,7 +218,9 @@ fn collect_sheets(dom: &Dom, root: usize, profile: Profile, rules: &mut Vec<Rule
         {
             let mut text = String::new();
             dom.text(i, &mut text);
-            css::parse_sheet(&text, rules);
+            // Only a first-party page changes with the pointer and the
+            // focus: in others, `:hover` and `:focus` can never match.
+            css::parse_sheet_with_states(&text, rules, profile == Profile::FirstParty);
         }
     }
 }
@@ -324,7 +330,22 @@ struct Builder<'a> {
     /// content in a first-party document (inside a `data-untrusted` element).
     profile: Profile,
     untrusted: bool,
+    /// While styles for a state are worked out ([`Self::state_styles`]):
+    /// the elements hovered and the one focused, as DOM indices.
+    hovered: std::cell::RefCell<Vec<usize>>,
+    focused: std::cell::Cell<Option<usize>>,
+    /// Each element made into a node: its DOM index and its node. Only
+    /// kept when `states` is set: a first-party page with state rules.
+    elements: Vec<(usize, NodeId)>,
+    states: bool,
 }
+
+/// The most elements styled again for all of a page's `:hover` and
+/// `:focus` states: past it, the rest of the states change nothing.
+const MAX_STATE_ELEMENTS: usize = 20_000;
+
+/// The most elements a page's states start from.
+const MAX_STATE_TRIGGERS: usize = 2_000;
 
 impl<'a> Builder<'a> {
     fn new(dom: &'a Dom, rules: Vec<Rule>, bands: Vec<u32>, limits: &'a Limits) -> Builder<'a> {
@@ -364,6 +385,10 @@ impl<'a> Builder<'a> {
             base: None,
             profile: Profile::Untrusted,
             untrusted: false,
+            hovered: std::cell::RefCell::new(Vec::new()),
+            focused: std::cell::Cell::new(None),
+            elements: Vec::new(),
+            states: false,
         }
     }
 
@@ -420,6 +445,11 @@ impl<'a> Builder<'a> {
         self.resolve_labels();
         self.mark_layout_tables();
         self.compact();
+        let states = if self.states {
+            tracing::info_span!("normalize.states").in_scope(|| self.state_styles())
+        } else {
+            Vec::new()
+        };
         if self.budget.get() == 0 {
             self.truncated = true;
         }
@@ -441,7 +471,135 @@ impl<'a> Builder<'a> {
             nodes: self.nodes,
             links: self.links,
             commands: self.commands,
+            states,
             truncated: self.truncated,
+        }
+    }
+
+    /// How the page looks in each state it styles (CSS's `:hover` and
+    /// `:focus`): for each element a state rule may start from (a trigger),
+    /// the nodes in it that look different with the pointer over it (and
+    /// so over its ancestors too), or with it focused. Only paint changes
+    /// ([`Style::with_paint_of`]), so layout holds.
+    fn state_styles(&mut self) -> Vec<StateStyle> {
+        let dom = self.dom;
+        let node_of: HashMap<usize, NodeId> = self.elements.iter().copied().collect();
+        // Where each node's subtree ends (nodes are in tree order now).
+        let mut end = vec![0 as NodeId; self.nodes.len()];
+        for n in (0..self.nodes.len()).rev() {
+            end[n] = self.nodes[n].children.last().map_or(n as NodeId + 1, |&c| end[c as usize]);
+        }
+        let mut parent_node = vec![0 as NodeId; self.nodes.len()];
+        for (n, node) in self.nodes.iter().enumerate() {
+            for &c in &node.children {
+                parent_node[c as usize] = n as NodeId;
+            }
+        }
+        // The compounds that ask for a state, and the elements they match.
+        let compounds: Vec<&css::Compound> = self
+            .rules
+            .iter()
+            .flat_map(|r| &r.selectors)
+            .flat_map(|s| &s.parts)
+            .map(|(_, c)| c)
+            .filter(|c| c.states != 0)
+            .collect();
+        let mut triggers: Vec<(usize, NodeId, State)> = Vec::new();
+        for &(el, node) in &self.elements {
+            if node == 0 || self.nodes[node as usize].untrusted {
+                continue;
+            }
+            for (bit, state) in [(css::HOVER, State::Hover), (css::FOCUS, State::Focus)] {
+                if compounds.iter().any(|c| c.states & bit != 0 && c.matches_ignoring_state(dom, el)) {
+                    triggers.push((el, node, state));
+                }
+            }
+        }
+        triggers.sort_by_key(|t| (t.1, t.2 as u8));
+        triggers.truncate(MAX_STATE_TRIGGERS);
+        let counting = self.counting.take();
+        let mut left = MAX_STATE_ELEMENTS;
+        let mut out: Vec<StateStyle> = Vec::new();
+        for (el, node, state) in triggers {
+            // The parent's sets in this state: hovered, a hover trigger's
+            // ancestors are too, so theirs apply.
+            let mut sets: HashMap<NodeId, u16> = HashMap::new();
+            if state == State::Hover {
+                for s in out.iter().filter(|s| s.state == State::Hover && s.node < node && node < s.end) {
+                    for &(n, _, set) in &s.changes {
+                        sets.insert(n, set);
+                    }
+                }
+                let mut chain = vec![el];
+                let mut up = dom.nodes[el].parent;
+                while let Some(p) = up {
+                    chain.push(p);
+                    up = dom.nodes[p].parent;
+                }
+                *self.hovered.borrow_mut() = chain;
+                self.focused.set(None);
+            } else {
+                self.hovered.borrow_mut().clear();
+                self.focused.set(Some(el));
+            }
+            let parent = parent_node[node as usize];
+            let parent_set = sets.get(&parent).copied().unwrap_or(self.nodes[parent as usize].style);
+            let parent_styles: Vec<Style> =
+                self.sets[parent_set as usize].iter().map(|&i| self.styles[i as usize].clone()).collect();
+            let mut changes = Vec::new();
+            self.restyle(el, &node_of, &parent_styles, &mut changes, &mut left);
+            if !changes.is_empty() {
+                out.push(StateStyle { node, end: end[node as usize], state, changes });
+            }
+            if left == 0 {
+                break;
+            }
+        }
+        self.hovered.borrow_mut().clear();
+        self.focused.set(None);
+        self.counting = counting;
+        out
+    }
+
+    /// Element `el` and those in it styled again in the state set for
+    /// [`Self::state_styles`], each node that changes listed in `changes`
+    /// as (node, its set, its set in this state).
+    fn restyle(
+        &mut self,
+        el: usize,
+        node_of: &HashMap<usize, NodeId>,
+        parent: &[Style],
+        changes: &mut Vec<(NodeId, u16, u16)>,
+        left: &mut usize,
+    ) {
+        let Some(&node) = node_of.get(&el) else { return };
+        if *left == 0 || self.nodes[node as usize].untrusted {
+            return;
+        }
+        *left -= 1;
+        let base_set = self.nodes[node as usize].style;
+        let styles: Vec<Style> = self
+            .compute(el, parent)
+            .iter()
+            .zip(self.sets[base_set as usize].clone())
+            .map(|(s, base)| self.styles[base as usize].with_paint_of(s))
+            .collect();
+        let set = self.intern(&styles);
+        if set != base_set {
+            changes.push((node, base_set, set));
+            // Its text, which has its style.
+            for &c in &self.nodes[node as usize].children.clone() {
+                if matches!(self.nodes[c as usize].kind, Kind::Text(_))
+                    && self.nodes[c as usize].style == base_set
+                {
+                    changes.push((c, base_set, set));
+                }
+            }
+        }
+        for &c in &self.dom.nodes[el].children.clone() {
+            if matches!(self.dom.nodes[c].data, Data::Element { .. }) {
+                self.restyle(c, node_of, &styles, changes, left);
+            }
         }
     }
 
@@ -644,6 +802,9 @@ impl<'a> Builder<'a> {
         });
         if let Some(c) = command {
             self.commands.push((id, c));
+        }
+        if self.states {
+            self.elements.push((i, id));
         }
         self.explicit_role[id as usize] = explicit;
         if let Some(ids) = dom.attr(i, "aria-labelledby") {
@@ -1190,6 +1351,12 @@ impl<'a> Builder<'a> {
             }
             up = parent(p);
         }
+        let hovered = self.hovered.borrow();
+        let focused = self.focused.get();
+        let state = |el: usize| {
+            (if hovered.contains(&el) { css::HOVER } else { 0 })
+                | (if focused == Some(el) { css::FOCUS } else { 0 })
+        };
         let mut best: HashMap<usize, u32> = HashMap::new();
         for k in keys {
             for &(ri, si, need) in self.index.get(&k).map(Vec::as_slice).unwrap_or(&[]) {
@@ -1202,7 +1369,7 @@ impl<'a> Builder<'a> {
                 }
                 self.budget.set(left - 1);
                 let sel = &self.rules[ri].selectors[si];
-                if sel.matches(dom, i, parent) {
+                if sel.matches(dom, i, parent, &state) {
                     let s = best.entry(ri).or_default();
                     *s = (*s).max(sel.specificity());
                 }
@@ -1412,6 +1579,10 @@ impl<'a> Builder<'a> {
                 n
             })
             .collect();
+        self.elements.retain_mut(|(_, id)| {
+            *id = new_id[*id as usize];
+            *id != NodeId::MAX
+        });
         // Commands go with their buttons, and with them if they're gone.
         self.commands.retain_mut(|(id, _)| {
             *id = new_id[*id as usize];
