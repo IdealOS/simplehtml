@@ -448,6 +448,21 @@ pub struct Layout {
     /// what's under a modal inert, and close popovers on a click outside.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Vec::is_empty"))]
     pub top_layer: Vec<TopLayer>,
+    /// The page's host elements laid out as boxes ([`crate::Doc::hosts`]),
+    /// in node order: where the host draws its widgets. A host shown inline
+    /// has no box of its own, so isn't here, and its fallback is drawn.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Vec::is_empty"))]
+    pub hosts: Vec<HostBox>,
+}
+
+/// Where a host element is (see [`Layout::hosts`]).
+#[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+pub struct HostBox {
+    /// The element.
+    pub node: NodeId,
+    /// Its border box.
+    pub rect: Rect,
 }
 
 /// What a layout did, counted: the same for the same page, width and
@@ -739,6 +754,9 @@ impl Layout {
         }
         for (name, y) in &self.anchors {
             out.push_str(&format!("anchor {name} {y:.0}\n"));
+        }
+        for h in &self.hosts {
+            out.push_str(&format!("host node {} {}\n", h.node, r(&h.rect)));
         }
         out
     }
@@ -1079,6 +1097,13 @@ pub fn layout_until(
     let margins = top + e.collapsed_bottom(0, width);
     // The open dialogs and popovers, over the rest.
     let flow_end = e.sink.paints.len();
+    // The hosts with boxes of their own (one shown inline has none).
+    let host_blocks: Vec<NodeId> = doc
+        .hosts
+        .iter()
+        .map(|h| h.node)
+        .filter(|&n| !matches!(e.display(n), Display::Inline | Display::None))
+        .collect();
     let top_layer = e.top_layer(width, (laid.height + margins).max(0.0));
     let mut sink = std::mem::take(&mut e.sink);
     if e.layered {
@@ -1114,9 +1139,16 @@ pub fn layout_until(
         stats: e.stats,
         partial,
         top_layer,
+        hosts: Vec::new(),
     };
     out.links = group_links(sink.links);
     out.boxes = box_map(sink.boxes);
+    // From the boxes, not as laid out: a layout from kept caches reuses
+    // what's above where it starts.
+    out.hosts = host_blocks
+        .into_iter()
+        .filter_map(|node| Some(HostBox { node, rect: *out.boxes.get(&node)? }))
+        .collect();
     out.stats.paints = out.paints.len() as u64;
     out
 }
@@ -2173,7 +2205,9 @@ impl<'a> Engine<'a> {
         if !self.layers {
             return Vec::new();
         }
-        let ids: Vec<NodeId> = (0..self.doc.nodes.len() as NodeId).filter(|&i| self.on_top(i)).collect();
+        // Not one in a drawn host's fallback, which isn't drawn.
+        let ids: Vec<NodeId> =
+            (0..self.doc.nodes.len() as NodeId).filter(|&i| self.on_top(i) && !self.in_hosted(i)).collect();
         if ids.is_empty() {
             return Vec::new();
         }
@@ -2513,6 +2547,10 @@ impl<'a> Engine<'a> {
         if clip {
             self.sink.paints.push(Paint::EndClip);
         }
+        // A host element the embedder draws (#1042): its contents are
+        // fallback, laid out to size the box, then dropped below.
+        let hosted = !self.doc.hosted.is_empty() && self.doc.is_hosted(id);
+        let fallback = (self.sink.paints.len(), self.sink.links.len());
         // `min-height` and `max-height` hold a given height, or, with
         // `overflow: hidden`, the content's: `max-height: 0` hides an
         // email's preheader. Content that isn't clipped is never cut short,
@@ -2593,6 +2631,10 @@ impl<'a> Engine<'a> {
         if !self.absolutes.is_empty() {
             self.place_absolutes(id, rect, opacity);
         }
+        if hosted {
+            self.sink.paints.truncate(fallback.0);
+            self.sink.links.truncate(fallback.1);
+        }
         if clip {
             self.sink.paints[paint_start + under_n] = Paint::Clip {
                 rect: Rect { x: cx - pl, y: cy - pt, w: cwid + pl + pr, h: height - b[0] - b[2] },
@@ -2620,7 +2662,7 @@ impl<'a> Engine<'a> {
             return;
         }
         for id in 1..doc.nodes.len() as NodeId {
-            if !self.is_absolute(id) {
+            if !self.is_absolute(id) || self.in_hosted(id) {
                 continue;
             }
             let mut c = self.parents[id as usize];
@@ -2629,6 +2671,23 @@ impl<'a> Engine<'a> {
             }
             self.absolutes.entry(c).or_default().push(id);
         }
+    }
+
+    /// Whether `id` is inside a host the embedder draws ([`crate::Doc::hosted`]):
+    /// part of its fallback, which isn't drawn, even where it's positioned
+    /// against a box outside.
+    fn in_hosted(&self, id: NodeId) -> bool {
+        if self.doc.hosted.is_empty() {
+            return false;
+        }
+        let mut n = self.parents[id as usize];
+        while n != 0 {
+            if self.doc.is_hosted(n) {
+                return true;
+            }
+            n = self.parents[n as usize];
+        }
+        false
     }
 
     /// An element with `position: absolute` (its text, which shares its

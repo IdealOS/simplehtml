@@ -567,7 +567,18 @@ pub fn doc(u: &mut Unstructured) -> Result<Doc> {
         nodes[parent].children.push(i as NodeId);
         depth.push(depth[parent] + 1);
     }
-    Ok(Doc {
+    let hosts_at = if count > 1 && u.ratio(1, 8)? {
+        let mut at: Vec<NodeId> = (0..u.int_in_range(1..=3)?)
+            .map(|_| u.int_in_range(1..=count as NodeId - 1))
+            .collect::<Result<_>>()?;
+        at.sort_unstable();
+        at.dedup();
+        at
+    } else {
+        Vec::new()
+    };
+    let hosted = u.arbitrary::<bool>()?;
+    let mut doc = Doc {
         version: VERSION,
         // First-party, half the time, so its styles (flexbox) are laid out.
         profile: if u.arbitrary()? { simplehtml::Profile::FirstParty } else { Default::default() },
@@ -593,12 +604,24 @@ pub fn doc(u: &mut Unstructured) -> Result<Doc> {
         nodes,
         links,
         truncated: false,
+        // Now and then a host element (#1042), in a first-party tree only
+        // (validate refuses one elsewhere), drawn by the embedder half the
+        // time: its fallback sizes its box but isn't drawn.
+        hosts: Vec::new(),
+        hosted: Vec::new(),
         viewport: if u.arbitrary()? {
             Some([u.int_in_range(-100..=20_000)? as f32, u.int_in_range(0..=4000)? as f32])
         } else {
             None
         },
-    })
+    };
+    if doc.profile == simplehtml::Profile::FirstParty {
+        doc.hosts = hosts_at.iter().map(|&node| simplehtml::Host { node, name: "x".into() }).collect();
+        if hosted {
+            doc.set_hosted(hosts_at);
+        }
+    }
+    Ok(doc)
 }
 
 // --- Corpus pages ------------------------------------------------------------

@@ -314,6 +314,7 @@ struct Builder<'a> {
     set_keys: HashMap<Vec<u16>, u16>,
     links: Vec<String>,
     commands: Vec<(NodeId, Command)>,
+    hosts: Vec<crate::tree::Host>,
     link_keys: HashMap<String, u32>,
     text_bytes: usize,
     cells: usize,
@@ -374,6 +375,7 @@ impl<'a> Builder<'a> {
             set_keys: HashMap::new(),
             links: Vec::new(),
             commands: Vec::new(),
+            hosts: Vec::new(),
             link_keys: HashMap::new(),
             text_bytes: 0,
             cells: 0,
@@ -474,6 +476,8 @@ impl<'a> Builder<'a> {
             states,
             truncated: self.truncated,
             viewport: None,
+            hosts: self.hosts,
+            hosted: Vec::new(),
         }
     }
 
@@ -805,6 +809,12 @@ impl<'a> Builder<'a> {
         });
         if let Some(c) = command {
             self.commands.push((id, c));
+        }
+        // A box the host may draw a widget in (#1042), in own content only.
+        if self.own_content()
+            && let Some(name) = dom.attr(i, "data-host").and_then(crate::tree::Host::name)
+        {
+            self.hosts.push(crate::tree::Host { node: id, name: name.to_string() });
         }
         if self.states {
             self.elements.push((i, id));
@@ -1597,6 +1607,11 @@ impl<'a> Builder<'a> {
             *id != NodeId::MAX
         });
         self.commands.sort_by_key(|c| c.0);
+        self.hosts.retain_mut(|h| {
+            h.node = new_id[h.node as usize];
+            h.node != NodeId::MAX
+        });
+        self.hosts.sort_by_key(|h| h.node);
     }
 
     /// `aria-labelledby`: the named elements' text becomes the label.

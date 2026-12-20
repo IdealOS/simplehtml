@@ -175,6 +175,44 @@ pub struct Doc {
     /// The host sets it on its copy before laying the page out.
     #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
     pub viewport: Option<[f32; 2]>,
+    /// A first-party page's host elements (`data-host="NAME"`), in node
+    /// order: boxes the page lays out like any other, which its host may
+    /// draw a widget of its own in (an Install button, a rating). What's
+    /// inside one is its fallback. Untrusted pages have none.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
+    pub hosts: Vec<Host>,
+    /// The hosts the embedder draws its own widgets in, sorted: their
+    /// fallback still sizes their boxes, but isn't drawn and has no links.
+    /// The host sets it on its copy ([`Doc::set_hosted`]) before laying the
+    /// page out.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
+    pub hosted: Vec<NodeId>,
+}
+
+/// An element a first-party page leaves for its host to draw
+/// (`data-host="NAME"`): see [`Doc::hosts`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct Host {
+    /// The element.
+    pub node: NodeId,
+    /// What the host calls it: ASCII letters, digits and `-`, at most
+    /// [`Host::MAX`] bytes.
+    pub name: String,
+}
+
+impl Host {
+    /// The longest name.
+    pub const MAX: usize = 64;
+
+    /// `name`, trimmed, if it's a host's name.
+    pub fn name(name: &str) -> Option<&str> {
+        let name = name.trim();
+        let good = !name.is_empty()
+            && name.len() <= Host::MAX
+            && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-');
+        good.then_some(name)
+    }
 }
 
 /// A state an element can be in that a first-party page styles.
@@ -524,6 +562,8 @@ impl Doc {
         self.set_state(None, None);
         self.states.clear();
         self.profile = Profile::Untrusted;
+        self.hosts.clear();
+        self.hosted.clear();
         for n in &mut self.nodes {
             n.untrusted = false;
         }
@@ -671,6 +711,26 @@ impl Doc {
         any
     }
 
+    /// What host element `id` is called, if it's one ([`Self::hosts`]).
+    pub fn host(&self, id: NodeId) -> Option<&str> {
+        let i = self.hosts.binary_search_by_key(&id, |h| h.node).ok()?;
+        Some(&self.hosts[i].name)
+    }
+
+    /// Whether the embedder draws host `id` itself ([`Self::hosted`]).
+    pub fn is_hosted(&self, id: NodeId) -> bool {
+        self.hosted.binary_search(&id).is_ok()
+    }
+
+    /// Says which hosts the embedder draws its own widgets in: those of
+    /// `nodes` that are hosts. The page must be laid out again.
+    pub fn set_hosted(&mut self, nodes: impl IntoIterator<Item = NodeId>) {
+        let mut hosted: Vec<NodeId> = nodes.into_iter().filter(|&n| self.host(n).is_some()).collect();
+        hosted.sort_unstable();
+        hosted.dedup();
+        self.hosted = hosted;
+    }
+
     /// Button `id`'s command, if it has one.
     pub fn command(&self, id: NodeId) -> Option<&Command> {
         let i = self.commands.binary_search_by_key(&id, |c| c.0).ok()?;
@@ -749,6 +809,21 @@ impl Doc {
         }
         if !self.commands.windows(2).all(|w| w[0].0 < w[1].0) {
             return Err("commands out of order".into());
+        }
+        if self.profile != Profile::FirstParty && !self.hosts.is_empty() {
+            return Err("hosts in an untrusted page".into());
+        }
+        if !self.hosts.windows(2).all(|w| w[0].node < w[1].node) {
+            return Err("hosts out of order".into());
+        }
+        for h in &self.hosts {
+            if h.node as usize >= self.nodes.len() || Host::name(&h.name) != Some(h.name.as_str()) {
+                return Err(format!("host {:?}", h.name));
+            }
+        }
+        if !self.hosted.windows(2).all(|w| w[0] < w[1]) || self.hosted.iter().any(|&n| self.host(n).is_none())
+        {
+            return Err("bad hosted list".into());
         }
         for (id, c) in &self.commands {
             if *id as usize >= self.nodes.len()
@@ -885,6 +960,9 @@ impl Doc {
             if let Some(t) = &c.target {
                 out.push_str(&format!(" for {t}"));
             }
+        }
+        if let Some(h) = self.host(id) {
+            out.push_str(&format!(" host {h}"));
         }
         if let Some(a) = &n.anchor {
             out.push_str(&format!(" #{a}"));
