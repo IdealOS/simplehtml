@@ -19,7 +19,10 @@ painter from it alone.
 - **Colours:** `Rgba`, 8 bits per channel, **not premultiplied**, in sRGB.
   Blend them over what's already drawn with ordinary source-over.
 - **Order:** draw the paints in list order. Later ones are on top. Nothing is
-  sorted by z-index, because layout already emits them in painting order.
+  sorted by z-index, because layout already emits them in painting order:
+  positioned boxes (`position: relative` or `absolute`, in first-party
+  pages) come after everything else, in page order, each inside the clips
+  it was inside.
 
 ## The commands
 
