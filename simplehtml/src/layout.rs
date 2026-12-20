@@ -32,24 +32,31 @@ use crate::tree::{Doc, Image, Kind, NodeId, Role};
 
 /// A box's corners' radii, in CSS pixels: top-left, top-right,
 /// bottom-right, bottom-left (CSS's order), each across and down. A
-/// corner with a radius of 0 either way is square. Square corners, most
-/// boxes', keep nothing, so a paint is no bigger for having them; boxes
-/// rounded alike share one copy (see `recent`).
-#[derive(Clone, Debug, Default, PartialEq)]
-pub struct Corners(Option<Arc<[[f32; 2]; 4]>>);
+/// corner with a radius of 0 either way is square. Kept in the paint
+/// itself, to a sixteenth of a pixel (at most [`Corners::MOST`] px), so a
+/// paint has nothing to free for them: layout makes and drops thousands of
+/// paints a frame.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Corners([u16; 8]);
 
 impl Corners {
     /// Four square corners.
-    pub const SQUARE: Corners = Corners(None);
+    pub const SQUARE: Corners = Corners([0; 8]);
 
-    /// These radii (none where a corner is square).
+    /// The largest radius kept, in CSS pixels.
+    pub const MOST: f32 = u16::MAX as f32 / 16.0;
+
+    /// These radii (none where a corner is square), to a sixteenth of a pixel.
     pub fn new(radii: [[f32; 2]; 4]) -> Corners {
-        thread_local! {
-            static RECENT: std::cell::RefCell<crate::recent::Recent<[[f32; 2]; 4]>> =
-                const { std::cell::RefCell::new(crate::recent::Recent::new()) };
+        let q = |v: f32| if v > 0.0 { (v * 16.0).round().min(u16::MAX as f32) as u16 } else { 0 };
+        let mut out = [0; 8];
+        for (i, [x, y]) in radii.into_iter().enumerate() {
+            let (x, y) = (q(x), q(y));
+            if x > 0 && y > 0 {
+                (out[2 * i], out[2 * i + 1]) = (x, y);
+            }
         }
-        let square = radii.iter().all(|&[x, y]| !(x > 0.0 && y > 0.0));
-        Corners((!square).then(|| crate::recent::share(&RECENT, radii)))
+        Corners(out)
     }
 
     /// The same radii at every corner, across and down.
@@ -59,16 +66,13 @@ impl Corners {
 
     /// The radii, `[0, 0]` for a square corner.
     pub fn get(&self) -> [[f32; 2]; 4] {
-        self.0.as_deref().copied().unwrap_or_default().map(
-            |[x, y]| {
-                if x > 0.0 && y > 0.0 { [x, y] } else { [0.0; 2] }
-            },
-        )
+        let r = |i: usize| f32::from(self.0[i]) / 16.0;
+        std::array::from_fn(|i| [r(2 * i), r(2 * i + 1)])
     }
 
     /// Whether every corner is square.
     pub fn is_square(&self) -> bool {
-        self.0.is_none()
+        self.0 == [0; 8]
     }
 
     /// The radii scaled by `k` (to device pixels, say).
@@ -95,7 +99,7 @@ impl Corners {
                 f = f.min(room.max(0.0) / (a + b));
             }
         }
-        if f >= 1.0 { self.clone() } else { Corners::new(c.map(|r| r.map(|r| r * f))) }
+        if f >= 1.0 { *self } else { Corners::new(c.map(|r| r.map(|r| r * f))) }
     }
 
     /// The corners of the edge `widths` inside (top, right, bottom, left):
@@ -103,7 +107,7 @@ impl Corners {
     /// box's padding and content edges inside its border.
     pub fn inside(&self, widths: [f32; 4]) -> Corners {
         if self.is_square() || widths == [0.0; 4] {
-            return self.clone();
+            return *self;
         }
         let [t, r, b, l] = widths;
         let c = self.get();
@@ -115,7 +119,7 @@ impl Corners {
     /// a shadow's spread grows them: square ones stay square.
     pub fn grown(&self, by: f32) -> Corners {
         if by == 0.0 || self.is_square() {
-            return self.clone();
+            return *self;
         }
         Corners::new(self.get().map(|c| if c[0] > 0.0 { c.map(|r| (r + by).max(0.0)) } else { c }))
     }
@@ -1685,7 +1689,7 @@ fn corner_radii(radii: &Radii, rect: Rect) -> Corners {
         return Corners::SQUARE;
     }
     if let Some((px, [w, h])) = radii.px() {
-        return if rect.w >= *w && rect.h >= *h { px.clone() } else { px.fitted(rect.w, rect.h) };
+        return if rect.w >= *w && rect.h >= *h { *px } else { px.fitted(rect.w, rect.h) };
     }
     let radii = radii.get();
     let of = |l: Length, side: f32| match l {
@@ -3062,7 +3066,7 @@ impl<'a> Engine<'a> {
             shadow_paints(s, rect, opacity, false, &mut put);
         }
         if !s.background.is_transparent() {
-            put(Paint::Fill { rect, color: faded(s.background, opacity), radius: radius.clone() });
+            put(Paint::Fill { rect, color: faded(s.background, opacity), radius });
         }
         if s.background_image
             && let Some(b) = id.and_then(|id| self.background_of(id))
@@ -5816,7 +5820,7 @@ fn shadow_paints(s: &Style, rect: Rect, opacity: f32, inset: bool, put: &mut imp
         let color = faded(sh.color.unwrap_or(s.color), opacity);
         put(Paint::Shadow {
             rect,
-            radius: radius.clone(),
+            radius,
             offset: [sh.x, sh.y],
             blur: sh.blur,
             spread: sh.spread,
@@ -6159,6 +6163,19 @@ fn ratio_of(natural: Option<(f32, f32)>, img: &Image) -> Option<f32> {
 
 #[cfg(test)]
 mod tests {
+    /// Corners keep their radii to a sixteenth of a pixel, at most
+    /// `Corners::MOST`; a corner with no radius either way is square.
+    #[test]
+    fn corners_keep_radii_to_a_sixteenth_of_a_pixel() {
+        use super::Corners;
+        let c = Corners::new([[10.03, 4.5], [0.0, 8.0], [1e9, 2.0], [-3.0, 5.0]]);
+        assert_eq!(c.get(), [[10.0, 4.5], [0.0, 0.0], [Corners::MOST, 2.0], [0.0, 0.0]]);
+        assert!(!c.is_square());
+        assert!(Corners::new([[0.0, 5.0]; 4]).is_square());
+        assert_eq!(Corners::new([[0.0, 5.0]; 4]), Corners::SQUARE);
+        assert_eq!(std::mem::size_of::<Corners>(), 16);
+    }
+
     #[test]
     fn corners_fit_a_box_their_size_and_shrink_in_a_smaller_one() {
         use super::Corners;
