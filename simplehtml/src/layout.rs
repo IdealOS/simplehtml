@@ -255,6 +255,21 @@ pub enum Paint {
     EndClip,
 }
 
+/// Moves a gradient's clip and points by (`dx`, `dy`).
+#[cold]
+#[inline(never)]
+fn offset_gradient(clip: &mut Rect, shape: &mut GradientShape, dx: f32, dy: f32) {
+    clip.offset(dx, dy);
+    match shape {
+        GradientShape::Linear { from, to } => {
+            (from[0], from[1], to[0], to[1]) = (from[0] + dx, from[1] + dy, to[0] + dx, to[1] + dy);
+        }
+        GradientShape::Radial { center, .. } => {
+            (center[0], center[1]) = (center[0] + dx, center[1] + dy);
+        }
+    }
+}
+
 /// Where a [`Paint::Gradient`]'s offsets 0 and 1 are.
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -1050,20 +1065,9 @@ impl Paint {
                 clip.offset(dx, dy);
                 rect.offset(dx, dy);
             }
-            Paint::Gradient { clip, shape, .. } => {
-                clip.offset(dx, dy);
-                // (No list of the points: an allocation here, in a function
-                // every paint moved goes through, slows them all.)
-                match shape {
-                    GradientShape::Linear { from, to } => {
-                        (from[0], from[1], to[0], to[1]) =
-                            (from[0] + dx, from[1] + dy, to[0] + dx, to[1] + dy);
-                    }
-                    GradientShape::Radial { center, .. } => {
-                        (center[0], center[1]) = (center[0] + dx, center[1] + dy);
-                    }
-                }
-            }
+            // Out of line: every paint moved goes through this match, and a
+            // bigger one slows them all.
+            Paint::Gradient { clip, shape, .. } => offset_gradient(clip, shape, dx, dy),
             Paint::Text { x, y, .. } => {
                 *x += dx;
                 *y += dy;
