@@ -5,7 +5,7 @@
 //! be left out of untrusted documents.
 
 use simplehtml::layout::{FixedMeasure as Fixed, GradientShape, Layout, Paint, Rect, layout};
-use simplehtml::style::{ColorStop, Gradient, GradientKind, Length, RadialSize, Shadow};
+use simplehtml::style::{AspectRatio, ColorStop, Gradient, GradientKind, Length, RadialSize, Shadow};
 use simplehtml::{Doc, NodeId, Rgba, normalize, normalize_first_party};
 
 fn first_party(html: &str, width: f32) -> (Doc, Layout) {
@@ -307,4 +307,64 @@ fn gradients_change_no_layout() {
         l.boxes.values().map(|b| (b.x, b.y, b.w, b.h)).collect::<Vec<_>>()
     };
     assert_eq!(page("#eee"), page("linear-gradient(red, blue)"));
+}
+
+// ---- aspect-ratio (simplehtml#14; boxes against Chrome in tests/ahem/aspect-ratio.html) ----
+
+#[test]
+fn aspect_ratios_parse_in_first_party_pages() {
+    let doc = normalize_first_party(
+        "<div id=a style='aspect-ratio: 16 / 9'>a</div>\
+         <div id=b style='aspect-ratio: 2'>b</div>\
+         <div id=c style='aspect-ratio: auto 4/3'>c</div>\
+         <div id=d style='aspect-ratio: 1/1 auto'>d</div>\
+         <div id=e style='aspect-ratio: 2; aspect-ratio: auto'>e</div>\
+         <div id=f style='aspect-ratio: 2; aspect-ratio: -1'>f</div>\
+         <div id=g style='aspect-ratio: 0 / 1'>g</div>\
+         <div id=h style='aspect-ratio: 1e9'>h</div>",
+    );
+    let of = |id| doc.style(by_id(&doc, id), 0).aspect_ratio();
+    assert_eq!(of("a"), Some(AspectRatio { ratio: 16.0 / 9.0, auto: false }));
+    assert_eq!(of("b"), Some(AspectRatio { ratio: 2.0, auto: false }));
+    assert_eq!(of("c"), Some(AspectRatio { ratio: 4.0 / 3.0, auto: true }));
+    assert_eq!(of("d"), Some(AspectRatio { ratio: 1.0, auto: true }));
+    assert_eq!(of("e"), None);
+    assert_eq!(of("f"), Some(AspectRatio { ratio: 2.0, auto: false }), "a bad value is dropped");
+    assert_eq!(of("g"), None, "a zero makes it auto");
+    assert_eq!(of("h").unwrap().ratio, simplehtml::style::MAX_ASPECT_RATIO);
+}
+
+#[test]
+fn untrusted_documents_and_content_get_no_aspect_ratio() {
+    let html = "<div style='width: 100px; aspect-ratio: 1'></div>";
+    let doc = normalize(html);
+    assert!(doc.styles.iter().all(|s| s.extras.is_none()));
+    let l = layout(&doc, 300.0, &mut Fixed, &|_| None);
+    assert_eq!(l.boxes.values().map(|b| b.h).fold(0.0, f32::max), 0.0, "an empty box, no height");
+    let doc = normalize_first_party(
+        "<div style='aspect-ratio: 1'><div data-untrusted><p style='aspect-ratio: inherit'>x</p></div></div>",
+    );
+    for (i, n) in doc.nodes.iter().enumerate() {
+        if n.untrusted {
+            assert!(doc.style(i as NodeId, 0).aspect_ratio().is_none(), "node {i}");
+        }
+    }
+}
+
+#[test]
+fn a_picture_without_its_size_yet_keeps_the_room_its_ratio_gives() {
+    // A screenshot strip: the room is there before the pictures are.
+    let html = "<body style='margin:0'><img id=a src='https://example.com/a.png' \
+                style='display:block; width: 100%; aspect-ratio: 16 / 9' alt=''>";
+    let (doc, l) = first_party(html, 320.0);
+    let a = l.boxes[&by_id(&doc, "a")];
+    assert_eq!((a.w, a.h), (320.0, 180.0));
+    // Once it's here, `auto` keeps its own shape; without `auto`, the ratio wins.
+    for (ratio, want) in [("auto 16 / 9", 320.0), ("16 / 9", 180.0)] {
+        let html = html.replace("16 / 9", ratio);
+        let doc = normalize_first_party(&html);
+        let id = by_id(&doc, "a");
+        let l = layout(&doc, 320.0, &mut Fixed, &|n| (n == id).then_some((50.0, 50.0)));
+        assert_eq!(l.boxes[&id].h, want, "{ratio}");
+    }
 }

@@ -129,7 +129,24 @@ pub struct Extras {
     /// (its first layer), drawn over the background colour.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub gradient: Option<Gradient>,
+    /// `aspect-ratio`, unless it's `auto`.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub aspect_ratio: Option<AspectRatio>,
 }
+
+/// A box's `aspect-ratio`: its width over its height, used for the side
+/// that's `auto` (by `box-sizing`, of its content box or its border box).
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct AspectRatio {
+    /// Width over height, more than 0.
+    pub ratio: f32,
+    /// `auto` too: a picture keeps its own shape, once it's here.
+    pub auto: bool,
+}
+
+/// The widest (and, as its inverse, the narrowest) `aspect-ratio`.
+pub const MAX_ASPECT_RATIO: f32 = 10_000.0;
 
 impl Extras {
     /// Whether it sets nothing: then a style has none.
@@ -995,6 +1012,9 @@ impl Style {
                 within("shadow blur", sh.blur, 0.0..=MAX_SHADOW_BLUR)?;
                 within("shadow spread", sh.spread, -MAX_LENGTH..=MAX_LENGTH)?;
             }
+            if let Some(a) = x.aspect_ratio {
+                within("aspect ratio", a.ratio, 1.0 / MAX_ASPECT_RATIO..=MAX_ASPECT_RATIO)?;
+            }
             if let Some(g) = &x.gradient {
                 if g.stops.len() < 2 || g.stops.len() > MAX_STOPS {
                     return Err(format!("{} gradient stops", g.stops.len()));
@@ -1116,12 +1136,23 @@ impl Style {
     /// Takes what [`Extras`] property `name` sets from `from`: a gradient,
     /// for `background` or `background-image`.
     fn take_extras(&mut self, name: &str, from: &Style) {
+        if name == "aspect-ratio" {
+            let a = from.aspect_ratio();
+            if a.is_some() || self.extras.is_some() {
+                self.extras().aspect_ratio = a;
+            }
+        }
         if matches!(name, "background" | "background-image") {
             let g = from.gradient().cloned();
             if g.is_some() || self.extras.is_some() {
                 self.extras().gradient = g;
             }
         }
+    }
+
+    /// Its `aspect-ratio`, if it isn't `auto`.
+    pub fn aspect_ratio(&self) -> Option<AspectRatio> {
+        self.extras.as_ref().and_then(|x| x.aspect_ratio)
     }
 
     /// Its background gradient, if it has one.
@@ -1544,6 +1575,13 @@ impl Style {
             "box-shadow" => {
                 if let Some(shadows) = box_shadows(value, size) {
                     self.extras().shadows = shadows;
+                }
+            }
+            "aspect-ratio" => {
+                if let Some(a) = aspect_ratio(value)
+                    && (a.is_some() || self.extras.is_some())
+                {
+                    self.extras().aspect_ratio = a;
                 }
             }
             "background" | "background-image" => {
@@ -2066,6 +2104,33 @@ fn box_shadows(v: &str, em: f32) -> Option<Vec<Shadow>> {
     }
     out.truncate(MAX_SHADOWS);
     Some(out)
+}
+
+/// An `aspect-ratio` value: `Some(None)` for `auto`, `None` for one that
+/// doesn't parse.
+fn aspect_ratio(v: &str) -> Option<Option<AspectRatio>> {
+    let v = v.trim().to_ascii_lowercase();
+    let (auto, rest) = if let Some(r) = v.strip_prefix("auto") {
+        (true, r.trim())
+    } else if let Some(r) = v.strip_suffix("auto") {
+        (true, r.trim())
+    } else {
+        (false, v.as_str())
+    };
+    if rest.is_empty() {
+        return auto.then_some(None);
+    }
+    let number = |t: &str| t.trim().parse::<f32>().ok().filter(|n| n.is_finite() && *n >= 0.0);
+    let (w, h) = match rest.split_once('/') {
+        Some((w, h)) => (number(w)?, number(h)?),
+        None => (number(rest)?, 1.0),
+    };
+    // A ratio with a zero in it is `auto` (CSS Sizing 4 says it's degenerate).
+    if w == 0.0 || h == 0.0 {
+        return Some(None);
+    }
+    let ratio = (w / h).clamp(1.0 / MAX_ASPECT_RATIO, MAX_ASPECT_RATIO);
+    Some(Some(AspectRatio { ratio, auto }))
 }
 
 /// A gradient function (`linear-gradient(…)`, `radial-gradient(…)` or a

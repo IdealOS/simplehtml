@@ -2166,8 +2166,21 @@ impl<'a> Engine<'a> {
         let cell = self.display(id) == Display::TableCell;
         let edges = pt + pb + b[0] + b[2];
         let (lo, hi) = if cell { (0.0, f32::INFINITY) } else { height_limits(s, edges) };
-        let cap = match s.height {
-            Length::Px(_) | Length::Percent(_) => content_size(s, s.height, w, edges).min(hi).max(lo),
+        // A height its `aspect-ratio` gives, when its own is `auto`: as if
+        // it were given (and like one, content can make the box taller,
+        // unless it's clipped). Not when a flex line stretches it.
+        let ratio_height = match (s.height, s.aspect_ratio()) {
+            (Length::Auto, Some(a)) if !cell && forced.is_none() => Some(if s.border_box {
+                (w / a.ratio - edges).max(0.0)
+            } else {
+                (w - self.h_padding_border(s, w)).max(0.0) / a.ratio
+            }),
+            _ => None,
+        }
+        .map(|h| h.clamp(0.0, crate::style::MAX_LENGTH));
+        let cap = match (s.height, ratio_height) {
+            (Length::Px(_) | Length::Percent(_), _) => content_size(s, s.height, w, edges).min(hi).max(lo),
+            (_, Some(h)) => h.min(hi).max(lo),
             _ => hi.max(lo),
         };
         // Clipped to nothing (a preheader), with no padding below for it to
@@ -2176,8 +2189,9 @@ impl<'a> Engine<'a> {
         let kids = if shut { Vec::new() } else { self.shown_children(id) };
         let link = self.link_of(id).map(|l| (id, l));
         let flow = if self.display(id) == Display::Flex {
-            let given = match s.height {
-                Length::Px(_) => Some(content_size(s, s.height, w, edges)),
+            let given = match (s.height, ratio_height) {
+                (Length::Px(_), _) => Some(content_size(s, s.height, w, edges)),
+                (_, Some(h)) => Some(h.min(hi).max(lo)),
                 _ => forced.map(|f| (f - pt - pb - b[0] - b[2]).max(0.0)),
             };
             let outer = std::mem::take(&mut self.floats);
@@ -2195,6 +2209,9 @@ impl<'a> Engine<'a> {
         }
         if let Length::Px(_) | Length::Percent(_) = s.height {
             let want = content_size(s, s.height, w, edges).min(hi).max(lo) + edges;
+            height = if clip { want } else { height.max(want) };
+        } else if let Some(h) = ratio_height {
+            let want = h.min(hi).max(lo) + edges;
             height = if clip { want } else { height.max(want) };
         } else {
             if clip {
@@ -4138,14 +4155,20 @@ impl<'a> Engine<'a> {
         (laid, sink)
     }
 
-    /// An image's content size: its attributes, its style, its picture's
-    /// natural size, scaled to keep its shape when only one side is given.
-    /// A picture's height for each unit of its width: its own, once it's
-    /// here, or its width and height attributes'.
+    /// A picture's height for each unit of its width: its `aspect-ratio`'s;
+    /// or its own, once it's here (first, for `aspect-ratio: auto R`); or
+    /// its width and height attributes'.
     fn image_ratio(&self, id: NodeId, img: &Image) -> Option<f32> {
-        ratio_of((self.image_size)(id), img)
+        let natural = (self.image_size)(id);
+        match self.style(id).aspect_ratio() {
+            Some(a) if a.auto && natural.is_some_and(|n| n.0 > 0.0 && n.1 > 0.0) => ratio_of(natural, img),
+            Some(a) => Some(1.0 / a.ratio),
+            None => ratio_of(natural, img),
+        }
     }
 
+    /// An image's content size: its attributes, its style, its picture's
+    /// natural size, scaled to keep its shape when only one side is given.
     fn image_box(&mut self, id: NodeId, img: &Image, avail: f32) -> (f32, f32) {
         let s = self.style(id);
         let natural = (self.image_size)(id);
@@ -4161,7 +4184,7 @@ impl<'a> Engine<'a> {
             Length::Percent(_) => None,
             l => Some(content_size(s, l, avail, vpb)),
         };
-        let ratio = ratio_of(natural, img);
+        let ratio = self.image_ratio(id, img);
         let (mut w, mut h) = match (w, h) {
             (Some(w), Some(h)) => (w, h),
             (Some(w), None) => (w, ratio.map_or(w, |r| w * r)),

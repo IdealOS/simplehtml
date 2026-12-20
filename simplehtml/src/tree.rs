@@ -721,6 +721,9 @@ fn style_diff(s: &Style, p: &Style) -> String {
             sh.color.map_or("currentcolor".into(), hex)
         ));
     }
+    if let Some(a) = s.aspect_ratio() {
+        parts.push(format!("aspect ratio {}{}", if a.auto { "auto " } else { "" }, a.ratio));
+    }
     if let Some(g) = s.gradient() {
         let stops: Vec<String> = g
             .stops
