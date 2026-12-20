@@ -1,0 +1,18 @@
+Document
+  Heading(1) "Write a review"
+    Text "Write a review"
+  Paragraph
+    Text "Gopulog 96.2, from the listing above"
+  Text "Rating"
+  Text "1"
+  Text "2"
+  Text "3"
+  Text "4"
+  Text "5"
+  Text "Title"
+  Text "Version"
+  Text "I'd recommend it"
+  Button "Not now"
+    Text "Not now"
+  Button "Send review"
+    Text "Send review"
