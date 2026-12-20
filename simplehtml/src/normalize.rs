@@ -9,6 +9,7 @@
 
 use std::collections::HashMap;
 use std::hash::Hasher;
+use std::rc::Rc;
 
 use rustc_hash::{FxHashMap, FxHasher};
 
@@ -328,7 +329,7 @@ struct Computed {
     buttons: bool,
     parent_legacy: u64,
     parent: u16,
-    styles: Vec<Style>,
+    styles: Rc<[Style]>,
     /// [`Builder::computed_legacy`] and [`Builder::computed_background`].
     legacy: u64,
     background: Option<String>,
@@ -493,7 +494,7 @@ impl<'a> Builder<'a> {
         let html = dom.find(DOCUMENT, &local_name!("html"));
         let base: Vec<Style> = vec![Style::default(); self.bands.len()];
         let html_styles = match html {
-            Some(h) => self.compute(h, &base, None),
+            Some(h) => self.compute(h, &base, None).to_vec(),
             None => base,
         };
         self.legacy_align.push(self.computed_legacy.get());
@@ -502,7 +503,7 @@ impl<'a> Builder<'a> {
             self.link_color = dom.attr(b, "link").map(legacy_color);
         }
         let mut root_styles = match body {
-            Some(b) => self.compute(b, &html_styles, None),
+            Some(b) => self.compute(b, &html_styles, None).to_vec(),
             None => html_styles.clone(),
         };
         if body.is_some() {
@@ -1469,12 +1470,12 @@ impl<'a> Builder<'a> {
 
     /// The element's computed style in each band, under a parent styled
     /// `parent`: style set `parent_set`, if it's known.
-    fn compute(&self, i: usize, parent: &[Style], parent_set: Option<u16>) -> Vec<Style> {
+    fn compute(&self, i: usize, parent: &[Style], parent_set: Option<u16>) -> Rc<[Style]> {
         let dom = self.dom;
-        let tag = dom.tag(i).map(|t| t.to_string()).unwrap_or_default();
+        let tag: &str = dom.tag(i).map_or("", |t| t);
         // Everything the styles depend on but the parent's: what a cascade
         // that's been worked out before can be found again by.
-        let attributes = self.attribute_decls(i, &tag);
+        let attributes = self.attribute_decls(i, tag);
         let parent_of = |n: usize| dom.nodes[n].parent;
         let matched = self.matching(i, &parent_of);
         // A first-party page's own elements get first-party CSS (flexbox);
@@ -1488,7 +1489,7 @@ impl<'a> Builder<'a> {
                 .attr(i, "type")
                 .is_some_and(|t| matches!(t.trim().to_ascii_lowercase().as_str(), "checkbox" | "radio"));
         // The tag, or what the browser's own sheet styles the element as.
-        let ua = if check { "input:check" } else { tag.as_str() };
+        let ua = if check { "input:check" } else { tag };
         let parent_legacy = self.legacy_align.last().copied().unwrap_or(0);
         let inline = dom.attr(i, "style");
         // The census counts every element's declarations, so it works each
@@ -1582,7 +1583,7 @@ impl<'a> Builder<'a> {
         };
         let mut legacy_bands = 0u64;
         let mut background: Option<&str> = None;
-        let styles: Vec<Style> = self
+        let styles: Rc<[Style]> = self
             .bands
             .iter()
             .zip(parent)
@@ -1663,7 +1664,8 @@ impl<'a> Builder<'a> {
         let dom = self.dom;
         // Candidate rules, in the order the keys were always looked up in:
         // `*`, the tag, the id, then each class.
-        let mut lists: Vec<&[(usize, usize, u64)]> = vec![&self.index.all];
+        let mut lists: Vec<&[(usize, usize, u64)]> = Vec::with_capacity(8);
+        lists.push(&self.index.all);
         if let Some(t) = dom.tag(i) {
             lists.push(self.index.tags.get(&**t).map_or(&[], Vec::as_slice));
         }
@@ -1725,6 +1727,17 @@ impl<'a> Builder<'a> {
             bits
         };
         let mut above = self.above.borrow_mut();
+        if let Some(b) = above[i] {
+            return b;
+        }
+        // Mostly the parent's are known: it was styled first.
+        if let Some(p) = parent(i)
+            && let Some(b) = above[p]
+        {
+            let bits = b | own(p);
+            above[i] = Some(bits);
+            return bits;
+        }
         // Up to the nearest ancestor already worked out, then back down.
         let mut path = Vec::new();
         let mut n = i;
