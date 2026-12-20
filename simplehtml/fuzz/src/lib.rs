@@ -168,7 +168,7 @@ fn style(u: &mut Unstructured) -> Result<Style> {
     )?;
     let mut s = Style { display, ..Style::default() };
     for _ in 0..u.int_in_range(0..=12)? {
-        match u.int_in_range(0..=43)? {
+        match u.int_in_range(0..=44)? {
             0 => s.color = rgba(u)?,
             1 => s.background = rgba(u)?,
             2 => {
@@ -342,6 +342,15 @@ fn style(u: &mut Unstructured) -> Result<Style> {
                 }
                 s.extras.get_or_insert_with(Default::default).gradient =
                     Some(Gradient { kind, stops, repeating: u.arbitrary()? });
+            }
+            43 => {
+                let ratio = match u.int_in_range(0..=3)? {
+                    0 => 1.0 / simplehtml::style::MAX_ASPECT_RATIO,
+                    1 => simplehtml::style::MAX_ASPECT_RATIO,
+                    _ => u.int_in_range(1..=400)? as f32 / u.int_in_range(1..=400)? as f32,
+                };
+                s.extras.get_or_insert_with(Default::default).aspect_ratio =
+                    Some(simplehtml::style::AspectRatio { ratio, auto: u.arbitrary()? });
             }
             _ => s.rtl = u.arbitrary()?,
         }

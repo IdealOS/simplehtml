@@ -18,7 +18,7 @@ use std::path::Path;
 
 use serde::Deserialize;
 use simplehtml::layout::{AhemMeasure, Layout, Measure, Paint, layout};
-use simplehtml::{Doc, Kind, normalize};
+use simplehtml::{Doc, Kind, normalize, normalize_first_party};
 
 /// How far, in px, a box may be from Chrome's.
 const TOLERANCE: f32 = 1.0;
@@ -127,7 +127,9 @@ pub fn compared(dir: &Path, name: &str) -> (Result<(), Vec<String>>, Score) {
     let json = fs::read_to_string(dir.join(format!("{name}.json")))
         .unwrap_or_else(|_| panic!("{}/{name}.json is missing", dir.display()));
     let reference: Reference = serde_json::from_str(&json).unwrap_or_else(|e| panic!("{name}.json: {e}"));
-    let doc = normalize(&html);
+    // A page for first-party features says so in a comment.
+    let doc =
+        if html.contains("<!-- first-party -->") { normalize_first_party(&html) } else { normalize(&html) };
     let l = layout(&doc, reference.width, &mut AhemMeasure, &|_| None);
     let mut errors = Vec::new();
     let mut score = Score::default();
