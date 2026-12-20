@@ -290,9 +290,12 @@ enum Origin {
 /// elements can't make them take much memory.
 const MAX_SHARED: usize = 1024;
 
-/// What an element's computed styles depend on, but its parent's styles:
-/// [`Builder::compute`] finds a cascade it has worked out before by it.
+/// What an element's computed styles depend on: [`Builder::compute`] finds
+/// a cascade it has worked out before by it.
 struct Cascade<'k> {
+    /// The parent's styles, as their style set: equal sets are equal styles
+    /// while nothing has been left out for want of room.
+    parent: u16,
     /// The tag, or what the browser's own sheet styles it as (`input:check`).
     tag: &'k str,
     attributes: &'k [(&'static str, String)],
@@ -306,14 +309,11 @@ struct Cascade<'k> {
 }
 
 impl Cascade<'_> {
-    fn hash(&self, parent: &[Style]) -> u64 {
+    fn hash(&self) -> u64 {
         use std::hash::Hash;
         let mut h = FxHasher::default();
-        (self.tag, self.attributes, &self.rules, self.inline).hash(&mut h);
+        (self.parent, self.tag, self.attributes, &self.rules, self.inline).hash(&mut h);
         (self.first_party, self.buttons, self.parent_legacy).hash(&mut h);
-        for s in parent {
-            s.hash_key(&mut h);
-        }
         h.finish()
     }
 }
@@ -327,7 +327,7 @@ struct Computed {
     first_party: bool,
     buttons: bool,
     parent_legacy: u64,
-    parent: Vec<Style>,
+    parent: u16,
     styles: Vec<Style>,
     /// [`Builder::computed_legacy`] and [`Builder::computed_background`].
     legacy: u64,
@@ -337,16 +337,16 @@ struct Computed {
 }
 
 impl Computed {
-    /// Whether it was worked out from `key` and `parent`.
-    fn is(&self, key: &Cascade, parent: &[Style]) -> bool {
-        self.tag == key.tag
+    /// Whether it was worked out from `key`.
+    fn is(&self, key: &Cascade) -> bool {
+        self.parent == key.parent
+            && self.tag == key.tag
             && self.attributes == key.attributes
             && self.rules == key.rules
             && self.inline.as_deref() == key.inline
             && self.first_party == key.first_party
             && self.buttons == key.buttons
             && self.parent_legacy == key.parent_legacy
-            && self.parent == parent
     }
 }
 
@@ -493,7 +493,7 @@ impl<'a> Builder<'a> {
         let html = dom.find(DOCUMENT, &local_name!("html"));
         let base: Vec<Style> = vec![Style::default(); self.bands.len()];
         let html_styles = match html {
-            Some(h) => self.compute(h, &base),
+            Some(h) => self.compute(h, &base, None),
             None => base,
         };
         self.legacy_align.push(self.computed_legacy.get());
@@ -502,7 +502,7 @@ impl<'a> Builder<'a> {
             self.link_color = dom.attr(b, "link").map(legacy_color);
         }
         let mut root_styles = match body {
-            Some(b) => self.compute(b, &html_styles),
+            Some(b) => self.compute(b, &html_styles, None),
             None => html_styles.clone(),
         };
         if body.is_some() {
@@ -680,7 +680,7 @@ impl<'a> Builder<'a> {
         *left -= 1;
         let base_set = self.nodes[node as usize].style;
         let styles: Vec<Style> = self
-            .compute(el, parent)
+            .compute(el, parent, None)
             .iter()
             .zip(self.sets[base_set as usize].clone())
             .map(|(s, base)| self.styles[base as usize].with_paint_of(s))
@@ -859,7 +859,7 @@ impl<'a> Builder<'a> {
             }
             _ => {}
         }
-        let styles = self.compute(i, parent);
+        let styles = self.compute(i, parent, Some(parent_set));
         let shared = self.computed_shared.take();
         let legacy = self.computed_legacy.get();
         let background = self.computed_background.take();
@@ -1467,8 +1467,9 @@ impl<'a> Builder<'a> {
         i
     }
 
-    /// The element's computed style in each band.
-    fn compute(&self, i: usize, parent: &[Style]) -> Vec<Style> {
+    /// The element's computed style in each band, under a parent styled
+    /// `parent`: style set `parent_set`, if it's known.
+    fn compute(&self, i: usize, parent: &[Style], parent_set: Option<u16>) -> Vec<Style> {
         let dom = self.dom;
         let tag = dom.tag(i).map(|t| t.to_string()).unwrap_or_default();
         // Everything the styles depend on but the parent's: what a cascade
@@ -1490,9 +1491,11 @@ impl<'a> Builder<'a> {
         let ua = if check { "input:check" } else { tag.as_str() };
         let parent_legacy = self.legacy_align.last().copied().unwrap_or(0);
         let inline = dom.attr(i, "style");
-        // The census counts every element's declarations, so it works each out.
-        let share = self.counting.is_none();
+        // The census counts every element's declarations, so it works each
+        // out. Past the style limit, unequal styles share a set.
+        let share = parent_set.is_some() && self.counting.is_none() && !self.truncated;
         let key = Cascade {
+            parent: parent_set.unwrap_or(0),
             tag: ua,
             attributes: &attributes,
             rules: matched.iter().map(|&(ri, _, spec)| (ri, spec)).collect(),
@@ -1501,11 +1504,11 @@ impl<'a> Builder<'a> {
             buttons,
             parent_legacy,
         };
-        let hash = share.then(|| key.hash(parent));
+        let hash = share.then(|| key.hash());
         self.computed_shared.set(None);
         if let Some(hash) = hash
             && let Some(seen) = self.shared.borrow().get(&hash)
-            && let Some((n, c)) = seen.iter().enumerate().find(|(_, c)| c.is(&key, parent))
+            && let Some((n, c)) = seen.iter().enumerate().find(|(_, c)| c.is(&key))
         {
             self.computed_shared.set(Some((hash, n)));
             self.computed_legacy.set(c.legacy);
@@ -1632,9 +1635,7 @@ impl<'a> Builder<'a> {
         *self.computed_background.borrow_mut() = background.clone();
         if let Some(hash) = hash {
             let mut shared = self.shared.borrow_mut();
-            // A NaN in the parent's style would never be found again.
-            #[allow(clippy::eq_op)]
-            if shared.len() < MAX_SHARED && parent == parent {
+            if shared.len() < MAX_SHARED {
                 let seen = shared.entry(hash).or_default();
                 self.computed_shared.set(Some((hash, seen.len())));
                 seen.push(Computed {
@@ -1645,7 +1646,7 @@ impl<'a> Builder<'a> {
                     first_party,
                     buttons,
                     parent_legacy,
-                    parent: parent.to_vec(),
+                    parent: key.parent,
                     styles: styles.clone(),
                     legacy: legacy_bands,
                     background,
