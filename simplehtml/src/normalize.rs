@@ -7,6 +7,7 @@
 //! `style` attributes) into computed styles, and writes the tree within its
 //! [`Limits`]. Nothing here runs, fetches or re-serializes HTML.
 
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::hash::Hasher;
 use std::rc::Rc;
@@ -394,7 +395,7 @@ struct Builder<'a> {
     /// them all, so a key costs an allocation only when it's new.
     key: String,
     sets: Vec<Vec<u16>>,
-    set_keys: HashMap<Vec<u16>, u16>,
+    set_keys: FxHashMap<Vec<u16>, u16>,
     links: Vec<String>,
     commands: Vec<(NodeId, Command)>,
     hosts: Vec<crate::tree::Host>,
@@ -403,7 +404,7 @@ struct Builder<'a> {
     /// The form a first-party page's own content is in, while its children
     /// are walked (#1044).
     form: Option<NodeId>,
-    link_keys: HashMap<String, u32>,
+    link_keys: FxHashMap<String, u32>,
     text_bytes: usize,
     cells: usize,
     truncated: bool,
@@ -464,14 +465,14 @@ impl<'a> Builder<'a> {
             style_keys: HashMap::new(),
             key: String::new(),
             sets: Vec::new(),
-            set_keys: HashMap::new(),
+            set_keys: FxHashMap::default(),
             links: Vec::new(),
             commands: Vec::new(),
             hosts: Vec::new(),
             forms: Vec::new(),
             controls: Vec::new(),
             form: None,
-            link_keys: HashMap::new(),
+            link_keys: FxHashMap::default(),
             text_bytes: 0,
             cells: 0,
             truncated: false,
@@ -1773,7 +1774,8 @@ impl<'a> Builder<'a> {
             self.profile == Profile::FirstParty && !self.untrusted && dom.attr(i, "data-untrusted").is_none();
         if tag == "a"
             && let Some(h) = attr("href")
-            && (clean_url(h).is_some() || first_party && scheme_link(h, self.limits.link_schemes).is_some())
+            && (clean_url_text(h).is_some()
+                || first_party && scheme_link(h, self.limits.link_schemes).is_some())
         {
             out.push(("color", self.link_color.clone().unwrap_or_else(|| "#0000ee".into())));
             out.push(("text-decoration", "underline".into()));
@@ -2269,8 +2271,18 @@ fn legacy_color(v: &str) -> String {
 /// A link target if its scheme is one we follow: web, mail, phone, the
 /// message's own parts, and fragments or relative paths (help pages).
 pub fn clean_url(href: &str) -> Option<String> {
+    clean_url_text(href).map(Cow::into_owned)
+}
+
+/// [`clean_url`], borrowing `href` when nothing in it needs dropping.
+fn clean_url_text(href: &str) -> Option<Cow<'_, str>> {
     // Browsers ignore tabs and newlines anywhere in a URL, and spaces around it.
-    let url: String = href.trim().chars().filter(|c| !matches!(c, '\t' | '\n' | '\r')).collect();
+    let trimmed = href.trim();
+    let url: Cow<str> = if trimmed.contains(['\t', '\n', '\r']) {
+        Cow::Owned(trimmed.chars().filter(|c| !matches!(c, '\t' | '\n' | '\r')).collect())
+    } else {
+        Cow::Borrowed(trimmed)
+    };
     if url.is_empty() || url.len() > 4096 || url.chars().any(char::is_control) {
         return None;
     }
@@ -2278,8 +2290,11 @@ pub fn clean_url(href: &str) -> Option<String> {
     let path_start = url.find(['/', '?', '#']);
     match scheme_end {
         Some(c) if path_start.is_none_or(|p| c < p) => {
-            let scheme = url[..c].to_ascii_lowercase();
-            matches!(scheme.as_str(), "http" | "https" | "mailto" | "tel" | "cid" | "sms").then_some(url)
+            let scheme = &url[..c];
+            ["http", "https", "mailto", "tel", "cid", "sms"]
+                .iter()
+                .any(|s| scheme.eq_ignore_ascii_case(s))
+                .then_some(url)
         }
         _ => Some(url),
     }

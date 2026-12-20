@@ -1,4 +1,4 @@
-normalize: 5303 allocations
+normalize: 5240 allocations
 
 == 360px
 fuel 215
