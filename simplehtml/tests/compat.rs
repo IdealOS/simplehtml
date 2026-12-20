@@ -82,3 +82,22 @@ fn corner_radii_are_stored_as_before_and_percentages_load_back() {
     assert_eq!(back, doc);
     back.validate(&Limits::default()).unwrap();
 }
+
+#[test]
+fn corners_that_differ_are_stored_each_and_load_back() {
+    // One radius for every corner is stored as before; corners that differ
+    // as four, each across and down, and come back the same.
+    let doc = simplehtml::normalize(
+        "<div style='border-radius: 6px'>a</div>\
+         <div style='border-radius: 0 0 8px 50% / 0 0 8px 4px'>b</div>",
+    );
+    let json = serde_json::to_string(&doc).unwrap();
+    assert!(json.contains(r#""border_radius":6.0"#), "{json}");
+    assert!(
+        json.contains(r#""border_radius":[[0.0,0.0],[0.0,0.0],[8.0,8.0],[{"Percent":50.0},4.0]]"#),
+        "{json}"
+    );
+    let back: Doc = serde_json::from_str(&json).unwrap();
+    assert_eq!(back, doc);
+    back.validate(&Limits::default()).unwrap();
+}

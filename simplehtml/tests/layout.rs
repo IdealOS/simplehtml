@@ -1382,6 +1382,13 @@ fn right_to_left_words_are_put_in_the_order_they_are_read() {
     );
 }
 
+/// A box's radii when every corner has the same ones.
+fn each(c: &simplehtml::layout::Corners) -> [f32; 2] {
+    let r = c.get();
+    assert!(r.iter().all(|&x| x == r[0]), "corners differ: {r:?}");
+    r[0]
+}
+
 #[test]
 fn percentage_corners_are_of_the_border_box_each_way() {
     // CSS Backgrounds 3, 5.5: a percentage is of the border box's width
@@ -1403,7 +1410,7 @@ fn percentage_corners_are_of_the_border_box_each_way() {
         .paints
         .iter()
         .filter_map(|p| match p {
-            Paint::Fill { radius, .. } => Some(*radius),
+            Paint::Fill { radius, .. } => Some(each(radius)),
             _ => None,
         })
         .collect();
@@ -1426,7 +1433,7 @@ fn percentage_corners_are_of_the_border_box_each_way() {
         .paints
         .iter()
         .filter_map(|p| match p {
-            Paint::Border { radius, .. } => Some(*radius),
+            Paint::Border { radius, .. } => Some(each(radius)),
             _ => None,
         })
         .collect();
@@ -1446,9 +1453,90 @@ fn a_shadow_follows_percentage_corners() {
         .paints
         .iter()
         .filter_map(|p| match p {
-            Paint::Shadow { radius, inset, .. } => Some((*radius, *inset)),
+            Paint::Shadow { radius, inset, .. } => Some((each(radius), *inset)),
             _ => None,
         })
         .collect();
     assert_eq!(shadows, [([54.0, 24.0], false), ([50.0, 20.0], true)]);
+}
+
+#[test]
+fn each_corner_takes_its_own_radii_fitted_together() {
+    // CSS Backgrounds 3, 5.5: when two corners on a side add up to more
+    // than the side, every corner shrinks by the same factor.
+    let boxes = [
+        "width:100px;height:40px;border-radius:0 0 8px 8px",
+        "width:100px;height:40px;border-radius:10px 20px 30px 40px / 4px 8px 12px 16px",
+        "width:100px;height:40px;border-top-left-radius:80px;border-top-right-radius:80px",
+        "width:100px;height:40px;border-radius:50% 0",
+    ];
+    let html: String = boxes.iter().map(|b| format!("<div style='background:#f00;{b}'></div>")).collect();
+    let (_, l) = lay(&format!("<body style='margin:0'>{html}</body>"), 400.0);
+    let fills: Vec<[[f32; 2]; 4]> = l
+        .paints
+        .iter()
+        .filter_map(|p| match p {
+            Paint::Fill { radius, .. } => Some(radius.get()),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        fills,
+        [
+            [[0.0; 2], [0.0; 2], [8.0; 2], [8.0; 2]],
+            [[10.0, 4.0], [20.0, 8.0], [30.0, 12.0], [40.0, 16.0]],
+            // 80 + 80 across 100 would shrink them to 62.5%, but 80 down a
+            // 40px side to 50%: the tightest side sets it.
+            [[40.0; 2], [40.0; 2], [0.0; 2], [0.0; 2]],
+            [[50.0, 20.0], [0.0; 2], [50.0, 20.0], [0.0; 2]],
+        ]
+    );
+}
+
+#[test]
+fn pictures_are_cut_to_their_content_box_corners() {
+    // CSS Backgrounds 3, 5.3: a replaced element's content is cut to its
+    // content edge's curve, the corners less the border and padding; a
+    // background picture to the border box's.
+    let doc = simplehtml::normalize_first_party(
+        "<body style='margin:0'>\
+         <img src='a.png' style='display:block;width:100px;height:60px;border-radius:50%'>\
+         <img src='a.png' style='display:block;width:100px;height:60px;border:4px solid #000;\
+          padding:6px;border-radius:30px 30px 0 8px'>\
+         <img src='a.png' style='display:block;width:100px;height:60px;object-fit:cover;border-radius:12px'>\
+         <div style='width:100px;height:60px;background:url(a.png);border-radius:0 20px'></div>\
+         </body>",
+    );
+    let l = layout(&doc, 300.0, &mut Fixed, &|_| Some((200.0, 100.0)));
+    let images: Vec<(Rect, Rect, [[f32; 2]; 4])> = l
+        .paints
+        .iter()
+        .filter_map(|p| match p {
+            Paint::Image { rect, clip, radius, .. } => Some((*rect, *clip, radius.get())),
+            _ => None,
+        })
+        .collect();
+    let r = |x, y, w, h| Rect { x, y, w, h };
+    assert_eq!(images[0], (r(0.0, 0.0, 100.0, 60.0), r(0.0, 0.0, 100.0, 60.0), [[50.0, 30.0]; 4]));
+    // 120 x 80 with its 10px of border and padding: 30 less 10 at the top;
+    // 8 less 10 at the bottom left, square.
+    assert_eq!(
+        images[1],
+        (r(10.0, 70.0, 100.0, 60.0), r(10.0, 70.0, 100.0, 60.0), [[20.0; 2], [20.0; 2], [0.0; 2], [0.0; 2]])
+    );
+    // Covered: the picture reaches past the box, cut to the box's corners.
+    let (rect, clip, radius) = images[2];
+    assert_eq!(clip, r(0.0, 140.0, 100.0, 60.0));
+    assert!(rect.w > clip.w && rect.x < clip.x, "{rect:?}");
+    assert_eq!(radius, [[12.0; 2]; 4]);
+    let backgrounds: Vec<[[f32; 2]; 4]> = l
+        .paints
+        .iter()
+        .filter_map(|p| match p {
+            Paint::Background { radius, .. } => Some(radius.get()),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(backgrounds, [[[0.0; 2], [20.0; 2], [0.0; 2], [20.0; 2]]]);
+    l.check(&doc).unwrap();
 }

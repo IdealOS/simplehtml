@@ -557,6 +557,12 @@ impl Border {
 /// Sides in CSS order: top, right, bottom, left.
 pub type Sides<T> = [T; 4];
 
+/// Each corner's radius, across and down: top-left, top-right,
+/// bottom-right, bottom-left (CSS's order). Each is in CSS pixels or a
+/// percentage of the border box (of its width across, its height down),
+/// and never `Auto` or negative.
+pub type Radii = [[Length; 2]; 4];
+
 /// Serialized with only what differs from [`Style::default`]: a document has
 /// thousands of styles, most of them mostly initial values.
 #[derive(Clone, Debug, PartialEq)]
@@ -656,14 +662,14 @@ pub struct Style {
     /// `border`: top, right, bottom, left.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::border"))]
     pub border: Sides<Border>,
-    /// `border-radius`: one radius for every corner, in CSS pixels or as a
-    /// percentage of the border box (of its width across, its height down,
-    /// so `50%` makes a box that isn't square an ellipse). Never `Auto`.
+    /// `border-radius` and its longhands: each corner's radius across and
+    /// down (see [`Radii`]), so `50%` makes a box that isn't square an
+    /// ellipse, and `0 0 8px 8px` rounds only the bottom.
     #[cfg_attr(
         feature = "serde",
         serde(skip_serializing_if = "initial::border_radius", with = "radius_format")
     )]
-    pub border_radius: Length,
+    pub border_radius: Radii,
     /// `width`: of the content box. `Auto` is `auto`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::width"))]
     pub width: Length,
@@ -727,33 +733,58 @@ pub struct Style {
     pub extras: Option<Box<Extras>>,
 }
 
-/// `Style::border_radius` as trees store it: CSS pixels as a bare number, as
-/// version 1 of the format wrote them (so those trees load, and write back
-/// the same), and a percentage as a [`Length`].
+/// `Style::border_radius` as trees store it. When every corner's radii are
+/// the same, one radius, as before corners could differ: CSS pixels as a
+/// bare number, as version 1 of the format wrote them (so those trees load,
+/// and write back the same), and a percentage as a [`Length`]. Otherwise
+/// the four corners, each across and down, every radius stored that way.
 #[cfg(feature = "serde")]
 mod radius_format {
-    use super::Length;
+    use super::{Length, Radii};
     use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-    #[derive(Serialize, Deserialize)]
+    #[derive(Clone, Copy, Serialize, Deserialize)]
     #[serde(untagged)]
-    enum Stored {
+    enum One {
         Px(f32),
         Length(Length),
     }
 
-    pub fn serialize<S: Serializer>(r: &Length, s: S) -> Result<S::Ok, S::Error> {
-        match *r {
-            Length::Px(px) => Stored::Px(px),
-            other => Stored::Length(other),
+    #[derive(Serialize, Deserialize)]
+    #[serde(untagged)]
+    enum Stored {
+        Same(One),
+        Corners([[One; 2]; 4]),
+    }
+
+    fn one(l: Length) -> One {
+        match l {
+            Length::Px(px) => One::Px(px),
+            other => One::Length(other),
+        }
+    }
+
+    fn length(o: One) -> Length {
+        match o {
+            One::Px(px) => Length::Px(px),
+            One::Length(l) => l,
+        }
+    }
+
+    pub fn serialize<S: Serializer>(r: &Radii, s: S) -> Result<S::Ok, S::Error> {
+        let first = r[0][0];
+        if r.iter().flatten().all(|&l| l == first) {
+            Stored::Same(one(first))
+        } else {
+            Stored::Corners(r.map(|c| c.map(one)))
         }
         .serialize(s)
     }
 
-    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<Length, D::Error> {
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<Radii, D::Error> {
         Ok(match Stored::deserialize(d)? {
-            Stored::Px(px) => Length::Px(px),
-            Stored::Length(l) => l,
+            Stored::Same(o) => [[length(o); 2]; 4],
+            Stored::Corners(c) => c.map(|c| c.map(length)),
         })
     }
 }
@@ -855,7 +886,7 @@ mod initial {
     pub fn border(v: &Sides<Border>) -> bool {
         *v == style().border
     }
-    pub fn border_radius(v: &Length) -> bool {
+    pub fn border_radius(v: &Radii) -> bool {
         *v == style().border_radius
     }
     pub fn width(v: &Length) -> bool {
@@ -945,7 +976,7 @@ impl Default for Style {
             margin: [Length::Px(0.0); 4],
             padding: [Length::Px(0.0); 4],
             border: [Border::NONE; 4],
-            border_radius: Length::Px(0.0),
+            border_radius: [[Length::Px(0.0); 2]; 4],
             width: Length::Auto,
             height: Length::Auto,
             min_width: Length::Auto,
@@ -1003,10 +1034,12 @@ impl Style {
             within("font size", self.font_size, MIN_FONT_SIZE..=MAX_FONT_SIZE)?;
         }
         within("letter spacing", self.letter_spacing, -MAX_LENGTH..=MAX_LENGTH)?;
-        if self.border_radius == Length::Auto {
-            return Err("border radius auto".into());
+        for r in self.border_radius.iter().flatten() {
+            if *r == Length::Auto {
+                return Err("border radius auto".into());
+            }
+            length("border radius", *r, 0.0)?;
         }
-        length("border radius", self.border_radius, 0.0)?;
         within("opacity", self.opacity, 0.0..=1.0)?;
         within("border spacing", self.border_spacing, 0.0..=MAX_LENGTH)?;
         match self.line_height {
@@ -1427,14 +1460,13 @@ impl Style {
                     }
                 }
             }
-            "border-radius" => {
-                // The first radius, for every corner.
-                if let Some(r) = tokens(lower).next().and_then(|t| length(t, size)) {
-                    match r {
-                        Length::Px(r) => self.border_radius = Length::Px(r.max(0.0)),
-                        Length::Percent(p) => self.border_radius = Length::Percent(p.max(0.0)),
-                        Length::Auto => {}
-                    }
+            "border-radius" => set(&mut self.border_radius, radii(lower, size)),
+            "border-top-left-radius"
+            | "border-top-right-radius"
+            | "border-bottom-right-radius"
+            | "border-bottom-left-radius" => {
+                if let (Some(i), Some(r)) = (corner_index(name), corner(lower, size)) {
+                    self.border_radius[i] = r;
                 }
             }
             "width" => set(&mut self.width, dimension(lower, size)),
@@ -1786,6 +1818,14 @@ impl Style {
             "border-style" => (0..4).for_each(|i| self.border[i].style = from.border[i].style),
             "border-color" => (0..4).for_each(|i| self.border[i].color = from.border[i].color),
             "border-radius" => self.border_radius = from.border_radius,
+            "border-top-left-radius"
+            | "border-top-right-radius"
+            | "border-bottom-right-radius"
+            | "border-bottom-left-radius" => {
+                if let Some(i) = corner_index(name) {
+                    self.border_radius[i] = from.border_radius[i];
+                }
+            }
             "width" => self.width = from.width,
             "height" => self.height = from.height,
             "min-width" => self.min_width = from.min_width,
@@ -1994,6 +2034,9 @@ pub fn known_property(name: &str) -> bool {
     }
     if let Some(side) = name.strip_prefix("margin-").or_else(|| name.strip_prefix("padding-")) {
         return SIDES.contains(&side) || matches!(side, "inline-start" | "inline-end");
+    }
+    if corner_index(name).is_some() {
+        return true;
     }
     if let Some(rest) = name.strip_prefix("border-") {
         let (side, part) = rest.split_once('-').unwrap_or((rest, ""));
@@ -2505,17 +2548,60 @@ fn tokens(v: &str) -> impl Iterator<Item = &str> {
     })
 }
 
-/// One to four values, expanded to four sides as CSS does.
+/// One to four values, expanded to four sides as CSS does. (Into an
+/// array, not a `Vec`: it runs for every `margin`, `padding` and corner.)
 fn four<T: Copy>(v: &str, parse: impl Fn(&str) -> Option<T>) -> Option<[T; 4]> {
-    let vals: Option<Vec<T>> = tokens(v).map(&parse).collect();
-    let vals = vals?;
-    Some(match vals[..] {
-        [a] => [a; 4],
-        [a, b] => [a, b, a, b],
-        [a, b, c] => [a, b, c, b],
-        [a, b, c, d] => [a, b, c, d],
+    let mut vals = [None; 4];
+    for (n, t) in tokens(v).enumerate() {
+        *vals.get_mut(n)? = Some(parse(t)?);
+    }
+    Some(match vals {
+        [Some(a), None, None, None] => [a; 4],
+        [Some(a), Some(b), None, None] => [a, b, a, b],
+        [Some(a), Some(b), Some(c), None] => [a, b, c, b],
+        [Some(a), Some(b), Some(c), Some(d)] => [a, b, c, d],
         _ => return None,
     })
+}
+
+/// A corner's longhand (`border-top-left-radius`), as its index in [`Radii`].
+fn corner_index(name: &str) -> Option<usize> {
+    let corner = name.strip_prefix("border-")?.strip_suffix("-radius")?;
+    ["top-left", "top-right", "bottom-right", "bottom-left"].iter().position(|&c| c == corner)
+}
+
+/// One corner's radius: a length or percentage, never negative.
+fn radius(t: &str, size: f32) -> Option<Length> {
+    length(t, size).filter(|l| matches!(*l, Length::Px(v) | Length::Percent(v) if v >= 0.0))
+}
+
+/// `border-radius`: one to four radii across, then, after a `/`, one to
+/// four down (the same as across without one), each set expanded to the
+/// corners as `margin`'s values are to its sides. Any radius that isn't
+/// one makes the whole value invalid, as CSS has it.
+fn radii(v: &str, size: f32) -> Option<Radii> {
+    let (across, down) = match v.split_once('/') {
+        Some((a, d)) => (a, Some(d)),
+        None => (v, None),
+    };
+    let x = four(across, |t| radius(t, size))?;
+    let y = match down {
+        Some(d) => four(d, |t| radius(t, size))?,
+        None => x,
+    };
+    Some(std::array::from_fn(|i| [x[i], y[i]]))
+}
+
+/// One corner's longhand: its radius across, then down (the same if there's
+/// only one).
+fn corner(v: &str, size: f32) -> Option<[Length; 2]> {
+    let mut t = tokens(v);
+    let x = radius(t.next()?, size)?;
+    let y = match t.next() {
+        Some(d) => radius(d, size)?,
+        None => x,
+    };
+    t.next().is_none().then_some([x, y])
 }
 
 fn sides(v: &str, size: f32, auto_ok: bool) -> Option<Sides<Length>> {
@@ -2820,6 +2906,57 @@ pub fn text_align_attr(v: &str) -> Option<TextAlign> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn border_radius_sets_each_corner_as_css_expands_it() {
+        use Length::{Percent, Px};
+        let r = |v: &str| {
+            let mut s = Style::default();
+            s.apply("border-radius", v, 16.0);
+            s.border_radius
+        };
+        let same = |x: Length, y: Length| [x, y];
+        // Corners in CSS's order: top-left, top-right, bottom-right, bottom-left.
+        assert_eq!(r("6px"), [same(Px(6.0), Px(6.0)); 4]);
+        assert_eq!(r("1px 2px"), [[Px(1.0); 2], [Px(2.0); 2], [Px(1.0); 2], [Px(2.0); 2]]);
+        assert_eq!(r("1px 2px 3px"), [[Px(1.0); 2], [Px(2.0); 2], [Px(3.0); 2], [Px(2.0); 2]]);
+        assert_eq!(r("0 0 8px 8px"), [[Px(0.0); 2], [Px(0.0); 2], [Px(8.0); 2], [Px(8.0); 2]]);
+        // After a slash, the radii down, expanded the same way.
+        assert_eq!(r("10px / 20%"), [same(Px(10.0), Percent(20.0)); 4]);
+        assert_eq!(
+            r("10px 20px/ 5px"),
+            [
+                same(Px(10.0), Px(5.0)),
+                same(Px(20.0), Px(5.0)),
+                same(Px(10.0), Px(5.0)),
+                same(Px(20.0), Px(5.0))
+            ]
+        );
+        assert_eq!(r("1em"), [[Px(16.0); 2]; 4]);
+        // Invalid values change nothing, as CSS drops the declaration.
+        let square = [[Px(0.0); 2]; 4];
+        for bad in ["-4px", "4px -1px", "auto", "1px 2px 3px 4px 5px", "4px /", "/ 4px", "red"] {
+            assert_eq!(r(bad), square, "{bad}");
+        }
+
+        let mut s = Style::default();
+        s.apply("border-radius", "4px", 16.0);
+        s.apply("border-top-left-radius", "10px 50%", 16.0);
+        s.apply("border-bottom-right-radius", "0", 16.0);
+        s.apply("border-top-right-radius", "1px 2px 3px", 16.0);
+        assert_eq!(
+            s.border_radius,
+            [same(Px(10.0), Percent(50.0)), [Px(4.0); 2], [Px(0.0); 2], [Px(4.0); 2]],
+            "a longhand sets its corner, across then down; three values are invalid"
+        );
+
+        // `inherit` on a longhand takes only that corner.
+        let mut child = Style::default();
+        child.apply_wide("border-top-left-radius", Wide::Inherit, &s);
+        assert_eq!(child.border_radius[0], s.border_radius[0]);
+        assert_eq!(child.border_radius[1], [Px(0.0); 2]);
+        assert!(child.check().is_ok());
+    }
+
     use super::*;
 
     #[test]
@@ -2867,7 +3004,10 @@ mod tests {
         assert_eq!(verdict("margin-left", "7px"), Verdict::Applied);
         assert_eq!(verdict("border-top-color", "red"), Verdict::Applied);
         assert_eq!(verdict("position", "absolute"), Verdict::UnknownProperty);
-        assert_eq!(verdict("border-top-left-radius", "4px"), Verdict::UnknownProperty);
+        assert_eq!(verdict("border-top-left-radius", "4px"), Verdict::Applied);
+        assert_eq!(verdict("border-bottom-right-radius", "4px 50%"), Verdict::Applied);
+        assert_eq!(verdict("border-radius", "0 0 8px 8px"), Verdict::Applied);
+        assert_eq!(verdict("border-radius", "10px / 20px"), Verdict::Applied);
         assert_eq!(verdict("display", "flex"), Verdict::Approximated);
         assert_eq!(verdict("display", "-webkit-box"), Verdict::UnusedValue);
         assert_eq!(verdict("table-layout", "fixed"), Verdict::Applied);
