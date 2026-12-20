@@ -16,7 +16,7 @@ use std::borrow::Cow;
 use std::cell::Cell;
 use std::sync::Arc;
 
-use rustc_hash::FxHashMap;
+use rustc_hash::{FxHashMap, FxHashSet};
 
 #[cfg(feature = "serde")]
 use serde::Serialize;
@@ -53,6 +53,62 @@ impl Rect {
         self.x += dx;
         self.y += dy;
     }
+}
+
+/// `text` as `text-transform` shows it, if that changes it.
+fn transformed(text: &str, transform: TextTransform) -> Option<String> {
+    match transform {
+        TextTransform::None => None,
+        TextTransform::Uppercase => Some(text.to_uppercase()),
+        TextTransform::Lowercase => Some(text.to_lowercase()),
+        TextTransform::Capitalize => {
+            let mut t = String::with_capacity(text.len());
+            let mut start = true;
+            for c in text.chars() {
+                if start && c.is_alphabetic() {
+                    t.extend(c.to_uppercase());
+                } else {
+                    t.push(c);
+                }
+                start = c.is_whitespace();
+            }
+            Some(t)
+        }
+    }
+}
+
+/// The words a layout of `doc` for a view `view` wide asks its [`Measure`]
+/// for, each once, with its font, in page order: for a host to measure
+/// ahead of laying the page out, on more than one thread if it likes, so
+/// layout finds them all measured. One pass over the text, with no layout.
+///
+/// Its text nodes' words, as layout breaks them (at spaces, tabs and line
+/// breaks, after `text-transform`). Left out are what layout measures only
+/// as it needs them: pieces of a word broken across lines, spaces, list
+/// markers, ellipses and the like, a few per page.
+pub fn words(doc: &Doc, view: f32) -> Vec<(String, Font)> {
+    let band = doc.band(view);
+    // By font, the words already listed: looked up by `&str`, so a word
+    // seen before costs no allocation.
+    let mut seen: FxHashMap<FontKey, FxHashSet<Box<str>>> = FxHashMap::default();
+    let mut out = Vec::new();
+    for (i, n) in doc.nodes.iter().enumerate() {
+        let Kind::Text(text) = &n.kind else { continue };
+        let s = doc.style(i as NodeId, band);
+        if s.font_size == 0.0 {
+            continue;
+        }
+        let font = Font::of(s);
+        let seen = seen.entry(font_key(&font)).or_default();
+        let t = transformed(text, s.text_transform);
+        for word in t.as_deref().unwrap_or(text).split([' ', '\t', '\n']) {
+            if !word.is_empty() && !seen.contains(word) {
+                seen.insert(word.into());
+                out.push((word.to_owned(), font));
+            }
+        }
+    }
+    out
 }
 
 /// A font as layout asks for it.
@@ -3052,24 +3108,7 @@ impl<'a> Engine<'a> {
     /// each measured, kept in [`Self::runs`].
     fn measure_run(&mut self, node: usize, text: &str, s: &Style, style: usize) {
         let font = Font::of(s);
-        let transformed = match s.text_transform {
-            TextTransform::None => None,
-            TextTransform::Uppercase => Some(text.to_uppercase()),
-            TextTransform::Lowercase => Some(text.to_lowercase()),
-            TextTransform::Capitalize => {
-                let mut t = String::with_capacity(text.len());
-                let mut start = true;
-                for c in text.chars() {
-                    if start && c.is_alphabetic() {
-                        t.extend(c.to_uppercase());
-                    } else {
-                        t.push(c);
-                    }
-                    start = c.is_whitespace();
-                }
-                Some(t)
-            }
-        };
+        let transformed = transformed(text, s.text_transform);
         let t = transformed.as_deref().unwrap_or(text);
         let ls = s.letter_spacing;
         let pre = matches!(s.white_space, WhiteSpace::Pre | WhiteSpace::PreWrap);
@@ -3098,6 +3137,7 @@ impl<'a> Engine<'a> {
                 pieces.push(RunPiece::Word { start: start as u32, end: end as u32, width });
             }
         };
+        // (Words end where `words` ends them too.)
         for (i, c) in t.char_indices() {
             match c {
                 '\n' if pre || s.white_space == WhiteSpace::PreLine => {
