@@ -18,7 +18,7 @@ pub fn dark_paint(paint: &Paint) -> Paint {
         Paint::Border { colors, .. } => *colors = colors.map(dark_fill),
         Paint::Text { color, .. } => *color = dark_text(*color),
         // A shadow darkens what's under it in either theme.
-        Paint::Shadow { .. } => {}
+        Paint::Shadow { .. } | Paint::Gradient { .. } => {}
         Paint::Image { .. } | Paint::Background { .. } | Paint::Clip { .. } | Paint::EndClip => {}
     }
     p

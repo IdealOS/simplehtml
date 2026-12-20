@@ -11,7 +11,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
         "Discover"
       Generic Block {color #86868b, bg #ffffff, padding [Px(8.0), Px(14.0), Px(8.0), Px(14.0)], shadow inset 0,1 blur 3 spread 0 #000000/64}
         "Search apps"
-    Generic Block {color #ffffff, bg #1d4ed8, padding [Px(18.0), Px(18.0), Px(18.0), Px(18.0)], shadow 0,10 blur 30 spread 0 #1d4ed8/89}
+    Generic Block {color #ffffff, bg #1d4ed8, padding [Px(18.0), Px(18.0), Px(18.0), Px(18.0)], shadow 0,10 blur 30 spread 0 #1d4ed8/89, gradient Linear { angle: 135.0 } [#1d4ed8, #7c3aed]}
       Heading(2) Block {size 26, weight 700, margin [Px(0.0), Px(0.0), Px(6.0), Px(0.0)]}
         "Editor's choice: Foliate"
       Paragraph Block {margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)]}
@@ -22,7 +22,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
       "New and updated"
     Generic Flex
       Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
-        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
             "Calculator"
@@ -31,7 +31,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
       Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
-        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
             "Weather"
@@ -40,7 +40,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
       Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
-        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
             "Podcasts"
@@ -49,7 +49,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
       Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
-        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
             "Shortwave"
@@ -58,7 +58,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
       Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
-        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
             "Text Editor"
@@ -67,7 +67,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
       Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
-        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
             "Loupe"
@@ -84,7 +84,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
         "Discover"
       Generic Block {color #86868b, bg #ffffff, padding [Px(8.0), Px(14.0), Px(8.0), Px(14.0)], shadow inset 0,1 blur 3 spread 0 #000000/64}
         "Search apps"
-    Generic Block {color #ffffff, bg #1d4ed8, padding [Px(28.0), Px(28.0), Px(28.0), Px(28.0)], shadow 0,10 blur 30 spread 0 #1d4ed8/89}
+    Generic Block {color #ffffff, bg #1d4ed8, padding [Px(28.0), Px(28.0), Px(28.0), Px(28.0)], shadow 0,10 blur 30 spread 0 #1d4ed8/89, gradient Linear { angle: 135.0 } [#1d4ed8, #7c3aed]}
       Heading(2) Block {size 26, weight 700, margin [Px(0.0), Px(0.0), Px(6.0), Px(0.0)]}
         "Editor's choice: Foliate"
       Paragraph Block {margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)]}
@@ -95,7 +95,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
       "New and updated"
     Generic Flex
       Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
-        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
             "Calculator"
@@ -104,7 +104,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
       Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
-        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
             "Weather"
@@ -113,7 +113,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
       Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
-        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
             "Podcasts"
@@ -122,7 +122,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
       Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
-        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
             "Shortwave"
@@ -131,7 +131,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
       Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
-        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
             "Text Editor"
@@ -140,7 +140,7 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
         Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
           "Get"
       Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
-        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
         Generic Block
           Generic Block {weight 700}
             "Loupe"

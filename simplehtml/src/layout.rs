@@ -23,8 +23,9 @@ use serde::Serialize;
 
 use crate::color::Rgba;
 use crate::style::{
-    BackgroundSize, BorderStyle, DecorationStyle, Display, Family, Length, LineHeight, ListStyle, MAX_LENGTH,
-    OverflowWrap, Side, Style, TextAlign, TextOverflow, TextTransform, VerticalAlign, WhiteSpace,
+    BackgroundSize, BorderStyle, DecorationStyle, Display, Family, Gradient, GradientKind, Length,
+    LineHeight, ListStyle, MAX_LENGTH, OverflowWrap, RadialSize, Side, Style, TextAlign, TextOverflow,
+    TextTransform, VerticalAlign, WhiteSpace,
 };
 use crate::tree::{Doc, Image, Kind, NodeId, Role};
 
@@ -226,6 +227,24 @@ pub enum Paint {
         /// Drawn inside the box, not outside.
         inset: bool,
     },
+    /// A box's gradient (a `linear-gradient()` or `radial-gradient()`
+    /// background, in first-party pages), filling `clip` with its corners
+    /// rounded by `radius`. Its stops are at offsets from 0 to 1 along
+    /// `shape`, in order; past the first and last the colour stays theirs,
+    /// or, `repeating`, the stops repeat. Colours are interpolated with
+    /// their alpha premultiplied, as CSS does.
+    Gradient {
+        /// The box's border box, which it fills.
+        clip: Rect,
+        /// That box's corners' radius.
+        radius: f32,
+        /// Where offsets 0 and 1 are.
+        shape: GradientShape,
+        /// The colours (the box's opacity applied) and their offsets.
+        stops: Vec<(f32, Rgba)>,
+        /// The stops repeat past offset 1 (and before 0).
+        repeating: bool,
+    },
     /// What follows, up to the matching `EndClip`, is cut to `rect`.
     Clip {
         /// The area to cut to.
@@ -233,6 +252,28 @@ pub enum Paint {
     },
     /// Ends the latest `Clip`.
     EndClip,
+}
+
+/// Where a [`Paint::Gradient`]'s offsets 0 and 1 are.
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+pub enum GradientShape {
+    /// Along the line `from` → `to`: offset 0 at `from`, 1 at `to`, and the
+    /// colour the same along lines across it.
+    Linear {
+        /// Where offset 0 is.
+        from: [f32; 2],
+        /// Where offset 1 is.
+        to: [f32; 2],
+    },
+    /// Out from `center`: offset 0 there, 1 on the ellipse of `radii`
+    /// (across and down) around it.
+    Radial {
+        /// The centre.
+        center: [f32; 2],
+        /// The ellipse's radii, across and down; both more than 0.
+        radii: [f32; 2],
+    },
 }
 
 /// A [`LinkArea`]'s `link` for a `<details>`'s summary, which isn't a link
@@ -478,6 +519,29 @@ impl Layout {
                         return Err(format!("shadow offset {offset:?} spread {spread}"));
                     }
                 }
+                Paint::Gradient { clip, radius, shape, stops, .. } => {
+                    rect("gradient", clip)?;
+                    length("gradient radius", *radius)?;
+                    let points = match shape {
+                        GradientShape::Linear { from, to } => [*from, *to],
+                        GradientShape::Radial { center, radii } => {
+                            if !radii.iter().all(|r| r.is_finite() && *r > 0.0) {
+                                return Err(format!("gradient radii {radii:?}"));
+                            }
+                            [*center, *center]
+                        }
+                    };
+                    let mut last = 0.0;
+                    for (at, _) in stops {
+                        if !(last..=1.0).contains(at) {
+                            return Err(format!("gradient stop at {at}"));
+                        }
+                        last = *at;
+                    }
+                    if stops.len() < 2 || !points.iter().flatten().all(|p| p.is_finite()) {
+                        return Err(format!("gradient {shape:?} with {} stops", stops.len()));
+                    }
+                }
                 Paint::Clip { rect: r } => rect("clip", r)?,
                 Paint::EndClip => {}
             }
@@ -547,6 +611,27 @@ impl Layout {
                     offset[1],
                     color.0
                 ),
+                Paint::Gradient { clip, shape, stops, repeating, .. } => {
+                    let shape = match shape {
+                        GradientShape::Linear { from, to } => {
+                            format!("{:.0},{:.0} to {:.0},{:.0}", from[0], from[1], to[0], to[1])
+                        }
+                        GradientShape::Radial { center, radii } => {
+                            format!(
+                                "at {:.0},{:.0} radii {:.0},{:.0}",
+                                center[0], center[1], radii[0], radii[1]
+                            )
+                        }
+                    };
+                    let stops: Vec<String> =
+                        stops.iter().map(|(at, c)| format!("{:?} {:.0}%", c.0, at * 100.0)).collect();
+                    format!(
+                        "gradient{} {} {shape} [{}]",
+                        if *repeating { " repeating" } else { "" },
+                        r(clip),
+                        stops.join(", ")
+                    )
+                }
                 Paint::Clip { rect } => format!("clip {}", r(rect)),
                 Paint::EndClip => "end clip".into(),
             };
@@ -962,6 +1047,16 @@ impl Paint {
             Paint::Background { clip, rect, .. } => {
                 clip.offset(dx, dy);
                 rect.offset(dx, dy);
+            }
+            Paint::Gradient { clip, shape, .. } => {
+                clip.offset(dx, dy);
+                for p in match shape {
+                    GradientShape::Linear { from, to } => vec![from, to],
+                    GradientShape::Radial { center, .. } => vec![center],
+                } {
+                    p[0] += dx;
+                    p[1] += dy;
+                }
             }
             Paint::Text { x, y, .. } => {
                 *x += dx;
@@ -2194,11 +2289,11 @@ impl<'a> Engine<'a> {
         usize::from(!s.background.is_transparent())
             + usize::from(s.background_image && id.and_then(|id| self.background_of(id)).is_some())
             + usize::from(s.border.iter().any(|b| b.used_width() > 0.0))
-            + s.extras.as_ref().map_or(0, |x| x.shadows.len())
+            + s.extras.as_ref().map_or(0, |x| x.shadows.len() + usize::from(x.gradient.is_some()))
     }
 
-    /// A box's outer shadows, fill, background picture, inset shadows and
-    /// border, in that order (CSS's painting order, the first shadow on
+    /// A box's outer shadows, fill, background picture or gradient, inset
+    /// shadows and border, in that order (CSS's painting order, the first shadow on
     /// top), each handed to `put` as it's made: this runs for every box,
     /// every layout, so there's nothing in between to allocate or copy.
     fn box_paints(
@@ -2224,6 +2319,9 @@ impl<'a> Engine<'a> {
             && let Some(b) = id.and_then(|id| self.background_of(id))
         {
             put(self.background_paint(b, s, rect, opacity));
+        }
+        if let Some(g) = s.gradient() {
+            put(gradient_paint(g, s, rect, opacity));
         }
         if !shadows.is_empty() {
             shadow_paints(s, rect, opacity, true, &mut put);
@@ -4962,6 +5060,230 @@ fn shadow_paints(s: &Style, rect: Rect, opacity: f32, inset: bool, put: &mut imp
     }
 }
 
+/// Box `s`'s gradient `g` for its border box `rect`: drawn over that box,
+/// sized and placed by its padding box, as CSS's gradient images are (though
+/// a browser repeats that tile under the border, and this carries the
+/// gradient on instead).
+fn gradient_paint(g: &Gradient, s: &Style, rect: Rect, opacity: f32) -> Paint {
+    let b = s.border.map(|b| b.used_width());
+    let (x, y) = (rect.x + b[3], rect.y + b[0]);
+    let (w, h) = ((rect.w - b[1] - b[3]).max(0.0), (rect.h - b[0] - b[2]).max(0.0));
+    // The gradient line (or ray) and its length, for the stops' lengths.
+    let (shape, line) = match g.kind {
+        GradientKind::Linear { .. } | GradientKind::Corner { .. } => {
+            let (dx, dy) = match g.kind {
+                GradientKind::Linear { angle } => match angle {
+                    // Exactly, for the common ones.
+                    0.0 => (0.0, -1.0),
+                    90.0 => (1.0, 0.0),
+                    180.0 => (0.0, 1.0),
+                    270.0 => (-1.0, 0.0),
+                    _ => {
+                        let a = angle.to_radians();
+                        (a.sin(), -a.cos())
+                    }
+                },
+                // Perpendicular to the diagonal through the other corners.
+                GradientKind::Corner { right, bottom } => {
+                    let (dx, dy) = (if right { h } else { -h }, if bottom { w } else { -w });
+                    let n = dx.hypot(dy);
+                    if n > 0.0 { (dx / n, dy / n) } else { (0.0, 1.0) }
+                }
+                GradientKind::Radial { .. } => unreachable!(),
+            };
+            let half = (w * dx.abs() + h * dy.abs()) / 2.0;
+            let (cx, cy) = (x + w / 2.0, y + h / 2.0);
+            (
+                GradientShape::Linear {
+                    from: [cx - dx * half, cy - dy * half],
+                    to: [cx + dx * half, cy + dy * half],
+                },
+                half * 2.0,
+            )
+        }
+        GradientKind::Radial { circle, size, at } => {
+            let cx = px(at[0], w);
+            let cy = px(at[1], h);
+            let (near, far) = (
+                (cx.abs().min((w - cx).abs()), cy.abs().min((h - cy).abs())),
+                (cx.abs().max((w - cx).abs()), cy.abs().max((h - cy).abs())),
+            );
+            let (rx, ry) = match size {
+                RadialSize::ClosestSide if circle => (near.0.min(near.1), near.0.min(near.1)),
+                RadialSize::FarthestSide if circle => (far.0.max(far.1), far.0.max(far.1)),
+                RadialSize::ClosestSide => near,
+                RadialSize::FarthestSide => far,
+                // Through the corner: a circle, or an ellipse of the sides'
+                // shape (which is √2 times their distances).
+                RadialSize::ClosestCorner | RadialSize::FarthestCorner => {
+                    let (dx, dy) = if size == RadialSize::ClosestCorner { near } else { far };
+                    if circle {
+                        (dx.hypot(dy), dx.hypot(dy))
+                    } else {
+                        (dx * std::f32::consts::SQRT_2, dy * std::f32::consts::SQRT_2)
+                    }
+                }
+                RadialSize::Given(gw, gh) => (px(gw, w), px(gh, h)),
+            };
+            // A flat ellipse draws as a thin one.
+            let (rx, ry) = (rx.clamp(0.01, MAX_LENGTH), ry.clamp(0.01, MAX_LENGTH));
+            (GradientShape::Radial { center: [x + cx, y + cy], radii: [rx, ry] }, rx)
+        }
+    };
+    let (shape, stops) = gradient_stops(g, shape, line, opacity);
+    Paint::Gradient { clip: rect, radius: s.border_radius, shape, stops, repeating: g.repeating }
+}
+
+/// Gradient `g`'s stops for a gradient line (or ray) `line` long, as
+/// offsets from 0 to 1, and `shape` moved so those are its ends: CSS fixes
+/// up stops out of order or without a place, and places them anywhere,
+/// even before the line starts (or, radial, before the centre).
+fn gradient_stops(
+    g: &Gradient,
+    shape: GradientShape,
+    line: f32,
+    opacity: f32,
+) -> (GradientShape, Vec<(f32, Rgba)>) {
+    let n = g.stops.len();
+    let line = line.max(0.0);
+    // Where each stop is, in pixels along the line: the first is at 0 and
+    // the last at the end, unless they say; none is before the one before;
+    // and ones without a place share the room between those that have one.
+    let mut at: Vec<Option<f32>> =
+        g.stops.iter().map(|c| c.at.map(|l| px(l, line).clamp(-MAX_LENGTH, MAX_LENGTH))).collect();
+    if at[0].is_none() {
+        at[0] = Some(0.0);
+    }
+    if at[n - 1].is_none() {
+        at[n - 1] = Some(line);
+    }
+    let mut most = f32::MIN;
+    for a in at.iter_mut().flatten() {
+        most = most.max(*a);
+        *a = most;
+    }
+    let mut placed: Vec<f32> = Vec::with_capacity(n);
+    let mut i = 0;
+    while i < n {
+        if let Some(a) = at[i] {
+            placed.push(a);
+            i += 1;
+            continue;
+        }
+        let start = placed[i - 1];
+        let j = (i..n).find(|&j| at[j].is_some()).unwrap_or(n - 1);
+        let end = at[j].unwrap_or(start);
+        for k in i..j {
+            placed.push(start + (end - start) * (k + 1 - i) as f32 / (j + 1 - i) as f32);
+        }
+        i = j;
+    }
+    let colors: Vec<Rgba> = g.stops.iter().map(|c| faded(c.color, opacity)).collect();
+    let mut stops: Vec<(f32, Rgba)> = placed.into_iter().zip(colors).collect();
+    let (first, last) = (stops[0].0, stops[n - 1].0);
+    let span = last - first;
+    if span < 0.01 {
+        // All at one place: a repeating one is its colours' average; any
+        // other, a sharp edge there.
+        if g.repeating {
+            let c = average(&stops);
+            stops = vec![(0.0, c), (1.0, c)];
+            return (shape, stops);
+        }
+    }
+    let span = span.max(0.01);
+    match shape {
+        GradientShape::Linear { from, to } => {
+            // Move the ends to the first stop and the last.
+            let d = [(to[0] - from[0]) / line.max(0.01), (to[1] - from[1]) / line.max(0.01)];
+            let d = if line > 0.0 { d } else { [0.0, 1.0] };
+            let start = [from[0] + d[0] * first, from[1] + d[1] * first];
+            let end = [start[0] + d[0] * span, start[1] + d[1] * span];
+            for st in &mut stops {
+                st.0 = ((st.0 - first) / span).clamp(0.0, 1.0);
+            }
+            (GradientShape::Linear { from: start, to: end }, stops)
+        }
+        GradientShape::Radial { center, radii } => {
+            // The centre must stay offset 0: scale the ellipse to the last
+            // stop (or, repeating, to one repeat, turned to start there).
+            let k = radii[1] / radii[0];
+            let r = if g.repeating {
+                let phase = first.rem_euclid(span);
+                for st in &mut stops {
+                    st.0 -= first;
+                }
+                stops = rotate(&stops, span, phase);
+                span
+            } else {
+                if first < 0.0 {
+                    // Cut the stops before the centre, keeping its colour.
+                    let c = color_at(&stops, 0.0);
+                    stops.retain(|st| st.0 > 0.0);
+                    stops.insert(0, (0.0, c));
+                }
+                last.max(0.01)
+            };
+            for st in &mut stops {
+                st.0 = (st.0 / r).clamp(0.0, 1.0);
+            }
+            if stops.len() < 2 {
+                stops.push((1.0, stops[0].1));
+            }
+            (GradientShape::Radial { center, radii: [r, (r * k).max(0.01)] }, stops)
+        }
+    }
+}
+
+/// The colour of `stops` (in order) at `t`, interpolated as CSS does, with
+/// alpha premultiplied.
+fn color_at(stops: &[(f32, Rgba)], t: f32) -> Rgba {
+    let i = stops.iter().position(|st| st.0 > t).unwrap_or(stops.len());
+    if i == 0 {
+        return stops[0].1;
+    }
+    if i == stops.len() {
+        return stops[i - 1].1;
+    }
+    let ((a, ca), (b, cb)) = (stops[i - 1], stops[i]);
+    mix(ca, cb, if b > a { (t - a) / (b - a) } else { 1.0 })
+}
+
+/// `a` and `b` mixed, `t` of the way to `b`, with alpha premultiplied.
+pub fn mix(a: Rgba, b: Rgba, t: f32) -> Rgba {
+    let (pa, pb) = (a.0[3] as f32 / 255.0, b.0[3] as f32 / 255.0);
+    let alpha = pa + (pb - pa) * t;
+    let mut out = [0u8; 4];
+    for (i, o) in out.iter_mut().take(3).enumerate() {
+        let v = a.0[i] as f32 * pa + (b.0[i] as f32 * pb - a.0[i] as f32 * pa) * t;
+        *o = if alpha > 0.0 { (v / alpha).round().clamp(0.0, 255.0) as u8 } else { 0 };
+    }
+    out[3] = (alpha * 255.0).round() as u8;
+    Rgba(out)
+}
+
+/// The average colour of a gradient's stops, weighted by the room each
+/// part between them takes (all alike, when they take none).
+fn average(stops: &[(f32, Rgba)]) -> Rgba {
+    let mut c = stops[0].1;
+    for (i, st) in stops.iter().enumerate().skip(1) {
+        c = mix(c, st.1, 1.0 / (i + 1) as f32);
+    }
+    c
+}
+
+/// One repeat of `stops` (from 0 to `span`) as it looks from `phase` into
+/// it: the part from `span - phase` on comes first.
+fn rotate(stops: &[(f32, Rgba)], span: f32, phase: f32) -> Vec<(f32, Rgba)> {
+    let cut = span - phase;
+    let edge = color_at(stops, cut);
+    let mut out = vec![(0.0, edge)];
+    out.extend(stops.iter().filter(|st| st.0 > cut).map(|st| (st.0 - cut, st.1)));
+    out.extend(stops.iter().filter(|st| st.0 < cut).map(|st| (st.0 + phase, st.1)));
+    out.push((span, edge));
+    out
+}
+
 /// Fades paints laid out at full opacity.
 fn fade_all(paints: &mut [Paint], opacity: f32) {
     for p in paints {
@@ -4971,6 +5293,7 @@ fn fade_all(paints: &mut [Paint], opacity: f32) {
             | Paint::Text { color, .. }
             | Paint::Shadow { color, .. } => *color = faded(*color, opacity),
             Paint::Border { colors, .. } => *colors = colors.map(|c| faded(c, opacity)),
+            Paint::Gradient { stops, .. } => stops.iter_mut().for_each(|(_, c)| *c = faded(*c, opacity)),
             Paint::Image { opacity: o, .. } | Paint::Background { opacity: o, .. } => *o *= opacity,
             Paint::Clip { .. } | Paint::EndClip => {}
         }
