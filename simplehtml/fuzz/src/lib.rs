@@ -38,6 +38,20 @@ pub fn check(doc: &Doc, widths: &[f32], image_size: &dyn Fn(NodeId) -> Option<(f
     if let Err(e) = check_widths(doc, widths, image_size) {
         panic!("{e}");
     }
+    // Its buttons' commands carried out, as a click does, and laid out again.
+    if !doc.commands.is_empty() {
+        let mut pressed = doc.clone();
+        let mut changed = false;
+        for &(button, _) in &doc.commands {
+            changed |= pressed.run_command(button);
+        }
+        if changed && let Err(e) = check_widths(&pressed, &widths[widths.len() - 1..], image_size) {
+            panic!("after its commands: {e}");
+        }
+        if pressed.dismiss() && let Err(e) = check_widths(&pressed, &widths[widths.len() - 1..], image_size) {
+            panic!("after Escape: {e}");
+        }
+    }
 }
 
 /// Prints an input to stderr, when `FUZZ_SHOW` is set, to see a crash. The
@@ -168,7 +182,7 @@ fn style(u: &mut Unstructured) -> Result<Style> {
     )?;
     let mut s = Style { display, ..Style::default() };
     for _ in 0..u.int_in_range(0..=12)? {
-        match u.int_in_range(0..=45)? {
+        match u.int_in_range(0..=46)? {
             0 => s.color = rgba(u)?,
             1 => s.background = rgba(u)?,
             2 => {
@@ -372,6 +386,14 @@ fn style(u: &mut Unstructured) -> Result<Style> {
                     x.object_position = Some([length(u)?, length(u)?]);
                 }
             }
+            45 => {
+                use simplehtml::style::Position;
+                let x = s.extras.get_or_insert_with(Default::default);
+                x.position = Some(pick(u, &[Position::Relative, Position::Absolute])?);
+                if u.arbitrary()? {
+                    x.inset = Some([length(u)?, length(u)?, length(u)?, length(u)?]);
+                }
+            }
             _ => s.rtl = u.arbitrary()?,
         }
     }
@@ -423,9 +445,11 @@ fn kind(u: &mut Unstructured) -> Result<Kind> {
             background: u.arbitrary()?,
         }),
         10 => Kind::Cell { colspan: u.int_in_range(1..=20)?, rowspan: u.int_in_range(1..=20)? },
-        _ => match u.int_in_range(0..=2)? {
+        _ => match u.int_in_range(0..=4)? {
             0 => Kind::Column { span: u.int_in_range(1..=20)? },
             1 => Kind::Details { open: u.arbitrary()? },
+            2 => Kind::Dialog { open: u.arbitrary()?, modal: u.arbitrary()? },
+            3 => Kind::Popover { open: u.arbitrary()?, manual: u.arbitrary()? },
             _ => Kind::Placeholder(text(u)?),
         },
     })
@@ -460,7 +484,8 @@ pub fn doc(u: &mut Unstructured) -> Result<Doc> {
             style: u.int_in_range(0..=sets.len() as u16 - 1)?,
             children: Vec::new(),
             link: if u.ratio(1, 8)? { Some(0) } else { None },
-            anchor: None,
+            // Now and then the id a command is for.
+            anchor: if u.ratio(1, 8)? { Some("x".into()) } else { None },
             label: None,
             title: None,
             a11y_hidden: false,
@@ -496,13 +521,21 @@ pub fn doc(u: &mut Unstructured) -> Result<Doc> {
         // has (layout ignores it here, in an untrusted tree).
         commands: if count > 1 && u.ratio(1, 8)? {
             let id = u.int_in_range(1..=count as NodeId - 1)?;
-            simplehtml::Command::new("--copy", Some("x")).map(|c| vec![(id, c)]).unwrap_or_default()
+            // A custom command, or one that opens or closes a dialog or popover.
+            let name = *u.choose(&["--copy", "show-modal", "close", "toggle-popover", "hide-popover"])?;
+            let target = if u.arbitrary()? { Some("x") } else { None };
+            simplehtml::Command::new(name, target).map(|c| vec![(id, c)]).unwrap_or_default()
         } else {
             Vec::new()
         },
         nodes,
         links,
         truncated: false,
+        viewport: if u.arbitrary()? {
+            Some([u.int_in_range(-100..=20_000)? as f32, u.int_in_range(0..=4000)? as f32])
+        } else {
+            None
+        },
     })
 }
 

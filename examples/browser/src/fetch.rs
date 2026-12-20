@@ -25,7 +25,7 @@ pub const START: &str = "about:start";
 /// What a request came to. `id` is the request's.
 pub enum Reply {
     /// The page, normalized, from `url` (where any redirects ended).
-    Page { id: u64, url: String, doc: Doc },
+    Page { id: u64, url: String, doc: Box<Doc> },
     /// Its pictures, loaded after it.
     Pictures { id: u64, pictures: HashMap<NodeId, Arc<Picture>> },
     /// It couldn't be had.
@@ -59,7 +59,7 @@ impl Fetcher {
                     // The page shows first; its pictures, which may take a
                     // while more, follow.
                     let kept = doc.clone();
-                    if send.send(Reply::Page { id, url, doc }).is_err() {
+                    if send.send(Reply::Page { id, url, doc: Box::new(doc) }).is_err() {
                         return;
                     }
                     waker.wake();

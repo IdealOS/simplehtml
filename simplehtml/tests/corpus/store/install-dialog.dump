@@ -1,0 +1,43 @@
+title: None
+lang: None
+bands: [0]
+profile: FirstParty
+
+== from 0px
+Document Block {color #1d1d1f, bg #f5f5f7, Sans, padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)]}
+  Heading(1) Block {size 22, weight 700, margin [Px(0.0), Px(0.0), Px(12.0), Px(0.0)]}
+    "Apps"
+  Generic Block {bg #ffffff, margin [Px(0.0), Px(0.0), Px(12.0), Px(0.0)], padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 3 spread 0 #000000/38}
+    Heading(2) Block {size 17, weight 700, margin [Px(0.0), Px(0.0), Px(4.0), Px(0.0)]}
+      "Mahjong"
+    Paragraph Block {color #555555, size 14, margin [Px(0.0), Px(0.0), Px(12.0), Px(0.0)]}
+      "Tile solitaire with solvable deals."
+    Button InlineBlock {color #ffffff, bg #0071e3, size 14, align Center, padding [Px(6.0), Px(14.0), Px(6.0), Px(14.0)]} command show-modal for confirm #install
+      "Install"
+    " "
+    Button InlineBlock {bg #e8e8ed, size 14, align Center, padding [Px(6.0), Px(14.0), Px(6.0), Px(14.0)]} command toggle-popover for menu #more
+      "More…"
+  Generic Block {bg #ffffff, margin [Px(0.0), Px(0.0), Px(12.0), Px(0.0)], padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 3 spread 0 #000000/38}
+    Heading(2) Block {size 17, weight 700, margin [Px(0.0), Px(0.0), Px(4.0), Px(0.0)]}
+      "Synth Lab"
+    Paragraph Block {color #555555, size 14, margin [Px(0.0), Px(0.0), Px(12.0), Px(0.0)]}
+      "Make sounds and alarms."
+    Button InlineBlock {color #ffffff, bg #0071e3, size 14, align Center, padding [Px(6.0), Px(14.0), Px(6.0), Px(14.0)]}
+      "Install"
+  dialog open=false modal=false {color #000000, bg #ffffff, width Px(300.0), padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], shadow 0,10 blur 30 spread 0 #000000/77} #confirm
+    Heading(2) Block {size 18, weight 700, margin [Px(0.0), Px(0.0), Px(8.0), Px(0.0)]}
+      "Install Mahjong?"
+    Paragraph Block {color #444444, size 14, margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)]}
+      "It will be able to read and save its own games. It needs 4 MB."
+    Generic Flex
+      Button InlineBlock {color #1d1d1f, bg #e8e8ed, size 14, align Center, padding [Px(6.0), Px(14.0), Px(6.0), Px(14.0)]} command close
+        "Cancel"
+      Button InlineBlock {color #ffffff, bg #0071e3, size 14, align Center, padding [Px(6.0), Px(14.0), Px(6.0), Px(14.0)]} command --install
+        "Install"
+  popover open=false manual=false {bg #ffffff, width Px(180.0), padding [Px(8.0), Px(0.0), Px(8.0), Px(0.0)], border [1.0, 1.0, 1.0, 1.0], shadow 0,4 blur 14 spread 0 #000000/51} #menu
+    Generic Block {size 14, padding [Px(6.0), Px(14.0), Px(6.0), Px(14.0)]}
+      "Share"
+    Generic Block {size 14, padding [Px(6.0), Px(14.0), Px(6.0), Px(14.0)]}
+      "Report a problem"
+    Generic Block {size 14, padding [Px(6.0), Px(14.0), Px(6.0), Px(14.0)]}
+      "Show in Files"

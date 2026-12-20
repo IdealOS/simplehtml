@@ -28,3 +28,4 @@ height-limits: pass
 word-break: pass
 floats: pass
 aspect-ratio: pass
+position: pass

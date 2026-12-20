@@ -24,8 +24,8 @@ use serde::Serialize;
 use crate::color::Rgba;
 use crate::style::{
     BackgroundSize, BorderStyle, DecorationStyle, Display, Family, Gradient, GradientKind, Length,
-    LineHeight, ListStyle, MAX_LENGTH, ObjectFit, OverflowWrap, RadialSize, Radii, Side, Style, TextAlign,
-    TextOverflow, TextTransform, VerticalAlign, WhiteSpace,
+    LineHeight, ListStyle, MAX_LENGTH, ObjectFit, OverflowWrap, Position, RadialSize, Radii, Side, Style,
+    TextAlign, TextOverflow, TextTransform, VerticalAlign, WhiteSpace,
 };
 use crate::tree::{Doc, Image, Kind, NodeId, Role};
 
@@ -444,6 +444,18 @@ pub const TOGGLE: u32 = u32::MAX;
 /// `command`), chosen like a link: choosing it sends the command to the app.
 pub const COMMAND: u32 = u32::MAX - 1;
 
+/// A box drawn over the page (see [`Layout::top_layer`]).
+#[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+pub struct TopLayer {
+    /// The `<dialog>` or popover.
+    pub node: NodeId,
+    /// Its border box.
+    pub rect: Rect,
+    /// A modal dialog: the rest of the page, under its backdrop, is inert.
+    pub modal: bool,
+}
+
 /// Which of `links` is under (`x`, `y`), by its index: the innermost, which
 /// comes last, as a link inside a `<summary>` lies over the summary's row.
 /// For an embedder that keeps a layout's links apart from the rest of it.
@@ -517,6 +529,11 @@ pub struct Layout {
     /// left out, and `height` is the page's height when last laid out whole
     /// (or as far as it got, if that's more).
     pub partial: bool,
+    /// The open modal dialogs and shown popovers, drawn over the rest of the
+    /// page in this order (their paints come last): for the host to make
+    /// what's under a modal inert, and close popovers on a click outside.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Vec::is_empty"))]
+    pub top_layer: Vec<TopLayer>,
 }
 
 /// What a layout did, counted: the same for the same page, width and
@@ -946,6 +963,9 @@ pub struct Intrinsics {
     rtl_text: bool,
     /// Whether any of the page's styles is right-to-left.
     rtl_styles: bool,
+    /// Whether the page has a dialog or popover (they stay so as commands
+    /// open and close them).
+    layers: bool,
     /// Blocks' pieces' bidi levels (see [`Engine::block_levels`]), for this
     /// band.
     bidi_levels: FxHashMap<NodeId, ((usize, usize), Vec<u8>)>,
@@ -1127,6 +1147,8 @@ pub fn layout_until(
     let width = width.clamp(1.0, crate::style::MAX_LENGTH);
     let mut e = Engine::new(doc, view.clamp(1.0, crate::style::MAX_LENGTH), measure, image_size, kept);
     e.until = until;
+    (e.page_width, e.containing_width) = (width, width);
+    e.find_positioned();
     // A box for each node laid out, at most: room for them all up front, so
     // the list never grows. Growing it means copying it whenever the
     // allocator can't extend it in place, which depends on what else is on
@@ -1145,11 +1167,22 @@ pub fn layout_until(
     let top = e.collapsed_top(0, width);
     let laid = e.block_box(0, left, top, w, 1.0);
     let margins = top + e.collapsed_bottom(0, width);
-    let sink = std::mem::take(&mut e.sink);
+    // The open dialogs and popovers, over the rest.
+    let flow_end = e.sink.paints.len();
+    let top_layer = e.top_layer(width, (laid.height + margins).max(0.0));
+    let mut sink = std::mem::take(&mut e.sink);
+    if e.layered {
+        // Positioned boxes over the flow, and the top layer over them: each
+        // part lifted on its own.
+        let top = sink.paints.split_off(flow_end);
+        sink.paints = lift_positioned(std::mem::take(&mut sink.paints));
+        sink.paints.extend(lift_positioned(top));
+    }
     e.keep(kept);
     // Negative margins can pull the content up past the top, but a page is
     // never less than empty.
-    let mut height = (laid.height + margins).max(0.0);
+    let mut height =
+        top_layer.iter().fold((laid.height + margins).max(0.0), |h, t| h.max(t.rect.y + t.rect.h));
     let partial = e.cuts > 0;
     if partial {
         height = height.max(kept.height);
@@ -1170,6 +1203,7 @@ pub fn layout_until(
         fuel_used: e.budget - e.fuel,
         stats: e.stats,
         partial,
+        top_layer,
     };
     out.links = group_links(sink.links);
     out.boxes = box_map(sink.boxes);
@@ -1251,6 +1285,67 @@ impl Paint {
             Paint::EndClip => {}
         }
     }
+}
+
+/// Where a positioned box's paints start (`Some` of it) or end (`None`):
+/// put down as it's laid out, so they go where its paints go (aside, kept
+/// and copied, moved), and taken out by [`lift_positioned`]. A clip with no
+/// place (its corner isn't a number), so moving and fading pass it over.
+fn layer_marker(open: Option<NodeId>) -> Paint {
+    let (w, h) = match open {
+        Some(id) => (f32::from_bits(id), 0.0),
+        None => (0.0, 1.0),
+    };
+    Paint::Clip { rect: Rect { x: f32::NAN, y: f32::NAN, w, h } }
+}
+
+/// The paints in the order a browser draws a page with positioned boxes
+/// (`z-index` aside): what's in no positioned box first, then each positioned
+/// box's own, without those of the positioned boxes inside it, in page
+/// order, each cut to the clips it was inside. Takes out the
+/// [`layer_marker`]s.
+fn lift_positioned(paints: Vec<Paint>) -> Vec<Paint> {
+    struct Layer {
+        node: NodeId,
+        clips: Vec<Rect>,
+        paints: Vec<Paint>,
+    }
+    let mut flow = Vec::with_capacity(paints.len());
+    let mut layers: Vec<Layer> = Vec::new();
+    let mut open: Vec<usize> = Vec::new();
+    let mut clips: Vec<Rect> = Vec::new();
+    for p in paints {
+        if let Paint::Clip { rect } = &p
+            && rect.x.is_nan()
+        {
+            if rect.h == 0.0 {
+                layers.push(Layer { node: rect.w.to_bits(), clips: clips.clone(), paints: Vec::new() });
+                open.push(layers.len() - 1);
+            } else {
+                open.pop();
+            }
+            continue;
+        }
+        match &p {
+            Paint::Clip { rect } => clips.push(*rect),
+            Paint::EndClip => {
+                clips.pop();
+            }
+            _ => {}
+        }
+        match open.last() {
+            Some(&l) => layers[l].paints.push(p),
+            None => flow.push(p),
+        }
+    }
+    // Page order is node order; the sort keeps a node's layers in order.
+    layers.sort_by_key(|l| l.node);
+    for l in layers.into_iter().filter(|l| !l.paints.is_empty()) {
+        flow.extend(l.clips.iter().map(|&rect| Paint::Clip { rect }));
+        flow.extend(l.paints);
+        flow.extend(std::iter::repeat_n(Paint::EndClip, l.clips.len()));
+    }
+    flow
 }
 
 /// The boxes as a map, each node's first unless a later one replaces it.
@@ -1385,6 +1480,9 @@ struct Engine<'a> {
     /// need putting in the order they're seen, and which text nodes have
     /// right-to-left text.
     bidi: bool,
+    /// A first-party page with a dialog or popover: most have none, and skip
+    /// looking for them.
+    layers: bool,
     rtl_nodes: Vec<bool>,
     bidi_levels: FxHashMap<NodeId, ((usize, usize), Vec<u8>)>,
     fuel: u64,
@@ -1414,9 +1512,25 @@ struct Engine<'a> {
     /// The height the next [`Engine::block_box`] is at least: a stretched
     /// flex item's.
     forced_height: Option<f32>,
+    /// What a percentage `height` of the next [`Engine::block_box`] is of:
+    /// an absolute box's containing block's height. (In the flow, where a
+    /// block's height is its content's, it's taken of the width.)
+    height_base: Option<f32>,
     /// The floats placed so far in the block formatting context being laid
     /// out, in the coordinates of what's being laid out now.
     floats: Vec<Float>,
+    /// Each containing block's absolutely positioned boxes, in page order:
+    /// found before laying out a first-party page with any (none, else).
+    absolutes: FxHashMap<NodeId, Vec<NodeId>>,
+    /// The content width of the block being laid out: what the percentage
+    /// offsets of a relatively positioned box in it are of.
+    containing_width: f32,
+    /// The page's width: absolute boxes with no positioned ancestor are
+    /// placed in the page (as wide as this, as high as what's laid out).
+    page_width: f32,
+    /// Whether a box may be positioned, so may put down [`layer_marker`]s
+    /// (or a kept cell or aside hold some) for [`lift_positioned`].
+    layered: bool,
 }
 
 /// `l` in pixels, a percentage of `of`: within [`MAX_LENGTH`] either way, as
@@ -1820,7 +1934,9 @@ impl<'a> Engine<'a> {
             parents.resize(doc.nodes.len(), 0);
             kept.text_bytes = 0;
             kept.rtl_nodes.clear();
+            kept.layers = false;
             for (i, n) in doc.nodes.iter().enumerate() {
+                kept.layers |= matches!(n.kind, Kind::Dialog { .. } | Kind::Popover { .. });
                 for &c in &n.children {
                     parents[c as usize] = i as NodeId;
                 }
@@ -1879,6 +1995,7 @@ impl<'a> Engine<'a> {
             fuel: budget,
             text_bytes: bytes,
             bidi,
+            layers: kept.layers && doc.profile == crate::Profile::FirstParty,
             rtl_nodes,
             bidi_levels,
             out_of_fuel: false,
@@ -1892,7 +2009,12 @@ impl<'a> Engine<'a> {
             scratch: Scratch::default(),
             widths_only: false,
             forced_height: None,
+            height_base: None,
             floats: Vec::new(),
+            absolutes: FxHashMap::default(),
+            containing_width: 0.0,
+            page_width: 0.0,
+            layered: false,
         }
     }
 
@@ -2095,6 +2217,95 @@ impl<'a> Engine<'a> {
             )
     }
 
+    /// A first-party dialog or popover that isn't in the flow: closed, or on
+    /// the top layer (see [`Engine::top_layer`]). Elsewhere these are
+    /// elements like any other.
+    fn off_flow(&self, id: NodeId) -> bool {
+        matches!(
+            self.node(id).kind,
+            Kind::Dialog { open: false, .. } | Kind::Popover { .. } | Kind::Dialog { modal: true, .. }
+        ) && self.doc.first_party(id)
+    }
+
+    /// Whether node `id` is drawn on the top layer: an open modal dialog or a
+    /// shown popover, nothing it's in hidden.
+    fn on_top(&self, id: NodeId) -> bool {
+        if !matches!(
+            self.node(id).kind,
+            Kind::Dialog { open: true, modal: true } | Kind::Popover { open: true, .. }
+        ) || !self.doc.first_party(id)
+        {
+            return false;
+        }
+        let mut at = id;
+        while at != 0 {
+            at = self.parents[at as usize];
+            let hidden = self.display(at) == Display::None
+                || (self.off_flow(at)
+                    && !matches!(
+                        self.node(at).kind,
+                        Kind::Dialog { open: true, .. } | Kind::Popover { open: true, .. }
+                    ))
+                || matches!(self.node(at).kind, Kind::Details { open: false });
+            if hidden {
+                return false;
+            }
+        }
+        true
+    }
+
+    /// Lays out the open modal dialogs and shown popovers over a page
+    /// `page_w` wide and `page_h` high, in page order: each as wide as its
+    /// content (or its width), centred across the page and in the middle of
+    /// the host's view ([`Doc::viewport`]), a modal over a backdrop.
+    fn top_layer(&mut self, page_w: f32, page_h: f32) -> Vec<TopLayer> {
+        if !self.layers {
+            return Vec::new();
+        }
+        let ids: Vec<NodeId> = (0..self.doc.nodes.len() as NodeId).filter(|&i| self.on_top(i)).collect();
+        if ids.is_empty() {
+            return Vec::new();
+        }
+        let until = std::mem::replace(&mut self.until, f32::INFINITY);
+        let [top, view_h] = self.doc.viewport.unwrap_or([0.0, 600.0]);
+        let (top, view_h) = (top.clamp(0.0, MAX_LENGTH), view_h.clamp(0.0, MAX_LENGTH));
+        let room = (page_w - 32.0).max(1.0);
+        let mut out = Vec::with_capacity(ids.len());
+        // Where the last modal's links start: what's under it is inert.
+        let mut inert = 0;
+        for id in ids {
+            let modal = matches!(self.node(id).kind, Kind::Dialog { .. });
+            if modal {
+                inert = self.sink.links.len();
+                // As Chrome's ::backdrop: a light shade over the page.
+                let h = page_h.max(top + view_h);
+                self.sink.paints.push(Paint::Fill {
+                    rect: Rect { x: 0.0, y: 0.0, w: page_w, h },
+                    color: Rgba([0, 0, 0, 26]),
+                    radius: Corners::SQUARE,
+                });
+            }
+            let s = self.style(id);
+            let w = if s.width == Length::Auto {
+                let pb = self.h_padding_border(s, room);
+                let (min, max) = self.intrinsic_of(id);
+                (max + pb).min(room).max(min + pb)
+            } else {
+                self.block_width(id, room, TextAlign::Start).0
+            };
+            let x = ((page_w - w) / 2.0).max(0.0);
+            let from = self.sink.mark();
+            let laid = self.block_box(id, x, 0.0, w, 1.0);
+            let y = top + ((view_h - laid.height) / 2.0).max(8.0);
+            let to = self.sink.mark();
+            self.sink.offset_between(from, to, 0.0, y);
+            out.push(TopLayer { node: id, rect: Rect { x, y, w, h: laid.height }, modal });
+        }
+        self.sink.links.drain(..inert);
+        self.until = until;
+        out
+    }
+
     /// The children a node shows: a closed `<details>` shows only its summary.
     fn shown_children(&self, id: NodeId) -> Vec<NodeId> {
         // Made the size of all the children at once: collected from a filter,
@@ -2107,7 +2318,15 @@ impl<'a> Engine<'a> {
     /// [`Self::shown_children`], without making a list.
     fn shown(&self, id: NodeId) -> impl DoubleEndedIterator<Item = NodeId> + '_ {
         let n = self.node(id);
-        let shows = move |c: &NodeId| self.display(*c) != Display::None;
+        // Absolute boxes are out of the flow: their containing blocks lay
+        // them out ([`Self::place_absolutes`]). So are closed dialogs and
+        // popovers, and open modal ones ([`Self::top_layer`]).
+        let (absolutes, layers) = (!self.absolutes.is_empty(), self.layers);
+        let shows = move |c: &NodeId| {
+            self.display(*c) != Display::None
+                && !(absolutes && self.is_absolute(*c))
+                && !(layers && self.off_flow(*c))
+        };
         // A closed <details> shows its first summary only.
         let only = match n.kind {
             Kind::Details { open: false } => {
@@ -2321,8 +2540,40 @@ impl<'a> Engine<'a> {
 
     /// Lays out block-level `id` with its border box at (`x`, `y`), `w` wide.
     fn block_box(&mut self, id: NodeId, x: f32, y: f32, w: f32, opacity: f32) -> Laid {
+        let Some(position) = self.style(id).position() else {
+            return self.block_box_in(id, x, y, w, opacity);
+        };
+        // Its paints are drawn over the flow: marked, to be lifted.
+        self.sink.paints.push(layer_marker(Some(id)));
+        let from = self.sink.mark();
+        let cw = self.containing_width;
+        let laid = self.block_box_in(id, x, y, w, opacity);
+        self.sink.paints.push(layer_marker(None));
+        if position == Position::Relative {
+            // Moved, with all it holds, once laid out where it would be.
+            let [top, right, bottom, left] = self.style(id).inset();
+            let dx = match (left, right) {
+                (Length::Auto, Length::Auto) => 0.0,
+                (Length::Auto, r) => -px(r, cw),
+                (l, _) => px(l, cw),
+            };
+            // A percentage is of the containing block's height, which is
+            // its content's: as `auto`, as in a browser.
+            let given = |l: Length| if let Length::Px(v) = l { Some(v) } else { None };
+            let dy = given(top).or(given(bottom).map(|b| -b)).unwrap_or(0.0);
+            if dx != 0.0 || dy != 0.0 {
+                let to = self.sink.mark();
+                self.sink.offset_between(from, to, dx, dy);
+            }
+        }
+        laid
+    }
+
+    /// [`Self::block_box`], before a relatively positioned box is moved.
+    fn block_box_in(&mut self, id: NodeId, x: f32, y: f32, w: f32, opacity: f32) -> Laid {
         self.stats.boxes += 1;
         let forced = self.forced_height.take();
+        let height_base = self.height_base.take().unwrap_or(w);
         let s = self.style(id);
         let opacity = opacity * s.opacity;
         if self.display(id) == Display::Table {
@@ -2341,6 +2592,7 @@ impl<'a> Engine<'a> {
         if let Some(a) = &self.node(id).anchor {
             self.sink.anchors.push((a.clone(), y));
         }
+        let outer_width = std::mem::replace(&mut self.containing_width, cwid);
         let clip = s.overflow_hidden;
         // The box's own paints (and its clip) go under its content; they're
         // held here and filled in once the height is known, so the content
@@ -2369,7 +2621,9 @@ impl<'a> Engine<'a> {
         }
         .map(|h| h.clamp(0.0, crate::style::MAX_LENGTH));
         let cap = match (s.height, ratio_height) {
-            (Length::Px(_) | Length::Percent(_), _) => content_size(s, s.height, w, edges).min(hi).max(lo),
+            (Length::Px(_) | Length::Percent(_), _) => {
+                content_size(s, s.height, height_base, edges).min(hi).max(lo)
+            }
             (_, Some(h)) => h.min(hi).max(lo),
             _ => hi.max(lo),
         };
@@ -2398,7 +2652,7 @@ impl<'a> Engine<'a> {
             height = height.max(f);
         }
         if let Length::Px(_) | Length::Percent(_) = s.height {
-            let want = content_size(s, s.height, w, edges).min(hi).max(lo) + edges;
+            let want = content_size(s, s.height, height_base, edges).min(hi).max(lo) + edges;
             height = if clip { want } else { height.max(want) };
         } else if let Some(h) = ratio_height {
             let want = h.min(hi).max(lo) + edges;
@@ -2412,6 +2666,11 @@ impl<'a> Engine<'a> {
         let rect = Rect { x, y, w, h: height };
         self.sink.boxes.push((id, rect, true));
         self.fill_box_paints(paint_start, under_n, Some(id), s, rect, opacity);
+        self.containing_width = outer_width;
+        // Over its content, and cut to it if it clips.
+        if !self.absolutes.is_empty() {
+            self.place_absolutes(id, rect, opacity);
+        }
         if clip {
             self.sink.paints[paint_start + under_n] = Paint::Clip {
                 rect: Rect { x: cx - pl, y: cy - pt, w: cwid + pl + pr, h: height - b[0] - b[2] },
@@ -2422,6 +2681,190 @@ impl<'a> Engine<'a> {
             self.marker(id, x, x + w, y, flow.first_baseline, opacity);
         }
         Laid { height, first_baseline: flow.first_baseline, last_baseline: flow.last_baseline }
+    }
+
+    // ---- Positioned boxes ----
+
+    /// Finds whether a first-party page has positioned boxes, and its
+    /// absolutely positioned ones and the containing block of each: quickly
+    /// nothing, in a page without any.
+    fn find_positioned(&mut self) {
+        let doc = self.doc;
+        if doc.profile != crate::Profile::FirstParty {
+            return;
+        }
+        self.layered = doc.styles.iter().any(|s| s.position().is_some());
+        if !doc.styles.iter().any(|s| s.position() == Some(Position::Absolute)) {
+            return;
+        }
+        for id in 1..doc.nodes.len() as NodeId {
+            if !self.is_absolute(id) {
+                continue;
+            }
+            let mut c = self.parents[id as usize];
+            while c != 0 && !self.contains_absolutes(c) {
+                c = self.parents[c as usize];
+            }
+            self.absolutes.entry(c).or_default().push(id);
+        }
+    }
+
+    /// An element with `position: absolute` (its text, which shares its
+    /// style, isn't one; nor is its background picture).
+    fn is_absolute(&self, id: NodeId) -> bool {
+        match &self.node(id).kind {
+            Kind::Text(_) | Kind::Break => false,
+            Kind::Image(img) if img.background => false,
+            _ => self.style(id).position() == Some(Position::Absolute),
+        }
+    }
+
+    /// Whether `id` is the containing block of absolute boxes inside it: a
+    /// positioned box [`Self::block_box`] lays out (not a picture, an
+    /// inline or a table's part).
+    fn contains_absolutes(&self, id: NodeId) -> bool {
+        self.style(id).position().is_some()
+            && !matches!(self.node(id).kind, Kind::Image(_))
+            && (self.is_absolute(id)
+                || matches!(
+                    self.display(id),
+                    Display::Block | Display::ListItem | Display::Flex | Display::InlineBlock
+                ))
+    }
+
+    /// Lays out the absolute boxes `container` (laid out at `rect`, with
+    /// `opacity`) is the containing block of, after (so over) its content.
+    fn place_absolutes(&mut self, container: NodeId, rect: Rect, opacity: f32) {
+        let Some(list) = self.absolutes.get(&container) else { return };
+        let list = list.clone();
+        let b = self.style(container).border.map(|b| b.used_width());
+        // Its padding box, or with no positioned ancestor, the page.
+        let cb = if container == 0 && !self.contains_absolutes(0) {
+            Rect { x: 0.0, y: 0.0, w: self.page_width, h: (rect.y + rect.h).max(0.0) }
+        } else {
+            Rect {
+                x: rect.x + b[3],
+                y: rect.y + b[0],
+                w: (rect.w - b[1] - b[3]).max(0.0),
+                h: (rect.h - b[0] - b[2]).max(0.0),
+            }
+        };
+        for a in list {
+            if let Some(between) = self.absolute_shows(a, container) {
+                self.absolute_box(a, container, cb, opacity * between);
+            }
+        }
+    }
+
+    /// Whether absolute box `a` shows, nothing between it and `container`
+    /// hiding it (`display: none`, a closed `<details>`), and if so the
+    /// opacity of what's between, which it's drawn with.
+    fn absolute_shows(&self, a: NodeId, container: NodeId) -> Option<f32> {
+        let mut opacity = 1.0;
+        let mut n = a;
+        while n != container {
+            let p = self.parents[n as usize];
+            let shows = if n == a {
+                self.display(a) != Display::None
+                    && !matches!(self.node(p).kind, Kind::Details { open: false })
+            } else {
+                self.shown(p).any(|c| c == n)
+            };
+            if !shows || n == 0 {
+                return None;
+            }
+            if p != container {
+                opacity *= self.style(p).opacity;
+            }
+            n = p;
+        }
+        Some(opacity)
+    }
+
+    /// Lays out absolute box `a` in its containing block's padding box `cb`:
+    /// placed by its offsets, as wide as they leave or its content asks
+    /// (shrink-to-fit), as high as its content unless `top` and `bottom`
+    /// (or `height`) say. An offset left `auto` on both sides of an axis
+    /// puts it where it would have been in the flow, near enough.
+    fn absolute_box(&mut self, a: NodeId, container: NodeId, cb: Rect, opacity: f32) {
+        let s = self.style(a);
+        let [t, r, b, l] = s.inset();
+        let offset = |l: Length, of: f32| (l != Length::Auto).then(|| px(l, of));
+        let (top, right, bottom, left) = (offset(t, cb.h), offset(r, cb.w), offset(b, cb.h), offset(l, cb.w));
+        let margin = s.margin.map(|m| px(m, cb.w));
+        let (mt, mr, mb, ml) = (margin[0], margin[1], margin[2], margin[3]);
+        let pb = self.h_padding_border(s, cb.w);
+        let w = if s.width == Length::Auto && !matches!(self.node(a).kind, Kind::Image(_)) {
+            let room = cb.w - left.unwrap_or(0.0) - right.unwrap_or(0.0) - ml - mr;
+            let mut w = if left.is_some() && right.is_some() {
+                room
+            } else {
+                let (min, max) = self.intrinsic_of(a);
+                (max + pb).min(room).max(min + pb)
+            };
+            if let Length::Px(_) | Length::Percent(_) = s.max_width {
+                w = w.min(sized(s, s.max_width, cb.w, pb));
+            }
+            if let Length::Px(_) | Length::Percent(_) = s.min_width {
+                w = w.max(sized(s, s.min_width, cb.w, pb));
+            }
+            w.max(pb)
+        } else {
+            self.block_width(a, cb.w, TextAlign::Start).0
+        }
+        .clamp(0.0, MAX_LENGTH);
+        let flowed = (left.is_none() && right.is_none()) || (top.is_none() && bottom.is_none());
+        let (sx, sy) = if flowed { self.static_position(a, container, cb) } else { (cb.x, cb.y) };
+        let x = match (left, right) {
+            (Some(l), _) => cb.x + l + ml,
+            (None, Some(r)) => cb.x + cb.w - r - mr - w,
+            (None, None) => sx + ml,
+        };
+        let y = match (top, bottom) {
+            (Some(t), _) => cb.y + t + mt,
+            (None, Some(_)) => cb.y,
+            (None, None) => sy + mt,
+        };
+        // Both `top` and `bottom` stretch it between them.
+        let stretched = match (s.height, top, bottom) {
+            (Length::Auto, Some(t), Some(b)) => Some((cb.h - t - b - mt - mb).clamp(0.0, MAX_LENGTH)),
+            _ => None,
+        };
+        let from = self.sink.mark();
+        self.forced_height = stretched;
+        self.height_base = Some(cb.h);
+        let laid = self.block_box(a, x, y, w, opacity);
+        (self.forced_height, self.height_base) = (None, None);
+        if let (None, Some(b)) = (top, bottom) {
+            let to = self.sink.mark();
+            self.sink.offset_between(from, to, 0.0, cb.h - b - mb - laid.height);
+        }
+    }
+
+    /// About where absolute box `a` would be in the flow: at the start of
+    /// its parent's content box, below the box before it there (or the
+    /// same of the nearest ancestor with a box, or `cb`'s corner).
+    fn static_position(&self, a: NodeId, container: NodeId, cb: Rect) -> (f32, f32) {
+        let box_of = |n: NodeId| self.sink.boxes.iter().rev().find(|(id, ..)| *id == n).map(|(_, r, _)| *r);
+        let mut p = self.parents[a as usize];
+        loop {
+            if let Some(r) = box_of(p) {
+                let s = self.style(p);
+                let bw = s.border.map(|b| b.used_width());
+                let x = r.x + bw[3] + px(s.padding[3], r.w);
+                let mut y = r.y + bw[0] + px(s.padding[0], r.w);
+                let kids = &self.node(p).children;
+                let before = &kids[..kids.iter().position(|&c| c == a).unwrap_or(0)];
+                if let Some(c) = before.iter().rev().find_map(|&c| box_of(c)) {
+                    y = y.max(c.y + c.h);
+                }
+                return (x, y);
+            }
+            if p == container || p == 0 {
+                return (cb.x, cb.y);
+            }
+            p = self.parents[p as usize];
+        }
     }
 
     /// A `display: block` picture, its border box at (`x`, `y`), `w` wide: as
@@ -4844,8 +5287,10 @@ impl<'a> Engine<'a> {
                 if let Some(a) = &self.node(n).anchor {
                     self.sink.anchors.push((a.clone(), 0.0));
                 }
+                let outer_width = std::mem::replace(&mut self.containing_width, cw);
                 let mut laid =
                     self.content(n, &kids, link, b[3] + pad[3], b[0] + pad[0], cw, opacity * s.opacity);
+                self.containing_width = outer_width;
                 // Its content's height: what `height` asks for (of its row)
                 // is in [`Self::cell_height`], as `vertical-align` needs this.
                 laid.height += b[0] + b[2] + pad[0] + pad[2];
