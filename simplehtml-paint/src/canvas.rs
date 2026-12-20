@@ -360,6 +360,101 @@ impl<'a, 'b> Canvas<'a, 'b> {
         self.fill_area(area, &b);
     }
 
+    /// A box shadow (see [`Paint::Shadow`]), in device pixels: `a` the box,
+    /// the rest scaled already.
+    #[allow(clippy::too_many_arguments)]
+    fn shadow(
+        &mut self,
+        a: Area,
+        radius: f32,
+        offset: [f32; 2],
+        blur: f32,
+        spread: f32,
+        c: Rgba,
+        inset: bool,
+    ) {
+        if c.0[3] == 0 {
+            return;
+        }
+        // CSS's blur radius is twice the Gaussian's standard deviation; the
+        // blur reaches about three deviations.
+        let sigma = blur / 2.0;
+        let reach = (sigma * 3.0).ceil();
+        // The shape: the box grown by the spread (its corners' radius with
+        // it, where it has one) and moved.
+        let grown = Area {
+            x: a.x - spread + offset[0],
+            y: a.y - spread + offset[1],
+            w: (a.w + 2.0 * spread).max(0.0),
+            h: (a.h + 2.0 * spread).max(0.0),
+        };
+        let grown_radius = if radius > 0.0 { (radius + spread).max(0.0) } else { 0.0 };
+        // Where it can show: around the moved shape (outside), or the box
+        // itself (inset); never past the clip.
+        let around = if inset {
+            a
+        } else {
+            Area {
+                x: grown.x - reach,
+                y: grown.y - reach,
+                w: grown.w + 2.0 * reach,
+                h: grown.h + 2.0 * reach,
+            }
+        };
+        let Some(shown) = around.cut(self.clip()) else { return };
+        let (x0, y0) = (shown.x.floor().max(0.0) as i32, shown.y.floor().max(0.0) as i32);
+        let x1 = ((shown.x + shown.w).ceil() as i32).min(self.pixmap.width() as i32);
+        let y1 = ((shown.y + shown.h).ceil() as i32).min(self.pixmap.height() as i32);
+        if x1 <= x0 || y1 <= y0 {
+            return;
+        }
+        // The mask is worked out over the area that shows and as far again
+        // as the blur reaches, so the blur sees what's just outside.
+        let r = reach as i32;
+        let (mx, my) = (x0 - r, y0 - r);
+        let (mw, mh) = ((x1 - x0 + 2 * r) as u32, (y1 - y0 + 2 * r) as u32);
+        let Some(mut shape) = Mask::new(mw, mh) else { return };
+        let to_mask = Transform::from_translate(-mx as f32, -my as f32);
+        if grown.w > 0.0
+            && grown.h > 0.0
+            && let Some(path) = rounded(grown, grown_radius)
+        {
+            shape.fill_path(&path, FillRule::Winding, true, to_mask);
+        }
+        let mut alpha: Vec<u8> = shape.data().to_vec();
+        if inset {
+            // An inset shadow is everything but the shape.
+            alpha.iter_mut().for_each(|v| *v = 255 - *v);
+        }
+        blur_alpha(&mut alpha, mw as usize, mh as usize, sigma);
+        // Cut to outside the box (outer) or inside it (inset).
+        let Some(mut boxed) = Mask::new(mw, mh) else { return };
+        if let Some(path) = rounded(a, radius) {
+            boxed.fill_path(&path, FillRule::Winding, true, to_mask);
+        }
+        let boxed = boxed.data();
+        let [cr, cg, cb, ca] = c.0.map(u32::from);
+        let stride = self.pixmap.width() as usize;
+        let data = self.pixmap.data_mut();
+        for y in y0..y1 {
+            for x in x0..x1 {
+                let m = ((y - my) as usize) * mw as usize + (x - mx) as usize;
+                let cut = if inset { u32::from(boxed[m]) } else { 255 - u32::from(boxed[m]) };
+                let k = u32::from(alpha[m]) * cut / 255 * ca / 255;
+                if k == 0 {
+                    continue;
+                }
+                let i = (y as usize * stride + x as usize) * 4;
+                // Source-over, premultiplied.
+                let keep = 255 - k;
+                for (ch, src) in [cr, cg, cb].into_iter().enumerate() {
+                    data[i + ch] = ((src * k + u32::from(data[i + ch]) * keep + 127) / 255) as u8;
+                }
+                data[i + 3] = ((255 * k + u32::from(data[i + 3]) * keep + 127) / 255) as u8;
+            }
+        }
+    }
+
     fn placeholder(&mut self, a: Area) {
         let edge = self.scale;
         let inner = Area { x: a.x + edge, y: a.y + edge, w: a.w - 2.0 * edge, h: a.h - 2.0 * edge };
@@ -438,6 +533,18 @@ impl<'a, 'b> Canvas<'a, 'b> {
                     self.picture(p, self.area(*rect), clip, *repeat, *opacity);
                 }
             }
+            Paint::Shadow { rect, radius, offset, blur, spread, color, inset } => {
+                let s = self.scale;
+                self.shadow(
+                    self.area(*rect),
+                    radius * s,
+                    [offset[0] * s, offset[1] * s],
+                    blur * s,
+                    spread * s,
+                    *color,
+                    *inset,
+                )
+            }
             Paint::Clip { rect } => {
                 let cut = self.area(*rect).cut(self.clip()).unwrap_or(Area { w: 0.0, h: 0.0, ..self.clip() });
                 self.clips.push(cut);
@@ -448,5 +555,64 @@ impl<'a, 'b> Canvas<'a, 'b> {
                 }
             }
         }
+    }
+}
+
+/// Blurs an alpha mask `w` by `h` as a Gaussian of deviation `sigma` would:
+/// three box blurs across, then three down, each as wide as makes their
+/// sum that Gaussian's (Kovesi's "boxes for Gauss"). Pixels past the edge
+/// count as the edge's.
+fn blur_alpha(data: &mut [u8], w: usize, h: usize, sigma: f32) {
+    if sigma < 0.5 || w == 0 || h == 0 {
+        return;
+    }
+    // Box widths whose three passes make a Gaussian of `sigma`.
+    let ideal = (12.0 * sigma * sigma / 3.0 + 1.0).sqrt();
+    let mut lower = ideal.floor() as i32;
+    if lower % 2 == 0 {
+        lower -= 1;
+    }
+    let upper = lower + 2;
+    let m = ((12.0 * sigma * sigma - 3.0 * (lower * lower) as f32 - 12.0 * lower as f32 - 9.0)
+        / (-4.0 * lower as f32 - 4.0))
+        .round() as i32;
+    let radii: Vec<usize> = (0..3).map(|i| (if i < m { lower } else { upper } as usize - 1) / 2).collect();
+    let mut line = Vec::new();
+    for &r in &radii {
+        for y in 0..h {
+            line.clear();
+            line.extend_from_slice(&data[y * w..(y + 1) * w]);
+            box_pass(&line, &mut data[y * w..(y + 1) * w], 1, r);
+        }
+    }
+    let mut column = vec![0u8; h];
+    let mut out = vec![0u8; h];
+    for &r in &radii {
+        for x in 0..w {
+            for y in 0..h {
+                column[y] = data[y * w + x];
+            }
+            box_pass(&column, &mut out, 1, r);
+            for y in 0..h {
+                data[y * w + x] = out[y];
+            }
+        }
+    }
+}
+
+/// One box blur of radius `r` from `src` to `dst` (the same length, every
+/// `step`th value), with the edges' values carried on past them.
+fn box_pass(src: &[u8], dst: &mut [u8], step: usize, r: usize) {
+    let n = src.len() / step;
+    if n == 0 {
+        return;
+    }
+    let at = |i: isize| u32::from(src[(i.clamp(0, n as isize - 1) as usize) * step]);
+    let width = (2 * r + 1) as u32;
+    let mut sum: u32 = (-(r as isize)..=r as isize).map(at).sum();
+    for i in 0..n {
+        dst[i * step] = ((sum + width / 2) / width) as u8;
+        sum += at(i as isize + r as isize + 1);
+        sum -= at(i as isize - r as isize);
     }
 }

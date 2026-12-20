@@ -701,5 +701,16 @@ fn style_diff(s: &Style, p: &Style) -> String {
     if s.decoration_style != p.decoration_style {
         parts.push(format!("decoration {:?}", s.decoration_style));
     }
+    for sh in s.shadows() {
+        parts.push(format!(
+            "shadow{} {},{} blur {} spread {} {}",
+            if sh.inset { " inset" } else { "" },
+            sh.x,
+            sh.y,
+            sh.blur,
+            sh.spread,
+            sh.color.map_or("currentcolor".into(), hex)
+        ));
+    }
     if parts.is_empty() { String::new() } else { format!(" {{{}}}", parts.join(", ")) }
 }

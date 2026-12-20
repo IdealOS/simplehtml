@@ -168,7 +168,7 @@ fn style(u: &mut Unstructured) -> Result<Style> {
     )?;
     let mut s = Style { display, ..Style::default() };
     for _ in 0..u.int_in_range(0..=12)? {
-        match u.int_in_range(0..=41)? {
+        match u.int_in_range(0..=42)? {
             0 => s.color = rgba(u)?,
             1 => s.background = rgba(u)?,
             2 => {
@@ -290,6 +290,20 @@ fn style(u: &mut Unstructured) -> Result<Style> {
             40 => {
                 s.text_overflow = if u.arbitrary()? { TextOverflow::Ellipsis } else { TextOverflow::Clip };
                 s.overflow_hidden |= u.arbitrary::<bool>()?;
+            }
+            // First-party pages' box shadows (simplehtml#12).
+            41 => {
+                let extras = s.extras.get_or_insert_with(Default::default);
+                for _ in 0..u.int_in_range(1..=3)? {
+                    extras.shadows.push(simplehtml::style::Shadow {
+                        x: u.int_in_range(-40..=40)? as f32,
+                        y: u.int_in_range(-40..=40)? as f32,
+                        blur: u.int_in_range(0..=200)? as f32,
+                        spread: u.int_in_range(-40..=40)? as f32,
+                        color: if u.arbitrary()? { Some(rgba(u)?) } else { Option::None },
+                        inset: u.arbitrary()?,
+                    });
+                }
             }
             _ => s.rtl = u.arbitrary()?,
         }

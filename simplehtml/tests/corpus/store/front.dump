@@ -1,0 +1,150 @@
+title: Some("Discover")
+lang: Some("en")
+bands: [0, 481]
+profile: FirstParty
+
+== from 0px
+Document Block {color #1d1d1f, bg #f5f5f7, Sans}
+  Generic Block {margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)]}
+    Generic Block {margin [Px(0.0), Px(0.0), Px(20.0), Px(0.0)]}
+      Heading(1) Block {size 30, weight 700}
+        "Discover"
+      Generic Block {color #86868b, bg #ffffff, padding [Px(8.0), Px(14.0), Px(8.0), Px(14.0)], shadow inset 0,1 blur 3 spread 0 #000000/64}
+        "Search apps"
+    Generic Block {color #ffffff, bg #1d4ed8, padding [Px(18.0), Px(18.0), Px(18.0), Px(18.0)], shadow 0,10 blur 30 spread 0 #1d4ed8/89}
+      Heading(2) Block {size 26, weight 700, margin [Px(0.0), Px(0.0), Px(6.0), Px(0.0)]}
+        "Editor's choice: Foliate"
+      Paragraph Block {margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)]}
+        "A simple and modern reader for the books you own."
+      Generic InlineBlock {color #1d4ed8, bg #ffffff, weight 600, padding [Px(8.0), Px(22.0), Px(8.0), Px(22.0)], shadow 0,2 blur 6 spread 0 #000000/51}
+        "Install"
+    Heading(3) Block {size 20, weight 700, margin [Px(28.0), Px(0.0), Px(12.0), Px(0.0)]}
+      "New and updated"
+    Generic Flex
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block
+          Generic Block {weight 700}
+            "Calculator"
+          Generic Inline {color #6e6e73, size 14}
+            "Sums, scientific and money"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block
+          Generic Block {weight 700}
+            "Weather"
+          Generic Inline {color #6e6e73, size 14}
+            "Forecasts for where you are"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block
+          Generic Block {weight 700}
+            "Podcasts"
+          Generic Inline {color #6e6e73, size 14}
+            "Listen to the shows you follow"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block
+          Generic Block {weight 700}
+            "Shortwave"
+          Generic Inline {color #6e6e73, size 14}
+            "Internet radio from everywhere"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block
+          Generic Block {weight 700}
+            "Text Editor"
+          Generic Inline {color #6e6e73, size 14}
+            "Write without getting in your way"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block
+          Generic Block {weight 700}
+            "Loupe"
+          Generic Inline {color #6e6e73, size 14}
+            "Look at your pictures"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+
+== from 481px
+Document Block {color #1d1d1f, bg #f5f5f7, Sans}
+  Generic Block {margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)]}
+    Generic Flex {margin [Px(0.0), Px(0.0), Px(20.0), Px(0.0)]}
+      Heading(1) Block {size 30, weight 700}
+        "Discover"
+      Generic Block {color #86868b, bg #ffffff, padding [Px(8.0), Px(14.0), Px(8.0), Px(14.0)], shadow inset 0,1 blur 3 spread 0 #000000/64}
+        "Search apps"
+    Generic Block {color #ffffff, bg #1d4ed8, padding [Px(28.0), Px(28.0), Px(28.0), Px(28.0)], shadow 0,10 blur 30 spread 0 #1d4ed8/89}
+      Heading(2) Block {size 26, weight 700, margin [Px(0.0), Px(0.0), Px(6.0), Px(0.0)]}
+        "Editor's choice: Foliate"
+      Paragraph Block {margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)]}
+        "A simple and modern reader for the books you own."
+      Generic InlineBlock {color #1d4ed8, bg #ffffff, weight 600, padding [Px(8.0), Px(22.0), Px(8.0), Px(22.0)], shadow 0,2 blur 6 spread 0 #000000/51}
+        "Install"
+    Heading(3) Block {size 20, weight 700, margin [Px(28.0), Px(0.0), Px(12.0), Px(0.0)]}
+      "New and updated"
+    Generic Flex
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block
+          Generic Block {weight 700}
+            "Calculator"
+          Generic Inline {color #6e6e73, size 14}
+            "Sums, scientific and money"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block
+          Generic Block {weight 700}
+            "Weather"
+          Generic Inline {color #6e6e73, size 14}
+            "Forecasts for where you are"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block
+          Generic Block {weight 700}
+            "Podcasts"
+          Generic Inline {color #6e6e73, size 14}
+            "Listen to the shows you follow"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block
+          Generic Block {weight 700}
+            "Shortwave"
+          Generic Inline {color #6e6e73, size 14}
+            "Internet radio from everywhere"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block
+          Generic Block {weight 700}
+            "Text Editor"
+          Generic Inline {color #6e6e73, size 14}
+            "Write without getting in your way"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {bg #d0e4ff, width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20}
+        Generic Block
+          Generic Block {weight 700}
+            "Loupe"
+          Generic Inline {color #6e6e73, size 14}
+            "Look at your pictures"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"

@@ -1,5 +1,6 @@
 //! Any text as CSS: the input up to its first NUL as a style sheet, the rest
-//! as an inline `style` attribute, on a page with the elements email uses.
+//! as an inline `style` attribute, on a page with the elements email uses,
+//! normalized as untrusted and as first-party.
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
@@ -23,5 +24,9 @@ fuzz_target!(|data: &[u8]| {
     simplehtml_fuzz::show(|| html.clone());
     simplehtml_fuzz::save_html("css", &html, &WIDTHS);
     let doc = simplehtml::normalize(&html);
+    simplehtml_fuzz::check(&doc, &WIDTHS, &|_| None);
+    // And as a first-party page, which reads more CSS (flexbox, shadows,
+    // gradients, grid, positioning: IdealOS/m7#713).
+    let doc = simplehtml::normalize_first_party(&html);
     simplehtml_fuzz::check(&doc, &WIDTHS, &|_| None);
 });

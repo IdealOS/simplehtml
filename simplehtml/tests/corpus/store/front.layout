@@ -1,0 +1,223 @@
+== 360px
+size 360x1013
+fill 0,0 360x1013 [245, 245, 247, 255]
+text 24,51 30px "Discover"
+fill 24,60 312x35 [255, 255, 255, 255]
+shadow inset 24,60 312x35 offset 0,1 blur 3 spread 0 [0, 0, 0, 64]
+text 38,82 16px "Search apps"
+shadow 24,115 312x194 offset 0,10 blur 30 spread 0 [29, 78, 216, 89]
+fill 24,115 312x194 [29, 78, 216, 255]
+text 42,157 26px "Editor's choice:"
+text 42,188 26px "Foliate"
+text 42,216 16px "A simple and modern reader for the"
+text 42,235 16px "books you own."
+shadow 42,256 100x35 offset 0,2 blur 6 spread 0 [0, 0, 0, 51]
+fill 42,256 100x35 [255, 255, 255, 255]
+text 64,278 16px "Install"
+text 24,355 20px "New and updated"
+shadow 24,373 312x90 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,373 312x90 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,373 312x90 [255, 255, 255, 255]
+fill 40,389 56x56 [208, 228, 255, 255]
+shadow inset 40,389 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,404 16px "Calculator"
+text 108,423 14px "Sums, scientific and"
+text 108,442 14px "money"
+fill 268,404 52x27 [232, 232, 237, 255]
+text 282,423 16px "Get"
+shadow 24,479 312x90 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,479 312x90 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,479 312x90 [255, 255, 255, 255]
+fill 40,495 56x56 [208, 228, 255, 255]
+shadow inset 40,495 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,509 16px "Weather"
+text 108,528 14px "Forecasts for where"
+text 108,548 14px "you are"
+fill 268,510 52x27 [232, 232, 237, 255]
+text 282,528 16px "Get"
+shadow 24,584 312x90 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,584 312x90 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,584 312x90 [255, 255, 255, 255]
+fill 40,600 56x56 [208, 228, 255, 255]
+shadow inset 40,600 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,615 16px "Podcasts"
+text 108,634 14px "Listen to the shows"
+text 108,653 14px "you follow"
+fill 268,616 52x27 [232, 232, 237, 255]
+text 282,634 16px "Get"
+shadow 24,690 312x90 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,690 312x90 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,690 312x90 [255, 255, 255, 255]
+fill 40,706 56x56 [208, 228, 255, 255]
+shadow inset 40,706 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,720 16px "Shortwave"
+text 108,740 14px "Internet radio from"
+text 108,759 14px "everywhere"
+fill 268,721 52x27 [232, 232, 237, 255]
+text 282,740 16px "Get"
+shadow 24,796 312x90 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,796 312x90 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,796 312x90 [255, 255, 255, 255]
+fill 40,812 56x56 [208, 228, 255, 255]
+shadow inset 40,812 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,826 16px "Text Editor"
+text 108,845 14px "Write without getting"
+text 108,864 14px "in your way"
+fill 268,827 52x27 [232, 232, 237, 255]
+text 282,845 16px "Get"
+shadow 24,901 312x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,901 312x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,901 312x88 [255, 255, 255, 255]
+fill 40,917 56x56 [208, 228, 255, 255]
+shadow inset 40,917 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,932 16px "Loupe"
+text 108,951 14px "Look at your pictures"
+fill 268,932 52x27 [232, 232, 237, 255]
+text 282,950 16px "Get"
+== 600px
+size 600x940
+fill 0,0 600x940 [245, 245, 247, 255]
+text 24,51 30px "Discover"
+fill 460,24 116x35 [255, 255, 255, 255]
+shadow inset 460,24 116x35 offset 0,1 blur 3 spread 0 [0, 0, 0, 64]
+text 474,47 16px "Search apps"
+shadow 24,80 552x164 offset 0,10 blur 30 spread 0 [29, 78, 216, 89]
+fill 24,80 552x164 [29, 78, 216, 255]
+text 52,131 26px "Editor's choice: Foliate"
+text 52,160 16px "A simple and modern reader for the books you own."
+shadow 52,180 100x35 offset 0,2 blur 6 spread 0 [0, 0, 0, 51]
+fill 52,180 100x35 [255, 255, 255, 255]
+text 74,203 16px "Install"
+text 24,290 20px "New and updated"
+shadow 24,308 552x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,308 552x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,308 552x88 [255, 255, 255, 255]
+fill 40,324 56x56 [208, 228, 255, 255]
+shadow inset 40,324 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,338 16px "Calculator"
+text 108,357 14px "Sums, scientific and money"
+fill 508,338 52x27 [232, 232, 237, 255]
+text 522,356 16px "Get"
+shadow 24,412 552x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,412 552x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,412 552x88 [255, 255, 255, 255]
+fill 40,428 56x56 [208, 228, 255, 255]
+shadow inset 40,428 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,442 16px "Weather"
+text 108,461 14px "Forecasts for where you are"
+fill 508,442 52x27 [232, 232, 237, 255]
+text 522,460 16px "Get"
+shadow 24,516 552x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,516 552x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,516 552x88 [255, 255, 255, 255]
+fill 40,532 56x56 [208, 228, 255, 255]
+shadow inset 40,532 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,546 16px "Podcasts"
+text 108,565 14px "Listen to the shows you follow"
+fill 508,546 52x27 [232, 232, 237, 255]
+text 522,564 16px "Get"
+shadow 24,620 552x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,620 552x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,620 552x88 [255, 255, 255, 255]
+fill 40,636 56x56 [208, 228, 255, 255]
+shadow inset 40,636 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,650 16px "Shortwave"
+text 108,669 14px "Internet radio from everywhere"
+fill 508,650 52x27 [232, 232, 237, 255]
+text 522,668 16px "Get"
+shadow 24,724 552x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,724 552x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,724 552x88 [255, 255, 255, 255]
+fill 40,740 56x56 [208, 228, 255, 255]
+shadow inset 40,740 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,754 16px "Text Editor"
+text 108,773 14px "Write without getting in your way"
+fill 508,754 52x27 [232, 232, 237, 255]
+text 522,772 16px "Get"
+shadow 24,828 552x88 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,828 552x88 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,828 552x88 [255, 255, 255, 255]
+fill 40,844 56x56 [208, 228, 255, 255]
+shadow inset 40,844 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,858 16px "Loupe"
+text 108,877 14px "Look at your pictures"
+fill 508,858 52x27 [232, 232, 237, 255]
+text 522,876 16px "Get"
+== 900px
+size 900x565
+fill 0,0 900x565 [245, 245, 247, 255]
+text 24,51 30px "Discover"
+fill 760,24 116x35 [255, 255, 255, 255]
+shadow inset 760,24 116x35 offset 0,1 blur 3 spread 0 [0, 0, 0, 64]
+text 774,47 16px "Search apps"
+shadow 24,80 852x164 offset 0,10 blur 30 spread 0 [29, 78, 216, 89]
+fill 24,80 852x164 [29, 78, 216, 255]
+text 52,131 26px "Editor's choice: Foliate"
+text 52,160 16px "A simple and modern reader for the books you own."
+shadow 52,180 100x35 offset 0,2 blur 6 spread 0 [0, 0, 0, 51]
+fill 52,180 100x35 [255, 255, 255, 255]
+text 74,203 16px "Install"
+text 24,290 20px "New and updated"
+shadow 24,308 273x109 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,308 273x109 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,308 273x109 [255, 255, 255, 255]
+fill 40,324 56x56 [208, 228, 255, 255]
+shadow inset 40,324 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,338 16px "Calculator"
+text 108,357 14px "Sums,"
+text 108,376 14px "scientific and"
+text 108,396 14px "money"
+fill 229,348 52x27 [232, 232, 237, 255]
+text 243,367 16px "Get"
+shadow 313,308 273x109 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 313,308 273x109 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 313,308 273x109 [255, 255, 255, 255]
+fill 329,324 56x56 [208, 228, 255, 255]
+shadow inset 329,324 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 397,338 16px "Weather"
+text 397,357 14px "Forecasts for"
+text 397,376 14px "where you are"
+fill 519,348 52x27 [232, 232, 237, 255]
+text 533,367 16px "Get"
+shadow 603,308 273x109 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 603,308 273x109 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 603,308 273x109 [255, 255, 255, 255]
+fill 619,324 56x56 [208, 228, 255, 255]
+shadow inset 619,324 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 687,338 16px "Podcasts"
+text 687,357 14px "Listen to the"
+text 687,376 14px "shows you"
+text 687,396 14px "follow"
+fill 808,348 52x27 [232, 232, 237, 255]
+text 822,367 16px "Get"
+shadow 24,432 273x109 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 24,432 273x109 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 24,432 273x109 [255, 255, 255, 255]
+fill 40,448 56x56 [208, 228, 255, 255]
+shadow inset 40,448 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 108,463 16px "Shortwave"
+text 108,482 14px "Internet radio"
+text 108,501 14px "from everywhere"
+fill 229,473 52x27 [232, 232, 237, 255]
+text 243,492 16px "Get"
+shadow 313,432 273x109 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 313,432 273x109 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 313,432 273x109 [255, 255, 255, 255]
+fill 329,448 56x56 [208, 228, 255, 255]
+shadow inset 329,448 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 397,463 16px "Text Editor"
+text 397,482 14px "Write without"
+text 397,501 14px "getting in your"
+text 397,520 14px "way"
+fill 519,473 52x27 [232, 232, 237, 255]
+text 533,492 16px "Get"
+shadow 603,432 273x109 offset 0,4 blur 12 spread 0 [0, 0, 0, 15]
+shadow 603,432 273x109 offset 0,1 blur 2 spread 0 [0, 0, 0, 20]
+fill 603,432 273x109 [255, 255, 255, 255]
+fill 619,448 56x56 [208, 228, 255, 255]
+shadow inset 619,448 56x56 offset 0,0 blur 0 spread 1 [0, 0, 0, 20]
+text 687,463 16px "Loupe"
+text 687,482 14px "Look at your"
+text 687,501 14px "pictures"
+fill 808,473 52x27 [232, 232, 237, 255]
+text 822,492 16px "Get"
