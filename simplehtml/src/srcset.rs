@@ -28,44 +28,42 @@ pub(crate) struct Candidate<'a> {
 /// `data:` URL's comma stays in it), and its descriptors run to the next
 /// comma outside parentheses.
 pub(crate) fn parse(srcset: &str) -> Vec<Candidate<'_>> {
+    let bytes = srcset.as_bytes();
+    let is_space = |b: u8| matches!(b, b' ' | b'\t' | b'\n' | b'\x0c' | b'\r');
     let mut out = Vec::new();
-    let s = srcset;
     let mut pos = 0;
-    let is_space = |c: char| matches!(c, ' ' | '\t' | '\n' | '\x0c' | '\r');
-    while pos < s.len() && out.len() < MOST {
+    while out.len() < MOST {
         // Skip spaces and commas before the URL.
-        let rest = &s[pos..];
-        let skip = rest.len() - rest.trim_start_matches(|c: char| is_space(c) || c == ',').len();
-        pos += skip;
-        if pos >= s.len() {
+        while pos < bytes.len() && (is_space(bytes[pos]) || bytes[pos] == b',') {
+            pos += 1;
+        }
+        if pos >= bytes.len() {
             break;
         }
-        let rest = &s[pos..];
-        let url_len = rest.find(is_space).unwrap_or(rest.len());
-        let mut url = &rest[..url_len];
-        pos += url_len;
+        let start = pos;
+        while pos < bytes.len() && !is_space(bytes[pos]) {
+            pos += 1;
+        }
+        // Every boundary here is at an ASCII byte, so slicing is safe.
+        let mut url = &srcset[start..pos];
         let mut descriptors = "";
         if url.ends_with(',') {
             // A URL ending in commas has no descriptors.
             url = url.trim_end_matches(',');
         } else {
             // Descriptors run to the next comma outside parentheses.
-            let rest = &s[pos..];
+            let from = pos;
             let mut depth = 0u32;
-            let mut end = rest.len();
-            for (i, c) in rest.char_indices() {
-                match c {
-                    '(' => depth += 1,
-                    ')' => depth = depth.saturating_sub(1),
-                    ',' if depth == 0 => {
-                        end = i;
-                        break;
-                    }
+            while pos < bytes.len() {
+                match bytes[pos] {
+                    b'(' => depth += 1,
+                    b')' => depth = depth.saturating_sub(1),
+                    b',' if depth == 0 => break,
                     _ => {}
                 }
+                pos += 1;
             }
-            descriptors = &rest[..end];
-            pos += end;
+            descriptors = &srcset[from..pos];
         }
         if url.is_empty() {
             continue;
@@ -104,22 +102,33 @@ fn candidate<'a>(url: &'a str, descriptors: &str) -> Option<Candidate<'a>> {
 /// Whether a URL names a picture in a format that's likely not drawn here,
 /// by its path's extension.
 fn undrawable(url: &str) -> bool {
+    let bytes = url.as_bytes();
     // Only the web's schemes and `data:`, so a candidate can't push out a
     // `src` that would have been kept.
-    if let Some((scheme, _)) = url.split_once(':')
-        && !scheme.contains(['/', '?', '#'])
-        && !["http", "https", "data"].iter().any(|s| scheme.eq_ignore_ascii_case(s))
+    if let Some(colon) = bytes.iter().position(|&b| matches!(b, b':' | b'/' | b'?' | b'#'))
+        && bytes[colon] == b':'
     {
-        return true;
+        let scheme = &url[..colon];
+        if !["http", "https", "data"].iter().any(|s| scheme.eq_ignore_ascii_case(s)) {
+            return true;
+        }
+        if scheme.eq_ignore_ascii_case("data") {
+            return false;
+        }
     }
-    let path = url.split(['?', '#']).next().unwrap_or(url);
-    let Some((_, ext)) = path.rsplit_once('.') else { return false };
-    if ext.contains('/') {
+    // The path's extension: after the last dot of the last segment, before
+    // any query or fragment.
+    let end = bytes.iter().position(|&b| b == b'?' || b == b'#').unwrap_or(bytes.len());
+    let path = &bytes[..end];
+    let Some(dot) = path.iter().rposition(|&b| b == b'.' || b == b'/') else { return false };
+    if path[dot] != b'.' {
         return false;
     }
-    ["webp", "avif", "svg", "svgz", "jxl", "heic", "heif", "tif", "tiff", "bmp", "ico"]
-        .iter()
-        .any(|e| ext.eq_ignore_ascii_case(e))
+    let ext = &path[dot + 1..];
+    ext.len() <= 4
+        && [&b"webp"[..], b"avif", b"svg", b"svgz", b"jxl", b"heic", b"heif", b"tif", b"tiff", b"bmp", b"ico"]
+            .iter()
+            .any(|e| ext.eq_ignore_ascii_case(e))
 }
 
 /// The candidate to show from a `srcset`'s, for a picture whose `width`
@@ -133,28 +142,35 @@ pub(crate) fn choose<'a>(
     width_attr: Option<u32>,
     limits: &Limits,
 ) -> Option<&'a str> {
-    let usable = || cands.iter().filter(|c| !undrawable(c.url));
     let scale = if limits.picture_scale.is_finite() && limits.picture_scale > 0.0 {
         limits.picture_scale
     } else {
         1.0
     };
-    if cands.iter().any(|c| c.width.is_some()) {
+    let by_width = cands.iter().any(|c| c.width.is_some());
+    // What each candidate is measured by, and what's wanted of it.
+    let (want, measure): (f32, fn(&Candidate) -> Option<f32>) = if by_width {
         let css = width_attr.map_or(limits.picture_width, |w| w.min(limits.picture_width)).max(1);
-        let want = (css as f32 * scale).ceil() as u32;
-        let ws = || usable().filter_map(|c| c.width.map(|w| (w, c.url)));
-        return ws()
-            .filter(|&(w, _)| w >= want)
-            .min_by_key(|&(w, _)| w)
-            .or_else(|| ws().max_by_key(|&(w, _)| w))
-            .map(|(_, url)| url);
+        ((css as f32 * scale).ceil(), |c| c.width.map(|w| w as f32))
+    } else {
+        (scale, |c| Some(c.density))
+    };
+    // The smallest at least `want`, and the largest of all.
+    let mut fit: Option<(f32, &'a str)> = None;
+    let mut most: Option<(f32, &'a str)> = None;
+    for c in cands {
+        let Some(m) = measure(c) else { continue };
+        if undrawable(c.url) {
+            continue;
+        }
+        if m >= want && fit.is_none_or(|(f, _)| m < f) {
+            fit = Some((m, c.url));
+        }
+        if most.is_none_or(|(f, _)| m > f) {
+            most = Some((m, c.url));
+        }
     }
-    let key = |c: &&Candidate| (c.density * 1000.0) as u32;
-    usable()
-        .filter(|c| c.density >= scale)
-        .min_by_key(key)
-        .or_else(|| usable().max_by_key(key))
-        .map(|c| c.url)
+    fit.or(most).map(|(_, url)| url)
 }
 
 /// Whether a `<source>`'s `type` is one a painter here decodes. No type is
