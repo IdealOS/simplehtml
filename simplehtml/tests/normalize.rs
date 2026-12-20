@@ -829,3 +829,21 @@ fn a_background_image_is_a_picture_node_before_the_boxs_content() {
     assert_eq!(s.background_size, simplehtml::style::BackgroundSize::Cover);
     assert_eq!(s.background, Rgba([0x11, 0x22, 0x33, 255]));
 }
+
+#[test]
+fn shared_cascades_keep_elements_that_differ_apart() {
+    // Alike elements share their styles: inputs that differ only by type
+    // don't, as the browser's sheet styles checkboxes apart.
+    let doc = simplehtml::normalize_first_party(
+        "<form action=--go><input name=a><input type=checkbox name=b><input name=c></form>",
+    );
+    let sets: Vec<u16> = doc.controls.iter().map(|c| doc.nodes[c.node as usize].style).collect();
+    assert_eq!(sets.len(), 3, "{:?}", doc.controls);
+    assert_eq!(sets[0], sets[2]);
+    assert_ne!(sets[0], sets[1]);
+    // And so do elements under parents styled differently.
+    let doc = normalize("<p style='color: red'><b>x</b></p><p style='color: blue'><b>y</b></p>");
+    let x = parent_of(&doc, find_text(&doc, "x"));
+    let y = parent_of(&doc, find_text(&doc, "y"));
+    assert_ne!(doc.style(x, 0).color, doc.style(y, 0).color);
+}
