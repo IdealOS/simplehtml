@@ -615,7 +615,8 @@ impl<'a, 'b> Canvas<'a, 'b> {
                         )
                     }
                 };
-                if let (Some(shader), Some(path)) = (shader, rounded(self.area(*clip), radius * s)) {
+                if let (Some(shader), Some(path)) = (shader, rounded(self.area(*clip), radius.map(|r| r * s)))
+                {
                     let b = Brush { shader, anti_alias: true, ..Brush::default() };
                     self.fill_path(&path, FillRule::Winding, &b);
                 }

@@ -236,8 +236,8 @@ pub enum Paint {
     Gradient {
         /// The box's border box, which it fills.
         clip: Rect,
-        /// That box's corners' radius.
-        radius: f32,
+        /// That box's corners' radii, across and down.
+        radius: [f32; 2],
         /// Where offsets 0 and 1 are.
         shape: GradientShape,
         /// The colours (the box's opacity applied) and their offsets.
@@ -521,7 +521,8 @@ impl Layout {
                 }
                 Paint::Gradient { clip, radius, shape, stops, .. } => {
                     rect("gradient", clip)?;
-                    length("gradient radius", *radius)?;
+                    length("gradient radius", radius[0])?;
+                    length("gradient radius", radius[1])?;
                     let points = match shape {
                         GradientShape::Linear { from, to } => [*from, *to],
                         GradientShape::Radial { center, radii } => {
@@ -5131,7 +5132,8 @@ fn gradient_paint(g: &Gradient, s: &Style, rect: Rect, opacity: f32) -> Paint {
         }
     };
     let (shape, stops) = gradient_stops(g, shape, line, opacity);
-    Paint::Gradient { clip: rect, radius: s.border_radius, shape, stops, repeating: g.repeating }
+    let radius = corner_radii(s.border_radius, rect);
+    Paint::Gradient { clip: rect, radius, shape, stops, repeating: g.repeating }
 }
 
 /// Gradient `g`'s stops for a gradient line (or ray) `line` long, as
