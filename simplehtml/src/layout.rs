@@ -3042,7 +3042,7 @@ impl<'a> Engine<'a> {
         if !s.visible {
             return 0;
         }
-        usize::from(!s.background.is_transparent())
+        usize::from(!s.background.is_transparent() && !s.gradient_alone())
             + usize::from(s.background_image && id.and_then(|id| self.background_of(id)).is_some())
             + usize::from(s.border.iter().any(|b| b.used_width() > 0.0))
             + s.extras.as_ref().map_or(0, |x| x.shadows.len() + usize::from(x.gradient.is_some()))
@@ -3068,7 +3068,7 @@ impl<'a> Engine<'a> {
         if !shadows.is_empty() {
             shadow_paints(s, rect, opacity, false, &mut put);
         }
-        if !s.background.is_transparent() {
+        if !s.background.is_transparent() && !s.gradient_alone() {
             put(Paint::Fill { rect, color: faded(s.background, opacity), radius });
         }
         if s.background_image

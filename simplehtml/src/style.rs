@@ -129,6 +129,13 @@ pub struct Extras {
     /// (its first layer), drawn over the background colour.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub gradient: Option<Gradient>,
+    /// Whether the `background` shorthand that gave [`Extras::gradient`]
+    /// gave no colour, so no background colour is drawn under it (the
+    /// shorthand resets it to transparent). Kept apart from
+    /// [`Style::background`] because untrusted content, which gets no
+    /// gradients, keeps the colour, as a browser without them would.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    pub gradient_alone: bool,
     /// `aspect-ratio`, unless it's `auto`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub aspect_ratio: Option<AspectRatio>,
@@ -1598,6 +1605,9 @@ impl Style {
                 self.extras().gradient = g;
             }
         }
+        if matches!(name, "background" | "background-color") && self.extras.is_some() {
+            self.extras().gradient_alone = name == "background" && from.gradient_alone();
+        }
     }
 
     /// This style with `other`'s paint: its colours, background (colour and
@@ -1623,6 +1633,7 @@ impl Style {
             let x = s.extras();
             x.shadows = shadows;
             x.gradient = gradient;
+            x.gradient_alone = other.gradient_alone();
             if x.is_empty() {
                 s.extras = None;
             }
@@ -1677,6 +1688,12 @@ impl Style {
         self.extras.as_ref().and_then(|x| x.gradient.as_ref())
     }
 
+    /// Whether its background colour isn't drawn, because the `background`
+    /// shorthand that gave its gradient gave no colour.
+    pub fn gradient_alone(&self) -> bool {
+        self.extras.as_ref().is_some_and(|x| x.gradient_alone)
+    }
+
     /// Its shadows, if it has any.
     pub fn shadows(&self) -> &[Shadow] {
         self.extras.as_ref().map_or(&[], |x| &x.shadows)
@@ -1705,12 +1722,25 @@ impl Style {
                 }
             }
             "color" => set(&mut self.color, color::parse(v)),
-            "background-color" => set(&mut self.background, color::parse(v)),
+            "background-color" => {
+                if let Some(c) = color::parse(v) {
+                    self.background = c;
+                    if let Some(x) = self.extras.as_deref_mut() {
+                        x.gradient_alone = false;
+                    }
+                }
+            }
             "background" => {
                 if lower == "none" {
                     self.background = Rgba::TRANSPARENT;
                 } else if let Some(c) = tokens(v).find_map(color::parse) {
                     self.background = c;
+                } else if tokens(lower).any(|t| url_of(t).is_some() || BACKGROUND_WORDS.contains(&t)) {
+                    // A shorthand sets the colour too: to transparent when
+                    // it gives none. (One with a gradient and no colour
+                    // keeps it, for untrusted content, which draws no
+                    // gradients: see `Extras::gradient_alone`.)
+                    self.background = Rgba::TRANSPARENT;
                 }
                 // The shorthand sets the picture's properties too, to their
                 // initial values where it doesn't give them.
@@ -2248,8 +2278,17 @@ impl Style {
                 // drops the declaration: the colour it may give stays.)
                 let first = split_commas(value).next().unwrap_or("");
                 let g = tokens(first).find_map(|t| gradient(t, size));
+                let alone = name == "background"
+                    && g.is_some()
+                    && !split_commas(value)
+                        .last()
+                        .is_some_and(|l| tokens(l).any(|t| color::parse(t).is_some()));
                 if g.is_some() || self.extras.is_some() {
-                    self.extras().gradient = g;
+                    let x = self.extras();
+                    x.gradient = g;
+                    if name == "background" {
+                        x.gradient_alone = alone;
+                    }
                 }
             }
             _ => self.apply(name, value, parent_size),
@@ -3085,6 +3124,30 @@ pub fn background_url<'v>(name: &str, value: &'v str) -> Option<Option<&'v str>>
         _ => None,
     }
 }
+
+/// The keywords a `background` shorthand may give besides a colour and a
+/// picture: its repeat, attachment, position, size and boxes.
+const BACKGROUND_WORDS: &[&str] = &[
+    "repeat",
+    "repeat-x",
+    "repeat-y",
+    "no-repeat",
+    "space",
+    "round",
+    "scroll",
+    "fixed",
+    "local",
+    "top",
+    "bottom",
+    "left",
+    "right",
+    "center",
+    "cover",
+    "contain",
+    "border-box",
+    "padding-box",
+    "content-box",
+];
 
 /// `url(…)`'s address, unquoted.
 fn url_of(t: &str) -> Option<&str> {
