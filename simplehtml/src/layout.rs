@@ -1088,7 +1088,7 @@ pub fn layout_until(
     let root = e.style(0).clone();
     // The root's side margins (the body's `margin`, 8px by default, as in a
     // browser) inset everything, and `margin: 0 auto` with a width centres it.
-    let (w, left) = e.block_width(0, width, TextAlign::Start);
+    let (w, left) = e.block_width(0, width, TextAlign::Start, false);
     // The root's top margin, collapsed with its first child's: laid out
     // below it, rather than moved down after, which would cost a pass over
     // every paint.
@@ -2236,7 +2236,7 @@ impl<'a> Engine<'a> {
                 let (min, max) = self.intrinsic_of(id);
                 (max + pb).min(room).max(min + pb)
             } else {
-                self.block_width(id, room, TextAlign::Start).0
+                self.block_width(id, room, TextAlign::Start, false).0
             };
             let x = ((page_w - w) / 2.0).max(0.0);
             let from = self.sink.mark();
@@ -2420,8 +2420,10 @@ impl<'a> Engine<'a> {
     }
 
     /// The width a block's border box takes in a containing block `cw` wide,
-    /// and its left margin.
-    fn block_width(&mut self, id: NodeId, cw: f32, parent_align: TextAlign) -> (f32, f32) {
+    /// and its left margin. In a right-to-left containing block (`rtl`), a
+    /// block with room to spare goes to the right, as CSS ignores its left
+    /// margin rather than its right one (CSS 2.1 10.3.3).
+    fn block_width(&mut self, id: NodeId, cw: f32, parent_align: TextAlign, rtl: bool) -> (f32, f32) {
         let s = self.style(id);
         let pb = self.h_padding_border(s, cw);
         let (ml, mr) = (s.margin[3], s.margin[1]);
@@ -2469,6 +2471,7 @@ impl<'a> Engine<'a> {
             {
                 free
             }
+            _ if rtl => free - px(mr, cw),
             _ => px(ml, cw),
         };
         (w, left)
@@ -2791,7 +2794,7 @@ impl<'a> Engine<'a> {
             }
             w.max(pb)
         } else {
-            self.block_width(a, cb.w, TextAlign::Start).0
+            self.block_width(a, cb.w, TextAlign::Start, false).0
         }
         .clamp(0.0, MAX_LENGTH);
         let flowed = (left.is_none() && right.is_none()) || (top.is_none() && bottom.is_none());
@@ -3193,7 +3196,7 @@ impl<'a> Engine<'a> {
                     if !self.floats.is_empty() && self.is_bfc(c) {
                         (at, bx, room) = self.beside_floats(c, at, x, w);
                     }
-                    let (bw, left) = self.block_width(c, room, align);
+                    let (bw, left) = self.block_width(c, room, align, s.rtl);
                     let x = bx;
                     let before = self.sink.links.len();
                     let laid = self.block_box(c, x + left, at, bw, opacity);
@@ -3266,7 +3269,7 @@ impl<'a> Engine<'a> {
             let (lo, hi) = self.contribution(c);
             (hi.min(w).max(lo) - ml.max(0.0) - mr.max(0.0)).max(0.0)
         } else {
-            self.block_width(c, w, TextAlign::Start).0
+            self.block_width(c, w, TextAlign::Start, false).0
         };
         let outer = (bw + ml + mr).max(0.0);
         let mut top = y;
@@ -3307,7 +3310,7 @@ impl<'a> Engine<'a> {
     fn beside_floats(&mut self, c: NodeId, at: f32, x: f32, w: f32) -> (f32, f32, f32) {
         let s = self.style(c);
         let need = match (&self.node(c).kind, self.display(c)) {
-            (Kind::Image(_), _) => self.block_width(c, w, TextAlign::Start).0,
+            (Kind::Image(_), _) => self.block_width(c, w, TextAlign::Start, false).0,
             (_, Display::Table) => {
                 let pb = self.h_padding_border(s, w);
                 let min = self.intrinsic_of(c).0 + pb;
@@ -5057,6 +5060,7 @@ impl<'a> Engine<'a> {
             (s.border.map(|b| b.used_width()), s.padding.map(|p| px(p, w)))
         };
         let spacing = if anonymous { 0.0 } else { self.spacing(id) };
+        let rtl = s.rtl;
         if !anonymous && let Some(a) = &self.node(id).anchor {
             self.sink.anchors.push((a.clone(), y));
         }
@@ -5182,7 +5186,10 @@ impl<'a> Engine<'a> {
             // difference of two edges, which rounding can make less than
             // nothing beside a huge cellspacing (#559).
             let h = row_h[ri..end].iter().sum::<f32>() + spacing * end.saturating_sub(ri + 1) as f32;
-            let rect = Rect { x: col_x[slot.col], y: row_y[ri], w: cw, h };
+            // Right to left, the columns run from the right: the first is
+            // the rightmost (mirrored across the grid, spacing and all).
+            let x = if rtl { inner_x + col_x[grid.ncols] - col_x[slot.col] - cw } else { col_x[slot.col] };
+            let rect = Rect { x, y: row_y[ri], w: cw, h };
             let valign = slot.node.map_or(VerticalAlign::Top, |n| self.style(n).vertical_align);
             let dy = match valign {
                 VerticalAlign::Middle => (h - laid.height) / 2.0,
