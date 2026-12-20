@@ -280,8 +280,17 @@ fn style(u: &mut Unstructured) -> Result<Style> {
                 }
             }
             17 => {
+                // One corner, either way, or every corner the same.
                 let r = u.int_in_range(0..=100)? as f32;
-                s.border_radius = if u.arbitrary()? { Length::Percent(r) } else { Length::Px(r) };
+                let r = if u.arbitrary()? { Length::Percent(r) } else { Length::Px(r) };
+                if u.arbitrary()? {
+                    let (i, axis) = (u.int_in_range(0..=3)?, u.int_in_range(0..=1)?);
+                    let mut c = s.border_radius.corner(i);
+                    c[axis] = r;
+                    s.border_radius = s.border_radius.with_corner(i, c);
+                } else {
+                    s.border_radius = simplehtml::style::Radii::each(r);
+                }
             }
             18 => s.width = length(u)?,
             19 => s.height = length(u)?,
@@ -398,8 +407,10 @@ fn style(u: &mut Unstructured) -> Result<Style> {
             44 => {
                 use simplehtml::style::ObjectFit;
                 let x = s.extras.get_or_insert_with(Default::default);
-                x.object_fit =
-                    Some(pick(u, &[ObjectFit::Contain, ObjectFit::Cover, ObjectFit::None, ObjectFit::ScaleDown])?);
+                x.object_fit = Some(pick(
+                    u,
+                    &[ObjectFit::Contain, ObjectFit::Cover, ObjectFit::None, ObjectFit::ScaleDown],
+                )?);
                 if u.arbitrary()? {
                     x.object_position = Some([length(u)?, length(u)?]);
                 }

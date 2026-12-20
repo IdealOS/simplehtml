@@ -288,7 +288,11 @@ fn run(o: &Options) -> Result<(), String> {
         // Where each widget would go.
         for h in &laid.hosts {
             let color = Rgba([90, 140, 255, 90]);
-            laid.paints.push(simplehtml::layout::Paint::Fill { rect: h.rect, color, radius: [6.0, 6.0] });
+            laid.paints.push(simplehtml::layout::Paint::Fill {
+                rect: h.rect,
+                color,
+                radius: simplehtml::layout::Corners::each([6.0; 2]),
+            });
         }
     }
     let mut view = View { scale: o.scale * zoom, ..View::default() };

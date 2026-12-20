@@ -124,7 +124,7 @@ fn shadows_are_painted_under_the_box_and_inset_ones_over_its_background() {
     else {
         unreachable!()
     };
-    assert_eq!(*radius, [6.0; 2]);
+    assert_eq!(radius.get(), [[6.0; 2]; 4]);
 }
 
 #[test]

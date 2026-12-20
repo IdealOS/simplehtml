@@ -2,7 +2,7 @@
 
 use cosmic_text::FontSystem;
 use simplehtml::Rgba;
-use simplehtml::layout::{GradientShape, Paint, Rect};
+use simplehtml::layout::{Corners, GradientShape, Paint, Rect};
 use simplehtml::style::BorderStyle;
 use tiny_skia::{
     Color, FillRule, FilterQuality, GradientStop, LineCap, LinearGradient, Mask, Paint as Brush, Path,
@@ -70,28 +70,27 @@ fn brush(c: Rgba) -> Brush<'static> {
     b
 }
 
-/// A rectangle with corners rounded by `radius` (across, down): quarter
-/// ellipses, shrunk together until they meet if they'd overlap.
-fn rounded(a: Area, radius: [f32; 2]) -> Option<Path> {
-    let [rx, ry] = radius;
-    if !(rx > 0.0 && ry > 0.0 && rx.is_finite() && ry.is_finite() && a.w > 0.0 && a.h > 0.0) {
+/// A rectangle with its corners rounded by `radius` (in device pixels):
+/// quarter ellipses, shrunk together until they meet if they'd overlap.
+fn rounded(a: Area, radius: &Corners) -> Option<Path> {
+    let finite = radius.get().iter().flatten().all(|r| r.is_finite());
+    if radius.is_square() || !finite || a.w <= 0.0 || a.h <= 0.0 {
         return Some(PathBuilder::from_rect(a.skia()?));
     }
-    let f = (a.w / (2.0 * rx)).min(a.h / (2.0 * ry)).min(1.0);
-    let (rx, ry) = (rx * f, ry * f);
+    let [tl, tr, br, bl] = radius.fitted(a.w, a.h).get();
     // How far a cubic's handles reach to look like a quarter ellipse.
-    let (kx, ky) = (rx * 0.552_284_8, ry * 0.552_284_8);
+    const K: f32 = 0.552_284_8;
     let (x, y, right, bottom) = (a.x, a.y, a.x + a.w, a.y + a.h);
     let mut p = PathBuilder::new();
-    p.move_to(x + rx, y);
-    p.line_to(right - rx, y);
-    p.cubic_to(right - rx + kx, y, right, y + ry - ky, right, y + ry);
-    p.line_to(right, bottom - ry);
-    p.cubic_to(right, bottom - ry + ky, right - rx + kx, bottom, right - rx, bottom);
-    p.line_to(x + rx, bottom);
-    p.cubic_to(x + rx - kx, bottom, x, bottom - ry + ky, x, bottom - ry);
-    p.line_to(x, y + ry);
-    p.cubic_to(x, y + ry - ky, x + rx - kx, y, x + rx, y);
+    p.move_to(x + tl[0], y);
+    p.line_to(right - tr[0], y);
+    p.cubic_to(right - tr[0] + tr[0] * K, y, right, y + tr[1] - tr[1] * K, right, y + tr[1]);
+    p.line_to(right, bottom - br[1]);
+    p.cubic_to(right, bottom - br[1] + br[1] * K, right - br[0] + br[0] * K, bottom, right - br[0], bottom);
+    p.line_to(x + bl[0], bottom);
+    p.cubic_to(x + bl[0] - bl[0] * K, bottom, x, bottom - bl[1] + bl[1] * K, x, bottom - bl[1]);
+    p.line_to(x, y + tl[1]);
+    p.cubic_to(x, y + tl[1] - tl[1] * K, x + tl[0] - tl[0] * K, y, x + tl[0], y);
     p.close();
     p.finish()
 }
@@ -258,14 +257,13 @@ impl<'a, 'b> Canvas<'a, 'b> {
         }
     }
 
-    fn fill(&mut self, a: Area, c: Rgba, radius: [f32; 2]) {
+    fn fill(&mut self, a: Area, c: Rgba, radius: &Corners) {
         if c.0[3] == 0 {
             return;
         }
         let b = brush(c);
-        let radius = radius.map(|r| r * self.scale);
-        if radius[0] > 0.0 && radius[1] > 0.0 {
-            if let Some(path) = rounded(a, radius) {
+        if !radius.is_square() {
+            if let Some(path) = rounded(a, &radius.scaled(self.scale)) {
                 self.fill_path(&path, FillRule::Winding, &b);
             }
         } else {
@@ -278,10 +276,10 @@ impl<'a, 'b> Canvas<'a, 'b> {
         let across = a.w >= a.h;
         let w = if across { a.h } else { a.w };
         let Some((dash, cap)) = dash(style, w) else {
-            return self.fill(a, c, [0.0; 2]);
+            return self.fill(a, c, &Corners::SQUARE);
         };
         if (if across { a.w } else { a.h }) / (w * 2.0) > MOST_DASHES {
-            return self.fill(a, c, [0.0; 2]);
+            return self.fill(a, c, &Corners::SQUARE);
         }
         let mut p = PathBuilder::new();
         if across {
@@ -306,11 +304,11 @@ impl<'a, 'b> Canvas<'a, 'b> {
         widths: [f32; 4],
         colors: [Rgba; 4],
         styles: [BorderStyle; 4],
-        radius: [f32; 2],
+        radius: &Corners,
     ) {
         let s = self.scale;
-        // The radii of the line's middle, and of the border's inner edge.
-        let less = |d: f32| radius.map(|r| r * s - d);
+        // The corners of the line's middle, and of the border's inner edge.
+        let less = |d: f32| radius.scaled(s).inside([d; 4]);
         let shown: [bool; 4] = std::array::from_fn(|i| shown(widths, colors, styles, i));
         let even = shown.iter().all(|&s| s)
             && widths.iter().all(|&w| w == widths[0])
@@ -321,7 +319,7 @@ impl<'a, 'b> Canvas<'a, 'b> {
             match dash(style, w).filter(|_| same_style) {
                 Some((dash, cap)) => {
                     let mid = Area { x: a.x + w / 2.0, y: a.y + w / 2.0, w: a.w - w, h: a.h - w };
-                    if let Some(path) = rounded(mid, less(w / 2.0)) {
+                    if let Some(path) = rounded(mid, &less(w / 2.0)) {
                         let stroke =
                             Stroke { width: w, line_cap: cap, dash: Some(dash), ..Stroke::default() };
                         self.stroke_path(&path, &stroke, &brush(c));
@@ -331,12 +329,12 @@ impl<'a, 'b> Canvas<'a, 'b> {
                     // The outer edge, and the inner one cut out of it.
                     let inner = Area { x: a.x + w, y: a.y + w, w: a.w - 2.0 * w, h: a.h - 2.0 * w };
                     let mut p = PathBuilder::new();
-                    if let Some(outer) = rounded(a, less(0.0)) {
+                    if let Some(outer) = rounded(a, &less(0.0)) {
                         p.push_path(&outer);
                     }
                     if inner.w > 0.0
                         && inner.h > 0.0
-                        && let Some(inner) = rounded(inner, less(w))
+                        && let Some(inner) = rounded(inner, &less(w))
                     {
                         p.push_path(&inner);
                     }
@@ -365,22 +363,23 @@ impl<'a, 'b> Canvas<'a, 'b> {
     /// `a` filled in dashes `dash` long with gaps as long, from its left.
     fn dashes(&mut self, a: Area, c: Rgba, dash: f32) {
         if dash.is_nan() || dash <= 0.0 || a.w / (dash * 2.0) > MOST_DASHES {
-            return self.fill(a, c, [0.0; 2]);
+            return self.fill(a, c, &Corners::SQUARE);
         }
         let mut x = a.x;
         while x < a.x + a.w {
-            self.fill(Area { x, w: dash.min(a.x + a.w - x), ..a }, c, [0.0; 2]);
+            self.fill(Area { x, w: dash.min(a.x + a.w - x), ..a }, c, &Corners::SQUARE);
             x += dash * 2.0;
         }
     }
 
     /// A picture's first copy at `first`, repeated across and down as
-    /// `repeat` says, cut to `clip`.
+    /// `repeat` says, cut to `clip` with its corners rounded by `radius`
+    /// (in device pixels).
     fn picture(
         &mut self,
         picture: tiny_skia::PixmapRef,
         first: Area,
-        clip: Area,
+        (clip, radius): (Area, &Corners),
         repeat: [bool; 2],
         opacity: f32,
     ) {
@@ -401,7 +400,27 @@ impl<'a, 'b> Canvas<'a, 'b> {
         let shader =
             Pattern::new(picture, spread, FilterQuality::Bilinear, opacity.clamp(0.0, 1.0), transform);
         let b = Brush { shader, anti_alias: true, ..Brush::default() };
-        self.fill_area(area, &b);
+        if radius.is_square() {
+            return self.fill_area(area, &b);
+        }
+        // Rounded: drawn in a pixmap of its own, just big enough, cut to
+        // the corners there, then drawn over this one. (A mask here would
+        // be the whole page's size, for each picture.)
+        let Some(shown) = area.cut(self.clip()) else { return };
+        let (x0, y0) = (shown.x.floor(), shown.y.floor());
+        let w = ((shown.x + shown.w).ceil() - x0) as u32;
+        let h = ((shown.y + shown.h).ceil() - y0) as u32;
+        let here = Transform::from_translate(-x0, -y0);
+        let (Some(r), Some(shape), Some(mut own), Some(mut mask)) =
+            (shown.skia(), rounded(clip, radius), tiny_skia::Pixmap::new(w, h), Mask::new(w, h))
+        else {
+            return;
+        };
+        own.fill_path(&PathBuilder::from_rect(r), &b, FillRule::Winding, here, None);
+        mask.fill_path(&shape, FillRule::Winding, true, here);
+        own.apply_mask(&mask);
+        let plain = tiny_skia::PixmapPaint::default();
+        self.pixmap.draw_pixmap(x0 as i32, y0 as i32, own.as_ref(), &plain, Transform::identity(), None);
     }
 
     /// A box shadow (see [`Paint::Shadow`]), in device pixels: `a` the box,
@@ -410,7 +429,7 @@ impl<'a, 'b> Canvas<'a, 'b> {
     fn shadow(
         &mut self,
         a: Area,
-        radius: [f32; 2],
+        radius: &Corners,
         offset: [f32; 2],
         blur: f32,
         spread: f32,
@@ -432,8 +451,7 @@ impl<'a, 'b> Canvas<'a, 'b> {
             w: (a.w + 2.0 * spread).max(0.0),
             h: (a.h + 2.0 * spread).max(0.0),
         };
-        let grown_radius =
-            if radius[0] > 0.0 && radius[1] > 0.0 { radius.map(|r| (r + spread).max(0.0)) } else { [0.0; 2] };
+        let grown_radius = radius.grown(spread);
         // Where it can show: around the moved shape (outside), or the box
         // itself (inset); never past the clip.
         let around = if inset {
@@ -462,7 +480,7 @@ impl<'a, 'b> Canvas<'a, 'b> {
         let to_mask = Transform::from_translate(-mx as f32, -my as f32);
         if grown.w > 0.0
             && grown.h > 0.0
-            && let Some(path) = rounded(grown, grown_radius)
+            && let Some(path) = rounded(grown, &grown_radius)
         {
             shape.fill_path(&path, FillRule::Winding, true, to_mask);
         }
@@ -504,10 +522,10 @@ impl<'a, 'b> Canvas<'a, 'b> {
         let edge = self.scale;
         let inner = Area { x: a.x + edge, y: a.y + edge, w: a.w - 2.0 * edge, h: a.h - 2.0 * edge };
         if inner.w > 0.0 && inner.h > 0.0 {
-            self.fill(inner, IMAGE_FILL, [0.0; 2]);
+            self.fill(inner, IMAGE_FILL, &Corners::SQUARE);
         }
         let c = [IMAGE_EDGE; 4];
-        self.border(a, [1.0; 4], c, [BorderStyle::Solid; 4], [0.0; 2]);
+        self.border(a, [1.0; 4], c, [BorderStyle::Solid; 4], &Corners::SQUARE);
     }
 
     pub(crate) fn paint(
@@ -518,10 +536,10 @@ impl<'a, 'b> Canvas<'a, 'b> {
         text: &mut Text,
     ) {
         match paint {
-            Paint::Fill { rect, color, radius } => self.fill(self.area(*rect), *color, *radius),
+            Paint::Fill { rect, color, radius } => self.fill(self.area(*rect), *color, radius),
             Paint::Line { rect, color, dash } => self.dashes(self.area(*rect), *color, dash * self.scale),
             Paint::Border { rect, widths, colors, styles, radius } => {
-                self.border(self.area(*rect), *widths, *colors, *styles, *radius)
+                self.border(self.area(*rect), *widths, *colors, *styles, radius)
             }
             Paint::Text { x, y, w, text: run, font, color, letter_spacing, .. } => {
                 // Off the pixmap, or cut away: not shaped at all. A line's
@@ -565,16 +583,19 @@ impl<'a, 'b> Canvas<'a, 'b> {
                     (self.pixmap.data_mut(), width, clip),
                 );
             }
-            Paint::Image { rect, node, opacity } => {
+            Paint::Image { rect, clip, radius, node, opacity } => {
                 let a = self.area(*rect);
                 match images.picture(*node) {
-                    Some(p) => self.picture(p, a, a, [false; 2], *opacity),
+                    Some(p) => {
+                        let clip = (self.area(*clip), &radius.scaled(self.scale));
+                        self.picture(p, a, clip, [false; 2], *opacity)
+                    }
                     None => self.placeholder(a),
                 }
             }
-            Paint::Background { clip, rect, repeat, node, opacity } => {
+            Paint::Background { clip, rect, radius, repeat, node, opacity } => {
                 if let Some(p) = images.picture(*node) {
-                    let clip = self.area(*clip);
+                    let clip = (self.area(*clip), &radius.scaled(self.scale));
                     self.picture(p, self.area(*rect), clip, *repeat, *opacity);
                 }
             }
@@ -582,7 +603,7 @@ impl<'a, 'b> Canvas<'a, 'b> {
                 let s = self.scale;
                 self.shadow(
                     self.area(*rect),
-                    radius.map(|r| r * s),
+                    &radius.scaled(s),
                     [offset[0] * s, offset[1] * s],
                     blur * s,
                     spread * s,
@@ -615,8 +636,7 @@ impl<'a, 'b> Canvas<'a, 'b> {
                         )
                     }
                 };
-                if let (Some(shader), Some(path)) = (shader, rounded(self.area(*clip), radius.map(|r| r * s)))
-                {
+                if let (Some(shader), Some(path)) = (shader, rounded(self.area(*clip), &radius.scaled(s))) {
                     let b = Brush { shader, anti_alias: true, ..Brush::default() };
                     self.fill_path(&path, FillRule::Winding, &b);
                 }

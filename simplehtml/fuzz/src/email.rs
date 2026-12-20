@@ -27,7 +27,7 @@ const BLOCKS: [&str; 16] = [
 const INLINES: [&str; 12] = ["span", "a", "b", "i", "font", "sup", "sub", "code", "br", "img", "u", "small"];
 const CLASSES: [&str; 4] = ["a", "b", "c", "d"];
 
-const PROPERTIES: [&str; 44] = [
+const PROPERTIES: [&str; 46] = [
     "display",
     "overflow-wrap",
     "word-wrap",
@@ -72,8 +72,12 @@ const PROPERTIES: [&str; 44] = [
     "color",
     "opacity",
     "border-radius",
+    "border-top-left-radius",
+    "border-bottom-right-radius",
 ];
-const VALUES: [&str; 51] = [
+const VALUES: [&str; 53] = [
+    "0 0 8px 50%",
+    "10px 20px / 5px",
     "none",
     "break-word",
     "break-all",

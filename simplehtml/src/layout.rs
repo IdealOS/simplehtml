@@ -25,10 +25,112 @@ use serde::Serialize;
 use crate::color::Rgba;
 use crate::style::{
     BackgroundSize, BorderStyle, DecorationStyle, Display, Family, Gradient, GradientKind, Length,
-    LineHeight, ListStyle, MAX_LENGTH, ObjectFit, OverflowWrap, Position, RadialSize, Side, Style, TextAlign,
-    TextOverflow, TextTransform, VerticalAlign, WhiteSpace,
+    LineHeight, ListStyle, MAX_LENGTH, ObjectFit, OverflowWrap, Position, RadialSize, Radii, Side, Style,
+    TextAlign, TextOverflow, TextTransform, VerticalAlign, WhiteSpace,
 };
 use crate::tree::{Doc, Image, Kind, NodeId, Role};
+
+/// A box's corners' radii, in CSS pixels: top-left, top-right,
+/// bottom-right, bottom-left (CSS's order), each across and down. A
+/// corner with a radius of 0 either way is square. Kept in the paint
+/// itself, to a sixteenth of a pixel (at most [`Corners::MOST`] px), so a
+/// paint has nothing to free for them: layout makes and drops thousands of
+/// paints a frame.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Corners([u16; 8]);
+
+impl Corners {
+    /// Four square corners.
+    pub const SQUARE: Corners = Corners([0; 8]);
+
+    /// The largest radius kept, in CSS pixels.
+    pub const MOST: f32 = u16::MAX as f32 / 16.0;
+
+    /// These radii (none where a corner is square), to a sixteenth of a pixel.
+    pub fn new(radii: [[f32; 2]; 4]) -> Corners {
+        let q = |v: f32| if v > 0.0 { (v * 16.0).round().min(u16::MAX as f32) as u16 } else { 0 };
+        let mut out = [0; 8];
+        for (i, [x, y]) in radii.into_iter().enumerate() {
+            let (x, y) = (q(x), q(y));
+            if x > 0 && y > 0 {
+                (out[2 * i], out[2 * i + 1]) = (x, y);
+            }
+        }
+        Corners(out)
+    }
+
+    /// The same radii at every corner, across and down.
+    pub fn each(radius: [f32; 2]) -> Corners {
+        Corners::new([radius; 4])
+    }
+
+    /// The radii, `[0, 0]` for a square corner.
+    pub fn get(&self) -> [[f32; 2]; 4] {
+        let r = |i: usize| f32::from(self.0[i]) / 16.0;
+        std::array::from_fn(|i| [r(2 * i), r(2 * i + 1)])
+    }
+
+    /// Whether every corner is square.
+    pub fn is_square(&self) -> bool {
+        self.0 == [0; 8]
+    }
+
+    /// The radii scaled by `k` (to device pixels, say).
+    pub fn scaled(&self, k: f32) -> Corners {
+        Corners::new(self.get().map(|c| c.map(|r| r * k)))
+    }
+
+    /// The smallest box (wide, tall) the corners fit as they are: where
+    /// [`Corners::fitted`] leaves them be.
+    pub fn fits(&self) -> [f32; 2] {
+        let c = self.get();
+        [(c[0][0] + c[1][0]).max(c[3][0] + c[2][0]), (c[0][1] + c[3][1]).max(c[1][1] + c[2][1])]
+    }
+
+    /// These corners fitted to a `w` by `h` rectangle: shrunk together, as
+    /// CSS does, where two on one side would overlap.
+    pub fn fitted(&self, w: f32, h: f32) -> Corners {
+        let c = self.get();
+        let mut f: f32 = 1.0;
+        for (room, a, b) in
+            [(w, c[0][0], c[1][0]), (w, c[3][0], c[2][0]), (h, c[0][1], c[3][1]), (h, c[1][1], c[2][1])]
+        {
+            if a + b > 0.0 {
+                f = f.min(room.max(0.0) / (a + b));
+            }
+        }
+        if f >= 1.0 { *self } else { Corners::new(c.map(|r| r.map(|r| r * f))) }
+    }
+
+    /// The corners of the edge `widths` inside (top, right, bottom, left):
+    /// each radius less the width of the side it meets, as CSS rounds a
+    /// box's padding and content edges inside its border.
+    pub fn inside(&self, widths: [f32; 4]) -> Corners {
+        if self.is_square() || widths == [0.0; 4] {
+            return *self;
+        }
+        let [t, r, b, l] = widths;
+        let c = self.get();
+        let less = |[x, y]: [f32; 2], dx: f32, dy: f32| [(x - dx).max(0.0), (y - dy).max(0.0)];
+        Corners::new([less(c[0], l, t), less(c[1], r, t), less(c[2], r, b), less(c[3], l, b)])
+    }
+
+    /// The corners grown by `by` either way (shrunk, if it's negative), as
+    /// a shadow's spread grows them: square ones stay square.
+    pub fn grown(&self, by: f32) -> Corners {
+        if by == 0.0 || self.is_square() {
+            return *self;
+        }
+        Corners::new(self.get().map(|c| if c[0] > 0.0 { c.map(|r| (r + by).max(0.0)) } else { c }))
+    }
+}
+
+#[cfg(feature = "serde")]
+impl Serialize for Corners {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.get().serialize(s)
+    }
+}
 
 /// A rectangle in CSS pixels, from the document's top-left.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -186,10 +288,8 @@ pub enum Paint {
         rect: Rect,
         /// The colour, the box's opacity applied.
         color: Rgba,
-        /// The corners' radii, in CSS pixels: across and down. They differ
-        /// only for a percentage on a box that isn't square (an ellipse's
-        /// quarters), and are never more than half the rectangle's side.
-        radius: [f32; 2],
+        /// The corners, fitted to the rectangle.
+        radius: Corners,
     },
     /// A dotted or dashed text decoration: `rect` filled in dashes `dash`
     /// long, with gaps as long, from its left edge.
@@ -211,10 +311,8 @@ pub enum Paint {
         colors: [Rgba; 4],
         /// Each side's style, in the same order.
         styles: [BorderStyle; 4],
-        /// The corners' radii, in CSS pixels: across and down. They differ
-        /// only for a percentage on a box that isn't square (an ellipse's
-        /// quarters), and are never more than half the rectangle's side.
-        radius: [f32; 2],
+        /// The corners, fitted to the rectangle.
+        radius: Corners,
     },
     /// One run of text in one font, on a baseline at `y`, `w` wide as layout
     /// measured it (its words and the spaces between them), so whoever draws
@@ -237,10 +335,15 @@ pub enum Paint {
         /// The node it's from: a text node, a placeholder, or a list item for its marker.
         node: NodeId,
     },
-    /// An image node's picture (or its alt text when it has none) in `rect`.
+    /// An image node's picture (or its alt text when it has none) in `rect`,
+    /// cut to `clip` with its corners rounded by `radius`.
     Image {
         /// Where the picture goes.
         rect: Rect,
+        /// The image's content box, the picture cut to it.
+        clip: Rect,
+        /// That box's corners: the box's, less its border and padding.
+        radius: Corners,
         /// The image node.
         node: NodeId,
         /// How opaque to draw it, from 0 to 1.
@@ -252,6 +355,8 @@ pub enum Paint {
     Background {
         /// The box the picture is cut to.
         clip: Rect,
+        /// That box's corners, the picture cut to them too.
+        radius: Corners,
         /// Where its first copy goes.
         rect: Rect,
         /// Whether it repeats across, and down.
@@ -270,8 +375,8 @@ pub enum Paint {
     Shadow {
         /// The border box (an outer shadow) or the padding box (`inset`).
         rect: Rect,
-        /// That box's corners' radii, across and down (as [`Paint::Fill`]'s).
-        radius: [f32; 2],
+        /// That box's corners.
+        radius: Corners,
         /// How far right and down the shadow is moved.
         offset: [f32; 2],
         /// The blur radius: the edge fades over twice this, centred on
@@ -293,8 +398,8 @@ pub enum Paint {
     Gradient {
         /// The box's border box, which it fills.
         clip: Rect,
-        /// That box's corners' radii, across and down.
-        radius: [f32; 2],
+        /// That box's corners.
+        radius: Corners,
         /// Where offsets 0 and 1 are.
         shape: GradientShape,
         /// The colours (the box's opacity applied) and their offsets. (Not
@@ -571,12 +676,16 @@ impl Layout {
         let length = |what: &str, v: f32| {
             if v.is_finite() && v >= 0.0 { Ok(()) } else { Err(format!("{what} {v}")) }
         };
+        let corners = |what: &str, c: &Corners| {
+            let r = c.get();
+            let fine = r.iter().flatten().all(|v| v.is_finite() && *v >= 0.0);
+            if fine { Ok(()) } else { Err(format!("{what} radius {r:?}")) }
+        };
         for p in &self.paints {
             match p {
                 Paint::Fill { rect: r, radius, .. } => {
                     rect("fill", r)?;
-                    length("fill radius", radius[0])?;
-                    length("fill radius", radius[1])?;
+                    corners("fill", radius)?;
                 }
                 Paint::Line { rect: r, dash, .. } => {
                     rect("line", r)?;
@@ -586,8 +695,7 @@ impl Layout {
                 }
                 Paint::Border { rect: r, widths, radius, .. } => {
                     rect("border", r)?;
-                    length("border radius", radius[0])?;
-                    length("border radius", radius[1])?;
+                    corners("border", radius)?;
                     for w in widths {
                         length("border width", *w)?;
                     }
@@ -602,14 +710,17 @@ impl Layout {
                         return Err(format!("text of node {node}"));
                     }
                 }
-                Paint::Image { rect: r, node, opacity } => {
+                Paint::Image { rect: r, clip, radius, node, opacity } => {
                     rect("image", r)?;
+                    rect("image clip", clip)?;
+                    corners("image", radius)?;
                     if !(0.0..=1.0).contains(opacity) || *node as usize >= doc.nodes.len() {
                         return Err(format!("image of node {node}, opacity {opacity}"));
                     }
                 }
-                Paint::Background { clip, rect: r, node, opacity, .. } => {
+                Paint::Background { clip, rect: r, radius, node, opacity, .. } => {
                     rect("background", clip)?;
+                    corners("background", radius)?;
                     rect("background picture", r)?;
                     if !(0.0..=1.0).contains(opacity) || *node as usize >= doc.nodes.len() {
                         return Err(format!("background of node {node}, opacity {opacity}"));
@@ -617,8 +728,7 @@ impl Layout {
                 }
                 Paint::Shadow { rect: r, radius, offset, blur, spread, .. } => {
                     rect("shadow", r)?;
-                    length("shadow radius", radius[0])?;
-                    length("shadow radius", radius[1])?;
+                    corners("shadow", radius)?;
                     length("shadow blur", *blur)?;
                     if !(offset.iter().all(|o| o.is_finite()) && spread.is_finite()) {
                         return Err(format!("shadow offset {offset:?} spread {spread}"));
@@ -626,8 +736,7 @@ impl Layout {
                 }
                 Paint::Gradient { clip, radius, shape, stops, .. } => {
                     rect("gradient", clip)?;
-                    length("gradient radius", radius[0])?;
-                    length("gradient radius", radius[1])?;
+                    corners("gradient", radius)?;
                     let points = match shape {
                         GradientShape::Linear { from, to } => [*from, *to],
                         GradientShape::Radial { center, radii } => {
@@ -1211,10 +1320,9 @@ impl Paint {
             Paint::Fill { rect, .. }
             | Paint::Line { rect, .. }
             | Paint::Border { rect, .. }
-            | Paint::Image { rect, .. }
             | Paint::Shadow { rect, .. }
             | Paint::Clip { rect } => rect.offset(dx, dy),
-            Paint::Background { clip, rect, .. } => {
+            Paint::Image { clip, rect, .. } | Paint::Background { clip, rect, .. } => {
                 clip.offset(dx, dy);
                 rect.offset(dx, dy);
             }
@@ -1576,17 +1684,20 @@ fn line_height(s: &Style) -> f32 {
 /// percentage is of the width across and the height down. Corners that
 /// would overlap are shrunk together, keeping their shape, until they meet
 /// (CSS Backgrounds 3, 5.5), so a large radius makes a pill.
-fn corner_radii(radius: Length, rect: Rect) -> [f32; 2] {
-    let [x, y] = match radius {
-        Length::Px(r) => [r, r],
-        Length::Percent(p) => [rect.w * p / 100.0, rect.h * p / 100.0],
-        Length::Auto => [0.0; 2],
-    };
-    if x <= 0.0 || y <= 0.0 {
-        return [0.0; 2];
+fn corner_radii(radii: &Radii, rect: Rect) -> Corners {
+    if *radii == Radii::SQUARE {
+        return Corners::SQUARE;
     }
-    let f = (rect.w / (2.0 * x)).min(rect.h / (2.0 * y)).clamp(0.0, 1.0);
-    [x * f, y * f]
+    if let Some((px, [w, h])) = radii.px() {
+        return if rect.w >= *w && rect.h >= *h { *px } else { px.fitted(rect.w, rect.h) };
+    }
+    let radii = radii.get();
+    let of = |l: Length, side: f32| match l {
+        Length::Px(r) => r,
+        Length::Percent(p) => side * p / 100.0,
+        Length::Auto => 0.0,
+    };
+    Corners::new(radii.map(|[x, y]| [of(x, rect.w), of(y, rect.h)])).fitted(rect.w, rect.h)
 }
 
 fn faded(c: Rgba, opacity: f32) -> Rgba {
@@ -2227,7 +2338,7 @@ impl<'a> Engine<'a> {
                 self.sink.paints.push(Paint::Fill {
                     rect: Rect { x: 0.0, y: 0.0, w: page_w, h },
                     color: Rgba([0, 0, 0, 26]),
-                    radius: [0.0, 0.0],
+                    radius: Corners::SQUARE,
                 });
             }
             let s = self.style(id);
@@ -2952,7 +3063,7 @@ impl<'a> Engine<'a> {
         if !s.visible {
             return;
         }
-        let radius = corner_radii(s.border_radius, rect);
+        let radius = corner_radii(&s.border_radius, rect);
         let shadows = s.shadows();
         if !shadows.is_empty() {
             shadow_paints(s, rect, opacity, false, &mut put);
@@ -3039,7 +3150,8 @@ impl<'a> Engine<'a> {
             w: tw,
             h: th,
         };
-        Paint::Background { clip: rect, rect: placed, repeat: s.background_repeat, node: b, opacity }
+        let radius = corner_radii(&s.border_radius, rect);
+        Paint::Background { clip: rect, rect: placed, radius, repeat: s.background_repeat, node: b, opacity }
     }
 
     /// A list item's marker, outside its box (`left` to `right`): to the
@@ -4616,7 +4728,7 @@ impl<'a> Engine<'a> {
             for p in out[start..].iter_mut().rev() {
                 let (r, same) = match p {
                     Paint::Fill { rect, color: c, radius } => {
-                        (rect, dash == 0.0 && *c == color && *radius == [0.0; 2])
+                        (rect, dash == 0.0 && *c == color && radius.is_square())
                     }
                     Paint::Line { rect, color: c, dash: d } => (rect, *d == dash && *c == color),
                     _ => continue,
@@ -4630,7 +4742,7 @@ impl<'a> Engine<'a> {
             out.push(if dash > 0.0 {
                 Paint::Line { rect, color, dash }
             } else {
-                Paint::Fill { rect, color, radius: [0.0; 2] }
+                Paint::Fill { rect, color, radius: Corners::SQUARE }
             })
         };
         // A double line: a second as thick, a line's width off the first,
@@ -4674,6 +4786,9 @@ impl<'a> Engine<'a> {
                 };
                 if s.visible {
                     let opacity = opacity * s.opacity;
+                    // The picture is cut to the content box's corners.
+                    let edges = std::array::from_fn(|i| b[i] + px(s.padding[i], rect.w));
+                    let radius = corner_radii(&s.border_radius, rect).inside(edges);
                     let natural = (self.image_size)(node)
                         .filter(|&(w, h)| w > 0.0 && h > 0.0 && w.is_finite() && h.is_finite());
                     match (s.object_fit(), natural) {
@@ -4687,12 +4802,12 @@ impl<'a> Engine<'a> {
                             if cut {
                                 out.push(Paint::Clip { rect: inner });
                             }
-                            out.push(Paint::Image { rect: fitted, node, opacity });
+                            out.push(Paint::Image { rect: fitted, clip: inner, radius, node, opacity });
                             if cut {
                                 out.push(Paint::EndClip);
                             }
                         }
-                        _ => out.push(Paint::Image { rect: inner, node, opacity }),
+                        _ => out.push(Paint::Image { rect: inner, clip: inner, radius, node, opacity }),
                     }
                 }
             }
@@ -4704,7 +4819,7 @@ impl<'a> Engine<'a> {
                         widths: [1.0; 4],
                         colors: [color; 4],
                         styles: [BorderStyle::Dashed; 4],
-                        radius: [4.0; 2],
+                        radius: Corners::each([4.0; 2]),
                     });
                     let font = Font::of(s);
                     let a = self.ascent(&font);
@@ -5139,7 +5254,7 @@ impl<'a> Engine<'a> {
         // Rows left out have no background.
         for i in row_bg[nrows..].iter().flatten() {
             self.sink.paints[*i] =
-                Paint::Fill { rect: Rect::default(), color: Rgba::TRANSPARENT, radius: [0.0; 2] };
+                Paint::Fill { rect: Rect::default(), color: Rgba::TRANSPARENT, radius: Corners::SQUARE };
         }
         row_h.truncate(nrows);
         // Cells over several rows stretch the last row they cover if need be.
@@ -5175,7 +5290,7 @@ impl<'a> Engine<'a> {
                 self.sink.boxes.push((n, rect, true));
                 if let Some(i) = row_bg[ri] {
                     self.sink.paints[i] =
-                        Paint::Fill { rect, color: faded(rs.background, opacity), radius: [0.0; 2] };
+                        Paint::Fill { rect, color: faded(rs.background, opacity), radius: Corners::SQUARE };
                 }
             }
         }
@@ -5702,10 +5817,9 @@ fn shadow_paints(s: &Style, rect: Rect, opacity: f32, inset: bool, put: &mut imp
             w: (rect.w - b[1] - b[3]).max(0.0),
             h: (rect.h - b[0] - b[2]).max(0.0),
         };
-        let inner = b[0].max(b[3]);
-        (pad, corner_radii(s.border_radius, rect).map(|r| (r - inner).max(0.0)))
+        (pad, corner_radii(&s.border_radius, rect).inside(b))
     } else {
-        (rect, corner_radii(s.border_radius, rect))
+        (rect, corner_radii(&s.border_radius, rect))
     };
     for sh in s.shadows().iter().rev().filter(|sh| sh.inset == inset) {
         // Made even when it can't be seen: [`Engine::box_paint_count`]
@@ -5794,7 +5908,7 @@ fn gradient_paint(g: &Gradient, s: &Style, rect: Rect, opacity: f32) -> Paint {
         }
     };
     let (shape, stops) = gradient_stops(g, shape, line, opacity);
-    let radius = corner_radii(s.border_radius, rect);
+    let radius = corner_radii(&s.border_radius, rect);
     Paint::Gradient { clip: rect, radius, shape, stops: stops.into_boxed_slice(), repeating: g.repeating }
 }
 
@@ -6056,6 +6170,31 @@ fn ratio_of(natural: Option<(f32, f32)>, img: &Image) -> Option<f32> {
 
 #[cfg(test)]
 mod tests {
+    /// Corners keep their radii to a sixteenth of a pixel, at most
+    /// `Corners::MOST`; a corner with no radius either way is square.
+    #[test]
+    fn corners_keep_radii_to_a_sixteenth_of_a_pixel() {
+        use super::Corners;
+        let c = Corners::new([[10.03, 4.5], [0.0, 8.0], [1e9, 2.0], [-3.0, 5.0]]);
+        assert_eq!(c.get(), [[10.0, 4.5], [0.0, 0.0], [Corners::MOST, 2.0], [0.0, 0.0]]);
+        assert!(!c.is_square());
+        assert!(Corners::new([[0.0, 5.0]; 4]).is_square());
+        assert_eq!(Corners::new([[0.0, 5.0]; 4]), Corners::SQUARE);
+        assert_eq!(std::mem::size_of::<Corners>(), 16);
+    }
+
+    #[test]
+    fn corners_fit_a_box_their_size_and_shrink_in_a_smaller_one() {
+        use super::Corners;
+        let c = Corners::new([[10.0, 4.0], [6.0, 8.0], [2.0, 12.0], [20.0, 3.0]]);
+        // Across: 10 + 6 on top, 20 + 2 below; down: 4 + 3 left, 8 + 12 right.
+        assert_eq!(c.fits(), [22.0, 20.0]);
+        assert_eq!(c.fitted(22.0, 20.0), c);
+        assert_ne!(c.fitted(21.0, 20.0), c);
+        assert_ne!(c.fitted(22.0, 19.0), c);
+        assert_eq!(Corners::SQUARE.fits(), [0.0, 0.0]);
+    }
+
     /// The quick levels (see `simple_levels`) are the whole algorithm's,
     /// wherever they're used, for text built from letters of both
     /// directions, spaces, punctuation, marks, brackets and digits.
