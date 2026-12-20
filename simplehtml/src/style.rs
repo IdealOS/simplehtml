@@ -114,6 +114,49 @@ impl Default for Flex {
     }
 }
 
+/// What first-party pages get besides flexbox (#713): kept apart from the
+/// rest of [`Style`] and made only where a first-party page sets one of
+/// them, as [`Flex`] is, so untrusted documents' styles (and their size,
+/// and the work of telling them apart) are as they were.
+#[derive(Clone, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+#[cfg_attr(feature = "serde", serde(default))]
+pub struct Extras {
+    /// `box-shadow`, the first (topmost) first; at most [`MAX_SHADOWS`].
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Vec::is_empty"))]
+    pub shadows: Vec<Shadow>,
+}
+
+impl Extras {
+    /// Whether it sets nothing: then a style has none.
+    pub fn is_empty(&self) -> bool {
+        *self == Extras::default()
+    }
+}
+
+/// The most shadows a box has: more are left out.
+pub const MAX_SHADOWS: usize = 8;
+
+/// One of a box's `box-shadow`s.
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct Shadow {
+    /// How far right of the box it is, in CSS pixels; may be negative.
+    pub x: f32,
+    /// How far down.
+    pub y: f32,
+    /// The blur radius, in CSS pixels: the shadow's edge fades over twice
+    /// this, half outside where it would be unblurred and half inside.
+    pub blur: f32,
+    /// How much bigger than the box it is (smaller, if negative).
+    pub spread: f32,
+    /// `None` is `currentcolor` until the style is finished.
+    pub color: Option<Rgba>,
+    /// `inset`: drawn inside the padding box, not outside the border box.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "std::ops::Not::not"))]
+    pub inset: bool,
+}
+
 /// `flex-direction`: which way a flex container's items go.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
@@ -562,6 +605,9 @@ pub struct Style {
     /// Flexbox's properties, only where a first-party page sets one.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub flex: Option<Box<Flex>>,
+    /// What else only first-party pages get, where one sets any of it.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub extras: Option<Box<Extras>>,
 }
 
 /// `Style::border_radius` as trees store it: CSS pixels as a bare number, as
@@ -801,6 +847,7 @@ impl Default for Style {
             border_box: false,
             rtl: false,
             flex: None,
+            extras: None,
         }
     }
 }
@@ -813,6 +860,10 @@ pub const MAX_PERCENT: f32 = 1000.0;
 
 /// The thickest a border may be.
 pub const MAX_BORDER: f32 = 100.0;
+
+/// The largest shadow blur radius, in CSS pixels: wider ones are clamped,
+/// as a painter's work grows with it.
+pub const MAX_SHADOW_BLUR: f32 = 200.0;
 
 /// The largest unitless `line-height`.
 pub const MAX_LINE_FACTOR: f32 = 10.0;
@@ -853,6 +904,17 @@ impl Style {
             within("row gap", f.row_gap, 0.0..=MAX_LENGTH)?;
             within("column gap", f.column_gap, 0.0..=MAX_LENGTH)?;
             length("flex basis", f.basis, 0.0)?;
+        }
+        if let Some(x) = &self.extras {
+            if x.shadows.len() > MAX_SHADOWS {
+                return Err(format!("{} shadows", x.shadows.len()));
+            }
+            for sh in &x.shadows {
+                within("shadow offset", sh.x, -MAX_LENGTH..=MAX_LENGTH)?;
+                within("shadow offset", sh.y, -MAX_LENGTH..=MAX_LENGTH)?;
+                within("shadow blur", sh.blur, 0.0..=MAX_SHADOW_BLUR)?;
+                within("shadow spread", sh.spread, -MAX_LENGTH..=MAX_LENGTH)?;
+            }
         }
         for l in [self.width, self.height, self.min_width, self.max_width, self.min_height, self.max_height] {
             length("size", l, 0.0)?;
@@ -906,8 +968,17 @@ impl Style {
         }
     }
 
-    /// Resolves what waits on the rest of the style (`currentcolor` borders).
+    /// Resolves what waits on the rest of the style (`currentcolor` borders
+    /// and shadows).
     pub fn finish(&mut self) {
+        if let Some(x) = &mut self.extras {
+            for sh in &mut x.shadows {
+                sh.color.get_or_insert(self.color);
+            }
+            if x.is_empty() {
+                self.extras = None;
+            }
+        }
         for b in &mut self.border {
             if b.used_width() <= 0.0 {
                 // Nothing drawn: all such borders are alike, so styles that
@@ -919,17 +990,30 @@ impl Style {
         }
     }
 
-    /// Whether this style has what only first-party pages get (flexbox).
+    /// Whether this style has what only first-party pages get (flexbox and
+    /// [`Extras`]).
     pub fn first_party_only(&self) -> bool {
-        self.display == Display::Flex || self.flex.is_some()
+        self.display == Display::Flex || self.flex.is_some() || self.extras.is_some()
     }
 
-    /// This style as untrusted content gets it: a flex container is a block.
+    /// This style as untrusted content gets it: a flex container is a block,
+    /// and none of the [`Extras`].
     pub fn untrusted(&mut self) {
         if self.display == Display::Flex {
             self.display = Display::Block;
         }
         self.flex = None;
+        self.extras = None;
+    }
+
+    /// The [`Extras`], made if there are none yet.
+    fn extras(&mut self) -> &mut Extras {
+        self.extras.get_or_insert_with(Default::default)
+    }
+
+    /// Its shadows, if it has any.
+    pub fn shadows(&self) -> &[Shadow] {
+        self.extras.as_ref().map_or(&[], |x| &x.shadows)
     }
 
     /// Whether its box is block-level: anything but `inline`, `inline-block` and `none`.
@@ -1339,6 +1423,11 @@ impl Style {
                 let f = flex(self);
                 (f.grow, f.shrink, f.basis) = (grow.min(MAX_FLEX), shrink.min(MAX_FLEX), basis);
             }
+            "box-shadow" => {
+                if let Some(shadows) = box_shadows(value, size) {
+                    self.extras().shadows = shadows;
+                }
+            }
             _ => self.apply(name, value, parent_size),
         }
     }
@@ -1442,6 +1531,12 @@ impl Style {
             "direction" => self.rtl = from.rtl,
             "box-sizing" => self.border_box = from.border_box,
             "table-layout" => self.table_fixed = from.table_fixed,
+            "box-shadow" => {
+                let shadows = from.shadows().to_vec();
+                if !shadows.is_empty() || self.extras.is_some() {
+                    self.extras().shadows = shadows;
+                }
+            }
             _ => {
                 let rtl = self.rtl;
                 if let Some(i) = name.strip_prefix("margin-").and_then(|s| side_index(s, rtl)) {
@@ -1591,6 +1686,33 @@ const PROPERTIES: &[&str] = &[
     "box-sizing",
     "direction",
 ];
+
+/// Properties [`Style::apply`] doesn't read whose values a census counts too
+/// ([`crate::Dropped::UnreadValue`]): positioning, so the census shows how
+/// pages use it (`relative` in place, `absolute` over something, or a box
+/// sent off-screen to hide it) before the renderer does.
+pub const UNREAD_COUNTED: [&str; 6] = ["position", "top", "right", "bottom", "left", "inset"];
+
+/// A value of one of [`UNREAD_COUNTED`] as a census counts it: its
+/// [`value_class`], or `<off-screen>` for an offset far enough out to hide a
+/// box (-500px, -30em or more; mail's `left: -9999px`).
+pub fn unread_value_class(name: &str, value: &str) -> String {
+    let v = value.trim().to_ascii_lowercase();
+    if name != "position" {
+        let first = v.split_whitespace().next().unwrap_or("");
+        let split = first.find(|c: char| c.is_ascii_alphabetic() || c == '%').unwrap_or(first.len());
+        let (n, unit) = first.split_at(split);
+        let far = match (n.parse::<f32>(), unit) {
+            (Ok(n), "px" | "") => n <= -500.0,
+            (Ok(n), "em" | "rem") => n <= -30.0,
+            _ => false,
+        };
+        if far {
+            return "<off-screen>".into();
+        }
+    }
+    value_class(&v)
+}
 
 /// Whether [`Style::apply`] reads property `name` at all.
 pub fn known_property(name: &str) -> bool {
@@ -1759,6 +1881,82 @@ fn set<T>(slot: &mut T, value: Option<T>) {
     if let Some(v) = value {
         *slot = v;
     }
+}
+
+/// `box-shadow`: `none`, or a comma-separated list of shadows, each up to
+/// four lengths (offsets, blur, spread), a colour and `inset`, in any order
+/// as long as the lengths are together. `None` if any shadow doesn't parse,
+/// which leaves the property as it was.
+fn box_shadows(v: &str, em: f32) -> Option<Vec<Shadow>> {
+    if v.trim().eq_ignore_ascii_case("none") {
+        return Some(Vec::new());
+    }
+    let mut out = Vec::new();
+    for part in split_commas(v) {
+        let mut lengths = Vec::new();
+        let (mut color, mut inset, mut done_lengths) = (None, false, false);
+        for t in tokens(part) {
+            if t.eq_ignore_ascii_case("inset") {
+                if inset {
+                    return None;
+                }
+                inset = true;
+                done_lengths |= !lengths.is_empty();
+            } else if let Some(l) = px(&t.to_ascii_lowercase(), em) {
+                if done_lengths || lengths.len() == 4 {
+                    return None;
+                }
+                lengths.push(l);
+            } else {
+                let c = color::parse(t)?;
+                if color.is_some() {
+                    return None;
+                }
+                color = Some(c);
+                done_lengths |= !lengths.is_empty();
+            }
+        }
+        let [x, y, ref rest @ ..] = lengths[..] else { return None };
+        let blur = rest.first().copied().unwrap_or(0.0);
+        if blur < 0.0 {
+            return None;
+        }
+        let spread = rest.get(1).copied().unwrap_or(0.0);
+        let clamp = |v: f32| v.clamp(-MAX_LENGTH, MAX_LENGTH);
+        out.push(Shadow {
+            x: clamp(x),
+            y: clamp(y),
+            blur: blur.min(MAX_SHADOW_BLUR),
+            spread: clamp(spread),
+            color,
+            inset,
+        });
+    }
+    out.truncate(MAX_SHADOWS);
+    Some(out)
+}
+
+/// The parts of a comma-separated list, keeping functions (`rgb(1, 2, 3)`)
+/// whole.
+fn split_commas(v: &str) -> impl Iterator<Item = &str> {
+    let mut rest = Some(v);
+    std::iter::from_fn(move || {
+        let s = rest?;
+        let mut depth = 0i32;
+        for (i, c) in s.char_indices() {
+            match c {
+                '(' => depth += 1,
+                ')' => depth -= 1,
+                ',' if depth <= 0 => {
+                    rest = Some(&s[i + 1..]);
+                    return Some(&s[..i]);
+                }
+                _ => {}
+            }
+        }
+        rest = None;
+        Some(s)
+    })
 }
 
 /// Space-separated words, keeping functions such as `rgb(1, 2, 3)` whole.

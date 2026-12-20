@@ -1432,3 +1432,23 @@ fn percentage_corners_are_of_the_border_box_each_way() {
         .collect();
     assert_eq!(borders, [[50.0, 25.0]], "the border takes the same corners");
 }
+
+#[test]
+fn a_shadow_follows_percentage_corners() {
+    // Outer shadows take the border box's corners; inset ones the padding
+    // box's, less the border.
+    let doc = simplehtml::normalize_first_party(
+        "<body style='margin:0'><div style='width:100px;height:40px;border:4px solid #000;\
+         border-radius:50%;box-shadow:0 2px 6px #000, inset 0 0 3px #f00'></div></body>",
+    );
+    let l = layout(&doc, 300.0, &mut Fixed, &|_| None);
+    let shadows: Vec<([f32; 2], bool)> = l
+        .paints
+        .iter()
+        .filter_map(|p| match p {
+            Paint::Shadow { radius, inset, .. } => Some((*radius, *inset)),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(shadows, [([54.0, 24.0], false), ([50.0, 20.0], true)]);
+}

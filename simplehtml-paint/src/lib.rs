@@ -28,7 +28,8 @@
 //!
 //! Everything `PAINT.md` in simplehtml describes: fills with rounded corners,
 //! solid, dashed and dotted borders, dashed text decorations, text (with its
-//! letter spacing), pictures stretched or repeated, and nested clips. Colours
+//! letter spacing), pictures stretched or repeated, blurred box shadows, and
+//! nested clips. Colours
 //! are blended in sRGB, as browsers do. Pictures come from your [`Images`]
 //! ([`Pictures`] holds those a `simplehtml::pictures::PictureLoader` loaded);
 //! an image with none draws as a faint grey box, as in IdealOS. The note a
@@ -251,6 +252,9 @@ fn extent(laid: &Layout) -> f32 {
             | Paint::Image { rect, .. }
             | Paint::Background { clip: rect, .. } => rect.x + rect.w,
             Paint::Text { x, w, .. } => x + w,
+            // A shadow doesn't widen a page, as overflow in a browser
+            // doesn't count it.
+            Paint::Shadow { .. } => return r,
         };
         r.max(clips.last().map_or(right, |&c| c.min(right)))
     })

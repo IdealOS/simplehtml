@@ -203,6 +203,29 @@ pub enum Paint {
         /// How opaque to draw it, from 0 to 1.
         opacity: f32,
     },
+    /// A box's shadow (`box-shadow`, in first-party pages): the shape of
+    /// `rect` with its corners rounded by `radius`, grown by `spread` on
+    /// every side (shrunk, if it's negative), moved by `offset`, and
+    /// blurred by `blur`. An outer shadow is drawn only outside `rect`, the
+    /// box's border box; an `inset` one only inside `rect`, its padding box,
+    /// and only where the moved shape doesn't cover.
+    Shadow {
+        /// The border box (an outer shadow) or the padding box (`inset`).
+        rect: Rect,
+        /// That box's corners' radii, across and down (as [`Paint::Fill`]'s).
+        radius: [f32; 2],
+        /// How far right and down the shadow is moved.
+        offset: [f32; 2],
+        /// The blur radius: the edge fades over twice this, centred on
+        /// where it would be unblurred (a Gaussian of half this deviation).
+        blur: f32,
+        /// How much the shape grows on every side (shrinks, if negative).
+        spread: f32,
+        /// The colour, the box's opacity applied.
+        color: Rgba,
+        /// Drawn inside the box, not outside.
+        inset: bool,
+    },
     /// What follows, up to the matching `EndClip`, is cut to `rect`.
     Clip {
         /// The area to cut to.
@@ -446,6 +469,15 @@ impl Layout {
                         return Err(format!("background of node {node}, opacity {opacity}"));
                     }
                 }
+                Paint::Shadow { rect: r, radius, offset, blur, spread, .. } => {
+                    rect("shadow", r)?;
+                    length("shadow radius", radius[0])?;
+                    length("shadow radius", radius[1])?;
+                    length("shadow blur", *blur)?;
+                    if !(offset.iter().all(|o| o.is_finite()) && spread.is_finite()) {
+                        return Err(format!("shadow offset {offset:?} spread {spread}"));
+                    }
+                }
                 Paint::Clip { rect: r } => rect("clip", r)?,
                 Paint::EndClip => {}
             }
@@ -507,6 +539,14 @@ impl Layout {
                 Paint::Background { clip, rect, repeat, node, .. } => {
                     format!("background {} in {} {repeat:?} node {node}", r(rect), r(clip))
                 }
+                Paint::Shadow { rect, offset, blur, spread, color, inset, .. } => format!(
+                    "shadow{} {} offset {:.0},{:.0} blur {blur:.0} spread {spread:.0} {:?}",
+                    if *inset { " inset" } else { "" },
+                    r(rect),
+                    offset[0],
+                    offset[1],
+                    color.0
+                ),
                 Paint::Clip { rect } => format!("clip {}", r(rect)),
                 Paint::EndClip => "end clip".into(),
             };
@@ -548,7 +588,7 @@ pub fn check_widths(
         l.fuel_used = 0;
         l
     };
-    doc.validate(&crate::Limits::default()).map_err(|e| format!("tree fails validation: {e}"))?;
+    doc.validate(&crate::Limits::of(doc.profile)).map_err(|e| format!("tree fails validation: {e}"))?;
     let mut kept = Intrinsics::default();
     let measure = &mut FixedMeasure;
     for &width in widths {
@@ -917,6 +957,7 @@ impl Paint {
             | Paint::Line { rect, .. }
             | Paint::Border { rect, .. }
             | Paint::Image { rect, .. }
+            | Paint::Shadow { rect, .. }
             | Paint::Clip { rect } => rect.offset(dx, dy),
             Paint::Background { clip, rect, .. } => {
                 clip.offset(dx, dy);
@@ -2153,11 +2194,13 @@ impl<'a> Engine<'a> {
         usize::from(!s.background.is_transparent())
             + usize::from(s.background_image && id.and_then(|id| self.background_of(id)).is_some())
             + usize::from(s.border.iter().any(|b| b.used_width() > 0.0))
+            + s.extras.as_ref().map_or(0, |x| x.shadows.len())
     }
 
-    /// A box's fill, background picture and border, in that order, each
-    /// handed to `put` as it's made: this runs for every box, every layout,
-    /// so there's nothing in between to allocate or copy.
+    /// A box's outer shadows, fill, background picture, inset shadows and
+    /// border, in that order (CSS's painting order, the first shadow on
+    /// top), each handed to `put` as it's made: this runs for every box,
+    /// every layout, so there's nothing in between to allocate or copy.
     fn box_paints(
         &self,
         id: Option<NodeId>,
@@ -2170,6 +2213,10 @@ impl<'a> Engine<'a> {
             return;
         }
         let radius = corner_radii(s.border_radius, rect);
+        let shadows = s.shadows();
+        if !shadows.is_empty() {
+            shadow_paints(s, rect, opacity, false, &mut put);
+        }
         if !s.background.is_transparent() {
             put(Paint::Fill { rect, color: faded(s.background, opacity), radius });
         }
@@ -2177,6 +2224,9 @@ impl<'a> Engine<'a> {
             && let Some(b) = id.and_then(|id| self.background_of(id))
         {
             put(self.background_paint(b, s, rect, opacity));
+        }
+        if !shadows.is_empty() {
+            shadow_paints(s, rect, opacity, true, &mut put);
         }
         if s.border.iter().any(|b| b.used_width() > 0.0) {
             put(Paint::Border {
@@ -4879,13 +4929,47 @@ struct Slot {
     rowspan: usize,
 }
 
+/// Box `s`'s outer shadows (or, `inset`, its inset ones) for its border box
+/// `rect`, the last first, so the first is drawn on top. An inset shadow
+/// is of the padding box, with the corners the border leaves inside.
+fn shadow_paints(s: &Style, rect: Rect, opacity: f32, inset: bool, put: &mut impl FnMut(Paint)) {
+    let b = s.border.map(|b| b.used_width());
+    let (rect, radius) = if inset {
+        let pad = Rect {
+            x: rect.x + b[3],
+            y: rect.y + b[0],
+            w: (rect.w - b[1] - b[3]).max(0.0),
+            h: (rect.h - b[0] - b[2]).max(0.0),
+        };
+        let inner = b[0].max(b[3]);
+        (pad, corner_radii(s.border_radius, rect).map(|r| (r - inner).max(0.0)))
+    } else {
+        (rect, corner_radii(s.border_radius, rect))
+    };
+    for sh in s.shadows().iter().rev().filter(|sh| sh.inset == inset) {
+        // Made even when it can't be seen: [`Engine::box_paint_count`]
+        // counts every shadow.
+        let color = faded(sh.color.unwrap_or(s.color), opacity);
+        put(Paint::Shadow {
+            rect,
+            radius,
+            offset: [sh.x, sh.y],
+            blur: sh.blur,
+            spread: sh.spread,
+            color,
+            inset,
+        });
+    }
+}
+
 /// Fades paints laid out at full opacity.
 fn fade_all(paints: &mut [Paint], opacity: f32) {
     for p in paints {
         match p {
-            Paint::Fill { color, .. } | Paint::Line { color, .. } | Paint::Text { color, .. } => {
-                *color = faded(*color, opacity)
-            }
+            Paint::Fill { color, .. }
+            | Paint::Line { color, .. }
+            | Paint::Text { color, .. }
+            | Paint::Shadow { color, .. } => *color = faded(*color, opacity),
             Paint::Border { colors, .. } => *colors = colors.map(|c| faded(c, opacity)),
             Paint::Image { opacity: o, .. } | Paint::Background { opacity: o, .. } => *o *= opacity,
             Paint::Clip { .. } | Paint::EndClip => {}

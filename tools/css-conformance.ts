@@ -119,7 +119,7 @@ function render(chrome: string, c: Case, out: string) {
   }
 }
 
-const AHEM_DIR = join(REPO, "crates", "simplehtml", "tests", "ahem");
+const AHEM_DIR = join(REPO, "simplehtml", "tests", "ahem");
 export const LAYOUT_WIDTH = 600;
 
 /**
