@@ -285,8 +285,10 @@ enum Origin {
     Inline,
 }
 
-/// How many hash buckets of worked-out cascades a document keeps.
-const MAX_SHARED: usize = 4096;
+/// About how many worked-out cascades a document keeps (hash buckets, each
+/// mostly of one): each holds two styles a band, so a page of all different
+/// elements can't make them take much memory.
+const MAX_SHARED: usize = 1024;
 
 /// What an element's computed styles depend on, but its parent's styles:
 /// [`Builder::compute`] finds a cascade it has worked out before by it.

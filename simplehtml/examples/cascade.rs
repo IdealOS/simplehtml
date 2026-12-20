@@ -1,6 +1,7 @@
 //! Times normalizing each HTML page of the perf corpus (tests/perf), and the
-//! cascade inside it (the `normalize.cascade` span), as the median of several
-//! runs, in wall-clock milliseconds:
+//! cascade inside it (the `normalize.cascade` span), as the median and the
+//! fastest of several runs, in wall-clock milliseconds (on a busy machine,
+//! the fastest is the steadier):
 //!
 //! `cargo run --release -p simplehtml --example cascade [-- --runs N] [PAGE...]`
 //!
@@ -66,9 +67,10 @@ const PAGES: [&str; 10] = [
     "mixed",
 ];
 
-fn median(mut v: Vec<Duration>) -> Duration {
+/// The median and the fastest.
+fn median_min(mut v: Vec<Duration>) -> (Duration, Duration) {
     v.sort();
-    v[v.len() / 2]
+    (v[v.len() / 2], v[0])
 }
 
 fn ms(d: Duration) -> String {
@@ -112,9 +114,11 @@ fn main() {
     let totals = Arc::new(Mutex::new(HashMap::new()));
     let subscriber = SpanTimes { totals: totals.clone(), ..Default::default() };
     tracing::subscriber::set_global_default(subscriber).expect("one subscriber");
-    println!("median of {runs} runs, in ms\n");
-    println!("| page | normalize | cascade | nodes |");
-    println!("|---|---:|---:|---:|");
+    println!("{runs} runs, in ms\n");
+    println!(
+        "| page | normalize (median) | cascade (median) | normalize (fastest) | cascade (fastest) | nodes |"
+    );
+    println!("|---|---:|---:|---:|---:|---:|");
     for (name, html) in &pages {
         let mut whole = Vec::new();
         let mut cascade = Vec::new();
@@ -131,6 +135,14 @@ fn main() {
                 cascade.push(totals.lock().unwrap().get("normalize.cascade").copied().unwrap_or_default());
             }
         }
-        println!("| {name} | {} | {} | {nodes} |", ms(median(whole)), ms(median(cascade)));
+        let (whole, whole_min) = median_min(whole);
+        let (cascade, cascade_min) = median_min(cascade);
+        println!(
+            "| {name} | {} | {} | {} | {} | {nodes} |",
+            ms(whole),
+            ms(cascade),
+            ms(whole_min),
+            ms(cascade_min)
+        );
     }
 }
