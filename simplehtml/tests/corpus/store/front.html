@@ -12,8 +12,7 @@ body { margin: 0; font-family: system-ui, sans-serif; color: #1d1d1f; background
 h3 { font-size: 20px; margin: 28px 0 12px }
 .cards { display: flex; flex-wrap: wrap; gap: 16px }
 .card { flex: 1 1 240px; background: #fff; border-radius: 16px; padding: 16px; display: flex; gap: 12px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.06) }
-.icon { position: relative; width: 56px; aspect-ratio: 1; align-self: flex-start; border-radius: 14px; background: radial-gradient(circle at 30% 30%, #fff, #9ec5ff 70%); flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08) }
-.card .new { position: absolute; top: -6px; right: -10px; padding: 1px 6px; border-radius: 9px; background: #e5413a; color: #fff; font-size: 11px; font-weight: bold; line-height: 16px }
+.icon { width: 56px; aspect-ratio: 1; align-self: flex-start; border-radius: 14px; background: radial-gradient(circle at 30% 30%, #fff, #9ec5ff 70%); flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08) }
 .card:hover { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 12px 28px rgba(0, 0, 0, 0.14) }
 .card:hover .get, .get:focus { background: #0071e3; color: #fff }
 .install:hover { background: #eef4ff }
@@ -27,7 +26,7 @@ h3 { font-size: 20px; margin: 28px 0 12px }
 <h3>New and updated</h3>
 <div class="cards">
 <div class="card"><div class="icon"></div><div><b>Calculator</b><span>Sums, scientific and money</span></div><a class="get" href="app:store/install/calculator">Get</a></div>
-<div class="card" id="weather"><div class="icon"><span class="new">New</span></div><div><b>Weather</b><span>Forecasts for where you are</span></div><a class="get" href="app:store/install/weather">Get</a></div>
+<div class="card" id="weather"><div class="icon"></div><div><b>Weather</b><span>Forecasts for where you are</span></div><a class="get" href="app:store/install/weather">Get</a></div>
 <div class="card"><div class="icon"></div><div><b>Podcasts</b><span>Listen to the shows you follow</span></div><a class="get" href="app:store/install/podcasts">Get</a></div>
 <div class="card"><div class="icon"></div><div><b>Shortwave</b><span>Internet radio from everywhere</span></div><a class="get" href="app:store/install/shortwave">Get</a></div>
 <div class="card"><div class="icon"></div><div><b>Text Editor</b><span>Write without getting in your way</span></div><a class="get" href="app:store/install/texteditor">Get</a></div>

@@ -1,0 +1,244 @@
+title: Some("Discover (badges)")
+lang: Some("en")
+bands: [0, 481]
+profile: FirstParty
+
+== from 0px
+Document Block {color #1d1d1f, bg #f5f5f7, Sans}
+  Generic Block {margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)]}
+    Generic Block {margin [Px(0.0), Px(0.0), Px(20.0), Px(0.0)]}
+      Heading(1) Block {size 30, weight 700}
+        "Discover"
+      Generic Block {color #86868b, bg #ffffff, padding [Px(8.0), Px(14.0), Px(8.0), Px(14.0)], shadow inset 0,1 blur 3 spread 0 #000000/64}
+        "Search apps"
+    Generic Block {color #ffffff, bg #1d4ed8, padding [Px(18.0), Px(18.0), Px(18.0), Px(18.0)], shadow 0,10 blur 30 spread 0 #1d4ed8/89, gradient Linear { angle: 135.0 } [#1d4ed8, #7c3aed]}
+      Heading(2) Block {size 26, weight 700, margin [Px(0.0), Px(0.0), Px(6.0), Px(0.0)]}
+        "Editor's choice: Foliate"
+      Paragraph Block {margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)]}
+        "A simple and modern reader for the books you own."
+      Generic InlineBlock {color #1d4ed8, bg #ffffff, weight 600, padding [Px(8.0), Px(22.0), Px(8.0), Px(22.0)], shadow 0,2 blur 6 spread 0 #000000/51}
+        "Install"
+    Heading(3) Block {size 20, weight 700, margin [Px(28.0), Px(0.0), Px(12.0), Px(0.0)]}
+      "New and updated"
+    Generic Flex
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, position Relative, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
+        Generic Block
+          Generic Block {weight 700}
+            "Calculator"
+          Generic Inline {color #6e6e73, size 14}
+            "Sums, scientific and money"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15} #weather
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, position Relative, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
+          Generic Inline {color #ffffff, bg #e5413a, size 11, weight 700, padding [Px(1.0), Px(6.0), Px(1.0), Px(6.0)], position Absolute, inset [Px(-6.0), Px(-10.0), Auto, Auto]}
+            "New"
+        Generic Block
+          Generic Block {weight 700}
+            "Weather"
+          Generic Inline {color #6e6e73, size 14}
+            "Forecasts for where you are"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, position Relative, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
+        Generic Block
+          Generic Block {weight 700}
+            "Podcasts"
+          Generic Inline {color #6e6e73, size 14}
+            "Listen to the shows you follow"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, position Relative, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
+        Generic Block
+          Generic Block {weight 700}
+            "Shortwave"
+          Generic Inline {color #6e6e73, size 14}
+            "Internet radio from everywhere"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, position Relative, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
+        Generic Block
+          Generic Block {weight 700}
+            "Text Editor"
+          Generic Inline {color #6e6e73, size 14}
+            "Write without getting in your way"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, position Relative, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
+        Generic Block
+          Generic Block {weight 700}
+            "Loupe"
+          Generic Inline {color #6e6e73, size 14}
+            "Look at your pictures"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+Hover on node 12:
+  node 12 {bg #eef4ff}
+  node 13 {bg #eef4ff}
+Hover on node 17:
+  node 17 {2 shadows}
+  node 24 {color #ffffff, bg #0071e3}
+  node 25 {color #ffffff, bg #0071e3}
+Focus on node 24:
+  node 24 {color #ffffff, bg #0071e3}
+  node 25 {color #ffffff, bg #0071e3}
+Hover on node 26:
+  node 26 {2 shadows}
+  node 35 {color #ffffff, bg #0071e3}
+  node 36 {color #ffffff, bg #0071e3}
+Focus on node 35:
+  node 35 {color #ffffff, bg #0071e3}
+  node 36 {color #ffffff, bg #0071e3}
+Hover on node 37:
+  node 37 {2 shadows}
+  node 44 {color #ffffff, bg #0071e3}
+  node 45 {color #ffffff, bg #0071e3}
+Focus on node 44:
+  node 44 {color #ffffff, bg #0071e3}
+  node 45 {color #ffffff, bg #0071e3}
+Hover on node 46:
+  node 46 {2 shadows}
+  node 53 {color #ffffff, bg #0071e3}
+  node 54 {color #ffffff, bg #0071e3}
+Focus on node 53:
+  node 53 {color #ffffff, bg #0071e3}
+  node 54 {color #ffffff, bg #0071e3}
+Hover on node 55:
+  node 55 {2 shadows}
+  node 62 {color #ffffff, bg #0071e3}
+  node 63 {color #ffffff, bg #0071e3}
+Focus on node 62:
+  node 62 {color #ffffff, bg #0071e3}
+  node 63 {color #ffffff, bg #0071e3}
+Hover on node 64:
+  node 64 {2 shadows}
+  node 71 {color #ffffff, bg #0071e3}
+  node 72 {color #ffffff, bg #0071e3}
+Focus on node 71:
+  node 71 {color #ffffff, bg #0071e3}
+  node 72 {color #ffffff, bg #0071e3}
+
+== from 481px
+Document Block {color #1d1d1f, bg #f5f5f7, Sans}
+  Generic Block {margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)]}
+    Generic Flex {margin [Px(0.0), Px(0.0), Px(20.0), Px(0.0)]}
+      Heading(1) Block {size 30, weight 700}
+        "Discover"
+      Generic Block {color #86868b, bg #ffffff, padding [Px(8.0), Px(14.0), Px(8.0), Px(14.0)], shadow inset 0,1 blur 3 spread 0 #000000/64}
+        "Search apps"
+    Generic Block {color #ffffff, bg #1d4ed8, padding [Px(28.0), Px(28.0), Px(28.0), Px(28.0)], shadow 0,10 blur 30 spread 0 #1d4ed8/89, gradient Linear { angle: 135.0 } [#1d4ed8, #7c3aed]}
+      Heading(2) Block {size 26, weight 700, margin [Px(0.0), Px(0.0), Px(6.0), Px(0.0)]}
+        "Editor's choice: Foliate"
+      Paragraph Block {margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)]}
+        "A simple and modern reader for the books you own."
+      Generic InlineBlock {color #1d4ed8, bg #ffffff, weight 600, padding [Px(8.0), Px(22.0), Px(8.0), Px(22.0)], shadow 0,2 blur 6 spread 0 #000000/51}
+        "Install"
+    Heading(3) Block {size 20, weight 700, margin [Px(28.0), Px(0.0), Px(12.0), Px(0.0)]}
+      "New and updated"
+    Generic Flex
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, position Relative, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
+        Generic Block
+          Generic Block {weight 700}
+            "Calculator"
+          Generic Inline {color #6e6e73, size 14}
+            "Sums, scientific and money"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15} #weather
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, position Relative, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
+          Generic Inline {color #ffffff, bg #e5413a, size 11, weight 700, padding [Px(1.0), Px(6.0), Px(1.0), Px(6.0)], position Absolute, inset [Px(-6.0), Px(-10.0), Auto, Auto]}
+            "New"
+        Generic Block
+          Generic Block {weight 700}
+            "Weather"
+          Generic Inline {color #6e6e73, size 14}
+            "Forecasts for where you are"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, position Relative, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
+        Generic Block
+          Generic Block {weight 700}
+            "Podcasts"
+          Generic Inline {color #6e6e73, size 14}
+            "Listen to the shows you follow"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, position Relative, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
+        Generic Block
+          Generic Block {weight 700}
+            "Shortwave"
+          Generic Inline {color #6e6e73, size 14}
+            "Internet radio from everywhere"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, position Relative, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
+        Generic Block
+          Generic Block {weight 700}
+            "Text Editor"
+          Generic Inline {color #6e6e73, size 14}
+            "Write without getting in your way"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+      Generic Flex {bg #ffffff, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)], shadow 0,1 blur 2 spread 0 #000000/20, shadow 0,4 blur 12 spread 0 #000000/15}
+        Generic Block {width Px(56.0), shadow inset 0,0 blur 0 spread 1 #000000/20, aspect ratio 1, position Relative, gradient Radial { circle: true, size: FarthestCorner, at: [Percent(30.0), Percent(30.0)] } [#ffffff, #9ec5ff Percent(70.0)]}
+        Generic Block
+          Generic Block {weight 700}
+            "Loupe"
+          Generic Inline {color #6e6e73, size 14}
+            "Look at your pictures"
+        Generic Inline {color #0071e3, bg #e8e8ed, weight 600, margin [Px(0.0), Px(0.0), Px(0.0), Auto], padding [Px(4.0), Px(14.0), Px(4.0), Px(14.0)]}
+          "Get"
+Hover on node 12:
+  node 12 {bg #eef4ff}
+  node 13 {bg #eef4ff}
+Hover on node 17:
+  node 17 {2 shadows}
+  node 24 {color #ffffff, bg #0071e3}
+  node 25 {color #ffffff, bg #0071e3}
+Focus on node 24:
+  node 24 {color #ffffff, bg #0071e3}
+  node 25 {color #ffffff, bg #0071e3}
+Hover on node 26:
+  node 26 {2 shadows}
+  node 35 {color #ffffff, bg #0071e3}
+  node 36 {color #ffffff, bg #0071e3}
+Focus on node 35:
+  node 35 {color #ffffff, bg #0071e3}
+  node 36 {color #ffffff, bg #0071e3}
+Hover on node 37:
+  node 37 {2 shadows}
+  node 44 {color #ffffff, bg #0071e3}
+  node 45 {color #ffffff, bg #0071e3}
+Focus on node 44:
+  node 44 {color #ffffff, bg #0071e3}
+  node 45 {color #ffffff, bg #0071e3}
+Hover on node 46:
+  node 46 {2 shadows}
+  node 53 {color #ffffff, bg #0071e3}
+  node 54 {color #ffffff, bg #0071e3}
+Focus on node 53:
+  node 53 {color #ffffff, bg #0071e3}
+  node 54 {color #ffffff, bg #0071e3}
+Hover on node 55:
+  node 55 {2 shadows}
+  node 62 {color #ffffff, bg #0071e3}
+  node 63 {color #ffffff, bg #0071e3}
+Focus on node 62:
+  node 62 {color #ffffff, bg #0071e3}
+  node 63 {color #ffffff, bg #0071e3}
+Hover on node 64:
+  node 64 {2 shadows}
+  node 71 {color #ffffff, bg #0071e3}
+  node 72 {color #ffffff, bg #0071e3}
+Focus on node 71:
+  node 71 {color #ffffff, bg #0071e3}
+  node 72 {color #ffffff, bg #0071e3}
