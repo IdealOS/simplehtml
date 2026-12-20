@@ -6,7 +6,8 @@
 
 use simplehtml::layout::{FixedMeasure as Fixed, GradientShape, Layout, Paint, Rect, layout};
 use simplehtml::style::{
-    AspectRatio, ColorStop, Gradient, GradientKind, Length, ObjectFit, Position, RadialSize, Shadow,
+    AspectRatio, Breadth, ColorStop, Gradient, GradientKind, GridLine, Length, ObjectFit, Position,
+    RadialSize, Shadow, Track,
 };
 use simplehtml::{Doc, Kind, NodeId, Rgba, normalize, normalize_first_party};
 
@@ -796,4 +797,177 @@ fn an_open_modal_is_drawn_over_positioned_boxes() {
     let at = |c: Rgba| l.paints.iter().position(|p| matches!(p, Paint::Fill { color, .. } if *color == c));
     let (badge, dialog) = (at(Rgba([255, 0, 0, 255])).unwrap(), at(Rgba([0, 255, 0, 255])).unwrap());
     assert!(badge < dialog, "the dialog over the positioned box: {:?}", l.paints);
+}
+
+// ---- grid ----
+
+#[test]
+fn grid_templates_and_places_parse_in_first_party_pages() {
+    let doc = normalize_first_party(
+        "<div id=a style='display: grid; grid-template-columns: [start] 100px repeat(2, 1fr) minmax(min-content, 30%) [end]'>a</div>\
+         <div id=b style='display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) 40px'>b</div>\
+         <div id=c style='display: grid; display: block; grid-template-columns: 1fr'>c</div>\
+         <div id=d style='grid-column: 2 / span 3; grid-row: -1'>d</div>\
+         <div id=e style='grid-area: 1 / 2 / 3 / 4; justify-self: end'>e</div>\
+         <div id=f style='display: grid; grid-template-columns: 1fr minmax(1fr, 2fr)'>f</div>",
+    );
+    let style = |id| doc.style(by_id(&doc, id), 0);
+    let fr = |n| Track { min: Breadth::Auto, max: Breadth::Fr(n) };
+    let a = style("a").grid().unwrap();
+    assert_eq!(
+        a.columns,
+        vec![
+            Track { min: Breadth::Px(100.0), max: Breadth::Px(100.0) },
+            fr(1.0),
+            fr(1.0),
+            Track { min: Breadth::MinContent, max: Breadth::Percent(30.0) }
+        ]
+    );
+    let b = style("b").grid().unwrap();
+    let r = b.repeat_columns.as_ref().unwrap();
+    assert!(r.fit && r.at == 0 && r.tracks == vec![Track { min: Breadth::Px(120.0), max: Breadth::Fr(1.0) }]);
+    assert_eq!(b.columns.len(), 1);
+    assert!(style("c").grid().is_none(), "display: block after grid");
+    assert_eq!(style("d").grid_place().column, [GridLine::Line(2), GridLine::Span(3)]);
+    assert_eq!(style("d").grid_place().row, [GridLine::Line(-1), GridLine::Auto]);
+    let e = style("e").grid_place();
+    assert_eq!(
+        (e.row, e.column),
+        ([GridLine::Line(1), GridLine::Line(3)], [GridLine::Line(2), GridLine::Line(4)])
+    );
+    assert!(style("f").grid().unwrap().columns.is_empty(), "a share can't be a least size");
+}
+
+#[test]
+fn untrusted_documents_and_content_get_no_grid() {
+    let html = "<div style='display: grid; grid-template-columns: 50px 50px'><p>a</p><p>b</p></div>";
+    let l = layout(&normalize(html), 300.0, &mut Fixed, &|_| None);
+    let mut ys: Vec<f32> = l.boxes.values().map(|b| b.y).collect();
+    ys.dedup();
+    assert!(l.boxes.values().all(|b| b.w > 100.0), "blocks, as wide as the page: {:?}", l.boxes);
+    let doc =
+        normalize_first_party("<div data-untrusted><div style='display: grid; grid-column: 2'>x</div></div>");
+    assert!(doc.styles.iter().all(|s| s.grid().is_none() && s.grid_place() == Default::default()));
+}
+
+#[test]
+fn items_go_in_the_next_free_cells_unless_placed() {
+    let (doc, l) = first_party(
+        "<style>body { margin: 0 } div div { height: 10px }</style>\
+         <div style='display: grid; grid-template-columns: repeat(3, 50px); gap: 5px'>\
+         <div id=a></div><div id=b style='grid-column: span 2'></div><div id=c style='grid-row: 1; grid-column: 3'></div>\
+         <div id=d></div><div id=e style='grid-column: 1 / -1'></div></div>",
+        400.0,
+    );
+    let at = |id| {
+        let r = l.boxes[&by_id(&doc, id)];
+        (r.x, r.y, r.w)
+    };
+    assert_eq!(at("c"), (110.0, 0.0, 50.0), "placed first");
+    assert_eq!(at("a"), (0.0, 0.0, 50.0));
+    assert_eq!(at("b"), (0.0, 15.0, 105.0), "doesn't fit beside a, under c's");
+    assert_eq!(at("d"), (110.0, 15.0, 50.0));
+    assert_eq!(at("e"), (0.0, 30.0, 160.0), "all the lines given");
+}
+
+#[test]
+fn auto_fill_makes_as_many_columns_as_fit() {
+    for (width, columns) in [(100.0, 1), (250.0, 2), (420.0, 3), (440.0, 4), (1000.0, 9)] {
+        let (doc, l) = first_party(
+            "<style>body { margin: 0 }</style><div style='display: grid; gap: 10px; \
+             grid-template-columns: repeat(auto-fill, minmax(100px, 1fr))'>\
+             <div id=a>a</div><div>b</div><div>c</div><div>d</div><div>e</div><div>f</div><div>g</div><div>h</div><div>i</div></div>",
+            width,
+        );
+        let w = l.boxes[&by_id(&doc, "a")].w;
+        let expect = (width.max(100.0) - 10.0 * (columns - 1) as f32) / columns as f32;
+        assert_eq!(w, expect, "at {width}px");
+    }
+}
+
+#[test]
+fn an_inline_grid_is_as_wide_as_its_columns() {
+    let (doc, l) = first_party(
+        "<span id=g style='display: inline-grid; grid-template-columns: auto 30px; column-gap: 4px'>\
+         <b>word</b><i></i></span>",
+        400.0,
+    );
+    // "word" at 8px a character, then the gap and 30px.
+    assert_eq!(l.boxes[&by_id(&doc, "g")].w, 32.0 + 4.0 + 30.0);
+}
+
+// ---- host elements (m7 #1042) ----
+
+const HOSTS: &str = "<style>body { margin: 0 } p { margin: 0; height: 20px }</style>\
+    <p>Before</p>\
+    <div id=install data-host=install-button style='width: 120px'>\
+      <a href='https://example.com/get'>Get it</a><p>fallback</p></div>\
+    <span id=inline data-host=stars>★★★</span>\
+    <div id=bad data-host='not ok!'>x</div>\
+    <p>After</p>";
+
+#[test]
+fn hosts_are_named_in_first_party_pages_only() {
+    let doc = normalize_first_party(HOSTS);
+    let names: Vec<(&str, &str)> = doc
+        .hosts
+        .iter()
+        .map(|h| (doc.nodes[h.node as usize].anchor.as_deref().unwrap(), h.name.as_str()))
+        .collect();
+    assert_eq!(names, [("install", "install-button"), ("inline", "stars")], "a bad name isn't one");
+    assert_eq!(doc.host(by_id(&doc, "install")), Some("install-button"));
+    doc.validate(&simplehtml::Limits::of(doc.profile)).unwrap();
+    assert!(normalize(HOSTS).hosts.is_empty(), "none in mail");
+    let mut demoted = doc.clone();
+    demoted.set_hosted([by_id(&doc, "install")]);
+    demoted.demote();
+    assert!(demoted.hosts.is_empty() && demoted.hosted.is_empty());
+}
+
+#[test]
+fn a_drawn_hosts_fallback_sizes_its_box_but_isnt_drawn() {
+    let mut doc = normalize_first_party(HOSTS);
+    let install = by_id(&doc, "install");
+    let shown = layout(&doc, 400.0, &mut Fixed, &|_| None);
+    shown.check(&doc).unwrap();
+    let rect = shown.boxes[&install];
+    assert_eq!(
+        shown.hosts.iter().map(|h| (h.node, h.rect)).collect::<Vec<_>>(),
+        [(install, rect)],
+        "inline: no box"
+    );
+    assert_eq!(rect.w, 120.0);
+    let texts = |l: &Layout| l.paints.iter().filter(|p| matches!(p, Paint::Text { .. })).count();
+    assert_eq!(shown.links.len(), 1, "its fallback's link, while it's drawn");
+
+    doc.set_hosted([install, by_id(&doc, "bad")].into_iter().chain([999]));
+    assert_eq!(doc.hosted, [install], "only hosts");
+    let hosted = layout(&doc, 400.0, &mut Fixed, &|_| None);
+    hosted.check(&doc).unwrap();
+    assert_eq!(hosted.boxes[&install], rect, "the same box");
+    assert_eq!(hosted.height, shown.height);
+    assert_eq!(hosted.hosts, shown.hosts);
+    assert!(hosted.links.is_empty(), "no link in what isn't drawn");
+    assert_eq!(texts(&hosted), texts(&shown) - 2, "its two runs of text gone");
+}
+
+#[test]
+fn positioned_boxes_and_dialogs_in_a_drawn_hosts_fallback_arent_drawn() {
+    let mut doc = normalize_first_party(
+        "<style>body { margin: 0 }</style><div style='position: relative; height: 50px'>\
+         <div id=h data-host=x style='height: 20px'>\
+           <div style='position: absolute; top: 0; left: 0; width: 5px; height: 5px; background: #f00'></div>\
+           <dialog id=d>in</dialog><button id=open command=show-modal commandfor=d>Open</button></div></div>",
+    );
+    doc.run_command(by_id(&doc, "open"));
+    let red = Rgba([255, 0, 0, 255]);
+    let fills = |l: &Layout| {
+        l.paints.iter().filter(|p| matches!(p, Paint::Fill { color, .. } if *color == red)).count()
+    };
+    let shown = layout(&doc, 300.0, &mut Fixed, &|_| None);
+    assert_eq!((fills(&shown), shown.top_layer.len()), (1, 1));
+    doc.set_hosted([by_id(&doc, "h")]);
+    let hosted = layout(&doc, 300.0, &mut Fixed, &|_| None);
+    hosted.check(&doc).unwrap();
+    assert_eq!((fills(&hosted), hosted.top_layer.len()), (0, 0));
 }

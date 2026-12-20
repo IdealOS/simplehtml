@@ -144,6 +144,131 @@ pub struct Extras {
     /// `top`, `right`, `bottom` and `left` (`inset`), unless all are `auto`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub inset: Option<[Length; 4]>,
+    /// `display: grid` (or `inline-grid`): its children are laid out in
+    /// [`Extras::grid`]'s tracks. (Its `display` is `block`, as an untrusted
+    /// page has it.)
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "std::ops::Not::not"))]
+    pub display_grid: bool,
+    /// A grid container's tracks and how its items are aligned, if any are
+    /// given.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub grid: Option<Box<GridTemplate>>,
+    /// Where a grid item goes (`grid-column`, `grid-row`) and how it's
+    /// aligned across its area (`justify-self`), if given.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub grid_place: Option<GridPlace>,
+}
+
+/// The most tracks a grid has across or down: more are left out.
+pub const MAX_TRACKS: usize = 1000;
+
+/// A grid track's size: its least and most, as `minmax()` gives them. A
+/// plain size is both (`1fr` is `minmax(auto, 1fr)`).
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct Track {
+    /// The least it may be: never [`Breadth::Fr`].
+    pub min: Breadth,
+    /// The most it may be.
+    pub max: Breadth,
+}
+
+/// One end of a [`Track`]'s size.
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub enum Breadth {
+    /// CSS pixels.
+    Px(f32),
+    /// A percentage of the grid's content box.
+    Percent(f32),
+    /// A share of the room left (`fr`): only ever a track's most.
+    Fr(f32),
+    /// As much as what's in it asks for.
+    Auto,
+    /// As narrow as what's in it can go.
+    MinContent,
+    /// As wide as what's in it is on one line.
+    MaxContent,
+}
+
+impl Track {
+    /// A track as wide as its content: `auto`.
+    pub const AUTO: Track = Track { min: Breadth::Auto, max: Breadth::Auto };
+}
+
+/// A grid container's tracks (`grid-template-columns` and `-rows`, and
+/// the implicit ones), and `justify-items`.
+#[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct GridTemplate {
+    /// The columns given, `repeat()`s written out; at most [`MAX_TRACKS`].
+    pub columns: Vec<Track>,
+    /// The rows given, the same way.
+    pub rows: Vec<Track>,
+    /// A `repeat(auto-fill, ...)` or `repeat(auto-fit, ...)` among the
+    /// columns: repeated as often as fits.
+    pub repeat_columns: Option<AutoRepeat>,
+    /// The same among the rows: in a grid whose height isn't given, once.
+    pub repeat_rows: Option<AutoRepeat>,
+    /// `grid-auto-columns`: the size of columns past those given.
+    pub auto_columns: Track,
+    /// `grid-auto-rows`.
+    pub auto_rows: Track,
+    /// `justify-items`: how items sit across their areas.
+    pub justify_items: Align,
+}
+
+impl Default for GridTemplate {
+    fn default() -> GridTemplate {
+        GridTemplate {
+            columns: Vec::new(),
+            rows: Vec::new(),
+            repeat_columns: None,
+            repeat_rows: None,
+            auto_columns: Track::AUTO,
+            auto_rows: Track::AUTO,
+            justify_items: Align::Stretch,
+        }
+    }
+}
+
+/// Tracks repeated as many times as fit (`repeat(auto-fill, ...)`).
+#[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct AutoRepeat {
+    /// `auto-fit`: repeats no item is in take no room.
+    pub fit: bool,
+    /// Where they go among the tracks given: before the track at this index.
+    pub at: u16,
+    /// The tracks repeated.
+    pub tracks: Vec<Track>,
+}
+
+/// Where a grid item goes: its column's and row's start and end lines,
+/// and `justify-self`.
+#[derive(Clone, Copy, Debug, PartialEq, Default)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct GridPlace {
+    /// `grid-column-start` and `-end`.
+    pub column: [GridLine; 2],
+    /// `grid-row-start` and `-end`.
+    pub row: [GridLine; 2],
+    /// `justify-self`, unless it's `auto` (the container's `justify-items`).
+    pub justify_self: Option<Align>,
+}
+
+/// One edge of a grid item's area.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub enum GridLine {
+    /// Placed for it.
+    #[default]
+    Auto,
+    /// A line by number, from 1; a negative one counts back from the end
+    /// of the tracks given. Never 0; within [`MAX_TRACKS`] either way.
+    Line(i16),
+    /// So many tracks from the other edge: at least 1, at most [`MAX_TRACKS`].
+    Span(u16),
 }
 
 /// How a box is positioned (`position`), other than in the flow.
@@ -1127,6 +1252,48 @@ impl Style {
                 length("object position", at[0], -MAX_LENGTH)?;
                 length("object position", at[1], -MAX_LENGTH)?;
             }
+            if let Some(g) = &x.grid {
+                let breadth = |b: Breadth| match b {
+                    Breadth::Px(v) => within("track size", v, 0.0..=MAX_LENGTH),
+                    Breadth::Percent(v) => within("track size", v, 0.0..=MAX_PERCENT),
+                    Breadth::Fr(v) => within("track share", v, 0.0..=MAX_FLEX),
+                    _ => Ok(()),
+                };
+                let tracks = |list: &[Track]| -> Result<(), String> {
+                    if list.len() > MAX_TRACKS {
+                        return Err(format!("{} tracks", list.len()));
+                    }
+                    for t in list {
+                        if let Breadth::Fr(_) = t.min {
+                            return Err("a track's least size is a share".into());
+                        }
+                        breadth(t.min)?;
+                        breadth(t.max)?;
+                    }
+                    Ok(())
+                };
+                tracks(&g.columns)?;
+                tracks(&g.rows)?;
+                tracks(&[g.auto_columns, g.auto_rows])?;
+                for r in [&g.repeat_columns, &g.repeat_rows].into_iter().flatten() {
+                    if r.tracks.is_empty() || r.at as usize > MAX_TRACKS {
+                        return Err("a repeat with no tracks, or past the rest".into());
+                    }
+                    tracks(&r.tracks)?;
+                }
+            }
+            if let Some(p) = x.grid_place {
+                for l in p.column.iter().chain(&p.row) {
+                    let ok = match *l {
+                        GridLine::Auto => true,
+                        GridLine::Line(n) => n != 0 && n.unsigned_abs() as usize <= MAX_TRACKS,
+                        GridLine::Span(n) => n >= 1 && n as usize <= MAX_TRACKS,
+                    };
+                    if !ok {
+                        return Err(format!("grid line {l:?}"));
+                    }
+                }
+            }
             if let Some(inset) = x.inset {
                 for l in inset {
                     length("inset", l, -MAX_LENGTH)?;
@@ -1253,6 +1420,14 @@ impl Style {
         self.extras.get_or_insert_with(Default::default)
     }
 
+    fn grid_template(&mut self) -> &mut GridTemplate {
+        self.extras().grid.get_or_insert_with(Default::default)
+    }
+
+    fn grid_place_mut(&mut self) -> &mut GridPlace {
+        self.extras().grid_place.get_or_insert_with(Default::default)
+    }
+
     /// Takes what [`Extras`] property `name` sets from `from`: a gradient,
     /// for `background` or `background-image`.
     fn take_extras(&mut self, name: &str, from: &Style) {
@@ -1266,6 +1441,22 @@ impl Style {
             let p = from.extras.as_ref().and_then(|x| x.object_position);
             if p.is_some() || self.extras.is_some() {
                 self.extras().object_position = p;
+            }
+        }
+        if name == "display" {
+            let g = from.is_grid();
+            if g || self.extras.is_some() {
+                self.extras().display_grid = g;
+            }
+        }
+        if name.starts_with("grid")
+            || matches!(name, "justify-items" | "justify-self" | "place-items" | "place-self")
+        {
+            let x = from.extras.as_ref();
+            let (t, p) = (x.and_then(|x| x.grid.clone()), x.and_then(|x| x.grid_place));
+            if t.is_some() || p.is_some() || self.extras.is_some() {
+                let mine = self.extras();
+                (mine.grid, mine.grid_place) = (t, p);
             }
         }
         if name == "position" {
@@ -1333,6 +1524,23 @@ impl Style {
     /// Its `position`, unless it's `static`.
     pub fn position(&self) -> Option<Position> {
         self.extras.as_ref().and_then(|x| x.position)
+    }
+
+    /// Whether it's a grid container (`display: grid`).
+    pub fn is_grid(&self) -> bool {
+        self.extras.as_ref().is_some_and(|x| x.display_grid)
+    }
+
+    /// Its grid's tracks, if it's a grid container.
+    pub fn grid(&self) -> Option<&GridTemplate> {
+        static EMPTY: std::sync::LazyLock<GridTemplate> = std::sync::LazyLock::new(GridTemplate::default);
+        let x = self.extras.as_ref().filter(|x| x.display_grid)?;
+        Some(x.grid.as_deref().unwrap_or(&EMPTY))
+    }
+
+    /// Where it goes as a grid item.
+    pub fn grid_place(&self) -> GridPlace {
+        self.extras.as_ref().and_then(|x| x.grid_place).unwrap_or_default()
     }
 
     /// Its `top`, `right`, `bottom` and `left`.
@@ -1644,6 +1852,9 @@ impl Style {
             s.flex.get_or_insert_with(Default::default)
         }
         let gap = |t: &str| px(t, size).filter(|g| *g >= 0.0);
+        if name == "display" && self.extras.is_some() {
+            self.extras().display_grid = false;
+        }
         match name {
             "display" if lower == "flex" => {
                 self.display = Display::Flex;
@@ -1800,6 +2011,85 @@ impl Style {
                     && (p.is_some() || self.extras.is_some())
                 {
                     self.extras().object_position = p;
+                }
+            }
+            "display" if matches!(lower, "grid" | "inline-grid") => {
+                self.apply(name, value, parent_size);
+                self.extras().display_grid = true;
+            }
+            "grid-template-columns" | "grid-template-rows" => {
+                let Some((tracks, repeat)) = track_list(lower, size) else { return };
+                let g = self.grid_template();
+                if name == "grid-template-columns" {
+                    (g.columns, g.repeat_columns) = (tracks, repeat);
+                } else {
+                    (g.rows, g.repeat_rows) = (tracks, repeat);
+                }
+            }
+            "grid-template" => {
+                // Rows, then columns; areas' names aren't read.
+                let Some((rows, columns)) = lower.split_once('/') else { return };
+                if let (Some(r), Some(c)) = (track_list(rows, size), track_list(columns, size)) {
+                    let g = self.grid_template();
+                    ((g.rows, g.repeat_rows), (g.columns, g.repeat_columns)) = (r, c);
+                }
+            }
+            "grid-auto-columns" | "grid-auto-rows" => {
+                let Some(t) = tokens(lower).next().and_then(|t| track(t, size)) else { return };
+                let g = self.grid_template();
+                *if name == "grid-auto-columns" { &mut g.auto_columns } else { &mut g.auto_rows } = t;
+            }
+            "justify-items" => {
+                if let Some(a) = align(lower.trim_start_matches("legacy ").trim()) {
+                    self.grid_template().justify_items = a;
+                }
+            }
+            "justify-self" => {
+                let a = if lower == "auto" { None } else { align(lower) };
+                if a.is_some() || lower == "auto" {
+                    self.grid_place_mut().justify_self = a;
+                }
+            }
+            "place-items" | "place-self" => {
+                let mut t = tokens(lower);
+                let first = t.next().unwrap_or("");
+                let second = t.next().unwrap_or(first);
+                let (along, across) = if name == "place-items" {
+                    ("align-items", "justify-items")
+                } else {
+                    ("align-self", "justify-self")
+                };
+                self.apply_first_party(along, first, parent_size);
+                self.apply_first_party(across, second, parent_size);
+            }
+            "grid-gap" | "grid-row-gap" | "grid-column-gap" => {
+                self.apply_first_party(&name[5..], value, parent_size);
+            }
+            "grid-column" | "grid-row" | "grid-column-start" | "grid-column-end" | "grid-row-start"
+            | "grid-row-end" | "grid-area" => {
+                let parts: Vec<&str> = lower.split('/').map(str::trim).collect();
+                let Some(lines) = parts.iter().map(|p| grid_line(p)).collect::<Option<Vec<GridLine>>>()
+                else {
+                    return;
+                };
+                if lines.len() > if name == "grid-area" { 4 } else { 2 } {
+                    return;
+                }
+                let at = |i: usize| lines.get(i).copied();
+                // A shorthand's end left out is `auto` (or, after a line
+                // number, the same: names aren't read).
+                let place = self.grid_place_mut();
+                match name {
+                    "grid-column" => place.column = [lines[0], at(1).unwrap_or(GridLine::Auto)],
+                    "grid-row" => place.row = [lines[0], at(1).unwrap_or(GridLine::Auto)],
+                    "grid-column-start" => place.column[0] = lines[0],
+                    "grid-column-end" => place.column[1] = lines[0],
+                    "grid-row-start" => place.row[0] = lines[0],
+                    "grid-row-end" => place.row[1] = lines[0],
+                    _ => {
+                        place.row = [lines[0], at(2).unwrap_or(GridLine::Auto)];
+                        place.column = [at(1).unwrap_or(GridLine::Auto), at(3).unwrap_or(GridLine::Auto)];
+                    }
                 }
             }
             "position" => {
@@ -2377,6 +2667,119 @@ fn box_shadows(v: &str, em: f32) -> Option<Vec<Shadow>> {
 
 /// An `aspect-ratio` value: `Some(None)` for `auto`, `None` for one that
 /// doesn't parse.
+/// One end of a grid track's size: a length, a percentage, `fr`, `auto`,
+/// `min-content` or `max-content`.
+fn breadth(t: &str, em: f32) -> Option<Breadth> {
+    Some(match t {
+        "auto" => Breadth::Auto,
+        "min-content" => Breadth::MinContent,
+        "max-content" => Breadth::MaxContent,
+        _ => {
+            if let Some(n) = t.strip_suffix("fr") {
+                let n = number(n)?;
+                return (n >= 0.0).then_some(Breadth::Fr(n.min(MAX_FLEX)));
+            }
+            match length(t, em)? {
+                Length::Px(v) if v >= 0.0 => Breadth::Px(v),
+                Length::Percent(p) if p >= 0.0 => Breadth::Percent(p),
+                _ => return None,
+            }
+        }
+    })
+}
+
+/// A grid track's size: a [`breadth`], `minmax(a, b)` or `fit-content(l)`
+/// (taken as `minmax(auto, l)`).
+fn track(t: &str, em: f32) -> Option<Track> {
+    if let Some(inner) = t.strip_prefix("minmax(").and_then(|r| r.strip_suffix(')')) {
+        let (a, b) = inner.split_once(',')?;
+        let (min, max) = (breadth(a.trim(), em)?, breadth(b.trim(), em)?);
+        return (!matches!(min, Breadth::Fr(_))).then_some(Track { min, max });
+    }
+    if let Some(inner) = t.strip_prefix("fit-content(").and_then(|r| r.strip_suffix(')')) {
+        let max = breadth(inner.trim(), em).filter(|b| matches!(b, Breadth::Px(_) | Breadth::Percent(_)))?;
+        return Some(Track { min: Breadth::Auto, max });
+    }
+    let b = breadth(t, em)?;
+    Some(Track { min: if let Breadth::Fr(_) = b { Breadth::Auto } else { b }, max: b })
+}
+
+/// A grid track list (`grid-template-columns`): its tracks, `repeat()`s
+/// written out, and a `repeat(auto-fill, ...)` or `(auto-fit, ...)` apart.
+/// Line names are skipped. `none` is no tracks.
+fn track_list(v: &str, em: f32) -> Option<(Vec<Track>, Option<AutoRepeat>)> {
+    let mut out = Vec::new();
+    let mut auto: Option<AutoRepeat> = None;
+    if v.trim() == "none" {
+        return Some((out, auto));
+    }
+    // Names in brackets go: `[a b]` may hold spaces.
+    let mut v = v.to_string();
+    while let Some(open) = v.find('[') {
+        let close = v[open..].find(']').map_or(v.len(), |c| open + c + 1);
+        v.replace_range(open..close, " ");
+    }
+    for t in tokens(&v) {
+        if let Some(inner) = t.strip_prefix("repeat(").and_then(|r| r.strip_suffix(')')) {
+            let (count, list) = inner.split_once(',')?;
+            let tracks: Vec<Track> = tokens(list).map(|t| track(t, em)).collect::<Option<_>>()?;
+            if tracks.is_empty() {
+                return None;
+            }
+            match count.trim() {
+                c @ ("auto-fill" | "auto-fit") => {
+                    // One a list, and only of sizes it can count.
+                    let fixed = |b: Breadth| matches!(b, Breadth::Px(_) | Breadth::Percent(_));
+                    if auto.is_some() || !tracks.iter().all(|t| fixed(t.min) || fixed(t.max)) {
+                        return None;
+                    }
+                    auto = Some(AutoRepeat { fit: c == "auto-fit", at: out.len() as u16, tracks });
+                }
+                c => {
+                    let n: usize = c.parse().ok().filter(|&n| n >= 1)?;
+                    for _ in 0..n.min(MAX_TRACKS) {
+                        if out.len() + tracks.len() > MAX_TRACKS {
+                            break;
+                        }
+                        out.extend_from_slice(&tracks);
+                    }
+                }
+            }
+        } else {
+            out.push(track(t, em)?);
+        }
+        out.truncate(MAX_TRACKS);
+    }
+    Some((out, auto))
+}
+
+/// A grid line: `auto`, a number other than 0 or `span` and one; a line's
+/// name, which isn't read, is `auto`.
+fn grid_line(v: &str) -> Option<GridLine> {
+    let mut span = false;
+    let mut n: Option<i64> = None;
+    for t in v.split_whitespace() {
+        match t {
+            "span" => span = true,
+            "auto" => return Some(GridLine::Auto),
+            _ => match t.parse::<i64>() {
+                Ok(v) => n = Some(v),
+                Err(_) if t.chars().all(|c| c.is_alphanumeric() || c == '-' || c == '_') => {}
+                Err(_) => return None,
+            },
+        }
+    }
+    let max = MAX_TRACKS as i64;
+    Some(match (span, n) {
+        (true, Some(n)) if n >= 1 => GridLine::Span(n.min(max) as u16),
+        (true, None) => GridLine::Span(1),
+        (true, _) => return None,
+        (false, Some(0)) => return None,
+        (false, Some(n)) => GridLine::Line(n.clamp(-max, max) as i16),
+        (false, None) => GridLine::Auto,
+    })
+}
+
 fn aspect_ratio(v: &str) -> Option<Option<AspectRatio>> {
     let v = v.trim().to_ascii_lowercase();
     let (auto, rest) = if let Some(r) = v.strip_prefix("auto") {
