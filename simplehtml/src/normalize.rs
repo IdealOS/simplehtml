@@ -332,6 +332,8 @@ struct Computed {
     /// [`Builder::computed_legacy`] and [`Builder::computed_background`].
     legacy: u64,
     background: Option<String>,
+    /// The styles' set, once an element has been made with them.
+    set: std::cell::Cell<Option<u16>>,
 }
 
 impl Computed {
@@ -373,6 +375,8 @@ struct Builder<'a> {
     /// parent's styles, rules, attributes and `style` are another's gets its
     /// styles without working them out again.
     shared: std::cell::RefCell<FxHashMap<u64, Vec<Computed>>>,
+    /// Where [`Self::compute`] last found or kept its cascade in `shared`.
+    computed_shared: std::cell::Cell<Option<(u64, usize)>>,
     /// Full selector matches left: a page built to make matching slow stops
     /// being styled by its sheets rather than taking the worker's time.
     budget: std::cell::Cell<u32>,
@@ -445,6 +449,7 @@ impl<'a> Builder<'a> {
             index,
             above: std::cell::RefCell::new(vec![None; dom.nodes.len()]),
             shared: std::cell::RefCell::new(FxHashMap::default()),
+            computed_shared: std::cell::Cell::new(None),
             budget: std::cell::Cell::new(MATCH_BUDGET),
             bands,
             limits,
@@ -525,7 +530,7 @@ impl<'a> Builder<'a> {
         });
         let mut children = Vec::new();
         if let Some(b) = body {
-            self.children_into(b, &root_styles, 0, &mut children);
+            self.children_into(b, &root_styles, set, 0, &mut children);
         }
         self.tidy_whitespace(&root_styles, &mut children);
         self.nodes[0].children = children;
@@ -715,7 +720,16 @@ impl<'a> Builder<'a> {
 
     /// Adds `dom_i`'s children to `out`, as children of an element with
     /// `styles` at `depth`.
-    fn children_into(&mut self, dom_i: usize, styles: &[Style], depth: usize, out: &mut Vec<NodeId>) {
+    /// The nodes of `dom_i`'s children, in a parent styled `styles`, which
+    /// are style set `set`.
+    fn children_into(
+        &mut self,
+        dom_i: usize,
+        styles: &[Style],
+        set: u16,
+        depth: usize,
+        out: &mut Vec<NodeId>,
+    ) {
         let dom = self.dom;
         for &c in &dom.nodes[dom_i].children {
             if self.full() {
@@ -723,17 +737,18 @@ impl<'a> Builder<'a> {
             }
             match &dom.nodes[c].data {
                 Data::Text(t) => {
-                    if let Some(id) = self.text(t, styles) {
+                    if let Some(id) = self.text(t, styles, set) {
                         out.push(id);
                     }
                 }
-                Data::Element { .. } => self.element(c, styles, depth, out),
+                Data::Element { .. } => self.element(c, styles, set, depth, out),
                 _ => {}
             }
         }
     }
 
-    fn text(&mut self, raw: &str, styles: &[Style]) -> Option<NodeId> {
+    /// A text node, styled as its parent: `styles`, which are style set `set`.
+    fn text(&mut self, raw: &str, styles: &[Style], set: u16) -> Option<NodeId> {
         let mut t: String = match styles[0].white_space {
             WhiteSpace::Normal | WhiteSpace::NoWrap => collapse(raw),
             WhiteSpace::PreLine => raw
@@ -761,7 +776,6 @@ impl<'a> Builder<'a> {
             }
         }
         self.text_bytes += t.len();
-        let set = self.intern(styles);
         Some(self.push(Node {
             kind: Kind::Text(t),
             role: Role::Text,
@@ -776,7 +790,7 @@ impl<'a> Builder<'a> {
         }))
     }
 
-    fn element(&mut self, i: usize, parent: &[Style], depth: usize, out: &mut Vec<NodeId>) {
+    fn element(&mut self, i: usize, parent: &[Style], parent_set: u16, depth: usize, out: &mut Vec<NodeId>) {
         let dom = self.dom;
         let Some(tag) = dom.tag(i).cloned() else {
             self.dropped(|| Dropped::Element(dom.foreign_name(i).unwrap_or("svg").to_string()));
@@ -846,6 +860,7 @@ impl<'a> Builder<'a> {
             _ => {}
         }
         let styles = self.compute(i, parent);
+        let shared = self.computed_shared.take();
         let legacy = self.computed_legacy.get();
         let background = self.computed_background.take();
         if styles.iter().all(|s| s.display == Display::None) {
@@ -857,7 +872,7 @@ impl<'a> Builder<'a> {
             self.truncated = true;
             let mut text = String::new();
             dom.text(i, &mut text);
-            if let Some(id) = self.text(&text, parent) {
+            if let Some(id) = self.text(&text, parent, parent_set) {
                 out.push(id);
             }
             return;
@@ -870,7 +885,15 @@ impl<'a> Builder<'a> {
             }
             self.cells += 1;
         }
-        let set = self.intern(&styles);
+        // Like elements share a cascade, and so its style set.
+        let known = shared.and_then(|(h, n)| self.shared.borrow()[&h][n].set.get());
+        let set = known.unwrap_or_else(|| {
+            let set = self.intern(&styles);
+            if let Some((h, n)) = shared {
+                self.shared.borrow()[&h][n].set.set(Some(set));
+            }
+            set
+        });
         // Untrusted content in a first-party page: this element and all in it.
         let was_untrusted = self.untrusted;
         if self.profile == Profile::FirstParty && dom.attr(i, "data-untrusted").is_some() {
@@ -962,7 +985,7 @@ impl<'a> Builder<'a> {
         if !leaf {
             let mut children = Vec::new();
             self.legacy_align.push(legacy);
-            self.children_into(i, &styles, depth + 1, &mut children);
+            self.children_into(i, &styles, set, depth + 1, &mut children);
             self.legacy_align.pop();
             self.tidy_whitespace(&styles, &mut children);
             if let Some(url) = background
@@ -1479,10 +1502,12 @@ impl<'a> Builder<'a> {
             parent_legacy,
         };
         let hash = share.then(|| key.hash(parent));
+        self.computed_shared.set(None);
         if let Some(hash) = hash
             && let Some(seen) = self.shared.borrow().get(&hash)
-            && let Some(c) = seen.iter().find(|c| c.is(&key, parent))
+            && let Some((n, c)) = seen.iter().enumerate().find(|(_, c)| c.is(&key, parent))
         {
+            self.computed_shared.set(Some((hash, n)));
             self.computed_legacy.set(c.legacy);
             *self.computed_background.borrow_mut() = c.background.clone();
             return c.styles.clone();
@@ -1610,7 +1635,9 @@ impl<'a> Builder<'a> {
             // A NaN in the parent's style would never be found again.
             #[allow(clippy::eq_op)]
             if shared.len() < MAX_SHARED && parent == parent {
-                shared.entry(hash).or_default().push(Computed {
+                let seen = shared.entry(hash).or_default();
+                self.computed_shared.set(Some((hash, seen.len())));
+                seen.push(Computed {
                     tag: ua.to_string(),
                     attributes: attributes.clone(),
                     rules: key.rules,
@@ -1622,6 +1649,7 @@ impl<'a> Builder<'a> {
                     styles: styles.clone(),
                     legacy: legacy_bands,
                     background,
+                    set: std::cell::Cell::new(None),
                 });
             }
         }
