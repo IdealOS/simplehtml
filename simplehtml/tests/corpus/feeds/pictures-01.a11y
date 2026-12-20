@@ -1,0 +1,21 @@
+Document
+  Heading(2) "Responsive pictures in a feed item"
+    Text "Responsive pictures in a feed item"
+  Paragraph
+    Text "Blogs often give a picture in several sizes, and let the reader choose."
+  Figure
+    Image "A harbor at dawn"
+    Text "The harbor, with a width-described srcset."
+  Paragraph
+    Text "Some name sharper copies by density instead:"
+  Paragraph
+    Image "Logo"
+  Paragraph
+    Text "And some use a picture element, with modern formats first and art direction for small screens:"
+  Figure
+    Image "A walled garden"
+    Text "A walled garden, chosen from a picture element."
+  Paragraph
+    Text "A lazy-loaded one whose srcset is only in WebP keeps its src:"
+  Paragraph
+    Image "A bridge"

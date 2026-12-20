@@ -46,6 +46,13 @@ pub struct Limits {
     /// `blob:<hash>`, say): such a source is kept as an
     /// [`ImageSrc::Relative`] one, for the embedder to find.
     pub image_schemes: &'static [&'static str],
+    /// The widest a picture is shown, in CSS pixels: what a `srcset` or
+    /// `<picture>` source is chosen for, and the viewport width a
+    /// `<source media>` is matched against. 800 by default.
+    pub picture_width: u32,
+    /// Device pixels per CSS pixel, for choosing a `srcset` candidate: 2 by
+    /// default, so pictures stay sharp on a high-density screen.
+    pub picture_scale: f32,
 }
 
 /// Whose content a document is, which decides what normalizing keeps and the
@@ -115,6 +122,8 @@ impl Default for Limits {
             bands: 4,
             link_schemes: &[],
             image_schemes: &[],
+            picture_width: 800,
+            picture_scale: 2.0,
         }
     }
 }

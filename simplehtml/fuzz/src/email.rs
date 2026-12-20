@@ -153,6 +153,22 @@ const TEXTS: [&str; 10] = [
     "<span dir=rtl>مرحبا <b>بكم</b> abc 123</span>",
 ];
 
+/// `srcset` values, well formed and not.
+const SRCSETS: [&str; 8] = [
+    "a.png 1x, b.png 2x",
+    "https://x.example/s.jpg 400w, https://x.example/l.jpg 1600w",
+    "a.webp 800w, b.jpg 400w 300h",
+    "data:image/png;base64,iVBORw0KGgo= 2x",
+    "a,b.png, c.png 3x,,",
+    "x.png 0w, y.png -1x, z.png 1e40x, w.png 99999999999w",
+    "a.png (1x, 2x), b.png 2é",
+    "  ,  ",
+];
+
+/// `<source media>` values.
+const MEDIAS: [&str; 4] =
+    ["(max-width: 600px)", "(min-width: 600px) and (max-width: 9000px)", "print", "(min-width:"];
+
 fn pick<'a>(u: &mut Unstructured, from: &[&'a str]) -> Result<&'a str> {
     Ok(u.choose(from)?)
 }
@@ -197,6 +213,9 @@ fn open(u: &mut Unstructured, tag: &str, out: &mut String) -> Result<()> {
     attributes(u, out)?;
     if tag == "img" {
         out.push_str(" src=\"cid:x\" alt=\"pic\"");
+        if u.ratio(1, 3)? {
+            out.push_str(&format!(" srcset=\"{}\"", pick(u, &SRCSETS)?));
+        }
     }
     if tag == "a" {
         out.push_str(" href=\"https://example.com/\"");
@@ -243,7 +262,28 @@ fn element(u: &mut Unstructured, tags: &[&str], depth: u32, out: &mut String) ->
     let tag = pick(u, tags)?;
     open(u, tag, out)?;
     match tag {
-        "br" | "img" | "hr" => return Ok(()),
+        "img" => {
+            // Sometimes inside a <picture>, after its sources.
+            if u.ratio(1, 4)? {
+                let img_at = out.rfind("<img").unwrap_or(out.len());
+                let mut sources = String::from("<picture>");
+                for _ in 0..u.int_in_range(1..=3)? {
+                    sources.push_str("<source");
+                    if u.ratio(1, 2)? {
+                        sources.push_str(&format!(" media=\"{}\"", pick(u, &MEDIAS)?));
+                    }
+                    if u.ratio(1, 2)? {
+                        sources
+                            .push_str(&format!(" type=\"{}\"", pick(u, &["image/webp", "image/jpeg", ""])?));
+                    }
+                    sources.push_str(&format!(" srcset=\"{}\">", pick(u, &SRCSETS)?));
+                }
+                out.insert_str(img_at, &sources);
+                out.push_str("</picture>");
+            }
+            return Ok(());
+        }
+        "br" | "hr" => return Ok(()),
         "table" => table(u, depth, out)?,
         "ul" | "ol" => {
             for _ in 0..u.int_in_range(1..=3)? {
