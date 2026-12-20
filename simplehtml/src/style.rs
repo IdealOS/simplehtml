@@ -705,8 +705,22 @@ pub type Sides<T> = [T; 4];
 /// and never `Auto` or negative. Square corners, most boxes', keep
 /// nothing, and styles share one copy of the rest, so a style is no bigger
 /// for them: normalize copies and compares styles all the time.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Default, PartialEq)]
 pub struct Radii(Option<std::sync::Arc<[[Length; 2]; 4]>>);
+
+/// Short: normalize keys styles by their `Debug` text (`Builder::intern`),
+/// so a corner's eight lengths printed in full would cost every rounded
+/// box's style. Square is `square`, eight alike one length, else all eight;
+/// no two radii print alike.
+impl std::fmt::Debug for Radii {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match &self.0 {
+            None => f.write_str("square"),
+            Some(all) if all.iter().flatten().all(|l| l == &all[0][0]) => write!(f, "{:?}", all[0][0]),
+            Some(all) => write!(f, "{:?}", **all),
+        }
+    }
+}
 
 impl Radii {
     /// Four square corners.
@@ -3436,6 +3450,25 @@ pub fn text_align_attr(v: &str) -> Option<TextAlign> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn radii_print_short_and_never_alike() {
+        use Length::{Percent, Px};
+        let one = format!("{:?}", Radii::each(Px(4.0)));
+        assert_eq!(one, "Px(4.0)");
+        assert_eq!(format!("{:?}", Radii::SQUARE), "square");
+        let other = [
+            Radii::each(Percent(4.0)),
+            Radii::each(Px(4.0)).with_corner(2, [Px(4.0), Px(5.0)]),
+            Radii::each(Px(4.0)).with_corner(0, [Px(0.0), Px(0.0)]),
+            Radii::SQUARE,
+        ];
+        let printed: Vec<String> = other.iter().map(|r| format!("{r:?}")).collect();
+        for (i, a) in printed.iter().enumerate() {
+            assert_ne!(a, &one);
+            assert!(printed[i + 1..].iter().all(|b| b != a), "{a} twice");
+        }
+    }
+
     #[test]
     fn border_radius_sets_each_corner_as_css_expands_it() {
         use Length::{Percent, Px};
