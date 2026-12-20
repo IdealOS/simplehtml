@@ -168,7 +168,7 @@ fn style(u: &mut Unstructured) -> Result<Style> {
     )?;
     let mut s = Style { display, ..Style::default() };
     for _ in 0..u.int_in_range(0..=12)? {
-        match u.int_in_range(0..=42)? {
+        match u.int_in_range(0..=43)? {
             0 => s.color = rgba(u)?,
             1 => s.background = rgba(u)?,
             2 => {
@@ -307,6 +307,41 @@ fn style(u: &mut Unstructured) -> Result<Style> {
                         inset: u.arbitrary()?,
                     });
                 }
+            }
+            42 => {
+                use simplehtml::style::{ColorStop, Gradient, GradientKind, RadialSize};
+                let len = |u: &mut Unstructured| -> Result<Length> {
+                    Ok(if u.arbitrary()? {
+                        Length::Px(u.int_in_range(-500..=500)? as f32)
+                    } else {
+                        Length::Percent(u.int_in_range(-100..=200)? as f32)
+                    })
+                };
+                let kind = match u.int_in_range(0..=2)? {
+                    0 => GradientKind::Linear { angle: u.int_in_range(0..=359)? as f32 },
+                    1 => GradientKind::Corner { right: u.arbitrary()?, bottom: u.arbitrary()? },
+                    _ => GradientKind::Radial {
+                        circle: u.arbitrary()?,
+                        size: match u.int_in_range(0..=4)? {
+                            0 => RadialSize::ClosestSide,
+                            1 => RadialSize::FarthestSide,
+                            2 => RadialSize::ClosestCorner,
+                            3 => RadialSize::FarthestCorner,
+                            _ => {
+                                let r = Length::Px(u.int_in_range(0..=400)? as f32);
+                                RadialSize::Given(r, r)
+                            }
+                        },
+                        at: [len(u)?, len(u)?],
+                    },
+                };
+                let mut stops = Vec::new();
+                for _ in 0..u.int_in_range(2..=6)? {
+                    let at = if u.arbitrary()? { Some(len(u)?) } else { Option::None };
+                    stops.push(ColorStop { color: rgba(u)?, at });
+                }
+                s.extras.get_or_insert_with(Default::default).gradient =
+                    Some(Gradient { kind, stops, repeating: u.arbitrary()? });
             }
             _ => s.rtl = u.arbitrary()?,
         }

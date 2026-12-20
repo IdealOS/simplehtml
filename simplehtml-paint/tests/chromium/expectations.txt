@@ -1,3 +1,4 @@
 # Whether the painter draws each page as Chrome does (tests/chromium.rs):
 # `NAME: pass`, or `NAME: fail: REASON`. A feature's PR flips its pages to pass.
 shadows: pass
+gradients: pass

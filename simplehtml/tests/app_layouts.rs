@@ -4,8 +4,8 @@
 //! fonts (every character half the font size wide), and each is checked to
 //! be left out of untrusted documents.
 
-use simplehtml::layout::{FixedMeasure as Fixed, Layout, Paint, Rect, layout};
-use simplehtml::style::Shadow;
+use simplehtml::layout::{FixedMeasure as Fixed, GradientShape, Layout, Paint, Rect, layout};
+use simplehtml::style::{ColorStop, Gradient, GradientKind, Length, RadialSize, Shadow};
 use simplehtml::{Doc, NodeId, Rgba, normalize, normalize_first_party};
 
 fn first_party(html: &str, width: f32) -> (Doc, Layout) {
@@ -142,4 +142,169 @@ fn shadows_change_no_layout() {
         )
     };
     assert_eq!(page("none"), page("0 20px 40px 30px black, inset 0 0 9px red"));
+}
+
+// ---- gradients (simplehtml#13) ----
+
+/// A gradient paint's box, shape, stops and whether it repeats.
+type Drawn = (Rect, GradientShape, Vec<(f32, Rgba)>, bool);
+
+fn gradients(l: &Layout) -> Vec<Drawn> {
+    l.paints
+        .iter()
+        .filter_map(|p| match p {
+            Paint::Gradient { clip, shape, stops, repeating, .. } => {
+                Some((*clip, *shape, stops.to_vec(), *repeating))
+            }
+            _ => None,
+        })
+        .collect()
+}
+
+#[test]
+fn gradients_parse_in_first_party_pages() {
+    let doc = normalize_first_party(
+        "<div id=a style='background: linear-gradient(red, blue)'>a</div>\
+         <div id=b style='background-image: linear-gradient(to top left, red 10%, blue 20px, blue)'>b</div>\
+         <div id=c style='background: repeating-radial-gradient(circle 10px at left 20%, red, blue 50%)'>c</div>\
+         <div id=d style='background: radial-gradient(ellipse farthest-side, red, blue)'>d</div>\
+         <div id=e style='background: linear-gradient(0.25turn, red 10% 20%, blue)'>e</div>\
+         <div id=f style='background: linear-gradient(red)'>f</div>\
+         <div id=g style='background: linear-gradient(1px, red, blue)'>g</div>\
+         <div id=h style='background: linear-gradient(red, blue); background: green'>h</div>\
+         <div id=i style='background: #fc0 linear-gradient(red, blue)'>i</div>\
+         <div id=j style='background: linear-gradient(red, 20%, blue)'>j</div>",
+    );
+    let of = |id| doc.style(by_id(&doc, id), 0).gradient().cloned();
+    let (red, blue) = (Rgba([255, 0, 0, 255]), Rgba([0, 0, 255, 255]));
+    let stop = |color, at| ColorStop { color, at };
+    assert_eq!(
+        of("a"),
+        Some(Gradient {
+            kind: GradientKind::Linear { angle: 180.0 },
+            stops: vec![stop(red, None), stop(blue, None)],
+            repeating: false
+        })
+    );
+    let b = of("b").unwrap();
+    assert_eq!(b.kind, GradientKind::Corner { right: false, bottom: false });
+    assert_eq!(b.stops[1].at, Some(Length::Px(20.0)));
+    let c = of("c").unwrap();
+    assert!(c.repeating);
+    assert_eq!(
+        c.kind,
+        GradientKind::Radial {
+            circle: true,
+            size: RadialSize::Given(Length::Px(10.0), Length::Px(10.0)),
+            at: [Length::Percent(0.0), Length::Percent(20.0)]
+        }
+    );
+    assert!(matches!(
+        of("d").unwrap().kind,
+        GradientKind::Radial { circle: false, size: RadialSize::FarthestSide, .. }
+    ));
+    let e = of("e").unwrap();
+    assert_eq!(e.kind, GradientKind::Linear { angle: 90.0 });
+    assert_eq!(e.stops.len(), 3, "a stop with two places is two");
+    assert_eq!(of("f"), None, "one colour isn't a gradient");
+    assert_eq!(of("g"), None, "a length isn't an angle");
+    assert_eq!(of("h"), None, "a later background replaces it");
+    assert_eq!(
+        doc.style(by_id(&doc, "i"), 0).background,
+        Rgba([255, 204, 0, 255]),
+        "the colour under it stays"
+    );
+    assert!(of("i").is_some());
+    // Colour hints aren't drawn yet: a gradient with one is left out.
+    assert_eq!(of("j"), None);
+}
+
+#[test]
+fn untrusted_documents_and_content_get_no_gradients() {
+    let doc = normalize("<div style='background: linear-gradient(red, blue)'>a</div>");
+    assert!(doc.styles.iter().all(|s| s.extras.is_none()));
+    let doc = normalize_first_party(
+        "<div style='background: linear-gradient(red, blue)'><div data-untrusted>\
+         <p style='background: inherit'>x</p><p style='background: radial-gradient(red, blue)'>y</p></div></div>",
+    );
+    doc.validate(&simplehtml::Limits::of(doc.profile)).unwrap();
+    for (i, n) in doc.nodes.iter().enumerate() {
+        if n.untrusted {
+            assert!(doc.style(i as NodeId, 0).gradient().is_none(), "node {i}");
+        }
+    }
+}
+
+#[test]
+fn a_gradient_is_painted_over_the_background_colour_and_under_the_border() {
+    let (_, l) = first_party(
+        "<body style='margin:0'><div style='margin: 10px; width: 100px; height: 50px; \
+         border: 2px solid #000; border-radius: 8px; opacity: 0.5; \
+         background: #fff linear-gradient(to right, red, blue)'></div>",
+        300.0,
+    );
+    let kinds: Vec<&str> = l
+        .paints
+        .iter()
+        .map(|p| match p {
+            Paint::Fill { .. } => "fill",
+            Paint::Gradient { .. } => "gradient",
+            Paint::Border { .. } => "border",
+            _ => "other",
+        })
+        .collect();
+    assert_eq!(kinds, ["fill", "gradient", "border"]);
+    let g = &gradients(&l)[0];
+    assert_eq!(g.0, Rect { x: 10.0, y: 10.0, w: 104.0, h: 54.0 }, "it fills the border box");
+    // Along the padding box, left to right.
+    assert_eq!(g.1, GradientShape::Linear { from: [12.0, 37.0], to: [112.0, 37.0] });
+    assert_eq!(g.2, [(0.0, Rgba([255, 0, 0, 128])), (1.0, Rgba([0, 0, 255, 128]))], "the box's opacity");
+}
+
+#[test]
+fn gradient_stops_are_fixed_up_as_css_says() {
+    let one = |bg: &str| {
+        let (_, l) = first_party(
+            &format!(
+                "<body style='margin:0'><div style='width: 100px; height: 100px; background: {bg}'></div>"
+            ),
+            300.0,
+        );
+        gradients(&l).remove(0)
+    };
+    let (r, g, b) = (Rgba([255, 0, 0, 255]), Rgba([0, 128, 0, 255]), Rgba([0, 0, 255, 255]));
+    // Unplaced stops share the room; a stop before the one before moves up
+    // to it; the ends move to the first stop and the last.
+    let (_, shape, stops, _) = one("linear-gradient(red 20px, green, blue 60px, red 40px)");
+    assert_eq!(shape, GradientShape::Linear { from: [50.0, 20.0], to: [50.0, 60.0] });
+    assert_eq!(stops, [(0.0, r), (0.5, g), (1.0, b), (1.0, r)]);
+    // A 45° line reaches the corners: 100√2 long.
+    let (_, shape, _, _) = one("linear-gradient(45deg, red, blue)");
+    let GradientShape::Linear { from, to } = shape else { unreachable!() };
+    assert!((from[0] - 0.0).abs() < 0.01 && (from[1] - 100.0).abs() < 0.01, "{from:?}");
+    assert!((to[0] - 100.0).abs() < 0.01 && (to[1] - 0.0).abs() < 0.01, "{to:?}");
+    // A radial one's centre stays offset 0; its ellipse is the last stop.
+    let (_, shape, stops, _) = one("radial-gradient(circle 40px, red, blue 50%)");
+    assert_eq!(shape, GradientShape::Radial { center: [50.0, 50.0], radii: [20.0, 20.0] });
+    assert_eq!(stops, [(0.0, r), (1.0, b)]);
+    // Repeating, one repeat, turned to start at the centre.
+    let (_, shape, stops, repeating) = one("repeating-radial-gradient(circle, red 5px, blue 15px)");
+    assert!(repeating);
+    assert_eq!(shape, GradientShape::Radial { center: [50.0, 50.0], radii: [10.0, 10.0] });
+    assert_eq!(stops.first().unwrap().0, 0.0);
+    assert_eq!(stops.last().unwrap().0, 1.0);
+    assert_eq!(stops.len(), 4);
+    // All at one place: a sharp edge, or the colours' average.
+    let (_, _, stops, _) = one("repeating-linear-gradient(red 10px, blue 10px)");
+    assert_eq!(stops[0].1, stops[1].1);
+}
+
+#[test]
+fn gradients_change_no_layout() {
+    let page = |bg: &str| {
+        let (_, l) =
+            first_party(&format!("<div style='background: {bg}; padding: 4px'>Some text here</div>"), 200.0);
+        l.boxes.values().map(|b| (b.x, b.y, b.w, b.h)).collect::<Vec<_>>()
+    };
+    assert_eq!(page("#eee"), page("linear-gradient(red, blue)"));
 }

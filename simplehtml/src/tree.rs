@@ -721,5 +721,21 @@ fn style_diff(s: &Style, p: &Style) -> String {
             sh.color.map_or("currentcolor".into(), hex)
         ));
     }
+    if let Some(g) = s.gradient() {
+        let stops: Vec<String> = g
+            .stops
+            .iter()
+            .map(|c| match c.at {
+                Some(at) => format!("{} {at:?}", hex(c.color)),
+                None => hex(c.color),
+            })
+            .collect();
+        parts.push(format!(
+            "{}gradient {:?} [{}]",
+            if g.repeating { "repeating " } else { "" },
+            g.kind,
+            stops.join(", ")
+        ));
+    }
     if parts.is_empty() { String::new() } else { format!(" {{{}}}", parts.join(", ")) }
 }

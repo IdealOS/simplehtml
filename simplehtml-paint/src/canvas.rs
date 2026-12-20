@@ -2,11 +2,11 @@
 
 use cosmic_text::FontSystem;
 use simplehtml::Rgba;
-use simplehtml::layout::{Paint, Rect};
+use simplehtml::layout::{GradientShape, Paint, Rect};
 use simplehtml::style::BorderStyle;
 use tiny_skia::{
-    Color, FillRule, FilterQuality, LineCap, Mask, Paint as Brush, Path, PathBuilder, Pattern, PixmapMut,
-    SpreadMode, Stroke, StrokeDash, Transform,
+    Color, FillRule, FilterQuality, GradientStop, LineCap, LinearGradient, Mask, Paint as Brush, Path,
+    PathBuilder, Pattern, PixmapMut, Point, RadialGradient, SpreadMode, Stroke, StrokeDash, Transform,
 };
 
 use crate::text::Text;
@@ -94,6 +94,44 @@ fn rounded(a: Area, radius: [f32; 2]) -> Option<Path> {
     p.cubic_to(x, y + ry - ky, x + rx - kx, y, x + rx, y);
     p.close();
     p.finish()
+}
+
+/// How many steps a gradient's colours take between two stops whose
+/// alpha differs: tiny-skia mixes colours with alpha apart, CSS with it
+/// premultiplied, and these steps (mixed as CSS does) bring it close.
+const ALPHA_STEPS: usize = 8;
+
+/// A gradient's stops for tiny-skia: those given, with steps between
+/// any two whose alpha differs, so that `red` to `transparent` fades red
+/// out rather than through grey.
+fn gradient_stops(stops: &[(f32, Rgba)]) -> Vec<GradientStop> {
+    let premul = |c: Rgba| {
+        let a = c.0[3] as f32 / 255.0;
+        [c.0[0] as f32 / 255.0 * a, c.0[1] as f32 / 255.0 * a, c.0[2] as f32 / 255.0 * a, a]
+    };
+    let mut out = Vec::with_capacity(stops.len() * 2);
+    for (i, &(at, c)) in stops.iter().enumerate() {
+        if let Some(&(before, b)) = i.checked_sub(1).map(|j| &stops[j])
+            && b.0[3] != c.0[3]
+            && at > before
+        {
+            let (pb, pc) = (premul(b), premul(c));
+            for k in 1..ALPHA_STEPS {
+                let t = k as f32 / ALPHA_STEPS as f32;
+                let m: Vec<f32> = (0..4).map(|n| pb[n] + (pc[n] - pb[n]) * t).collect();
+                let color = if m[3] > 0.0 {
+                    Color::from_rgba(m[0] / m[3], m[1] / m[3], m[2] / m[3], m[3])
+                } else {
+                    Color::from_rgba(0.0, 0.0, 0.0, 0.0)
+                };
+                if let Some(color) = color {
+                    out.push(GradientStop::new(before + (at - before) * t, color));
+                }
+            }
+        }
+        out.push(GradientStop::new(at, color(c)));
+    }
+    out
 }
 
 fn shown(widths: [f32; 4], colors: [Rgba; 4], styles: [BorderStyle; 4], i: usize) -> bool {
@@ -551,6 +589,37 @@ impl<'a, 'b> Canvas<'a, 'b> {
                     *color,
                     *inset,
                 )
+            }
+            Paint::Gradient { clip, radius, shape, stops, repeating } => {
+                let s = self.scale;
+                let at = |p: [f32; 2]| Point::from_xy(p[0] * s, (p[1] - self.scroll) * s);
+                let mode = if *repeating { SpreadMode::Repeat } else { SpreadMode::Pad };
+                let shader = match *shape {
+                    GradientShape::Linear { from, to } => LinearGradient::new(
+                        at(from),
+                        at(to),
+                        gradient_stops(stops),
+                        mode,
+                        Transform::identity(),
+                    ),
+                    // A circle of the ellipse's width, squashed to its height.
+                    GradientShape::Radial { center, radii } => {
+                        let c = at(center);
+                        RadialGradient::new(
+                            Point::zero(),
+                            Point::zero(),
+                            radii[0] * s,
+                            gradient_stops(stops),
+                            mode,
+                            Transform::from_row(1.0, 0.0, 0.0, radii[1] / radii[0], c.x, c.y),
+                        )
+                    }
+                };
+                if let (Some(shader), Some(path)) = (shader, rounded(self.area(*clip), radius.map(|r| r * s)))
+                {
+                    let b = Brush { shader, anti_alias: true, ..Brush::default() };
+                    self.fill_path(&path, FillRule::Winding, &b);
+                }
             }
             Paint::Clip { rect } => {
                 let cut = self.area(*rect).cut(self.clip()).unwrap_or(Area { w: 0.0, h: 0.0, ..self.clip() });

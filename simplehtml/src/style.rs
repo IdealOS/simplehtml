@@ -125,6 +125,10 @@ pub struct Extras {
     /// `box-shadow`, the first (topmost) first; at most [`MAX_SHADOWS`].
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Vec::is_empty"))]
     pub shadows: Vec<Shadow>,
+    /// A `linear-gradient()` or `radial-gradient()` as `background-image`
+    /// (its first layer), drawn over the background colour.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub gradient: Option<Gradient>,
 }
 
 impl Extras {
@@ -155,6 +159,82 @@ pub struct Shadow {
     /// `inset`: drawn inside the padding box, not outside the border box.
     #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "std::ops::Not::not"))]
     pub inset: bool,
+}
+
+/// The most colour stops a gradient has: more are left out.
+pub const MAX_STOPS: usize = 16;
+
+/// A gradient, as `linear-gradient()` or `radial-gradient()` gives it.
+#[derive(Clone, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct Gradient {
+    /// Which way it goes, and what shape it is.
+    pub kind: GradientKind,
+    /// Its colour stops, in order: at least two, at most [`MAX_STOPS`].
+    pub stops: Vec<ColorStop>,
+    /// `repeating-linear-gradient()` and `repeating-radial-gradient()`:
+    /// the stops repeat past the last one.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "std::ops::Not::not"))]
+    pub repeating: bool,
+}
+
+/// What sort of gradient a [`Gradient`] is.
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub enum GradientKind {
+    /// Along a line through the box's centre at `angle` degrees: 0 goes up,
+    /// 90 to the right, 180 (the default) down.
+    Linear {
+        /// The angle, from 0 to 360.
+        angle: f32,
+    },
+    /// Towards a corner (`to top right`): the angle that depends on the
+    /// box's shape, so that the line at the middle joins the other two
+    /// corners.
+    Corner {
+        /// To a right corner, or a left one.
+        right: bool,
+        /// To a bottom corner, or a top one.
+        bottom: bool,
+    },
+    /// Out from a point as circles or ellipses.
+    Radial {
+        /// A circle, or an ellipse with the box's proportions.
+        circle: bool,
+        /// How big the ending shape is.
+        size: RadialSize,
+        /// The centre, across and down from the padding box's top left: a
+        /// percentage is of the box's width (or height).
+        at: [Length; 2],
+    },
+}
+
+/// How big a radial gradient's ending shape is.
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub enum RadialSize {
+    /// Meets the side of the box nearest the centre.
+    ClosestSide,
+    /// Meets the side farthest from it.
+    FarthestSide,
+    /// Meets the corner nearest.
+    ClosestCorner,
+    /// Meets the corner farthest (the default).
+    FarthestCorner,
+    /// Given: its radius across and down (the same for a circle).
+    Given(Length, Length),
+}
+
+/// One colour stop of a gradient.
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct ColorStop {
+    /// Its colour.
+    pub color: Rgba,
+    /// Where along the gradient it is, if the page says: a percentage is of
+    /// the gradient's length. Stops without one are spread out evenly
+    /// between their neighbours.
+    pub at: Option<Length>,
 }
 
 /// `flex-direction`: which way a flex container's items go.
@@ -915,6 +995,28 @@ impl Style {
                 within("shadow blur", sh.blur, 0.0..=MAX_SHADOW_BLUR)?;
                 within("shadow spread", sh.spread, -MAX_LENGTH..=MAX_LENGTH)?;
             }
+            if let Some(g) = &x.gradient {
+                if g.stops.len() < 2 || g.stops.len() > MAX_STOPS {
+                    return Err(format!("{} gradient stops", g.stops.len()));
+                }
+                for stop in &g.stops {
+                    if let Some(at) = stop.at {
+                        length("gradient stop", at, -MAX_LENGTH)?;
+                    }
+                }
+                match g.kind {
+                    GradientKind::Linear { angle } => within("gradient angle", angle, 0.0..=360.0)?,
+                    GradientKind::Corner { .. } => {}
+                    GradientKind::Radial { size, at, .. } => {
+                        length("gradient centre", at[0], -MAX_LENGTH)?;
+                        length("gradient centre", at[1], -MAX_LENGTH)?;
+                        if let RadialSize::Given(w, h) = size {
+                            length("gradient size", w, 0.0)?;
+                            length("gradient size", h, 0.0)?;
+                        }
+                    }
+                }
+            }
         }
         for l in [self.width, self.height, self.min_width, self.max_width, self.min_height, self.max_height] {
             length("size", l, 0.0)?;
@@ -1009,6 +1111,22 @@ impl Style {
     /// The [`Extras`], made if there are none yet.
     fn extras(&mut self) -> &mut Extras {
         self.extras.get_or_insert_with(Default::default)
+    }
+
+    /// Takes what [`Extras`] property `name` sets from `from`: a gradient,
+    /// for `background` or `background-image`.
+    fn take_extras(&mut self, name: &str, from: &Style) {
+        if matches!(name, "background" | "background-image") {
+            let g = from.gradient().cloned();
+            if g.is_some() || self.extras.is_some() {
+                self.extras().gradient = g;
+            }
+        }
+    }
+
+    /// Its background gradient, if it has one.
+    pub fn gradient(&self) -> Option<&Gradient> {
+        self.extras.as_ref().and_then(|x| x.gradient.as_ref())
     }
 
     /// Its shadows, if it has any.
@@ -1428,6 +1546,17 @@ impl Style {
                     self.extras().shadows = shadows;
                 }
             }
+            "background" | "background-image" => {
+                self.apply(name, value, parent_size);
+                // The first layer's gradient, if it's one. (A shorthand or
+                // an image that doesn't parse leaves none, as a browser
+                // drops the declaration: the colour it may give stays.)
+                let first = split_commas(value).next().unwrap_or("");
+                let g = tokens(first).find_map(|t| gradient(t, size));
+                if g.is_some() || self.extras.is_some() {
+                    self.extras().gradient = g;
+                }
+            }
             _ => self.apply(name, value, parent_size),
         }
     }
@@ -1459,6 +1588,9 @@ impl Style {
     /// Sets what property `name` (a longhand or a shorthand) decides to
     /// `from`'s values.
     pub fn take(&mut self, name: &str, from: &Style) {
+        if self.extras.is_some() || from.extras.is_some() {
+            self.take_extras(name, from);
+        }
         match name {
             "display" => self.display = from.display,
             "color" => self.color = from.color,
@@ -1934,6 +2066,141 @@ fn box_shadows(v: &str, em: f32) -> Option<Vec<Shadow>> {
     }
     out.truncate(MAX_SHADOWS);
     Some(out)
+}
+
+/// A gradient function (`linear-gradient(…)`, `radial-gradient(…)` or a
+/// `repeating-` one) as a [`Gradient`]; `None` for anything else, or one
+/// that doesn't parse.
+fn gradient(t: &str, em: f32) -> Option<Gradient> {
+    let open = t.find('(')?;
+    let name = t[..open].trim().to_ascii_lowercase();
+    let inner = t[open + 1..].strip_suffix(')')?;
+    let (repeating, name) = match name.strip_prefix("repeating-") {
+        Some(n) => (true, n.to_string()),
+        None => (false, name),
+    };
+    let mut parts: Vec<&str> = split_commas(inner).map(str::trim).collect();
+    let lower = parts.first()?.to_ascii_lowercase();
+    let kind = match name.as_str() {
+        "linear-gradient" => match linear_direction(&lower) {
+            Some(k) => {
+                parts.remove(0);
+                k
+            }
+            None => GradientKind::Linear { angle: 180.0 },
+        },
+        "radial-gradient" => match radial_shape(&lower, em) {
+            Some(k) => {
+                parts.remove(0);
+                k
+            }
+            None => GradientKind::Radial {
+                circle: false,
+                size: RadialSize::FarthestCorner,
+                at: [Length::Percent(50.0); 2],
+            },
+        },
+        _ => return None,
+    };
+    let mut stops = Vec::new();
+    for p in parts {
+        let mut words = tokens(p);
+        let color = color::parse(words.next()?)?;
+        let mut ats = 0;
+        for w in words {
+            let at = length(&w.to_ascii_lowercase(), em).filter(|l| *l != Length::Auto)?;
+            // `red 10% 20%` is two stops of one colour.
+            stops.push(ColorStop { color, at: Some(at) });
+            ats += 1;
+            if ats > 2 {
+                return None;
+            }
+        }
+        if ats == 0 {
+            stops.push(ColorStop { color, at: None });
+        }
+    }
+    if stops.len() < 2 {
+        return None;
+    }
+    stops.truncate(MAX_STOPS);
+    Some(Gradient { kind, stops, repeating })
+}
+
+/// A linear gradient's first argument, if it's a direction: an angle or
+/// `to` a side or corner.
+fn linear_direction(v: &str) -> Option<GradientKind> {
+    if let Some(sides) = v.strip_prefix("to ") {
+        let (mut x, mut y) = (None, None);
+        for w in sides.split_whitespace() {
+            match w {
+                "left" | "right" if x.is_none() => x = Some(w == "right"),
+                "top" | "bottom" if y.is_none() => y = Some(w == "bottom"),
+                _ => return None,
+            }
+        }
+        return Some(match (x, y) {
+            (Some(right), Some(bottom)) => GradientKind::Corner { right, bottom },
+            (Some(right), None) => GradientKind::Linear { angle: if right { 90.0 } else { 270.0 } },
+            (None, Some(bottom)) => GradientKind::Linear { angle: if bottom { 180.0 } else { 0.0 } },
+            (None, None) => return None,
+        });
+    }
+    let (n, unit) = split_number(v)?;
+    let degrees = match unit {
+        "deg" => n,
+        "grad" => n * 0.9,
+        "rad" => n.to_degrees(),
+        "turn" => n * 360.0,
+        "" if n == 0.0 => 0.0,
+        _ => return None,
+    };
+    degrees.is_finite().then(|| GradientKind::Linear { angle: degrees.rem_euclid(360.0) })
+}
+
+/// A radial gradient's first argument, if it's its shape, size and centre:
+/// `circle`, `ellipse`, a size keyword or lengths, then `at` a position.
+fn radial_shape(v: &str, em: f32) -> Option<GradientKind> {
+    let (shape, at) = match v.split_once("at ") {
+        Some((s, a)) if s.is_empty() || s.ends_with(' ') => (s.trim(), Some(a)),
+        _ => (v.trim(), None),
+    };
+    let (mut circle, mut size, mut lengths) = (None, None, Vec::new());
+    for w in shape.split_whitespace() {
+        match w {
+            "circle" | "ellipse" if circle.is_none() => circle = Some(w == "circle"),
+            "closest-side" if size.is_none() => size = Some(RadialSize::ClosestSide),
+            "farthest-side" if size.is_none() => size = Some(RadialSize::FarthestSide),
+            "closest-corner" if size.is_none() => size = Some(RadialSize::ClosestCorner),
+            "farthest-corner" if size.is_none() => size = Some(RadialSize::FarthestCorner),
+            _ => match length(w, em) {
+                Some(l @ (Length::Px(_) | Length::Percent(_))) if size.is_none() && lengths.len() < 2 => {
+                    lengths.push(nonnegative(l))
+                }
+                _ => return None,
+            },
+        }
+    }
+    let size = match (size, lengths.as_slice()) {
+        (Some(s), []) => s,
+        (None, []) => RadialSize::FarthestCorner,
+        // One length is a circle's radius; a circle's can't be a percentage.
+        (None, [Length::Px(r)]) if circle != Some(false) => {
+            circle = Some(true);
+            RadialSize::Given(Length::Px(*r), Length::Px(*r))
+        }
+        (None, [w, h]) if circle != Some(true) => {
+            circle = Some(false);
+            RadialSize::Given(*w, *h)
+        }
+        _ => return None,
+    };
+    let at = match at {
+        Some(a) => position(tokens(a), |t: &str| length(t, em))?,
+        None if shape.is_empty() => return None,
+        None => [Length::Percent(50.0); 2],
+    };
+    Some(GradientKind::Radial { circle: circle.unwrap_or(false), size, at })
 }
 
 /// The parts of a comma-separated list, keeping functions (`rgb(1, 2, 3)`)

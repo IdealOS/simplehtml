@@ -250,7 +250,8 @@ fn extent(laid: &Layout) -> f32 {
             | Paint::Line { rect, .. }
             | Paint::Border { rect, .. }
             | Paint::Image { rect, .. }
-            | Paint::Background { clip: rect, .. } => rect.x + rect.w,
+            | Paint::Background { clip: rect, .. }
+            | Paint::Gradient { clip: rect, .. } => rect.x + rect.w,
             Paint::Text { x, w, .. } => x + w,
             // A shadow doesn't widen a page, as overflow in a browser
             // doesn't count it.

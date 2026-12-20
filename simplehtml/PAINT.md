@@ -96,6 +96,21 @@ blur whose standard deviation is half of `blur`, as in browsers.
   inside `rect` but the shape, blurred, and drawn only **inside** `rect`.
 - A box's shadows come last first, so its first shadow is drawn on top.
 
+### `Gradient { clip, radius, shape, stops, repeating }`
+A box's gradient, from a `linear-gradient()` or `radial-gradient()`
+background (first-party pages only). Fill `clip`, the box's border box, with
+its corners rounded by `radius`. It comes after the box's fill and
+background picture, before its inset shadows and border.
+- `stops` are `(offset, color)` pairs, offsets from 0 to 1 in order (two
+  at one offset make a sharp edge). Mix colours between them with alpha
+  **premultiplied**, as CSS does, so `red` to `transparent` fades red out
+  rather than through grey.
+- `shape` is `Linear { from, to }`: offset 0 at `from`, 1 at `to`, the
+  colour constant along lines across that one. Or `Radial { center, radii }`:
+  offset 0 at `center`, 1 on the ellipse with those radii (across, down).
+- Past offset 0 and 1 the first and last colour carry on, or, when
+  `repeating`, the stops repeat.
+
 ### `Clip { rect }` … `EndClip`
 Everything between a `Clip` and its matching `EndClip` is cut to `rect`.
 Clips nest: inside two of them, draw only where both rects allow. A clip is a
