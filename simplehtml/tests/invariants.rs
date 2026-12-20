@@ -161,7 +161,7 @@ fn the_check_finds_what_it_looks_for() {
         l.paints.push(p);
         l.check(&doc)
     };
-    let fill = |rect| Paint::Fill { rect, color: Rgba([0, 0, 0, 255]), radius: 0.0 };
+    let fill = |rect| Paint::Fill { rect, color: Rgba([0, 0, 0, 255]), radius: [0.0; 2] };
     assert!(with(fill(Rect { x: f32::NAN, y: 0.0, w: 1.0, h: 1.0 })).is_err());
     assert!(with(fill(Rect { x: 0.0, y: 0.0, w: -1.0, h: 1.0 })).is_err());
     assert!(with(fill(Rect { x: 0.0, y: 1e9, w: 1.0, h: 1.0 })).is_err());

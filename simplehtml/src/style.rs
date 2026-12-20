@@ -539,9 +539,14 @@ pub struct Style {
     /// `border`: top, right, bottom, left.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::border"))]
     pub border: Sides<Border>,
-    /// `border-radius`, in CSS pixels: one radius for every corner.
-    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::border_radius"))]
-    pub border_radius: f32,
+    /// `border-radius`: one radius for every corner, in CSS pixels or as a
+    /// percentage of the border box (of its width across, its height down,
+    /// so `50%` makes a box that isn't square an ellipse). Never `Auto`.
+    #[cfg_attr(
+        feature = "serde",
+        serde(skip_serializing_if = "initial::border_radius", with = "radius_format")
+    )]
+    pub border_radius: Length,
     /// `width`: of the content box. `Auto` is `auto`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::width"))]
     pub width: Length,
@@ -603,6 +608,37 @@ pub struct Style {
     /// What else only first-party pages get, where one sets any of it.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub extras: Option<Box<Extras>>,
+}
+
+/// `Style::border_radius` as trees store it: CSS pixels as a bare number, as
+/// version 1 of the format wrote them (so those trees load, and write back
+/// the same), and a percentage as a [`Length`].
+#[cfg(feature = "serde")]
+mod radius_format {
+    use super::Length;
+    use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+    #[derive(Serialize, Deserialize)]
+    #[serde(untagged)]
+    enum Stored {
+        Px(f32),
+        Length(Length),
+    }
+
+    pub fn serialize<S: Serializer>(r: &Length, s: S) -> Result<S::Ok, S::Error> {
+        match *r {
+            Length::Px(px) => Stored::Px(px),
+            other => Stored::Length(other),
+        }
+        .serialize(s)
+    }
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<Length, D::Error> {
+        Ok(match Stored::deserialize(d)? {
+            Stored::Px(px) => Length::Px(px),
+            Stored::Length(l) => l,
+        })
+    }
 }
 
 /// Whether each of a style's fields has its initial value, to leave it out.
@@ -702,7 +738,7 @@ mod initial {
     pub fn border(v: &Sides<Border>) -> bool {
         *v == style().border
     }
-    pub fn border_radius(v: &f32) -> bool {
+    pub fn border_radius(v: &Length) -> bool {
         *v == style().border_radius
     }
     pub fn width(v: &Length) -> bool {
@@ -792,7 +828,7 @@ impl Default for Style {
             margin: [Length::Px(0.0); 4],
             padding: [Length::Px(0.0); 4],
             border: [Border::NONE; 4],
-            border_radius: 0.0,
+            border_radius: Length::Px(0.0),
             width: Length::Auto,
             height: Length::Auto,
             min_width: Length::Auto,
@@ -850,7 +886,10 @@ impl Style {
             within("font size", self.font_size, MIN_FONT_SIZE..=MAX_FONT_SIZE)?;
         }
         within("letter spacing", self.letter_spacing, -MAX_LENGTH..=MAX_LENGTH)?;
-        within("border radius", self.border_radius, 0.0..=MAX_LENGTH)?;
+        if self.border_radius == Length::Auto {
+            return Err("border radius auto".into());
+        }
+        length("border radius", self.border_radius, 0.0)?;
         within("opacity", self.opacity, 0.0..=1.0)?;
         within("border spacing", self.border_spacing, 0.0..=MAX_LENGTH)?;
         match self.line_height {
@@ -1164,8 +1203,13 @@ impl Style {
                 }
             }
             "border-radius" => {
-                if let Some(r) = tokens(lower).next().and_then(|t| px(t, size)) {
-                    self.border_radius = r.max(0.0);
+                // The first radius, for every corner.
+                if let Some(r) = tokens(lower).next().and_then(|t| length(t, size)) {
+                    match r {
+                        Length::Px(r) => self.border_radius = Length::Px(r.max(0.0)),
+                        Length::Percent(p) => self.border_radius = Length::Percent(p.max(0.0)),
+                        Length::Auto => {}
+                    }
                 }
             }
             "width" => set(&mut self.width, dimension(lower, size)),
@@ -2416,6 +2460,8 @@ mod tests {
         assert_eq!(verdict("width", "calc(100% - 2px)"), Verdict::UnusedValue);
         // A value the initial style has already is still a value it uses.
         assert_eq!(verdict("text-align", "left"), Verdict::Applied);
+        assert_eq!(verdict("border-radius", "50%"), Verdict::Applied);
+        assert_eq!(verdict("border-radius", "12px"), Verdict::Applied);
         assert_eq!(verdict("font-weight", "normal"), Verdict::Applied);
         assert_eq!(value_class("calc(100% - 2px)"), "calc()");
         assert_eq!(value_class("10VW"), "<number>vw");

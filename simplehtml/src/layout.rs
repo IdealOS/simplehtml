@@ -128,8 +128,10 @@ pub enum Paint {
         rect: Rect,
         /// The colour, the box's opacity applied.
         color: Rgba,
-        /// The corners' radius, in CSS pixels.
-        radius: f32,
+        /// The corners' radii, in CSS pixels: across and down. They differ
+        /// only for a percentage on a box that isn't square (an ellipse's
+        /// quarters), and are never more than half the rectangle's side.
+        radius: [f32; 2],
     },
     /// A dotted or dashed text decoration: `rect` filled in dashes `dash`
     /// long, with gaps as long, from its left edge.
@@ -151,8 +153,10 @@ pub enum Paint {
         colors: [Rgba; 4],
         /// Each side's style, in the same order.
         styles: [BorderStyle; 4],
-        /// The corners' radius, in CSS pixels.
-        radius: f32,
+        /// The corners' radii, in CSS pixels: across and down. They differ
+        /// only for a percentage on a box that isn't square (an ellipse's
+        /// quarters), and are never more than half the rectangle's side.
+        radius: [f32; 2],
     },
     /// One run of text in one font, on a baseline at `y`, `w` wide as layout
     /// measured it (its words and the spaces between them), so whoever draws
@@ -208,8 +212,8 @@ pub enum Paint {
     Shadow {
         /// The border box (an outer shadow) or the padding box (`inset`).
         rect: Rect,
-        /// That box's corners' radius.
-        radius: f32,
+        /// That box's corners' radii, across and down (as [`Paint::Fill`]'s).
+        radius: [f32; 2],
         /// How far right and down the shadow is moved.
         offset: [f32; 2],
         /// The blur radius: the edge fades over twice this, centred on
@@ -425,7 +429,8 @@ impl Layout {
             match p {
                 Paint::Fill { rect: r, radius, .. } => {
                     rect("fill", r)?;
-                    length("fill radius", *radius)?;
+                    length("fill radius", radius[0])?;
+                    length("fill radius", radius[1])?;
                 }
                 Paint::Line { rect: r, dash, .. } => {
                     rect("line", r)?;
@@ -435,7 +440,8 @@ impl Layout {
                 }
                 Paint::Border { rect: r, widths, radius, .. } => {
                     rect("border", r)?;
-                    length("border radius", *radius)?;
+                    length("border radius", radius[0])?;
+                    length("border radius", radius[1])?;
                     for w in widths {
                         length("border width", *w)?;
                     }
@@ -465,7 +471,8 @@ impl Layout {
                 }
                 Paint::Shadow { rect: r, radius, offset, blur, spread, .. } => {
                     rect("shadow", r)?;
-                    length("shadow radius", *radius)?;
+                    length("shadow radius", radius[0])?;
+                    length("shadow radius", radius[1])?;
                     length("shadow blur", *blur)?;
                     if !(offset.iter().all(|o| o.is_finite()) && spread.is_finite()) {
                         return Err(format!("shadow offset {offset:?} spread {spread}"));
@@ -1225,6 +1232,23 @@ fn line_height(s: &Style) -> f32 {
         LineHeight::Px(p) => p,
         LineHeight::Factor(f) => f * s.font_size,
     }
+}
+
+/// `border-radius` for border box `rect`, across and down in CSS pixels: a
+/// percentage is of the width across and the height down. Corners that
+/// would overlap are shrunk together, keeping their shape, until they meet
+/// (CSS Backgrounds 3, 5.5), so a large radius makes a pill.
+fn corner_radii(radius: Length, rect: Rect) -> [f32; 2] {
+    let [x, y] = match radius {
+        Length::Px(r) => [r, r],
+        Length::Percent(p) => [rect.w * p / 100.0, rect.h * p / 100.0],
+        Length::Auto => [0.0; 2],
+    };
+    if x <= 0.0 || y <= 0.0 {
+        return [0.0; 2];
+    }
+    let f = (rect.w / (2.0 * x)).min(rect.h / (2.0 * y)).clamp(0.0, 1.0);
+    [x * f, y * f]
 }
 
 fn faded(c: Rgba, opacity: f32) -> Rgba {
@@ -2188,12 +2212,13 @@ impl<'a> Engine<'a> {
         if !s.visible {
             return;
         }
+        let radius = corner_radii(s.border_radius, rect);
         let shadows = s.shadows();
         if !shadows.is_empty() {
             shadow_paints(s, rect, opacity, false, &mut put);
         }
         if !s.background.is_transparent() {
-            put(Paint::Fill { rect, color: faded(s.background, opacity), radius: s.border_radius });
+            put(Paint::Fill { rect, color: faded(s.background, opacity), radius });
         }
         if s.background_image
             && let Some(b) = id.and_then(|id| self.background_of(id))
@@ -2209,7 +2234,7 @@ impl<'a> Engine<'a> {
                 widths: s.border.map(|b| b.used_width()),
                 colors: s.border.map(|b| faded(b.color.unwrap_or(s.color), opacity)),
                 styles: s.border.map(|b| b.style),
-                radius: s.border_radius,
+                radius,
             });
         }
     }
@@ -3864,7 +3889,7 @@ impl<'a> Engine<'a> {
             for p in out[start..].iter_mut().rev() {
                 let (r, same) = match p {
                     Paint::Fill { rect, color: c, radius } => {
-                        (rect, dash == 0.0 && *c == color && *radius == 0.0)
+                        (rect, dash == 0.0 && *c == color && *radius == [0.0; 2])
                     }
                     Paint::Line { rect, color: c, dash: d } => (rect, *d == dash && *c == color),
                     _ => continue,
@@ -3878,7 +3903,7 @@ impl<'a> Engine<'a> {
             out.push(if dash > 0.0 {
                 Paint::Line { rect, color, dash }
             } else {
-                Paint::Fill { rect, color, radius: 0.0 }
+                Paint::Fill { rect, color, radius: [0.0; 2] }
             })
         };
         // A double line: a second as thick, a line's width off the first,
@@ -3932,7 +3957,7 @@ impl<'a> Engine<'a> {
                         widths: [1.0; 4],
                         colors: [color; 4],
                         styles: [BorderStyle::Dashed; 4],
-                        radius: 4.0,
+                        radius: [4.0; 2],
                     });
                     let font = Font::of(s);
                     let a = self.ascent(&font);
@@ -4358,7 +4383,7 @@ impl<'a> Engine<'a> {
         // Rows left out have no background.
         for i in row_bg[nrows..].iter().flatten() {
             self.sink.paints[*i] =
-                Paint::Fill { rect: Rect::default(), color: Rgba::TRANSPARENT, radius: 0.0 };
+                Paint::Fill { rect: Rect::default(), color: Rgba::TRANSPARENT, radius: [0.0; 2] };
         }
         row_h.truncate(nrows);
         // Cells over several rows stretch the last row they cover if need be.
@@ -4394,7 +4419,7 @@ impl<'a> Engine<'a> {
                 self.sink.boxes.push((n, rect, true));
                 if let Some(i) = row_bg[ri] {
                     self.sink.paints[i] =
-                        Paint::Fill { rect, color: faded(rs.background, opacity), radius: 0.0 };
+                        Paint::Fill { rect, color: faded(rs.background, opacity), radius: [0.0; 2] };
                 }
             }
         }
@@ -4916,9 +4941,10 @@ fn shadow_paints(s: &Style, rect: Rect, opacity: f32, inset: bool, put: &mut imp
             w: (rect.w - b[1] - b[3]).max(0.0),
             h: (rect.h - b[0] - b[2]).max(0.0),
         };
-        (pad, (s.border_radius - b[0].max(b[3])).max(0.0))
+        let inner = b[0].max(b[3]);
+        (pad, corner_radii(s.border_radius, rect).map(|r| (r - inner).max(0.0)))
     } else {
-        (rect, s.border_radius)
+        (rect, corner_radii(s.border_radius, rect))
     };
     for sh in s.shadows().iter().rev().filter(|sh| sh.inset == inset) {
         // Made even when it can't be seen: [`Engine::box_paint_count`]

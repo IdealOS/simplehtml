@@ -90,6 +90,8 @@ fn pages_draw_as_their_golden_pictures() {
         ("pictures", 320.0, 1.0),
         ("pictures", 320.0, 2.0),
         ("details", 280.0, 2.0),
+        ("corners", 340.0, 1.0),
+        ("corners", 340.0, 2.0),
     ]
     .into_iter()
     .filter_map(|(name, width, scale)| check(name, width, scale))
