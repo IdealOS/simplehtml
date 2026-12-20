@@ -659,6 +659,8 @@ fn positioned_boxes_are_painted_over_the_flow_in_page_order() {
     let clipped =
         l.paints.iter().position(|p| matches!(p, Paint::Fill { color, .. } if *color == blue)).unwrap();
     assert!(matches!(l.paints[clipped - 1], Paint::Clip { rect } if rect.h == 20.0), "{:?}", l.paints);
+}
+
 // ---- dialogs and popovers (m7 #1043) ----
 
 const DIALOGS: &str = "<style>body { margin: 0 } p { margin: 0; height: 20px }</style>\
@@ -777,4 +779,21 @@ fn an_open_dialog_that_isnt_modal_is_in_the_flow() {
     assert!(l.top_layer.is_empty());
     assert_eq!(l.boxes[&by_id(&doc, "d")].y, 20.0);
     assert_eq!(l.boxes[&by_id(&doc, "after")].y, 40.0);
+}
+
+#[test]
+fn an_open_modal_is_drawn_over_positioned_boxes() {
+    let mut doc = normalize_first_party(
+        "<style>body { margin: 0 } p { margin: 0; height: 20px }</style>\
+         <div style='position: relative; height: 40px'>\
+           <div style='position: absolute; top: 0; left: 0; width: 10px; height: 10px; background: #f00'></div></div>\
+         <button id=open command=show-modal commandfor=d>Open</button>\
+         <dialog id=d style='width: 100px; background: #0f0'><p>in</p></dialog>",
+    );
+    doc.run_command(by_id(&doc, "open"));
+    let l = layout(&doc, 400.0, &mut Fixed, &|_| None);
+    l.check(&doc).unwrap();
+    let at = |c: Rgba| l.paints.iter().position(|p| matches!(p, Paint::Fill { color, .. } if *color == c));
+    let (badge, dialog) = (at(Rgba([255, 0, 0, 255])).unwrap(), at(Rgba([0, 255, 0, 255])).unwrap());
+    assert!(badge < dialog, "the dialog over the positioned box: {:?}", l.paints);
 }

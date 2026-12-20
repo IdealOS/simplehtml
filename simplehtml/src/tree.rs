@@ -578,6 +578,8 @@ impl Doc {
     /// Whether the page styles `node` focused.
     pub fn styles_focus(&self, node: NodeId) -> bool {
         self.states.iter().any(|s| s.state == State::Focus && s.node == node)
+    }
+
     /// Carries out button `button`'s built-in command, as choosing it does:
     /// `show-modal` opens the `<dialog>` it's for as a modal, `close` (or
     /// `request-close`) closes it, and `toggle-popover`, `show-popover` and
