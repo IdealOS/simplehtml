@@ -27,6 +27,11 @@ pub enum Dropped {
     Value(String, String),
     /// A value it uses as something simpler (`display: flex`, laid out as a block).
     Approximated(String, String),
+    /// A value of a property it doesn't read, counted as well as the property
+    /// for `position` and its offsets (see [`style::UNREAD_COUNTED`]), so a
+    /// census shows what pages do with them: `position: absolute`, `left:
+    /// <off-screen>` (see [`style::unread_value_class`]).
+    UnreadValue(String, String),
     /// An element with content that isn't shown, or is shown only as a card
     /// or its label (`form` controls, `iframe`, `svg`).
     Element(String),
@@ -38,6 +43,7 @@ impl std::fmt::Display for Dropped {
             Dropped::Property(p) => write!(f, "property `{p}`"),
             Dropped::Value(p, v) => write!(f, "value `{p}: {v}`"),
             Dropped::Approximated(p, v) => write!(f, "value `{p}: {v}`, approximated"),
+            Dropped::UnreadValue(p, v) => write!(f, "value `{p}: {v}`, not read"),
             Dropped::Element(e) => write!(f, "element `{e}`"),
         }
     }
@@ -81,7 +87,11 @@ impl Counting {
             })
             .clone();
         if let Some(d) = d {
+            let unread = matches!(&d, Dropped::Property(_)) && style::UNREAD_COUNTED.contains(&name);
             self.add(d);
+            if unread {
+                self.add(Dropped::UnreadValue(name.to_string(), style::unread_value_class(name, value)));
+            }
         }
     }
 }

@@ -482,6 +482,7 @@ fn the_census_counts_what_normalizing_leaves_out() {
     assert_eq!(doc, normalize(html), "the same tree as without counting");
     let n = |d: Dropped| census.dropped.get(&d).copied().unwrap_or(0);
     assert_eq!(n(Dropped::Property("position".into())), 2, "once for each element it's on: {census:?}");
+    assert_eq!(n(Dropped::UnreadValue("position".into(), "absolute".into())), 2, "and by its value");
     assert_eq!(n(Dropped::Approximated("display".into(), "flex".into())), 2);
     assert_eq!(n(Dropped::Value("width".into(), "calc()".into())), 1);
     assert_eq!(n(Dropped::Element("input".into())), 1);
@@ -490,7 +491,42 @@ fn the_census_counts_what_normalizing_leaves_out() {
     assert_eq!(n(Dropped::Element("iframe".into())), 1);
     // Not counted: what it does read, the browser's own defaults (h1's), and
     // what no page shows anyway (scripts).
-    assert_eq!(census.dropped.len(), 7, "{census:?}");
+    assert_eq!(census.dropped.len(), 8, "{census:?}");
+
+    // Positioning is counted by value too, and an offset that hides a box as
+    // off-screen; nothing else is, and the page lays out the same.
+    let html = "<div style='position: relative; top: 2px'>a</div>\
+                <div style='position:ABSOLUTE; left: -9999px; top: -50em'>b</div>\
+                <div style='position: fixed; inset: 0; right: -10px; bottom: auto'>c</div>\
+                <p style='color: red; float: left'>d</p>";
+    let (doc, census) = normalize_census(html, &Limits::default());
+    assert_eq!(doc, normalize(html));
+    let values: Vec<String> = census
+        .dropped
+        .keys()
+        .filter_map(|d| match d {
+            Dropped::UnreadValue(p, v) => Some(format!("{p}: {v}")),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        values,
+        [
+            "bottom: auto",
+            "inset: <number>",
+            "left: <off-screen>",
+            "position: absolute",
+            "position: fixed",
+            "position: relative",
+            "right: <number>px",
+            "top: <number>px",
+            "top: <off-screen>",
+        ]
+    );
+    assert_eq!(
+        Dropped::UnreadValue("left".into(), "<off-screen>".into()).to_string(),
+        "value `left: <off-screen>`, not read"
+    );
 
     // Zero font sizes and the CSS-wide keywords are used now, so not counted.
     let html = "<div style='font-size: 0px'><a style='color: inherit' href='https://x'>a</a></div>\
