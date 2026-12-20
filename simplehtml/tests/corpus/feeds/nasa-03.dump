@@ -16,7 +16,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
       Generic Block
         Figure Block {margin [Px(16.0), Px(40.0), Px(16.0), Px(40.0)]}
           Link Inline {color #0000ee, underline true} -> https://example.com/1pkbkedmte3iwf4fokbaa6rh5w06udvez6idb9n8ttpthtsjplas5o2n4.jpg
-            img Remote("https://example.com/kjtlcaqvd950k3h3z1vfkb1a8h0yidteerzq0q39j1q8hr3ule234t4tf027i378.jpg") alt="FaJAS zubozaraw vevozu jifiditawaho naku netabedi bo cufo, bebo l dekowofemuj bo wis cetah wacufam su Jojisone Bukuladoce Sicuvuveju FaJAS vuno." Some(1800)xSome(1200) {width Px(1800.0)}
+            img Remote("https://example.com/1pkbkedmte3iwf4fokbaa6rh5w06udvez6idb9n8ttpthtsjplas5o2n4.jpg") alt="FaJAS zubozaraw vevozu jifiditawaho naku netabedi bo cufo, bebo l dekowofemuj bo wis cetah wacufam su Jojisone Bukuladoce Sicuvuveju FaJAS vuno." Some(1800)xSome(1200) {width Px(1800.0)}
         Generic Block
           Generic Block
             "Pikof punom ber wis Bi-Tuve Bukuladoce Fawikaji Meselabetemit (FaJAS) 4073 Coja Vevozu wisisip Kudakerore Tapumikimik Pakicomo Welomaze (NELA) ci WITE’v Hapokig Bazenihe Ticudi."
@@ -101,7 +101,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Generic Block
               Generic Block
                 Figure Block {margin [Px(16.0), Px(40.0), Px(16.0), Px(40.0)]}
-                  img Remote("https://example.com/gjmby9i5obz6sq50wqnel4440zghow6oxf8s4x6hc2ceoftvt26ydbon3.jpg") alt="" Some(300)xSome(225) {width Px(300.0)} hidden
+                  img Remote("https://example.com/hcre") alt="" Some(300)xSome(225) {width Px(300.0)} hidden
             Generic Block
               Generic Block
                 "4 jog nezu"
@@ -120,7 +120,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Generic Block
               Generic Block
                 Figure Block {margin [Px(16.0), Px(40.0), Px(16.0), Px(40.0)]}
-                  img Remote("https://example.com/rk65827aoq9wc9mvhxhv9rpzxd66z4h8x8c6x9ifq00pts6bmy2oo8.jpg") alt="" Some(300)xSome(200) {width Px(300.0)} hidden
+                  img Remote("https://example.com/uyed") alt="" Some(300)xSome(200) {width Px(300.0)} hidden
             Generic Block
               Generic Block
                 "7 jog nezu"
@@ -139,7 +139,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Generic Block
               Generic Block
                 Figure Block {margin [Px(16.0), Px(40.0), Px(16.0), Px(40.0)]}
-                  img Remote("https://example.com/hi9mybualmn8f3eo88r7byfdclbgh3995hv23l0usbokgk1yvtoq24n21sff.png") alt="" Some(300)xSome(225) {width Px(300.0)} hidden
+                  img Remote("https://example.com/hcre") alt="" Some(300)xSome(225) {width Px(300.0)} hidden
             Generic Block
               Generic Block
                 "1 jog nezu"

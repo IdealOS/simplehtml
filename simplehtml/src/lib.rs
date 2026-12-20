@@ -17,6 +17,7 @@ mod dom;
 pub mod layout;
 mod normalize;
 pub mod pictures;
+mod srcset;
 pub mod style;
 pub mod text;
 pub mod theme;

@@ -1,0 +1,21 @@
+<h2>Responsive pictures in a feed item</h2>
+<p>Blogs often give a picture in several sizes, and let the reader choose.</p>
+<figure>
+  <img src="https://images.example.org/harbor-640.jpg" srcset="https://images.example.org/harbor-640.jpg 640w, https://images.example.org/harbor-1280.jpg 1280w, https://images.example.org/harbor-1920.jpg 1920w, https://images.example.org/harbor-3840.jpg 3840w" sizes="(max-width: 700px) 100vw, 700px" alt="A harbor at dawn" width="640" height="427">
+  <figcaption>The harbor, with a width-described srcset.</figcaption>
+</figure>
+<p>Some name sharper copies by density instead:</p>
+<p><img src="/media/logo.png" srcset="/media/logo@2x.png 2x, /media/logo@3x.png 3x" alt="Logo" width="120" height="40"></p>
+<p>And some use a picture element, with modern formats first and art direction for small screens:</p>
+<figure>
+  <picture>
+    <source type="image/avif" srcset="https://images.example.org/garden.avif">
+    <source type="image/webp" srcset="https://images.example.org/garden.webp">
+    <source media="(max-width: 600px)" srcset="https://images.example.org/garden-crop-600.jpg">
+    <source srcset="https://images.example.org/garden-800.jpg 800w, https://images.example.org/garden-1600.jpg 1600w">
+    <img src="https://images.example.org/garden-800.jpg" alt="A walled garden" width="800" height="533">
+  </picture>
+  <figcaption>A walled garden, chosen from a picture element.</figcaption>
+</figure>
+<p>A lazy-loaded one whose srcset is only in WebP keeps its src:</p>
+<p><img src="https://images.example.org/bridge.jpg" srcset="https://images.example.org/bridge-800.webp 800w, https://images.example.org/bridge-1600.webp 1600w" alt="A bridge" loading="lazy"></p>

@@ -130,6 +130,59 @@ fn images_by_source() {
     );
 }
 
+fn image_srcs(doc: &Doc) -> Vec<ImageSrc> {
+    doc.nodes
+        .iter()
+        .filter_map(|n| match &n.kind {
+            Kind::Image(i) => Some(i.src.clone()),
+            _ => None,
+        })
+        .collect()
+}
+
+#[test]
+fn srcset_and_picture_choose_one_source() {
+    let remote = |u: &str| ImageSrc::Remote(u.into());
+    let html = "<img src='https://x/small.jpg' srcset='https://x/s.jpg 400w, https://x/l.jpg 1600w, https://x/xl.jpg 3200w'>\
+         <img src='https://x/a.jpg' srcset='https://x/a2.jpg 2x'>\
+         <img src='https://x/fallback.jpg' srcset='https://x/a.webp 1600w'>\
+         <img srcset='img/rel.jpg 1x'>\
+         <img src='https://x/tiny.jpg' srcset='https://x/t2.jpg 2x' width='1' height='1'>\
+         <picture>\
+           <source type='image/webp' srcset='https://x/p.webp'>\
+           <source media='(max-width: 600px)' srcset='https://x/phone.jpg'>\
+           <source media='(prefers-color-scheme: dark)' srcset='https://x/dark.jpg'>\
+           <source media='(min-width: 600px)' srcset='https://x/p-800.jpg 800w, https://x/p-1600.jpg 1600w'>\
+           <img src='https://x/p.jpg'>\
+         </picture>\
+         <picture><source type='image/avif' srcset='https://x/p.avif'><img src='https://x/only.jpg'></picture>\
+         <picture><img src='https://x/first.jpg'><source srcset='https://x/after.jpg'></picture>";
+    let doc = normalize_at(html, Some("https://blog.example.com/post/"), &Limits::default());
+    assert_eq!(
+        image_srcs(&doc),
+        [
+            remote("https://x/l.jpg"),
+            remote("https://x/a2.jpg"),
+            remote("https://x/fallback.jpg"),
+            remote("https://blog.example.com/post/img/rel.jpg"),
+            remote("https://x/p-1600.jpg"),
+            remote("https://x/only.jpg"),
+            remote("https://x/first.jpg"),
+        ],
+        "a 1x1 tracking pixel is still left out, whatever its srcset"
+    );
+    // An embedder showing pictures at 1x picks smaller ones.
+    let one_x = Limits { picture_scale: 1.0, ..Limits::default() };
+    let doc = normalize_with(html, &one_x);
+    assert_eq!(image_srcs(&doc)[..2], [remote("https://x/l.jpg"), remote("https://x/a.jpg")]);
+    // srcset can't smuggle in a scheme src couldn't.
+    let doc = normalize(
+        "<img srcset='javascript:alert(1) 1x'><img srcset='file:///etc/passwd 2x'>\
+         <img src='https://x/ok.jpg' srcset='file:///etc/passwd 2x'>",
+    );
+    assert_eq!(image_srcs(&doc), [ImageSrc::None, ImageSrc::None, remote("https://x/ok.jpg")]);
+}
+
 #[test]
 fn the_cascade_orders_origins_specificity_and_importance() {
     let doc = normalize(

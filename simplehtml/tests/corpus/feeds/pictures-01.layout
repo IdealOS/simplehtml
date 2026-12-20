@@ -1,0 +1,48 @@
+== 360px
+size 360x1513
+text 8,42 24px "Responsive pictures in a"
+text 8,70 24px "feed item"
+text 8,112 16px "Blogs often give a picture in several"
+text 8,131 16px "sizes, and let the reader choose."
+image 48,152 640x427 node 6
+text 48,598 16px "The harbor, with a width-"
+text 48,617 16px "described srcset."
+text 8,652 16px "Some name sharper copies by density"
+text 8,672 16px "instead:"
+image 8,692 120x40 node 12
+text 8,768 16px "And some use a picture element, with modern"
+text 8,787 16px "formats first and art direction for small"
+text 8,806 16px "screens:"
+image 48,827 800x533 node 17
+text 48,1379 16px "A walled garden, chosen from a"
+text 48,1398 16px "picture element."
+text 8,1433 16px "A lazy-loaded one whose srcset is only in"
+text 8,1453 16px "WebP keeps its src:"
+image 8,1473 68x19 node 23
+== 600px
+size 600x1369
+text 8,42 24px "Responsive pictures in a feed item"
+text 8,83 16px "Blogs often give a picture in several sizes, and let the reader choose."
+image 48,104 640x427 node 6
+text 48,550 16px "The harbor, with a width-described srcset."
+text 8,585 16px "Some name sharper copies by density instead:"
+image 8,606 120x40 node 12
+text 8,681 16px "And some use a picture element, with modern formats first and art"
+text 8,700 16px "direction for small screens:"
+image 48,721 800x533 node 17
+text 48,1273 16px "A walled garden, chosen from a picture element."
+text 8,1309 16px "A lazy-loaded one whose srcset is only in WebP keeps its src:"
+image 8,1329 68x19 node 23
+== 900px
+size 900x1350
+text 8,42 24px "Responsive pictures in a feed item"
+text 8,83 16px "Blogs often give a picture in several sizes, and let the reader choose."
+image 48,104 640x427 node 6
+text 48,550 16px "The harbor, with a width-described srcset."
+text 8,585 16px "Some name sharper copies by density instead:"
+image 8,606 120x40 node 12
+text 8,681 16px "And some use a picture element, with modern formats first and art direction for small screens:"
+image 48,702 800x533 node 17
+text 48,1254 16px "A walled garden, chosen from a picture element."
+text 8,1289 16px "A lazy-loaded one whose srcset is only in WebP keeps its src:"
+image 8,1310 68x19 node 23

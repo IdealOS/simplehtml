@@ -13,6 +13,7 @@ use html5ever::{LocalName, local_name};
 
 use crate::css::{self, Media, Rule, Selector};
 use crate::dom::{DOCUMENT, Data, Dom};
+use crate::srcset;
 use crate::style::{self, Display, Length, Style, TextAlign, WhiteSpace};
 use crate::tree::{Command, Doc, Image, ImageSrc, Kind, Limits, Node, NodeId, Profile, Role, VERSION};
 
@@ -820,6 +821,40 @@ impl<'a> Builder<'a> {
         });
     }
 
+    /// The URL an `<img>` shows: a `srcset` candidate chosen from the
+    /// `<source>`s of its `<picture>` before it, or else from its own
+    /// `srcset`, or else its `src` (see [`crate::srcset`]).
+    fn picture_url(&self, i: usize, width: Option<u32>) -> Option<&str> {
+        let dom = self.dom;
+        let pick = |n: usize| {
+            let set = dom.attr(n, "srcset")?;
+            srcset::choose(&srcset::parse(set), width, self.limits)
+        };
+        let in_picture = dom.nodes[i].parent.filter(|&p| dom.is_element(p, local_name!("picture")));
+        if let Some(p) = in_picture {
+            let before = dom.nodes[p].children.iter().copied().take_while(|&c| c != i);
+            for c in before.filter(|&c| dom.is_element(c, local_name!("source"))).take(16) {
+                if srcset::type_ok(dom.attr(c, "type"))
+                    && srcset::media_ok(dom.attr(c, "media"), self.limits.picture_width)
+                    && let Some(url) = pick(c)
+                {
+                    return Some(url);
+                }
+            }
+        }
+        let src = dom.attr(i, "src");
+        let Some(set) = dom.attr(i, "srcset") else { return src };
+        let mut cands = srcset::parse(set);
+        // As the spec has it, `src` is the 1x candidate when density
+        // descriptors don't name one.
+        if let Some(src) = src.filter(|s| !s.trim().is_empty())
+            && !cands.iter().any(|c| c.width.is_some() || c.density == 1.0)
+        {
+            cands.push(srcset::Candidate { url: src, width: None, density: 1.0 });
+        }
+        srcset::choose(&cands, width, self.limits).or(src)
+    }
+
     fn style_of(&self, id: NodeId) -> &Style {
         let set = &self.sets[self.nodes[id as usize].style as usize];
         &self.styles[set[0] as usize]
@@ -850,8 +885,8 @@ impl<'a> Builder<'a> {
                     return None;
                 }
                 Kind::Image(Image {
-                    src: dom
-                        .attr(i, "src")
+                    src: self
+                        .picture_url(i, width)
                         .map(|s| {
                             let s = self.resolve(s);
                             match image_src(&s) {

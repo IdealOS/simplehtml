@@ -1,0 +1,29 @@
+title: None
+lang: None
+bands: [0]
+
+== from 0px
+Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
+  Heading(2) Block {size 24, weight 700, margin [Px(19.92), Px(0.0), Px(19.92), Px(0.0)]}
+    "Responsive pictures in a feed item"
+  Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    "Blogs often give a picture in several sizes, and let the reader choose."
+  Figure Block {margin [Px(16.0), Px(40.0), Px(16.0), Px(40.0)]}
+    img Remote("https://images.example.org/harbor-1280.jpg") alt="A harbor at dawn" Some(640)xSome(427) {width Px(640.0)}
+    Generic Block
+      "The harbor, with a width-described srcset."
+  Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    "Some name sharper copies by density instead:"
+  Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    img Relative("/media/logo@2x.png") alt="Logo" Some(120)xSome(40) {width Px(120.0)}
+  Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    "And some use a picture element, with modern formats first and art direction for small screens:"
+  Figure Block {margin [Px(16.0), Px(40.0), Px(16.0), Px(40.0)]}
+    Generic Inline
+      img Remote("https://images.example.org/garden-1600.jpg") alt="A walled garden" Some(800)xSome(533) {width Px(800.0)}
+    Generic Block
+      "A walled garden, chosen from a picture element."
+  Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    "A lazy-loaded one whose srcset is only in WebP keeps its src:"
+  Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    img Remote("https://images.example.org/bridge.jpg") alt="A bridge" NonexNone
