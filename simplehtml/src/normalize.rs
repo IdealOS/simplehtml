@@ -315,6 +315,11 @@ struct Builder<'a> {
     links: Vec<String>,
     commands: Vec<(NodeId, Command)>,
     hosts: Vec<crate::tree::Host>,
+    forms: Vec<crate::tree::Form>,
+    controls: Vec<crate::tree::Control>,
+    /// The form a first-party page's own content is in, while its children
+    /// are walked (#1044).
+    form: Option<NodeId>,
     link_keys: HashMap<String, u32>,
     text_bytes: usize,
     cells: usize,
@@ -376,6 +381,9 @@ impl<'a> Builder<'a> {
             links: Vec::new(),
             commands: Vec::new(),
             hosts: Vec::new(),
+            forms: Vec::new(),
+            controls: Vec::new(),
+            form: None,
             link_keys: HashMap::new(),
             text_bytes: 0,
             cells: 0,
@@ -478,6 +486,8 @@ impl<'a> Builder<'a> {
             viewport: None,
             hosts: self.hosts,
             hosted: Vec::new(),
+            forms: self.forms,
+            controls: self.controls,
         }
     }
 
@@ -708,6 +718,17 @@ impl<'a> Builder<'a> {
             // Content that's left out: counted for the census.
             // A dialog is kept in a first-party page's own content (#1043).
             "dialog" if self.own_content() => {}
+            // A form's controls, in a first-party page's own content (#1044):
+            // a hidden input is kept on its form, with no box.
+            "input"
+                if self.in_own_form()
+                    && dom.attr(i, "type").is_some_and(|t| t.trim().eq_ignore_ascii_case("hidden")) =>
+            {
+                self.hidden_input(i);
+                return;
+            }
+            "select" | "textarea" | "input" if self.in_own_form() && control_kind(dom, i, &tag).is_some() => {
+            }
             "select" | "textarea" | "input" | "map" | "dialog" | "frameset" | "frame" => {
                 self.dropped(|| Dropped::Element(tag.to_string()));
                 return;
@@ -790,6 +811,22 @@ impl<'a> Builder<'a> {
         let command = (tag == local_name!("button") && self.own_content())
             .then(|| Command::new(dom.attr(i, "command")?, dom.attr(i, "commandfor")))
             .flatten();
+        // A form's submit button sends its action (#1044).
+        let submit = (tag == local_name!("button")
+            && command.is_none()
+            && self.in_own_form()
+            && dom.attr(i, "type").is_none_or(|t| t.trim().eq_ignore_ascii_case("submit")))
+        .then_some(self.form)
+        .flatten();
+        let command = command.or_else(|| {
+            let form = submit?;
+            Command::new(&self.forms.iter().rfind(|f| f.node == form)?.action, None)
+        });
+        let control = if self.in_own_form() { control_kind(dom, i, &tag) } else { None };
+        let opens_form = (tag == local_name!("form") && self.own_content())
+            .then(|| Command::new(dom.attr(i, "action")?, None))
+            .flatten()
+            .filter(|c| !c.is_built_in());
         let is_image = matches!(kind, Kind::Image(_));
         let alt_empty = is_image && dom.attr(i, "alt").is_some_and(|a| a.trim().is_empty());
         let a11y_hidden = dom.attr(i, "aria-hidden").is_some_and(|v| v.trim().eq_ignore_ascii_case("true"))
@@ -807,14 +844,30 @@ impl<'a> Builder<'a> {
             a11y_hidden,
             untrusted: false,
         });
+        let sends = command.is_some();
         if let Some(c) = command {
             self.commands.push((id, c));
         }
-        // A box the host may draw a widget in (#1042), in own content only.
-        if self.own_content()
+        if let (Some(form), true) = (submit, sends) {
+            let control = self.control(i, id, form, crate::tree::ControlKind::Submit);
+            self.controls.push(control);
+        }
+        // A form's control is a host named for its kind; otherwise a box the
+        // host may draw a widget in (#1042), in own content only.
+        if let (Some(kind), Some(form)) = (control, self.form) {
+            let name = kind.host_name().unwrap_or("text").to_string();
+            self.hosts.push(crate::tree::Host { node: id, name });
+            let control = self.control(i, id, form, kind);
+            self.controls.push(control);
+        } else if self.own_content()
             && let Some(name) = dom.attr(i, "data-host").and_then(crate::tree::Host::name)
         {
             self.hosts.push(crate::tree::Host { node: id, name: name.to_string() });
+        }
+        let outer_form = self.form;
+        if let Some(action) = opens_form {
+            self.forms.push(crate::tree::Form { node: id, action: action.name, hidden: Vec::new() });
+            self.form = Some(id);
         }
         if self.states {
             self.elements.push((i, id));
@@ -839,8 +892,83 @@ impl<'a> Builder<'a> {
             }
             self.nodes[id as usize].children = children;
         }
+        self.form = outer_form;
         self.untrusted = was_untrusted;
         out.push(id);
+    }
+
+    /// Whether this is a first-party page's own content, in a form.
+    fn in_own_form(&self) -> bool {
+        self.form.is_some() && self.own_content()
+    }
+
+    /// Hidden input `i`, kept on its form.
+    fn hidden_input(&mut self, i: usize) {
+        let dom = self.dom;
+        let Some(form) = self.form else { return };
+        let Some(f) = self.forms.iter_mut().rfind(|f| f.node == form) else { return };
+        if let Some(name) = dom.attr(i, "name").filter(|n| !n.trim().is_empty())
+            && f.hidden.len() < crate::tree::Control::MAX_OPTIONS
+        {
+            f.hidden.push((keep_text(name.trim()), keep_text(dom.attr(i, "value").unwrap_or(""))));
+        }
+    }
+
+    /// Form control `i`, node `id` in form `form`, as its markup starts it.
+    fn control(
+        &self,
+        i: usize,
+        id: NodeId,
+        form: NodeId,
+        kind: crate::tree::ControlKind,
+    ) -> crate::tree::Control {
+        use crate::tree::{ControlKind, SelectOption};
+        let dom = self.dom;
+        let attr = |n: &str| dom.attr(i, n).map(keep_text);
+        let text_of = |n: usize| {
+            let mut t = String::new();
+            dom.text(n, &mut t);
+            keep_text(t.trim())
+        };
+        let value = match kind {
+            ControlKind::TextArea => {
+                let mut t = String::new();
+                dom.text(i, &mut t);
+                // A newline straight after <textarea> isn't part of its text.
+                keep_text(t.strip_prefix('\n').unwrap_or(&t))
+            }
+            ControlKind::Checkbox | ControlKind::Radio => attr("value").unwrap_or_else(|| "on".into()),
+            ControlKind::Select => String::new(),
+            _ => attr("value").unwrap_or_default(),
+        };
+        let options = if kind == ControlKind::Select {
+            dom.descendants(i)
+                .filter(|&o| dom.is_element(o, local_name!("option")))
+                .take(crate::tree::Control::MAX_OPTIONS)
+                .map(|o| {
+                    let label = dom.attr(o, "label").map(keep_text).unwrap_or_else(|| text_of(o));
+                    SelectOption {
+                        value: dom.attr(o, "value").map(keep_text).unwrap_or_else(|| label.clone()),
+                        label,
+                        selected: dom.attr(o, "selected").is_some(),
+                    }
+                })
+                .collect()
+        } else {
+            Vec::new()
+        };
+        crate::tree::Control {
+            node: id,
+            form,
+            kind,
+            name: attr("name").map(|n| n.trim().to_string()).unwrap_or_default(),
+            value,
+            checked: matches!(kind, ControlKind::Checkbox | ControlKind::Radio)
+                && dom.attr(i, "checked").is_some(),
+            placeholder: attr("placeholder").filter(|p| !p.is_empty()),
+            options,
+            multiple: kind == ControlKind::Select && dom.attr(i, "multiple").is_some(),
+        }
     }
 
     /// A box's `background-image` as a picture node, its first child: never
@@ -1226,7 +1354,13 @@ impl<'a> Builder<'a> {
         let mut decls: Vec<Declared> = Vec::new();
         // Buttons are drawn as buttons only in a first-party page's own
         // content, where they can do something (#710).
-        let defaults = if tag == "button" && !self.own_content() { &[] } else { browser_defaults(&tag) };
+        // Checkboxes and radios are small squares; other inputs are fields.
+        let check = tag == "input"
+            && dom
+                .attr(i, "type")
+                .is_some_and(|t| matches!(t.trim().to_ascii_lowercase().as_str(), "checkbox" | "radio"));
+        let ua = if check { "input:check" } else { tag.as_str() };
+        let defaults = if tag == "button" && !self.own_content() { &[] } else { browser_defaults(ua) };
         for (n, v) in defaults {
             decls.push(plain(Origin::Browser, n, v.to_string()));
         }
@@ -1612,6 +1746,19 @@ impl<'a> Builder<'a> {
             h.node != NodeId::MAX
         });
         self.hosts.sort_by_key(|h| h.node);
+        self.forms.retain_mut(|f| {
+            f.node = new_id[f.node as usize];
+            f.node != NodeId::MAX
+        });
+        self.forms.sort_by_key(|f| f.node);
+        // Controls go with their elements and their forms.
+        let forms = &self.forms;
+        self.controls.retain_mut(|c| {
+            c.node = new_id[c.node as usize];
+            c.form = new_id[c.form as usize];
+            c.node != NodeId::MAX && forms.binary_search_by_key(&c.form, |f| f.node).is_ok()
+        });
+        self.controls.sort_by_key(|c| c.node);
     }
 
     /// `aria-labelledby`: the named elements' text becomes the label.
@@ -1752,6 +1899,42 @@ fn browser_defaults(tag: &str) -> &'static [(&'static str, &'static str)] {
             ("list-style-type", "decimal"),
         ],
         "li" => &[("display", "list-item")],
+        // Form controls, kept only in a first-party page's own forms (#1044):
+        // as Chrome sizes them, near enough. The host draws the widget.
+        "input" | "select" => &[
+            ("display", "inline-block"),
+            ("box-sizing", "border-box"),
+            ("width", "160px"),
+            ("height", "24px"),
+            ("border", "1px solid #767676"),
+            ("border-radius", "3px"),
+            ("background-color", "#fff"),
+            ("font-size", "13.333px"),
+            ("vertical-align", "middle"),
+        ],
+        "input:check" => &[
+            ("display", "inline-block"),
+            ("box-sizing", "border-box"),
+            ("width", "13px"),
+            ("height", "13px"),
+            ("margin", "3px 3px 3px 4px"),
+            ("border", "1px solid #767676"),
+            ("border-radius", "2px"),
+            ("background-color", "#fff"),
+            ("vertical-align", "middle"),
+        ],
+        "textarea" => &[
+            ("display", "inline-block"),
+            ("box-sizing", "border-box"),
+            ("width", "240px"),
+            ("height", "48px"),
+            ("border", "1px solid #767676"),
+            ("border-radius", "3px"),
+            ("background-color", "#fff"),
+            ("font-size", "13.333px"),
+            ("white-space", "pre-wrap"),
+            ("overflow", "hidden"),
+        ],
         // As Chrome draws one, near enough.
         "button" => &[
             ("display", "inline-block"),
@@ -1998,6 +2181,35 @@ fn collapse(s: &str) -> String {
 }
 
 /// An attribute's text, trimmed and cut to a sensible length.
+/// What kind of form control element `i` is, if it's one a first-party
+/// form keeps (#1044): not a password, file or date field, for instance.
+fn control_kind(dom: &Dom, i: usize, tag: &str) -> Option<crate::tree::ControlKind> {
+    use crate::tree::ControlKind;
+    match tag {
+        "textarea" => Some(ControlKind::TextArea),
+        "select" => Some(ControlKind::Select),
+        "input" => match dom.attr(i, "type").map(|t| t.trim().to_ascii_lowercase()).as_deref() {
+            None | Some("") | Some("text") => Some(ControlKind::Text),
+            Some("search") => Some(ControlKind::Search),
+            Some("email") => Some(ControlKind::Email),
+            Some("number") => Some(ControlKind::Number),
+            Some("checkbox") => Some(ControlKind::Checkbox),
+            Some("radio") => Some(ControlKind::Radio),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// `t`, cut to what a form keeps ([`crate::tree::Control::MAX_TEXT`]).
+fn keep_text(t: &str) -> String {
+    let mut end = t.len().min(crate::tree::Control::MAX_TEXT);
+    while !t.is_char_boundary(end) {
+        end -= 1;
+    }
+    t[..end].to_string()
+}
+
 fn short(v: &str) -> String {
     v.trim().chars().take(256).collect()
 }

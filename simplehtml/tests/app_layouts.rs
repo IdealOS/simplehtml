@@ -971,3 +971,89 @@ fn positioned_boxes_and_dialogs_in_a_drawn_hosts_fallback_arent_drawn() {
     hosted.check(&doc).unwrap();
     assert_eq!((fills(&hosted), hosted.top_layer.len()), (0, 0));
 }
+
+// ---- forms (m7 #1044) ----
+
+const FORM: &str = "<style>body { margin: 0 }</style>\
+    <form id=f action=--save>\
+      <input type=hidden name=id value=42>\
+      <input id=q name=q value='hello' placeholder='Search'>\
+      <input id=mail type=email name=mail>\
+      <input id=pw type=password name=pw>\
+      <input id=news type=checkbox name=news checked>\
+      <input id=spam type=checkbox name=spam value=yes>\
+      <input id=a type=radio name=size value=s><input id=b type=radio name=size value=l checked>\
+      <textarea id=t name=notes>\nLine one\nLine two</textarea>\
+      <select id=s name=color><option>Red<option value=g selected>Green</select>\
+      <button id=go>Save</button><button id=other type=button>Other</button>\
+    </form>";
+
+#[test]
+fn a_first_party_form_keeps_its_controls_as_the_markup_starts_them() {
+    use simplehtml::ControlKind as K;
+    let doc = normalize_first_party(FORM);
+    doc.validate(&simplehtml::Limits::of(doc.profile)).unwrap();
+    let form = by_id(&doc, "f");
+    assert_eq!(doc.form(form).map(|f| f.action.as_str()), Some("--save"));
+    let kinds: Vec<K> = doc.controls.iter().map(|c| c.kind).collect();
+    assert_eq!(
+        kinds,
+        [K::Text, K::Email, K::Checkbox, K::Checkbox, K::Radio, K::Radio, K::TextArea, K::Select, K::Submit],
+        "no password field, and a type=button isn't a submit"
+    );
+    assert!(doc.nodes.iter().all(|n| n.anchor.as_deref() != Some("pw")), "the password field is dropped");
+    assert_eq!(
+        doc.form_values(form),
+        [
+            ("id", "42"),
+            ("q", "hello"),
+            ("mail", ""),
+            ("news", "on"),
+            ("size", "l"),
+            ("notes", "Line one\nLine two"),
+            ("color", "g")
+        ]
+    );
+    assert_eq!(doc.control(by_id(&doc, "q")).unwrap().placeholder.as_deref(), Some("Search"));
+    // Each control but the button is a host named for its kind; the button
+    // sends the form's action.
+    assert_eq!(doc.host(by_id(&doc, "news")), Some("checkbox"));
+    assert_eq!(doc.host(by_id(&doc, "s")), Some("select"));
+    assert_eq!(doc.command(by_id(&doc, "go")).map(|c| c.name.as_str()), Some("--save"));
+    assert!(doc.command(by_id(&doc, "other")).is_none());
+}
+
+#[test]
+fn untrusted_pages_and_forms_without_an_action_keep_no_controls() {
+    let doc = normalize(FORM);
+    assert!(doc.forms.is_empty() && doc.controls.is_empty());
+    assert!(doc.nodes.iter().all(|n| n.anchor.as_deref() != Some("q")), "dropped, as before");
+    let doc = normalize_first_party(
+        "<form action='https://example.com/send'><input id=q name=q><button>Go</button></form>",
+    );
+    assert!(doc.forms.is_empty() && doc.controls.is_empty() && doc.commands.is_empty());
+    let mut demoted = normalize_first_party(FORM);
+    demoted.demote();
+    assert!(demoted.forms.is_empty() && demoted.controls.is_empty());
+}
+
+#[test]
+fn controls_are_boxes_their_host_draws_in() {
+    let mut doc = normalize_first_party(FORM);
+    let l = layout(&doc, 600.0, &mut Fixed, &|_| None);
+    l.check(&doc).unwrap();
+    let size = |id: &str| {
+        let r = l.boxes[&by_id(&doc, id)];
+        (r.w, r.h)
+    };
+    assert_eq!(size("q"), (160.0, 24.0));
+    assert_eq!(size("news"), (13.0, 13.0));
+    assert_eq!(size("t"), (240.0, 48.0));
+    assert_eq!(l.hosts.len(), 8, "every control but the button");
+    let texts = |l: &Layout| l.paints.iter().filter(|p| matches!(p, Paint::Text { .. })).count();
+    let all: Vec<NodeId> = doc.hosts.iter().map(|h| h.node).collect();
+    doc.set_hosted(all);
+    let hosted = layout(&doc, 600.0, &mut Fixed, &|_| None);
+    assert!(texts(&hosted) < texts(&l), "the textarea's text is fallback");
+    assert_eq!(hosted.height, l.height);
+}
