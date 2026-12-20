@@ -1,0 +1,21 @@
+<!doctype html><style>
+body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#f5f5f7;color:#1d1d1f}
+h1{font-size:22px;margin:0 0 12px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.card h2{font-size:17px;margin:0 0 4px}.card p{margin:0 0 12px;color:#555;font-size:14px}
+button{font:inherit;font-size:14px;border:0;border-radius:8px;padding:6px 14px;background:#0071e3;color:#fff}
+button.plain{background:#e8e8ed;color:#1d1d1f}
+dialog{border:0;border-radius:14px;padding:20px;width:300px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+dialog h2{margin:0 0 8px;font-size:18px}dialog p{margin:0 0 16px;font-size:14px;color:#444}
+.row{display:flex;gap:8px;justify-content:flex-end}
+[popover]{border:1px solid #d2d2d7;border-radius:10px;padding:8px 0;background:#fff;width:180px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+[popover] div{padding:6px 14px;font-size:14px}
+</style>
+<h1>Apps</h1>
+<div class="card"><h2>Mahjong</h2><p>Tile solitaire with solvable deals.</p>
+<button id=install command=show-modal commandfor=confirm>Install</button>
+<button id=more class=plain command=toggle-popover commandfor=menu>More…</button></div>
+<div class="card"><h2>Synth Lab</h2><p>Make sounds and alarms.</p><button>Install</button></div>
+<dialog id=confirm><h2>Install Mahjong?</h2><p>It will be able to read and save its own games. It needs 4 MB.</p>
+<div class=row><button class=plain command=close>Cancel</button><button command=--install>Install</button></div></dialog>
+<div id=menu popover><div>Share</div><div>Report a problem</div><div>Show in Files</div></div>

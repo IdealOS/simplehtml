@@ -39,6 +39,9 @@ Options:
   --hover ID          Draw a first-party page with the pointer over the
                       element with that id (its :hover styles)
   --focus ID          Draw it with that element focused (its :focus styles)
+  --press ID          Choose the button with id ID first, as a click does:
+                      its command opens a dialog or shows a popover
+                      (first-party pages; may be given more than once)
   --dump              Print the page's box tree (nodes and their styles)
   --dump-paints       Print the layout's paint list
   -h, --help          This help
@@ -70,6 +73,7 @@ struct Options {
     dump_paints: bool,
     hover: Option<String>,
     focus: Option<String>,
+    press: Vec<String>,
 }
 
 fn parse(args: impl IntoIterator<Item = String>) -> Result<Options, String> {
@@ -86,6 +90,7 @@ fn parse(args: impl IntoIterator<Item = String>) -> Result<Options, String> {
         dump_paints: false,
         hover: None,
         focus: None,
+        press: Vec::new(),
     };
     let mut input = None;
     let mut args = args.into_iter();
@@ -109,6 +114,7 @@ fn parse(args: impl IntoIterator<Item = String>) -> Result<Options, String> {
             "--dump-paints" => o.dump_paints = true,
             "--hover" => o.hover = Some(args.next().ok_or("--hover needs an id")?),
             "--focus" => o.focus = Some(args.next().ok_or("--focus needs an id")?),
+            "--press" => o.press.push(args.next().ok_or("--press needs an id")?),
             "--pictures" => {
                 o.pictures = match args.next().as_deref() {
                     Some("off") => PictureMode::Off,
@@ -247,6 +253,15 @@ fn run(o: &Options) -> Result<(), String> {
     };
     let (hover, focus) = (by_id(&doc, &o.hover)?, by_id(&doc, &o.focus)?);
     doc.set_state(hover, focus);
+    // The view a dialog or popover opens in the middle of.
+    doc.viewport = Some([0.0, o.height.unwrap_or(600.0)]);
+    for id in &o.press {
+        let button = doc.nodes.iter().position(|n| n.anchor.as_deref() == Some(id.as_str()));
+        let Some(button) = button else { return Err(format!("--press: no element with id {id:?}")) };
+        if !doc.run_command(button as simplehtml::NodeId) {
+            eprintln!("html2png: pressing #{id} changed nothing");
+        }
+    }
     if o.dump {
         print!("{}", doc.dump(doc.band(o.width)));
     }

@@ -261,7 +261,7 @@ impl Browser {
                 };
                 self.title = doc.title.clone().unwrap_or_default();
                 self.shown = id;
-                self.page.set_doc(doc, &HashMap::new());
+                self.page.set_doc(*doc, &HashMap::new());
                 if let Field::Find(_) = self.field {
                     self.field = Field::None;
                 }

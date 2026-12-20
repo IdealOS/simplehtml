@@ -473,6 +473,7 @@ impl<'a> Builder<'a> {
             commands: self.commands,
             states,
             truncated: self.truncated,
+            viewport: None,
         }
     }
 
@@ -701,6 +702,8 @@ impl<'a> Builder<'a> {
                 return;
             }
             // Content that's left out: counted for the census.
+            // A dialog is kept in a first-party page's own content (#1043).
+            "dialog" if self.own_content() => {}
             "select" | "textarea" | "input" | "map" | "dialog" | "frameset" | "frame" => {
                 self.dropped(|| Dropped::Element(tag.to_string()));
                 return;
@@ -1035,6 +1038,11 @@ impl<'a> Builder<'a> {
             "td" | "th" => Kind::Cell { colspan: span("colspan"), rowspan: span("rowspan") },
             "col" | "colgroup" => Kind::Column { span: span("span") },
             "details" => Kind::Details { open: dom.attr(i, "open").is_some() },
+            "dialog" => Kind::Dialog { open: dom.attr(i, "open").is_some(), modal: false },
+            _ if self.own_content() && dom.attr(i, "popover").is_some() => Kind::Popover {
+                open: false,
+                manual: dom.attr(i, "popover").is_some_and(|v| v.trim().eq_ignore_ascii_case("manual")),
+            },
             "img" => {
                 let width = dom.attr(i, "width").and_then(attr_px);
                 let height = dom.attr(i, "height").and_then(attr_px);
@@ -1743,6 +1751,14 @@ fn browser_defaults(tag: &str) -> &'static [(&'static str, &'static str)] {
         "dt" => BLOCK,
         "dd" => &[("display", "block"), ("margin-inline-start", "40px")],
         "blockquote" | "figure" => &[("display", "block"), ("margin", "1em 40px")],
+        // As Chrome draws one, near enough: what's shown when it's open.
+        "dialog" => &[
+            ("display", "block"),
+            ("border", "3px solid #000"),
+            ("padding", "1em"),
+            ("background-color", "#fff"),
+            ("color", "#000"),
+        ],
         "pre" => {
             &[("display", "block"), ("font-family", "monospace"), ("white-space", "pre"), ("margin", "1em 0")]
         }

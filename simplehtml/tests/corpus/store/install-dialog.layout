@@ -1,0 +1,66 @@
+== 360px
+size 360x338
+fill 0,0 360x338 [245, 245, 247, 255]
+text 24,44 22px "Apps"
+shadow 24,62 312x114 offset 0,1 blur 3 spread 0 [0, 0, 0, 38]
+fill 24,62 312x114 [255, 255, 255, 255]
+text 40,94 17px "Mahjong"
+text 40,115 14px "Tile solitaire with solvable deals."
+fill 40,132 77x29 [0, 113, 227, 255]
+text 54,150 14px "Install"
+fill 125,132 63x29 [232, 232, 237, 255]
+text 139,150 14px "More…"
+shadow 24,188 312x114 offset 0,1 blur 3 spread 0 [0, 0, 0, 38]
+fill 24,188 312x114 [255, 255, 255, 255]
+text 40,220 17px "Synth Lab"
+text 40,241 14px "Make sounds and alarms."
+fill 40,258 77x29 [0, 113, 227, 255]
+text 54,276 14px "Install"
+link command 54,138 49x17 40,132 77x29
+link command 139,138 35x17 125,132 63x29
+anchor install 132
+anchor more 132
+== 600px
+size 600x338
+fill 0,0 600x338 [245, 245, 247, 255]
+text 24,44 22px "Apps"
+shadow 24,62 552x114 offset 0,1 blur 3 spread 0 [0, 0, 0, 38]
+fill 24,62 552x114 [255, 255, 255, 255]
+text 40,94 17px "Mahjong"
+text 40,115 14px "Tile solitaire with solvable deals."
+fill 40,132 77x29 [0, 113, 227, 255]
+text 54,150 14px "Install"
+fill 125,132 63x29 [232, 232, 237, 255]
+text 139,150 14px "More…"
+shadow 24,188 552x114 offset 0,1 blur 3 spread 0 [0, 0, 0, 38]
+fill 24,188 552x114 [255, 255, 255, 255]
+text 40,220 17px "Synth Lab"
+text 40,241 14px "Make sounds and alarms."
+fill 40,258 77x29 [0, 113, 227, 255]
+text 54,276 14px "Install"
+link command 54,138 49x17 40,132 77x29
+link command 139,138 35x17 125,132 63x29
+anchor install 132
+anchor more 132
+== 900px
+size 900x338
+fill 0,0 900x338 [245, 245, 247, 255]
+text 24,44 22px "Apps"
+shadow 24,62 852x114 offset 0,1 blur 3 spread 0 [0, 0, 0, 38]
+fill 24,62 852x114 [255, 255, 255, 255]
+text 40,94 17px "Mahjong"
+text 40,115 14px "Tile solitaire with solvable deals."
+fill 40,132 77x29 [0, 113, 227, 255]
+text 54,150 14px "Install"
+fill 125,132 63x29 [232, 232, 237, 255]
+text 139,150 14px "More…"
+shadow 24,188 852x114 offset 0,1 blur 3 spread 0 [0, 0, 0, 38]
+fill 24,188 852x114 [255, 255, 255, 255]
+text 40,220 17px "Synth Lab"
+text 40,241 14px "Make sounds and alarms."
+fill 40,258 77x29 [0, 113, 227, 255]
+text 54,276 14px "Install"
+link command 54,138 49x17 40,132 77x29
+link command 139,138 35x17 125,132 63x29
+anchor install 132
+anchor more 132
