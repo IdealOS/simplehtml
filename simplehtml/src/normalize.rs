@@ -8,6 +8,9 @@
 //! [`Limits`]. Nothing here runs, fetches or re-serializes HTML.
 
 use std::collections::HashMap;
+use std::hash::Hasher;
+
+use rustc_hash::{FxHashMap, FxHasher};
 
 use html5ever::{LocalName, local_name};
 
@@ -306,8 +309,12 @@ struct Builder<'a> {
     limits: &'a Limits,
     nodes: Vec<Node>,
     styles: Vec<Style>,
+    /// The styles kept, by [`Style::hash_key`]: told apart with `==`.
+    style_hashes: FxHashMap<u64, Vec<u16>>,
+    /// Styles that aren't `==` to themselves (a NaN somewhere), by their
+    /// `Debug` text, so each is kept once all the same.
     style_keys: HashMap<String, u16>,
-    /// Where each style's key is written to be looked up: one buffer for
+    /// Where such a style's key is written to be looked up: one buffer for
     /// them all, so a key costs an allocation only when it's new.
     key: String,
     sets: Vec<Vec<u16>>,
@@ -374,6 +381,7 @@ impl<'a> Builder<'a> {
             computed_background: std::cell::RefCell::new(None),
             nodes: Vec::new(),
             styles: Vec::new(),
+            style_hashes: FxHashMap::default(),
             style_keys: HashMap::new(),
             key: String::new(),
             sets: Vec::new(),
@@ -1308,33 +1316,58 @@ impl<'a> Builder<'a> {
     }
 
     fn intern(&mut self, styles: &[Style]) -> u16 {
-        let ids: Vec<u16> = styles
-            .iter()
-            .map(|s| {
-                use std::fmt::Write;
-                self.key.clear();
-                write!(self.key, "{s:?}").expect("writing to a String");
-                if let Some(&i) = self.style_keys.get(self.key.as_str()) {
-                    return i;
-                }
-                let key = self.key.clone();
-                if self.styles.len() >= self.limits.styles {
-                    // Out of room: the closest thing kept is the first style.
-                    self.truncated = true;
-                    return 0;
-                }
-                let i = self.styles.len() as u16;
-                self.styles.push(s.clone());
-                self.style_keys.insert(key, i);
-                i
-            })
-            .collect();
+        let ids: Vec<u16> = styles.iter().map(|s| self.style_id(s)).collect();
         if let Some(&i) = self.set_keys.get(&ids) {
             return i;
         }
         let i = self.sets.len() as u16;
         self.sets.push(ids.clone());
         self.set_keys.insert(ids, i);
+        i
+    }
+
+    /// The index of a style among those kept, keeping it if it's new.
+    fn style_id(&mut self, s: &Style) -> u16 {
+        // A NaN would never be `==` to the style kept for it.
+        #[allow(clippy::eq_op)]
+        if s != s {
+            return self.style_id_by_text(s);
+        }
+        let mut h = FxHasher::default();
+        s.hash_key(&mut h);
+        let hash = h.finish();
+        if let Some(ids) = self.style_hashes.get(&hash)
+            && let Some(&i) = ids.iter().find(|&&i| self.styles[i as usize] == *s)
+        {
+            return i;
+        }
+        if self.styles.len() >= self.limits.styles {
+            // Out of room: the closest thing kept is the first style.
+            self.truncated = true;
+            return 0;
+        }
+        let i = self.styles.len() as u16;
+        self.styles.push(s.clone());
+        self.style_hashes.entry(hash).or_default().push(i);
+        i
+    }
+
+    /// [`Self::style_id`] for a style that isn't `==` to itself: by its
+    /// `Debug` text, which tells NaNs alike.
+    fn style_id_by_text(&mut self, s: &Style) -> u16 {
+        use std::fmt::Write;
+        self.key.clear();
+        write!(self.key, "{s:?}").expect("writing to a String");
+        if let Some(&i) = self.style_keys.get(self.key.as_str()) {
+            return i;
+        }
+        if self.styles.len() >= self.limits.styles {
+            self.truncated = true;
+            return 0;
+        }
+        let i = self.styles.len() as u16;
+        self.styles.push(s.clone());
+        self.style_keys.insert(self.key.clone(), i);
         i
     }
 

@@ -1128,6 +1128,64 @@ pub const MAX_SHADOW_BLUR: f32 = 200.0;
 pub const MAX_LINE_FACTOR: f32 = 10.0;
 
 impl Style {
+    /// Feeds the fields that most often tell styles apart to `h`, for
+    /// normalizing to find a style it has already kept without writing the
+    /// style out. Not every field: styles with the same hash are told apart
+    /// with `==`, so a field left out only puts more styles in a bucket.
+    /// Floats go in as their bits, so a `-0` and a `0` in a field it reads
+    /// land apart, as they did when styles were kept by their `Debug` text.
+    pub(crate) fn hash_key<H: std::hash::Hasher>(&self, h: &mut H) {
+        use std::hash::Hash;
+        use std::mem::discriminant;
+        fn length<H: std::hash::Hasher>(l: &Length, h: &mut H) {
+            match *l {
+                Length::Auto => h.write_u8(0),
+                Length::Px(v) => {
+                    h.write_u8(1);
+                    h.write_u32(v.to_bits());
+                }
+                Length::Percent(v) => {
+                    h.write_u8(2);
+                    h.write_u32(v.to_bits());
+                }
+            }
+        }
+        discriminant(&self.display).hash(h);
+        self.color.0.hash(h);
+        self.background.0.hash(h);
+        self.background_image.hash(h);
+        discriminant(&self.family).hash(h);
+        h.write_u32(self.font_size.to_bits());
+        h.write_u16(self.font_weight);
+        self.italic.hash(h);
+        match self.line_height {
+            LineHeight::Normal => h.write_u8(0),
+            LineHeight::Px(v) => h.write_u32(v.to_bits() ^ 1),
+            LineHeight::Factor(v) => h.write_u32(v.to_bits() ^ 2),
+        }
+        h.write_u32(self.letter_spacing.to_bits());
+        discriminant(&self.text_align).hash(h);
+        discriminant(&self.vertical_align).hash(h);
+        (self.underline, self.line_through, self.overline).hash(h);
+        discriminant(&self.white_space).hash(h);
+        for l in self.margin.iter().chain(&self.padding) {
+            length(l, h);
+        }
+        for b in &self.border {
+            h.write_u32(b.width.to_bits());
+            discriminant(&b.style).hash(h);
+            b.color.map(|c| c.0).hash(h);
+        }
+        for l in [&self.border_radius, &self.width, &self.height, &self.max_width, &self.max_height] {
+            length(l, h);
+        }
+        (self.visible, self.overflow_hidden, self.border_collapse, self.border_box, self.rtl).hash(h);
+        discriminant(&self.float).hash(h);
+        h.write_u32(self.opacity.to_bits());
+        h.write_u32(self.border_spacing.to_bits());
+        (self.flex.is_some(), self.extras.is_some()).hash(h);
+    }
+
     /// Checks that every value is one normalizing could have made: finite,
     /// and within the ranges it clamps to. A tree from another process
     /// ([`crate::Doc::validate`]) could hold anything, and layout relies on
