@@ -362,9 +362,13 @@ struct Builder<'a> {
     /// first band that has one), for the picture node it makes.
     computed_background: std::cell::RefCell<Option<String>>,
     rules: Vec<Rule>,
-    /// Rules by the key of their selector's last compound: `#id`, `.class`,
-    /// a tag, or `*` for the rest. Values are (rule, selector, ancestor bits).
-    index: HashMap<String, Vec<(usize, usize, u64)>>,
+    /// Rules by the key of their selectors' last compounds.
+    index: RuleIndex,
+    /// For each DOM node whose ancestors' bits have been worked out (see
+    /// [`css::key_bit`]), those bits: an element's are its parent's and the
+    /// parent's own, so each is worked out once, not by walking every
+    /// ancestor of every element.
+    above: std::cell::RefCell<Vec<Option<u64>>>,
     /// Cascades worked out already, by [`Cascade::hash`]: an element whose
     /// parent's styles, rules, attributes and `style` are another's gets its
     /// styles without working them out again.
@@ -429,16 +433,17 @@ const MAX_STATE_TRIGGERS: usize = 2_000;
 
 impl<'a> Builder<'a> {
     fn new(dom: &'a Dom, rules: Vec<Rule>, bands: Vec<u32>, limits: &'a Limits) -> Builder<'a> {
-        let mut index: HashMap<String, Vec<(usize, usize, u64)>> = HashMap::new();
+        let mut index = RuleIndex::default();
         for (ri, r) in rules.iter().enumerate() {
             for (si, s) in r.selectors.iter().enumerate() {
-                index.entry(key(s)).or_default().push((ri, si, s.ancestor_bits()));
+                index.bucket(s).push((ri, si, s.ancestor_bits()));
             }
         }
         Builder {
             dom,
             rules,
             index,
+            above: std::cell::RefCell::new(vec![None; dom.nodes.len()]),
             shared: std::cell::RefCell::new(FxHashMap::default()),
             budget: std::cell::Cell::new(MATCH_BUDGET),
             bands,
@@ -1627,40 +1632,33 @@ impl<'a> Builder<'a> {
     /// specificity among its matching selectors).
     fn matching(&self, i: usize, parent: &dyn Fn(usize) -> Option<usize>) -> Vec<(usize, &Rule, u32)> {
         let dom = self.dom;
-        let mut keys = vec!["*".to_string()];
+        // Candidate rules, in the order the keys were always looked up in:
+        // `*`, the tag, the id, then each class.
+        let mut lists: Vec<&[(usize, usize, u64)]> = vec![&self.index.all];
         if let Some(t) = dom.tag(i) {
-            keys.push(t.to_string());
+            lists.push(self.index.tags.get(&**t).map_or(&[], Vec::as_slice));
         }
         if let Some(id) = dom.attr(i, "id") {
-            keys.push(format!("#{id}"));
+            lists.push(self.index.ids.get(id).map_or(&[], Vec::as_slice));
         }
         if let Some(classes) = dom.attr(i, "class") {
-            keys.extend(classes.split_ascii_whitespace().take(32).map(|c| format!(".{c}")));
+            lists.extend(
+                classes
+                    .split_ascii_whitespace()
+                    .take(32)
+                    .map(|c| self.index.classes.get(c).map_or(&[][..], Vec::as_slice)),
+            );
         }
-        // The ids, classes and tags of every ancestor, as bits.
-        let mut above = 0u64;
-        let mut up = parent(i);
-        while let Some(p) = up {
-            if let Some(t) = dom.tag(p) {
-                above |= css::key_bit(b't', t);
-            }
-            if let Some(id) = dom.attr(p, "id") {
-                above |= css::key_bit(b'#', id);
-            }
-            for c in dom.attr(p, "class").unwrap_or("").split_ascii_whitespace().take(32) {
-                above |= css::key_bit(b'.', c);
-            }
-            up = parent(p);
-        }
+        let above = self.ancestor_bits(i, parent);
         let hovered = self.hovered.borrow();
         let focused = self.focused.get();
         let state = |el: usize| {
             (if hovered.contains(&el) { css::HOVER } else { 0 })
                 | (if focused == Some(el) { css::FOCUS } else { 0 })
         };
-        let mut best: HashMap<usize, u32> = HashMap::new();
-        for k in keys {
-            for &(ri, si, need) in self.index.get(&k).map(Vec::as_slice).unwrap_or(&[]) {
+        let mut best: Vec<(usize, u32)> = Vec::new();
+        for list in lists {
+            for &(ri, si, need) in list {
                 if need & !above != 0 {
                     continue;
                 }
@@ -1671,15 +1669,57 @@ impl<'a> Builder<'a> {
                 self.budget.set(left - 1);
                 let sel = &self.rules[ri].selectors[si];
                 if sel.matches(dom, i, parent, &state) {
-                    let s = best.entry(ri).or_default();
-                    *s = (*s).max(sel.specificity());
+                    best.push((ri, sel.specificity()));
                 }
             }
         }
-        let mut out: Vec<(usize, &Rule, u32)> =
-            best.into_iter().map(|(ri, s)| (ri, &self.rules[ri], s)).collect();
-        out.sort_by_key(|&(ri, _, _)| ri);
-        out
+        // Each rule once, with the highest specificity it matched by.
+        best.sort_unstable_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)));
+        best.dedup_by_key(|m| m.0);
+        best.into_iter().map(|(ri, s)| (ri, &self.rules[ri], s)).collect()
+    }
+
+    /// The bits of the ids, classes and tags of every ancestor of `i`.
+    fn ancestor_bits(&self, i: usize, parent: &dyn Fn(usize) -> Option<usize>) -> u64 {
+        let dom = self.dom;
+        let own = |p: usize| {
+            let mut bits = 0u64;
+            if let Some(t) = dom.tag(p) {
+                bits |= css::key_bit(b't', t);
+            }
+            if let Some(id) = dom.attr(p, "id") {
+                bits |= css::key_bit(b'#', id);
+            }
+            for c in dom.attr(p, "class").unwrap_or("").split_ascii_whitespace().take(32) {
+                bits |= css::key_bit(b'.', c);
+            }
+            bits
+        };
+        let mut above = self.above.borrow_mut();
+        // Up to the nearest ancestor already worked out, then back down.
+        let mut path = Vec::new();
+        let mut n = i;
+        let mut bits = loop {
+            if let Some(b) = above[n] {
+                break b;
+            }
+            match parent(n) {
+                Some(p) => {
+                    path.push(n);
+                    n = p;
+                }
+                None => {
+                    above[n] = Some(0);
+                    break 0;
+                }
+            }
+        };
+        for &c in path.iter().rev() {
+            let p = parent(c).expect("walked up through it");
+            bits |= own(p);
+            above[c] = Some(bits);
+        }
+        bits
     }
 
     /// Legacy attributes as the declarations they stand for.
@@ -1995,17 +2035,30 @@ fn text_of(nodes: &[Node], id: NodeId, out: &mut String) {
     }
 }
 
-/// The index key of a selector: its last compound's id, first class, or tag.
-fn key(s: &Selector) -> String {
-    let Some((_, last)) = s.parts.last() else { return "*".into() };
-    if let Some(id) = &last.id {
-        format!("#{id}")
-    } else if let Some(c) = last.classes.first() {
-        format!(".{c}")
-    } else if let Some(t) = &last.tag {
-        t.clone()
-    } else {
-        "*".into()
+/// Rules by the key of their selectors' last compounds: its id, else its
+/// first class, else its tag; the rest (`*`) match any element. Values are
+/// (rule, selector, ancestor bits).
+#[derive(Default)]
+struct RuleIndex {
+    all: Vec<(usize, usize, u64)>,
+    tags: FxHashMap<String, Vec<(usize, usize, u64)>>,
+    ids: FxHashMap<String, Vec<(usize, usize, u64)>>,
+    classes: FxHashMap<String, Vec<(usize, usize, u64)>>,
+}
+
+impl RuleIndex {
+    /// Where selector `s` goes.
+    fn bucket(&mut self, s: &Selector) -> &mut Vec<(usize, usize, u64)> {
+        let Some((_, last)) = s.parts.last() else { return &mut self.all };
+        if let Some(id) = &last.id {
+            self.ids.entry(id.clone()).or_default()
+        } else if let Some(c) = last.classes.first() {
+            self.classes.entry(c.clone()).or_default()
+        } else if let Some(t) = last.tag.as_ref().filter(|t| *t != "*") {
+            self.tags.entry(t.clone()).or_default()
+        } else {
+            &mut self.all
+        }
     }
 }
 
