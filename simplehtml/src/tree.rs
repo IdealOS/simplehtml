@@ -1042,6 +1042,17 @@ fn style_diff(s: &Style, p: &Style) -> String {
     if let Some(a) = s.aspect_ratio() {
         parts.push(format!("aspect ratio {}{}", if a.auto { "auto " } else { "" }, a.ratio));
     }
+    if let Some(g) = s.grid() {
+        parts.push(format!(
+            "grid {:?} / {:?}{}",
+            g.rows,
+            g.columns,
+            g.repeat_columns.as_ref().map_or(String::new(), |r| format!(" repeat {:?}", r.tracks))
+        ));
+    }
+    if s.grid_place() != Default::default() {
+        parts.push(format!("grid place {:?}", s.grid_place()));
+    }
     if let Some(p) = s.position() {
         parts.push(format!("position {p:?}"));
     }

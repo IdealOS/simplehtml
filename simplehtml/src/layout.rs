@@ -11,6 +11,7 @@
 //! supported, by design: positioning and grid (laid out as blocks).
 
 mod flex;
+mod grid;
 
 use std::borrow::Cow;
 use std::cell::Cell;
@@ -2376,6 +2377,7 @@ impl<'a> Engine<'a> {
                     | Display::TableCaption
                     | Display::Flex
             )
+            || self.style(id).is_grid()
             || matches!(self.node(id).kind, Kind::Image(_) | Kind::Placeholder(_))
     }
 
@@ -2550,6 +2552,16 @@ impl<'a> Engine<'a> {
             };
             let outer = std::mem::take(&mut self.floats);
             let laid = self.flex(id, &kids, link, cx, cy, cwid, given, opacity);
+            self.floats = outer;
+            laid
+        } else if s.is_grid() {
+            let given = match (s.height, ratio_height) {
+                (Length::Px(_), _) => Some(content_size(s, s.height, w, edges)),
+                (_, Some(h)) => Some(h.min(hi).max(lo)),
+                _ => forced.map(|f| (f - pt - pb - b[0] - b[2]).max(0.0)),
+            };
+            let outer = std::mem::take(&mut self.floats);
+            let laid = self.grid_box(id, &kids, link, cx, cy, cwid, given, opacity);
             self.floats = outer;
             laid
         } else {
@@ -4793,6 +4805,8 @@ impl<'a> Engine<'a> {
             if self.fixed_table(id) && share { (min, crate::style::MAX_LENGTH) } else { (min, max) }
         } else if self.display(id) == Display::Flex {
             self.flex_intrinsic(id)
+        } else if self.style(id).is_grid() {
+            self.grid_intrinsic(id)
         } else {
             let kids = self.shown_children(id);
             self.content_intrinsic(&kids)

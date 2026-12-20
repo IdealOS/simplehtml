@@ -12,7 +12,7 @@ use std::ops::Range;
 
 /// What a flex item is made of: an element, or a run of the container's
 /// children (text between elements).
-type Source = (Option<NodeId>, Range<usize>);
+pub(super) type Source = (Option<NodeId>, Range<usize>);
 
 /// One flex item: an element child, or a run of text between them.
 struct Item {
@@ -66,13 +66,13 @@ impl Item {
 static NO_FLEX: std::sync::LazyLock<Flex> = std::sync::LazyLock::new(Flex::default);
 
 impl Engine<'_> {
-    fn flex_of(&self, id: NodeId) -> &Flex {
+    pub(super) fn flex_of(&self, id: NodeId) -> &Flex {
         self.style(id).flex.as_deref().unwrap_or(&NO_FLEX)
     }
 
     /// The items a flex container makes of `kids`: each element its own,
     /// and each run of text between them one, unless it's only spaces.
-    fn flex_items(&self, kids: &[NodeId]) -> Vec<Source> {
+    pub(super) fn flex_items(&self, kids: &[NodeId]) -> Vec<Source> {
         let mut out = Vec::with_capacity(kids.len());
         let mut start = 0;
         let mut shows = false;
@@ -99,7 +99,7 @@ impl Engine<'_> {
     /// at its ends: they hang at the ends of its lines, as in a browser.
     /// Kept with elements' intrinsic widths, by the run's first node (a text
     /// node or a break, never an element, so never one of theirs).
-    fn run_intrinsic(&mut self, run: &[NodeId]) -> (f32, f32) {
+    pub(super) fn run_intrinsic(&mut self, run: &[NodeId]) -> (f32, f32) {
         let Some(&first) = run.first() else { return (0.0, 0.0) };
         if let Some(&v) = self.intrinsic.get(&first) {
             self.stats.intrinsic_hits += 1;
@@ -136,7 +136,7 @@ impl Engine<'_> {
 
     /// Lays out an item `w` wide, its border box at least `forced` high.
     #[allow(clippy::too_many_arguments)]
-    fn flex_item_box(
+    pub(super) fn flex_item_box(
         &mut self,
         container: NodeId,
         kids: &[NodeId],
@@ -152,7 +152,7 @@ impl Engine<'_> {
     /// Lays out an item `w` wide at (`x`, `y`) in the sink, its border box at
     /// least `forced` high.
     #[allow(clippy::too_many_arguments)]
-    fn flex_item_at(
+    pub(super) fn flex_item_at(
         &mut self,
         container: NodeId,
         kids: &[NodeId],
@@ -188,7 +188,7 @@ impl Engine<'_> {
     /// a table's cells are, copied from last time if it was laid out at that
     /// width then (an icon, a button, anything its content sizes), and kept
     /// the second time it's seen at a width.
-    fn flex_item_kept(
+    pub(super) fn flex_item_kept(
         &mut self,
         container: NodeId,
         c: NodeId,
@@ -232,7 +232,7 @@ impl Engine<'_> {
     /// Puts `sink`, laid out aside at (0, 0), in place of what the sink has
     /// between `from` and `to`, moved to (`dx`, `dy`): where a row's item laid
     /// out in place is laid out again. The new `to`.
-    fn flex_replace(&mut self, from: Mark, to: Mark, mut sink: Sink, dx: f32, dy: f32) -> Mark {
+    pub(super) fn flex_replace(&mut self, from: Mark, to: Mark, mut sink: Sink, dx: f32, dy: f32) -> Mark {
         let end = sink.mark();
         sink.offset_between(Mark::default(), end, dx, dy);
         let s = &mut self.sink;
@@ -671,7 +671,7 @@ impl Engine<'_> {
 }
 
 /// `m` moved by how far the mark `old` moved to `new`.
-fn shift(m: Mark, old: Mark, new: Mark) -> Mark {
+pub(super) fn shift(m: Mark, old: Mark, new: Mark) -> Mark {
     let by = |m: usize, o: usize, n: usize| (m + n).saturating_sub(o);
     Mark {
         paints: by(m.paints, old.paints, new.paints),
