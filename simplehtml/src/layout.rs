@@ -872,6 +872,9 @@ pub struct Intrinsics {
     rtl_text: bool,
     /// Whether any of the page's styles is right-to-left.
     rtl_styles: bool,
+    /// Whether the page has a dialog or popover (they stay so as commands
+    /// open and close them).
+    layers: bool,
     /// Blocks' pieces' bidi levels (see [`Engine::block_levels`]), for this
     /// band.
     bidi_levels: FxHashMap<NodeId, ((usize, usize), Vec<u8>)>,
@@ -1387,6 +1390,9 @@ struct Engine<'a> {
     /// need putting in the order they're seen, and which text nodes have
     /// right-to-left text.
     bidi: bool,
+    /// A first-party page with a dialog or popover: most have none, and skip
+    /// looking for them.
+    layers: bool,
     rtl_nodes: Vec<bool>,
     bidi_levels: FxHashMap<NodeId, ((usize, usize), Vec<u8>)>,
     fuel: u64,
@@ -1838,7 +1844,9 @@ impl<'a> Engine<'a> {
             parents.resize(doc.nodes.len(), 0);
             kept.text_bytes = 0;
             kept.rtl_nodes.clear();
+            kept.layers = false;
             for (i, n) in doc.nodes.iter().enumerate() {
+                kept.layers |= matches!(n.kind, Kind::Dialog { .. } | Kind::Popover { .. });
                 for &c in &n.children {
                     parents[c as usize] = i as NodeId;
                 }
@@ -1897,6 +1905,7 @@ impl<'a> Engine<'a> {
             fuel: budget,
             text_bytes: bytes,
             bidi,
+            layers: kept.layers && doc.profile == crate::Profile::FirstParty,
             rtl_nodes,
             bidi_levels,
             out_of_fuel: false,
@@ -2160,7 +2169,7 @@ impl<'a> Engine<'a> {
     /// content (or its width), centred across the page and in the middle of
     /// the host's view ([`Doc::viewport`]), a modal over a backdrop.
     fn top_layer(&mut self, page_w: f32, page_h: f32) -> Vec<TopLayer> {
-        if self.doc.profile != crate::Profile::FirstParty {
+        if !self.layers {
             return Vec::new();
         }
         let ids: Vec<NodeId> = (0..self.doc.nodes.len() as NodeId).filter(|&i| self.on_top(i)).collect();
@@ -2222,9 +2231,11 @@ impl<'a> Engine<'a> {
         // Absolute boxes are out of the flow: their containing blocks lay
         // them out ([`Self::place_absolutes`]). So are closed dialogs and
         // popovers, and open modal ones ([`Self::top_layer`]).
-        let absolutes = !self.absolutes.is_empty();
+        let (absolutes, layers) = (!self.absolutes.is_empty(), self.layers);
         let shows = move |c: &NodeId| {
-            self.display(*c) != Display::None && !(absolutes && self.is_absolute(*c)) && !self.off_flow(*c)
+            self.display(*c) != Display::None
+                && !(absolutes && self.is_absolute(*c))
+                && !(layers && self.off_flow(*c))
         };
         // A closed <details> shows its first summary only.
         let only = match n.kind {
