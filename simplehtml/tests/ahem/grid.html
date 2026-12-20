@@ -1,0 +1,17 @@
+<!DOCTYPE html><!-- first-party --><html><head><style>body{font-size:16px;line-height:20px;margin:8px}.g{display:grid;width:400px}.g>div{height:20px}</style></head><body>
+<div id="a" class="g" style="grid-template-columns:100px 1fr 2fr;gap:10px 20px"><div id="a1"></div><div id="a2"></div><div id="a3"></div><div id="a4"></div></div>
+<div id="b" class="g" style="grid-template-columns:repeat(3,1fr);column-gap:12px"><div id="b1"></div><div id="b2" style="grid-column:span 2"></div><div id="b3" style="grid-column:2 / 4"></div><div id="b4"></div></div>
+<div id="c" class="g" style="grid-template-columns:auto 1fr"><div id="c1" style="height:auto">Label</div><div id="c2"></div><div id="c3" style="height:auto">Longer label</div><div id="c4"></div></div>
+<div id="d" class="g" style="grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px"><div id="d1"></div><div id="d2"></div><div id="d3"></div><div id="d4"></div><div id="d5"></div></div>
+<div id="e" class="g" style="grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px"><div id="e1"></div><div id="e2"></div></div>
+<div id="f" class="g" style="grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px"><div id="f1"></div><div id="f2"></div></div>
+<div id="g" class="g" style="grid-template-columns:1fr 1fr;grid-auto-rows:40px;align-items:center;justify-items:center"><div id="g1" style="width:30px"></div><div id="g2" style="height:auto">x</div><div id="g3" style="justify-self:end;width:50px;align-self:end"></div><div id="g4" style="justify-self:stretch;align-self:stretch;height:auto"></div></div>
+<div id="h" class="g" style="grid-template-columns:100px 100px 100px;grid-template-rows:30px 50px"><div id="h1" style="grid-row:2;grid-column:3"></div><div id="h2"></div><div id="h3" style="grid-row:1 / 3;height:auto"></div><div id="h4"></div><div id="h5"></div></div>
+<div id="i" class="g" style="grid-template-columns:min-content max-content 1fr"><div id="i1" style="height:auto">two words</div><div id="i2" style="height:auto">two words</div><div id="i3" style="height:auto">x</div></div>
+<div id="j" class="g" style="grid-template-columns:25% 50%;gap:16px"><div id="j1"></div><div id="j2"></div><div id="j3" style="grid-column:-2"></div></div>
+<div id="k" class="g" style="grid-template-columns:1fr 1fr"><div id="k1" style="height:auto">Several words that wrap onto lines</div><div id="k2"></div><div id="k3" style="margin:5px 10px"></div></div>
+<div id="l" class="g" style="grid-template:40px auto / 120px 1fr;row-gap:6px"><div id="l1"></div><div id="l2" style="grid-area:2 / 1 / 3 / 3"></div><div id="l3"></div></div>
+<div id="m" style="display:inline-grid;grid-template-columns:50px 70px;gap:5px"><div id="m1" style="height:10px"></div><div id="m2" style="height:15px"></div></div>
+<div id="n" class="g" style="grid-template-columns:minmax(50px,100px) minmax(0,1fr) fit-content(80px)"><div id="n1"></div><div id="n2" style="height:auto">A long run of text in the middle</div><div id="n3" style="height:auto">fit content here</div></div>
+<div id="z">After</div>
+</body></html>

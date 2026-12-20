@@ -120,6 +120,35 @@ fn length(u: &mut Unstructured) -> Result<Length> {
     })
 }
 
+const ALIGNS: [simplehtml::style::Align; 4] = [
+    simplehtml::style::Align::Stretch,
+    simplehtml::style::Align::Start,
+    simplehtml::style::Align::End,
+    simplehtml::style::Align::Center,
+];
+
+use simplehtml::style::{Breadth, Track};
+
+fn grid_breadth(u: &mut Unstructured) -> Result<Breadth> {
+    Ok(match u.int_in_range(0..=5)? {
+        0 => Breadth::Px(number(u, 0..=400)?),
+        1 => Breadth::Percent(number(u, 0..=120)?),
+        2 => Breadth::Fr(number(u, 0..=4)?),
+        3 => Breadth::Auto,
+        4 => Breadth::MinContent,
+        _ => Breadth::MaxContent,
+    })
+}
+
+fn grid_track(u: &mut Unstructured) -> Result<Track> {
+    let max = grid_breadth(u)?;
+    let min = match grid_breadth(u)? {
+        Breadth::Fr(_) => Breadth::Auto,
+        b => b,
+    };
+    Ok(Track { min, max })
+}
+
 fn rgba(u: &mut Unstructured) -> Result<Rgba> {
     Ok(Rgba(u.arbitrary()?))
 }
@@ -182,7 +211,7 @@ fn style(u: &mut Unstructured) -> Result<Style> {
     )?;
     let mut s = Style { display, ..Style::default() };
     for _ in 0..u.int_in_range(0..=12)? {
-        match u.int_in_range(0..=46)? {
+        match u.int_in_range(0..=48)? {
             0 => s.color = rgba(u)?,
             1 => s.background = rgba(u)?,
             2 => {
@@ -382,6 +411,50 @@ fn style(u: &mut Unstructured) -> Result<Style> {
                 if u.arbitrary()? {
                     x.inset = Some([length(u)?, length(u)?, length(u)?, length(u)?]);
                 }
+            }
+            46 => {
+                use simplehtml::style::{AutoRepeat, GridTemplate, MAX_TRACKS};
+                let track = |u: &mut Unstructured| -> Result<Track> { grid_track(u) };
+                let n = u.int_in_range(0..=6)?;
+                let columns = (0..n).map(|_| track(u)).collect::<Result<Vec<_>>>()?;
+                let rows = (0..u.int_in_range(0..=3)?).map(|_| track(u)).collect::<Result<Vec<_>>>()?;
+                let repeat_columns = if u.ratio(1, 3)? {
+                    // Sizes it can count, as parsing makes them.
+                    let fixed = Track { min: Breadth::Px(number(u, 1..=400)?), max: grid_breadth(u)? };
+                    Some(AutoRepeat { fit: u.arbitrary()?, at: u.int_in_range(0..=n as u16)?, tracks: vec![fixed] })
+                } else {
+                    Option::None
+                };
+                let x = s.extras.get_or_insert_with(Default::default);
+                x.display_grid = true;
+                x.grid = Some(Box::new(GridTemplate {
+                    columns: columns.into_iter().take(MAX_TRACKS).collect(),
+                    rows,
+                    repeat_columns,
+                    repeat_rows: Option::None,
+                    auto_columns: track(u)?,
+                    auto_rows: track(u)?,
+                    justify_items: pick(u, &ALIGNS)?,
+                }));
+            }
+            47 => {
+                use simplehtml::style::{GridLine, GridPlace};
+                let line = |u: &mut Unstructured| -> Result<GridLine> {
+                    Ok(match u.int_in_range(0..=2)? {
+                        0 => GridLine::Auto,
+                        1 => GridLine::Span(u.int_in_range(1..=5)?),
+                        _ => {
+                            let n: i16 = u.int_in_range(-6..=6)?;
+                            GridLine::Line(if n == 0 { 1 } else { n })
+                        }
+                    })
+                };
+                let place = GridPlace {
+                    column: [line(u)?, line(u)?],
+                    row: [line(u)?, line(u)?],
+                    justify_self: if u.arbitrary()? { Some(pick(u, &ALIGNS)?) } else { Option::None },
+                };
+                s.extras.get_or_insert_with(Default::default).grid_place = Some(place);
             }
             _ => s.rtl = u.arbitrary()?,
         }
