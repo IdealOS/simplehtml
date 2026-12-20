@@ -1548,6 +1548,33 @@ const PROPERTIES: &[&str] = &[
     "direction",
 ];
 
+/// Properties [`Style::apply`] doesn't read whose values a census counts too
+/// ([`crate::Dropped::UnreadValue`]): positioning, so the census shows how
+/// pages use it (`relative` in place, `absolute` over something, or a box
+/// sent off-screen to hide it) before the renderer does.
+pub const UNREAD_COUNTED: [&str; 6] = ["position", "top", "right", "bottom", "left", "inset"];
+
+/// A value of one of [`UNREAD_COUNTED`] as a census counts it: its
+/// [`value_class`], or `<off-screen>` for an offset far enough out to hide a
+/// box (-500px, -30em or more; mail's `left: -9999px`).
+pub fn unread_value_class(name: &str, value: &str) -> String {
+    let v = value.trim().to_ascii_lowercase();
+    if name != "position" {
+        let first = v.split_whitespace().next().unwrap_or("");
+        let split = first.find(|c: char| c.is_ascii_alphabetic() || c == '%').unwrap_or(first.len());
+        let (n, unit) = first.split_at(split);
+        let far = match (n.parse::<f32>(), unit) {
+            (Ok(n), "px" | "") => n <= -500.0,
+            (Ok(n), "em" | "rem") => n <= -30.0,
+            _ => false,
+        };
+        if far {
+            return "<off-screen>".into();
+        }
+    }
+    value_class(&v)
+}
+
 /// Whether [`Style::apply`] reads property `name` at all.
 pub fn known_property(name: &str) -> bool {
     const SIDES: [&str; 4] = ["top", "right", "bottom", "left"];
