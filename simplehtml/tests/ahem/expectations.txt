@@ -30,3 +30,4 @@ floats: pass
 aspect-ratio: pass
 position: pass
 grid: pass
+table-rtl: pass

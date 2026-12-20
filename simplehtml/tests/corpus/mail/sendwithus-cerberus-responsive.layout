@@ -243,18 +243,18 @@ border 363,2089 147x44 [15.0, 15.0, 15.0, 15.0]
 text 385,2115 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
 text 411,2115 13px "M Gecupo"
 text 463,2115 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
-image 170,2178 170x170 node 134
-text 363,2188 15px "Cugik zekavi gitalo parodomu"
-text 363,2228 15px "Wugazide daw caho kasuvitinabu, fetezah kal se,"
-text 363,2248 15px "gamihopo dohir. Cugik zekavi gitalo parodomu wo"
-text 363,2268 15px "gogigu nevireru bet betorer batolo, bet rehufezo"
-text 363,2288 15px "sejikupel."
-fill 363,2313 147x44 [34, 34, 34, 255]
-fill 363,2313 147x44 [34, 34, 34, 255]
-border 363,2313 147x44 [15.0, 15.0, 15.0, 15.0]
-text 385,2339 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
-text 411,2339 13px "M Gecupo"
-text 463,2339 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
+image 557,2178 170x170 node 134
+text 170,2188 15px "Cugik zekavi gitalo parodomu"
+text 170,2228 15px "Wugazide daw caho kasuvitinabu, fetezah kal se,"
+text 170,2248 15px "gamihopo dohir. Cugik zekavi gitalo parodomu wo"
+text 170,2268 15px "gogigu nevireru bet betorer batolo, bet rehufezo"
+text 170,2288 15px "sejikupel."
+fill 170,2313 147x44 [34, 34, 34, 255]
+fill 170,2313 147x44 [34, 34, 34, 255]
+border 170,2313 147x44 [15.0, 15.0, 15.0, 15.0]
+text 191,2339 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
+text 217,2339 13px "M Gecupo"
+text 269,2339 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
 text 393,2430 12px "Baho va m Pog Rono"
 fill 393,2431 108x1 [204, 204, 204, 255]
 text 414,2466 12px "Nusohev Towe"
@@ -264,4 +264,4 @@ text 417,2538 12px "zibikuzogij"
 fill 417,2539 66x1 [136, 136, 136, 255]
 link 0 398,870 26x14 424,870 6x14 430,870 6x14 437,870 39x14 476,870 26x14
 link 0 385,2104 26x14 411,2104 6x14 417,2104 6x14 424,2104 39x14 463,2104 26x14
-link 0 385,2328 26x14 411,2328 6x14 417,2328 6x14 424,2328 39x14 463,2328 26x14
+link 0 191,2328 26x14 217,2328 6x14 224,2328 6x14 230,2328 39x14 269,2328 26x14

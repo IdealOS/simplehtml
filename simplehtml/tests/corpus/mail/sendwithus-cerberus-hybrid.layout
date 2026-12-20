@@ -71,18 +71,18 @@ text 126,1815 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
 text 152,1815 13px "C Paduwu"
 text 204,1815 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
 fill 0,1859 360x250 [255, 255, 255, 255]
-image 78,1879 200x0 node 163
-text 69,1913 15px "Kebod takiju guzele gimotiju"
-text 17,1953 15px "Dudowuwi pup hewe wujusigokugo, mevesah sah"
-text 32,1973 15px "go, tuwehado mufoj. Kebod takiju guzele"
-text 32,1993 15px "gimotiju fi wozowo vonocita poj homigiv"
-text 58,2013 15px "tuwufo, poj muwifihu seleharec."
-fill 104,2039 147x44 [34, 34, 34, 255]
-fill 104,2039 147x44 [34, 34, 34, 255]
-border 104,2039 147x44 [15.0, 15.0, 15.0, 15.0]
-text 126,2065 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
-text 152,2065 13px "C Paduwu"
-text 204,2065 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
+image 82,1879 200x0 node 163
+text 73,1913 15px "Kebod takiju guzele gimotiju"
+text 21,1953 15px "Dudowuwi pup hewe wujusigokugo, mevesah sah"
+text 36,1973 15px "go, tuwehado mufoj. Kebod takiju guzele"
+text 36,1993 15px "gimotiju fi wozowo vonocita poj homigiv"
+text 62,2013 15px "tuwufo, poj muwifihu seleharec."
+fill 108,2039 147x44 [34, 34, 34, 255]
+fill 108,2039 147x44 [34, 34, 34, 255]
+border 108,2039 147x44 [15.0, 15.0, 15.0, 15.0]
+text 130,2065 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
+text 156,2065 13px "C Paduwu"
+text 208,2065 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
 text 123,2161 12px "Defu ra c Pon Cihi"
 fill 123,2163 108x1 [204, 204, 204, 255]
 text 144,2197 12px "Wofosuf Goho"
@@ -92,7 +92,7 @@ text 147,2269 12px "fuliderogit"
 fill 147,2271 66x1 [136, 136, 136, 255]
 link 0 128,710 26x14 154,710 6x14 160,710 6x14 167,710 39x14 206,710 26x14
 link 0 126,1804 26x14 152,1804 6x14 158,1804 6x14 165,1804 39x14 204,1804 26x14
-link 0 126,2054 26x14 152,2054 6x14 158,2054 6x14 165,2054 39x14 204,2054 26x14
+link 0 130,2054 26x14 156,2054 6x14 162,2054 6x14 169,2054 39x14 208,2054 26x14
 == 600px
 size 600x3450
 fill 0,0 600x3450 [34, 34, 34, 255]

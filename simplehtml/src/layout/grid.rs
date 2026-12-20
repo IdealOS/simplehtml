@@ -224,7 +224,7 @@ impl Engine<'_> {
     fn grid_item_width(&mut self, c: NodeId, room: f32, cw: f32) -> f32 {
         let s = self.style(c);
         if s.width != Length::Auto || matches!(self.node(c).kind, Kind::Image(_)) {
-            return self.block_width(c, room, TextAlign::Start).0;
+            return self.block_width(c, room, TextAlign::Start, false).0;
         }
         let pb = self.h_padding_border(s, cw);
         let (min, max) = self.intrinsic_of(c);
