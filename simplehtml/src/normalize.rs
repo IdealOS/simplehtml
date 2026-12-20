@@ -8,6 +8,9 @@
 //! [`Limits`]. Nothing here runs, fetches or re-serializes HTML.
 
 use std::collections::HashMap;
+use std::hash::Hasher;
+
+use rustc_hash::{FxHashMap, FxHasher};
 
 use html5ever::{LocalName, local_name};
 
@@ -282,6 +285,69 @@ enum Origin {
     Inline,
 }
 
+/// About how many worked-out cascades a document keeps (hash buckets, each
+/// mostly of one): each holds two styles a band, so a page of all different
+/// elements can't make them take much memory.
+const MAX_SHARED: usize = 1024;
+
+/// What an element's computed styles depend on, but its parent's styles:
+/// [`Builder::compute`] finds a cascade it has worked out before by it.
+struct Cascade<'k> {
+    /// The tag, or what the browser's own sheet styles it as (`input:check`).
+    tag: &'k str,
+    attributes: &'k [(&'static str, String)],
+    /// The rules that match, with the specificity each matches by.
+    rules: Vec<(usize, u32)>,
+    inline: Option<&'k str>,
+    first_party: bool,
+    /// Whether a `<button>` is drawn as one.
+    buttons: bool,
+    parent_legacy: u64,
+}
+
+impl Cascade<'_> {
+    fn hash(&self, parent: &[Style]) -> u64 {
+        use std::hash::Hash;
+        let mut h = FxHasher::default();
+        (self.tag, self.attributes, &self.rules, self.inline).hash(&mut h);
+        (self.first_party, self.buttons, self.parent_legacy).hash(&mut h);
+        for s in parent {
+            s.hash_key(&mut h);
+        }
+        h.finish()
+    }
+}
+
+/// A cascade worked out: what it was worked out from, and the styles.
+struct Computed {
+    tag: String,
+    attributes: Vec<(&'static str, String)>,
+    rules: Vec<(usize, u32)>,
+    inline: Option<String>,
+    first_party: bool,
+    buttons: bool,
+    parent_legacy: u64,
+    parent: Vec<Style>,
+    styles: Vec<Style>,
+    /// [`Builder::computed_legacy`] and [`Builder::computed_background`].
+    legacy: u64,
+    background: Option<String>,
+}
+
+impl Computed {
+    /// Whether it was worked out from `key` and `parent`.
+    fn is(&self, key: &Cascade, parent: &[Style]) -> bool {
+        self.tag == key.tag
+            && self.attributes == key.attributes
+            && self.rules == key.rules
+            && self.inline.as_deref() == key.inline
+            && self.first_party == key.first_party
+            && self.buttons == key.buttons
+            && self.parent_legacy == key.parent_legacy
+            && self.parent == parent
+    }
+}
+
 struct Builder<'a> {
     dom: &'a Dom,
     /// For each element being built, outermost first: in which bands its
@@ -299,6 +365,10 @@ struct Builder<'a> {
     /// Rules by the key of their selector's last compound: `#id`, `.class`,
     /// a tag, or `*` for the rest. Values are (rule, selector, ancestor bits).
     index: HashMap<String, Vec<(usize, usize, u64)>>,
+    /// Cascades worked out already, by [`Cascade::hash`]: an element whose
+    /// parent's styles, rules, attributes and `style` are another's gets its
+    /// styles without working them out again.
+    shared: std::cell::RefCell<FxHashMap<u64, Vec<Computed>>>,
     /// Full selector matches left: a page built to make matching slow stops
     /// being styled by its sheets rather than taking the worker's time.
     budget: std::cell::Cell<u32>,
@@ -306,8 +376,12 @@ struct Builder<'a> {
     limits: &'a Limits,
     nodes: Vec<Node>,
     styles: Vec<Style>,
+    /// The styles kept, by [`Style::hash_key`]: told apart with `==`.
+    style_hashes: FxHashMap<u64, Vec<u16>>,
+    /// Styles that aren't `==` to themselves (a NaN somewhere), by their
+    /// `Debug` text, so each is kept once all the same.
     style_keys: HashMap<String, u16>,
-    /// Where each style's key is written to be looked up: one buffer for
+    /// Where such a style's key is written to be looked up: one buffer for
     /// them all, so a key costs an allocation only when it's new.
     key: String,
     sets: Vec<Vec<u16>>,
@@ -365,6 +439,7 @@ impl<'a> Builder<'a> {
             dom,
             rules,
             index,
+            shared: std::cell::RefCell::new(FxHashMap::default()),
             budget: std::cell::Cell::new(MATCH_BUDGET),
             bands,
             limits,
@@ -374,6 +449,7 @@ impl<'a> Builder<'a> {
             computed_background: std::cell::RefCell::new(None),
             nodes: Vec::new(),
             styles: Vec::new(),
+            style_hashes: FxHashMap::default(),
             style_keys: HashMap::new(),
             key: String::new(),
             sets: Vec::new(),
@@ -1308,27 +1384,7 @@ impl<'a> Builder<'a> {
     }
 
     fn intern(&mut self, styles: &[Style]) -> u16 {
-        let ids: Vec<u16> = styles
-            .iter()
-            .map(|s| {
-                use std::fmt::Write;
-                self.key.clear();
-                write!(self.key, "{s:?}").expect("writing to a String");
-                if let Some(&i) = self.style_keys.get(self.key.as_str()) {
-                    return i;
-                }
-                let key = self.key.clone();
-                if self.styles.len() >= self.limits.styles {
-                    // Out of room: the closest thing kept is the first style.
-                    self.truncated = true;
-                    return 0;
-                }
-                let i = self.styles.len() as u16;
-                self.styles.push(s.clone());
-                self.style_keys.insert(key, i);
-                i
-            })
-            .collect();
+        let ids: Vec<u16> = styles.iter().map(|s| self.style_id(s)).collect();
         if let Some(&i) = self.set_keys.get(&ids) {
             return i;
         }
@@ -1338,10 +1394,94 @@ impl<'a> Builder<'a> {
         i
     }
 
+    /// The index of a style among those kept, keeping it if it's new.
+    fn style_id(&mut self, s: &Style) -> u16 {
+        // A NaN would never be `==` to the style kept for it.
+        #[allow(clippy::eq_op)]
+        if s != s {
+            return self.style_id_by_text(s);
+        }
+        let mut h = FxHasher::default();
+        s.hash_key(&mut h);
+        let hash = h.finish();
+        if let Some(ids) = self.style_hashes.get(&hash)
+            && let Some(&i) = ids.iter().find(|&&i| self.styles[i as usize] == *s)
+        {
+            return i;
+        }
+        if self.styles.len() >= self.limits.styles {
+            // Out of room: the closest thing kept is the first style.
+            self.truncated = true;
+            return 0;
+        }
+        let i = self.styles.len() as u16;
+        self.styles.push(s.clone());
+        self.style_hashes.entry(hash).or_default().push(i);
+        i
+    }
+
+    /// [`Self::style_id`] for a style that isn't `==` to itself: by its
+    /// `Debug` text, which tells NaNs alike.
+    fn style_id_by_text(&mut self, s: &Style) -> u16 {
+        use std::fmt::Write;
+        self.key.clear();
+        write!(self.key, "{s:?}").expect("writing to a String");
+        if let Some(&i) = self.style_keys.get(self.key.as_str()) {
+            return i;
+        }
+        if self.styles.len() >= self.limits.styles {
+            self.truncated = true;
+            return 0;
+        }
+        let i = self.styles.len() as u16;
+        self.styles.push(s.clone());
+        self.style_keys.insert(self.key.clone(), i);
+        i
+    }
+
     /// The element's computed style in each band.
     fn compute(&self, i: usize, parent: &[Style]) -> Vec<Style> {
         let dom = self.dom;
         let tag = dom.tag(i).map(|t| t.to_string()).unwrap_or_default();
+        // Everything the styles depend on but the parent's: what a cascade
+        // that's been worked out before can be found again by.
+        let attributes = self.attribute_decls(i, &tag);
+        let parent_of = |n: usize| dom.nodes[n].parent;
+        let matched = self.matching(i, &parent_of);
+        // A first-party page's own elements get first-party CSS (flexbox);
+        // untrusted content in it, and untrusted documents, don't.
+        let first_party =
+            self.profile == Profile::FirstParty && !self.untrusted && dom.attr(i, "data-untrusted").is_none();
+        let buttons = tag == "button" && self.own_content();
+        // Checkboxes and radios are small squares; other inputs are fields.
+        let check = tag == "input"
+            && dom
+                .attr(i, "type")
+                .is_some_and(|t| matches!(t.trim().to_ascii_lowercase().as_str(), "checkbox" | "radio"));
+        // The tag, or what the browser's own sheet styles the element as.
+        let ua = if check { "input:check" } else { tag.as_str() };
+        let parent_legacy = self.legacy_align.last().copied().unwrap_or(0);
+        let inline = dom.attr(i, "style");
+        // The census counts every element's declarations, so it works each out.
+        let share = self.counting.is_none();
+        let key = Cascade {
+            tag: ua,
+            attributes: &attributes,
+            rules: matched.iter().map(|&(ri, _, spec)| (ri, spec)).collect(),
+            inline,
+            first_party,
+            buttons,
+            parent_legacy,
+        };
+        let hash = share.then(|| key.hash(parent));
+        if let Some(hash) = hash
+            && let Some(seen) = self.shared.borrow().get(&hash)
+            && let Some(c) = seen.iter().find(|c| c.is(&key, parent))
+        {
+            self.computed_legacy.set(c.legacy);
+            *self.computed_background.borrow_mut() = c.background.clone();
+            return c.styles.clone();
+        }
         let plain = |origin, name: &str, value: String| Declared {
             origin,
             important: false,
@@ -1354,21 +1494,14 @@ impl<'a> Builder<'a> {
         let mut decls: Vec<Declared> = Vec::new();
         // Buttons are drawn as buttons only in a first-party page's own
         // content, where they can do something (#710).
-        // Checkboxes and radios are small squares; other inputs are fields.
-        let check = tag == "input"
-            && dom
-                .attr(i, "type")
-                .is_some_and(|t| matches!(t.trim().to_ascii_lowercase().as_str(), "checkbox" | "radio"));
-        let ua = if check { "input:check" } else { tag.as_str() };
-        let defaults = if tag == "button" && !self.own_content() { &[] } else { browser_defaults(ua) };
+        let defaults = if tag == "button" && !buttons { &[] } else { browser_defaults(ua) };
         for (n, v) in defaults {
             decls.push(plain(Origin::Browser, n, v.to_string()));
         }
-        for (n, v) in self.attribute_decls(i, &tag) {
-            decls.push(plain(Origin::Attribute, n, v));
+        for (n, v) in &attributes {
+            decls.push(plain(Origin::Attribute, n, v.clone()));
         }
-        let parent_of = |n: usize| dom.nodes[n].parent;
-        for (ri, rule, spec) in self.matching(i, &parent_of) {
+        for &(ri, rule, spec) in &matched {
             for d in &rule.decls {
                 decls.push(Declared {
                     origin: Origin::Sheet,
@@ -1381,7 +1514,7 @@ impl<'a> Builder<'a> {
                 });
             }
         }
-        if let Some(inline) = dom.attr(i, "style") {
+        if let Some(inline) = inline {
             for d in css::parse_decls(inline) {
                 decls.push(Declared { important: d.important, ..plain(Origin::Inline, &d.name, d.value) });
             }
@@ -1403,10 +1536,6 @@ impl<'a> Builder<'a> {
                 c.declaration(&d.name, &d.value);
             }
         }
-        // A first-party page's own elements get first-party CSS (flexbox);
-        // untrusted content in it, and untrusted documents, don't.
-        let first_party =
-            self.profile == Profile::FirstParty && !self.untrusted && dom.attr(i, "data-untrusted").is_none();
         // `parent` is the parent's style in the same width band: for `em` and
         // percentages of its font size, and for `inherit` and `unset`.
         let apply = |s: &mut Style, d: &Declared, parent: &Style| {
@@ -1418,10 +1547,9 @@ impl<'a> Builder<'a> {
                 s.apply(&d.name, &d.value, parent.font_size)
             }
         };
-        let parent_legacy = self.legacy_align.last().copied().unwrap_or(0);
         let mut legacy_bands = 0u64;
         let mut background: Option<&str> = None;
-        let styles = self
+        let styles: Vec<Style> = self
             .bands
             .iter()
             .zip(parent)
@@ -1469,8 +1597,29 @@ impl<'a> Builder<'a> {
                 s
             })
             .collect();
+        let background = background.map(str::to_string);
         self.computed_legacy.set(legacy_bands);
-        *self.computed_background.borrow_mut() = background.map(str::to_string);
+        *self.computed_background.borrow_mut() = background.clone();
+        if let Some(hash) = hash {
+            let mut shared = self.shared.borrow_mut();
+            // A NaN in the parent's style would never be found again.
+            #[allow(clippy::eq_op)]
+            if shared.len() < MAX_SHARED && parent == parent {
+                shared.entry(hash).or_default().push(Computed {
+                    tag: ua.to_string(),
+                    attributes: attributes.clone(),
+                    rules: key.rules,
+                    inline: inline.map(str::to_string),
+                    first_party,
+                    buttons,
+                    parent_legacy,
+                    parent: parent.to_vec(),
+                    styles: styles.clone(),
+                    legacy: legacy_bands,
+                    background,
+                });
+            }
+        }
         styles
     }
 
