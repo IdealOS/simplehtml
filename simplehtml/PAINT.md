@@ -62,7 +62,9 @@ One run of text: one line's worth, in one font and colour.
 - `node` is the text node it came from, for find-in-page and selection.
 
 ### `Image { rect, node, opacity }`
-An image node's picture, stretched to `rect`. `node` points at the `Image` in
+An image node's picture, stretched to `rect`. (With `object-fit`, in
+first-party pages, `rect` is where the fitted picture goes; when that
+reaches past the image's content box, a `Clip` to that box is around it.) `node` points at the `Image` in
 `doc.nodes[node]`; its `src` says where the picture comes from:
 - `Cid`: an email attachment;
 - `Data`: a `data:` URL;

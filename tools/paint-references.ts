@@ -10,7 +10,7 @@
 // CHROME names the browser if it isn't in the usual place.
 
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +34,8 @@ function render(chrome: string, html: string, out: string) {
   try {
     const page = join(dir, "page.html");
     writeFileSync(page, html);
+    // Every picture on a page is picture.png, as in the test.
+    copyFileSync(join(DIR, "picture.png"), join(dir, "picture.png"));
     const r = spawnSync(
       chrome,
       [

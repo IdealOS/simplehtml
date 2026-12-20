@@ -24,8 +24,8 @@ use serde::Serialize;
 use crate::color::Rgba;
 use crate::style::{
     BackgroundSize, BorderStyle, DecorationStyle, Display, Family, Gradient, GradientKind, Length,
-    LineHeight, ListStyle, MAX_LENGTH, OverflowWrap, RadialSize, Side, Style, TextAlign, TextOverflow,
-    TextTransform, VerticalAlign, WhiteSpace,
+    LineHeight, ListStyle, MAX_LENGTH, ObjectFit, OverflowWrap, RadialSize, Side, Style, TextAlign,
+    TextOverflow, TextTransform, VerticalAlign, WhiteSpace,
 };
 use crate::tree::{Doc, Image, Kind, NodeId, Role};
 
@@ -4072,7 +4072,27 @@ impl<'a> Engine<'a> {
                     h: (rect.h - b[0] - b[2] - pt - px(s.padding[2], rect.h)).max(0.0),
                 };
                 if s.visible {
-                    out.push(Paint::Image { rect: inner, node, opacity: opacity * s.opacity });
+                    let opacity = opacity * s.opacity;
+                    let natural = (self.image_size)(node)
+                        .filter(|&(w, h)| w > 0.0 && h > 0.0 && w.is_finite() && h.is_finite());
+                    match (s.object_fit(), natural) {
+                        (Some(fit), Some(n)) => {
+                            let fitted = object_fit(fit, n, inner, s.object_position());
+                            // What reaches past the box is cut to it.
+                            let cut = fitted.x < inner.x - 0.01
+                                || fitted.y < inner.y - 0.01
+                                || fitted.x + fitted.w > inner.x + inner.w + 0.01
+                                || fitted.y + fitted.h > inner.y + inner.h + 0.01;
+                            if cut {
+                                out.push(Paint::Clip { rect: inner });
+                            }
+                            out.push(Paint::Image { rect: fitted, node, opacity });
+                            if cut {
+                                out.push(Paint::EndClip);
+                            }
+                        }
+                        _ => out.push(Paint::Image { rect: inner, node, opacity }),
+                    }
                 }
             }
             Kind::Placeholder(label) => {
@@ -5393,6 +5413,27 @@ fn height_limits(s: &Style, edges: f32) -> (f32, f32) {
         _ => f32::INFINITY,
     };
     (lo, hi)
+}
+
+/// Where a picture of `natural` size goes in its content box `inner`, for
+/// `object-fit: fit`, placed by `object-position` `at` (a percentage of the
+/// room left over, or a length from the left or top).
+fn object_fit(fit: ObjectFit, natural: (f32, f32), inner: Rect, at: [Length; 2]) -> Rect {
+    let (nw, nh) = natural;
+    let contain = (inner.w / nw).min(inner.h / nh);
+    let k = match fit {
+        ObjectFit::Contain => contain,
+        ObjectFit::Cover => (inner.w / nw).max(inner.h / nh),
+        ObjectFit::None => 1.0,
+        ObjectFit::ScaleDown => contain.min(1.0),
+    };
+    let (w, h) = ((nw * k).clamp(0.0, MAX_LENGTH), (nh * k).clamp(0.0, MAX_LENGTH));
+    let place = |l: Length, room: f32| match l {
+        Length::Px(p) => p,
+        Length::Percent(p) => room * p / 100.0,
+        Length::Auto => room / 2.0,
+    };
+    Rect { x: inner.x + place(at[0], inner.w - w), y: inner.y + place(at[1], inner.h - h), w, h }
 }
 
 /// A picture's height for each unit of its width, from its own size

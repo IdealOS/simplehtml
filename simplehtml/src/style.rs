@@ -132,6 +132,26 @@ pub struct Extras {
     /// `aspect-ratio`, unless it's `auto`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub aspect_ratio: Option<AspectRatio>,
+    /// `object-fit`, unless it's `fill`.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub object_fit: Option<ObjectFit>,
+    /// `object-position`, unless it's `50% 50%`.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
+    pub object_position: Option<[Length; 2]>,
+}
+
+/// How a picture fits its box (`object-fit`), other than stretched to it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub enum ObjectFit {
+    /// As big as it can be and still be whole: its shape kept.
+    Contain,
+    /// As small as it can be and still cover the box, cut to it.
+    Cover,
+    /// Its own size, cut to the box.
+    None,
+    /// `None` or `Contain`, whichever is smaller.
+    ScaleDown,
 }
 
 /// A box's `aspect-ratio`: its width over its height, used for the side
@@ -1012,6 +1032,10 @@ impl Style {
                 within("shadow blur", sh.blur, 0.0..=MAX_SHADOW_BLUR)?;
                 within("shadow spread", sh.spread, -MAX_LENGTH..=MAX_LENGTH)?;
             }
+            if let Some(at) = x.object_position {
+                length("object position", at[0], -MAX_LENGTH)?;
+                length("object position", at[1], -MAX_LENGTH)?;
+            }
             if let Some(a) = x.aspect_ratio {
                 within("aspect ratio", a.ratio, 1.0 / MAX_ASPECT_RATIO..=MAX_ASPECT_RATIO)?;
             }
@@ -1136,6 +1160,18 @@ impl Style {
     /// Takes what [`Extras`] property `name` sets from `from`: a gradient,
     /// for `background` or `background-image`.
     fn take_extras(&mut self, name: &str, from: &Style) {
+        if name == "object-fit" {
+            let f = from.object_fit();
+            if f.is_some() || self.extras.is_some() {
+                self.extras().object_fit = f;
+            }
+        }
+        if name == "object-position" {
+            let p = from.extras.as_ref().and_then(|x| x.object_position);
+            if p.is_some() || self.extras.is_some() {
+                self.extras().object_position = p;
+            }
+        }
         if name == "aspect-ratio" {
             let a = from.aspect_ratio();
             if a.is_some() || self.extras.is_some() {
@@ -1148,6 +1184,16 @@ impl Style {
                 self.extras().gradient = g;
             }
         }
+    }
+
+    /// Its `object-fit`, if it isn't `fill`.
+    pub fn object_fit(&self) -> Option<ObjectFit> {
+        self.extras.as_ref().and_then(|x| x.object_fit)
+    }
+
+    /// Its `object-position`.
+    pub fn object_position(&self) -> [Length; 2] {
+        self.extras.as_ref().and_then(|x| x.object_position).unwrap_or([Length::Percent(50.0); 2])
     }
 
     /// Its `aspect-ratio`, if it isn't `auto`.
@@ -1575,6 +1621,32 @@ impl Style {
             "box-shadow" => {
                 if let Some(shadows) = box_shadows(value, size) {
                     self.extras().shadows = shadows;
+                }
+            }
+            "object-fit" => {
+                let f = match value.trim().to_ascii_lowercase().as_str() {
+                    "fill" => Some(None),
+                    "contain" => Some(Some(ObjectFit::Contain)),
+                    "cover" => Some(Some(ObjectFit::Cover)),
+                    "none" => Some(Some(ObjectFit::None)),
+                    "scale-down" => Some(Some(ObjectFit::ScaleDown)),
+                    _ => None,
+                };
+                if let Some(f) = f
+                    && (f.is_some() || self.extras.is_some())
+                {
+                    self.extras().object_fit = f;
+                }
+            }
+            "object-position" => {
+                let v = value.to_ascii_lowercase();
+                let p = position(tokens(&v), |t: &str| length(t, size))
+                    .filter(|&p| p != [Length::Percent(50.0); 2]);
+                // One that doesn't parse leaves the one before.
+                if (p.is_some() || tokens(&v).all(|t| t == "center"))
+                    && (p.is_some() || self.extras.is_some())
+                {
+                    self.extras().object_position = p;
                 }
             }
             "aspect-ratio" => {

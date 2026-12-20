@@ -242,3 +242,8 @@
 "background-image:"
 "aspect-ratio:"
 "16 / 9"
+"object-fit:"
+"cover"
+"contain"
+"scale-down"
+"object-position:"

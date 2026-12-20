@@ -10,6 +10,9 @@
 //! left out. `expectations.txt` says which pages match, as `tests/ahem` does
 //! for layout: a page marked `pass` that stops matching, or one marked
 //! `fail` that starts to, fails the test, so the count can only go up.
+//!
+//! Every picture on a page is `picture.png`, beside the pages (200 x 100:
+//! red to blue, a yellow circle in the middle).
 
 mod common;
 
@@ -17,8 +20,29 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use common::{Picture, differences};
-use simplehtml_paint::tiny_skia::Pixmap;
-use simplehtml_paint::{NoImages, Painter, View};
+use simplehtml::NodeId;
+use simplehtml_paint::tiny_skia::{ColorU8, Pixmap, PixmapRef};
+use simplehtml_paint::{Images, Painter, View};
+
+/// `picture.png`, for every image node.
+struct OnePicture(Pixmap);
+
+impl OnePicture {
+    fn read() -> OnePicture {
+        let p = Picture::read(&here().join("picture.png")).expect("tests/chromium/picture.png");
+        let mut pixmap = Pixmap::new(p.width, p.height).unwrap();
+        for (out, px) in pixmap.pixels_mut().iter_mut().zip(p.pixels.as_chunks::<4>().0) {
+            *out = ColorU8::from_rgba(px[0], px[1], px[2], px[3]).premultiply();
+        }
+        OnePicture(pixmap)
+    }
+}
+
+impl Images for OnePicture {
+    fn picture(&self, _: NodeId) -> Option<PixmapRef<'_>> {
+        Some(self.0.as_ref())
+    }
+}
 
 const TOLERANCE: u8 = 12;
 const EDGE: u8 = 48;
@@ -42,9 +66,10 @@ fn compare(name: &str) -> Option<String> {
     let (w, h) = size_of(&html);
     let doc = simplehtml::normalize_first_party(&html);
     let mut painter = Painter::new();
-    let laid = painter.layout(&doc, w as f32, &NoImages);
+    let pictures = OnePicture::read();
+    let laid = painter.layout(&doc, w as f32, &pictures);
     let mut pixmap = Pixmap::new(w, h).unwrap();
-    painter.paint(&laid, &NoImages, View::default(), &mut pixmap.as_mut());
+    painter.paint(&laid, &pictures, View::default(), &mut pixmap.as_mut());
     let actual = Picture::of(&pixmap);
     let Some(expected) = Picture::read(&here().join(format!("{name}.png"))) else {
         return Some("no reference: run node tools/paint-references.ts".into());

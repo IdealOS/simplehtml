@@ -168,7 +168,7 @@ fn style(u: &mut Unstructured) -> Result<Style> {
     )?;
     let mut s = Style { display, ..Style::default() };
     for _ in 0..u.int_in_range(0..=12)? {
-        match u.int_in_range(0..=44)? {
+        match u.int_in_range(0..=45)? {
             0 => s.color = rgba(u)?,
             1 => s.background = rgba(u)?,
             2 => {
@@ -351,6 +351,15 @@ fn style(u: &mut Unstructured) -> Result<Style> {
                 };
                 s.extras.get_or_insert_with(Default::default).aspect_ratio =
                     Some(simplehtml::style::AspectRatio { ratio, auto: u.arbitrary()? });
+            }
+            44 => {
+                use simplehtml::style::ObjectFit;
+                let x = s.extras.get_or_insert_with(Default::default);
+                x.object_fit =
+                    Some(pick(u, &[ObjectFit::Contain, ObjectFit::Cover, ObjectFit::None, ObjectFit::ScaleDown])?);
+                if u.arbitrary()? {
+                    x.object_position = Some([length(u)?, length(u)?]);
+                }
             }
             _ => s.rtl = u.arbitrary()?,
         }
