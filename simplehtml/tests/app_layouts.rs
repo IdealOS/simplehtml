@@ -264,6 +264,36 @@ fn a_gradient_is_painted_over_the_background_colour_and_under_the_border() {
     assert_eq!(g.2, [(0.0, Rgba([255, 0, 0, 128])), (1.0, Rgba([0, 0, 255, 128]))], "the box's opacity");
 }
 
+/// The `background` shorthand sets the colour too: a gradient (or a
+/// picture) with no colour has none drawn under it, as CSS's initial
+/// transparent, unless a later `background-color` gives one. Untrusted
+/// content, which draws no gradients, keeps the colour, as a browser
+/// without them would; a picture there still resets it.
+#[test]
+fn a_background_shorthand_without_a_colour_resets_it() {
+    let page = "<style>.c{background:#fff}.g{background:linear-gradient(red,blue)}\
+                .k{background-color:#fc0}.u{background:url(cid:p) no-repeat}</style>\
+                <body style='margin:0'><div class='c g' style='height:10px'></div>\
+                <div class='c g k' style='height:10px'></div><div id=u class='c u'>u</div>";
+    let kinds = |l: &Layout| -> Vec<&str> {
+        l.paints
+            .iter()
+            .filter_map(|p| match p {
+                Paint::Fill { .. } => Some("fill"),
+                Paint::Gradient { .. } => Some("gradient"),
+                _ => None,
+            })
+            .collect()
+    };
+    let (doc, l) = first_party(page, 300.0);
+    assert_eq!(kinds(&l), ["gradient", "fill", "gradient"]);
+    assert_eq!(doc.style(by_id(&doc, "u"), 0).background, Rgba::TRANSPARENT);
+    let doc = normalize(page);
+    let l = layout(&doc, 300.0, &mut Fixed, &|_| None);
+    assert_eq!(kinds(&l), ["fill", "fill"], "untrusted: the colours, no gradients");
+    assert_eq!(doc.style(by_id(&doc, "u"), 0).background, Rgba::TRANSPARENT);
+}
+
 #[test]
 fn gradient_stops_are_fixed_up_as_css_says() {
     let one = |bg: &str| {
