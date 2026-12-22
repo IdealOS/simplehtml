@@ -5,7 +5,7 @@ fuel 572
 allocations 676
 boxes 64
 text_runs 169
-words 1339
+words 1337
 intrinsic_hits 1
 intrinsic_misses 21
 aside_hits 0
@@ -21,7 +21,7 @@ fuel 484
 allocations 587
 boxes 64
 text_runs 169
-words 1343
+words 1341
 intrinsic_hits 1
 intrinsic_misses 21
 aside_hits 0
@@ -34,10 +34,10 @@ paints 225
 
 == 900px
 fuel 448
-allocations 553
+allocations 552
 boxes 64
 text_runs 169
-words 1333
+words 1331
 intrinsic_hits 1
 intrinsic_misses 21
 aside_hits 0
@@ -53,7 +53,7 @@ fuel 444
 allocations 446
 boxes 44
 text_runs 129
-words 12
+words 10
 intrinsic_hits 2
 intrinsic_misses 0
 aside_hits 0
