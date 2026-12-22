@@ -42,6 +42,8 @@ Known work that has an issue. The order here isn't a priority.
 
 ## Where the renderer is today
 
+[Web compatibility](compatibility.md) has tables of what's supported, feature by feature, and of how layout compares with Chrome's.
+
 The work comes in two stages. `normalize` parses with html5ever, keeps a whitelist of elements and CSS properties, resolves the cascade per media-query width band, and emits a bounded `Doc`. It can run in a sandboxed process; IdealOS does this for mail and feeds. `layout` takes a `Doc`, a width and a `Measure` trait, and returns paints, link areas, anchors and an accessibility tree. The embedder draws the paints. `simplehtml-paint` draws them on the CPU, and IdealOS's compositor draws them on the GPU.
 
 | Limit | Untrusted and web | First-party |

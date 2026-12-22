@@ -20,7 +20,8 @@
 //! `expectations.txt`, pages that aren't in it yet (as they are now) and
 //! failing pages that now match (as `pass`); in `scores.txt`, counts that
 //! rose, and the counts of an area whose pages changed. It never records a
-//! passing page as failing, or a count that fell.
+//! passing page as failing, or a count that fell. It writes the rates into
+//! `docs/compatibility.md` too, and the test fails when they're out of date.
 
 mod boxes;
 
@@ -114,6 +115,18 @@ fn write_scores(scores: &BTreeMap<String, (usize, boxes::Score)>) {
     fs::write(root().join("scores.txt"), text).unwrap();
 }
 
+/// `docs/compatibility.md`, and its text with `table` between its `wpt` marks.
+fn compatibility_page(table: &str) -> (PathBuf, String, String) {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../docs/compatibility.md");
+    // As git may have checked it out on Windows.
+    let text = fs::read_to_string(&path).unwrap().replace("\r\n", "\n");
+    let start = text.find("<!-- wpt:").expect("the page's wpt mark");
+    let start = start + text[start..].find('\n').unwrap() + 1;
+    let end = text.find("<!-- /wpt -->").expect("the page's closing wpt mark");
+    let new = format!("{}\n{table}\n{}", &text[..start], &text[end..]);
+    (path, text, new)
+}
+
 fn percent(n: usize, of: usize) -> f64 {
     100.0 * n as f64 / of.max(1) as f64
 }
@@ -193,6 +206,12 @@ fn css21_subset_matches_chrome_as_expected() {
         percent(all_score.places, all_score.of)
     )
     .unwrap();
+    let (page, old, new) = compatibility_page(&table);
+    if updating && wrong.is_empty() && old != new {
+        fs::write(page, new).unwrap();
+    } else if old != new {
+        wrong.push("docs/compatibility.md's table is out of date: UPDATE_WPT=1".to_string());
+    }
     println!("WPT CSS 2.1 subset, pages whose layout matches Chrome's:\n{table}");
     if let Some(summary) = std::env::var_os("GITHUB_STEP_SUMMARY") {
         let mut file = fs::OpenOptions::new().append(true).create(true).open(summary).unwrap();
