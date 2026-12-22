@@ -28,7 +28,6 @@ Known work that has an issue. The order here isn't a priority.
 **In this repository**, all found by fuzzing:
 
 - Odd trees at a 1 px wide view: a box far outside the page ([#7](https://github.com/IdealOS/simplehtml/issues/7)), running out of fuel ([#8](https://github.com/IdealOS/simplehtml/issues/8), [#24](https://github.com/IdealOS/simplehtml/issues/24)), and a width just below zero ([#25](https://github.com/IdealOS/simplehtml/issues/25)).
-- Kept caches changing the layout ([#42](https://github.com/IdealOS/simplehtml/issues/42)).
 - Three earlier findings of the same kinds are still filed in m7 ([m7#832](https://github.com/IdealOS/m7/issues/832), [m7#921](https://github.com/IdealOS/m7/issues/921), [m7#970](https://github.com/IdealOS/m7/issues/970)).
 
 **In IdealOS:**
@@ -45,7 +44,7 @@ Known work that has an issue. The order here isn't a priority.
 
 The work comes in two stages. `normalize` parses with html5ever, keeps a whitelist of elements and CSS properties, resolves the cascade per media-query width band, and emits a bounded `Doc`. It can run in a sandboxed process; IdealOS does this for mail and feeds. `layout` takes a `Doc`, a width and a `Measure` trait, and returns paints, link areas, anchors and an accessibility tree. The embedder draws the paints. `simplehtml-paint` draws them on the CPU, and IdealOS's compositor draws them on the GPU.
 
-| Limit | Untrusted | First-party |
+| Limit | Untrusted and web | First-party |
 | --- | --- | --- |
 | Nodes | 20,000 | 50,000 |
 | Table cells | 10,000 | 20,000 |
@@ -57,7 +56,9 @@ The work comes in two stages. `normalize` parses with html5ever, keeps a whiteli
 
 **In every page**: block flow with margin collapsing, inline text with Unicode line breaking and bidi, inline-block, floats and `clear`, images (with `srcset` and `<picture>`), lists, tables (auto and fixed column widths, spans, collapsed borders, right to left), borders and rounded corners, background colours and pictures, `box-sizing`, height limits, opacity, white-space modes, the text properties email uses, `details`, media queries, and an accessibility tree.
 
-**In first-party pages only**: flexbox, grid, `position: relative` and `absolute`, `box-shadow`, gradients, `aspect-ratio`, `object-fit`, `:hover` and `:focus`, host elements, forms, and buttons that open dialogs and popovers or send commands to the app. In untrusted pages, `display: flex` and `grid` are laid out as blocks.
+**In first-party and web pages**: flexbox, grid, `position: relative` and `absolute`, `box-shadow`, gradients, `aspect-ratio` and `object-fit`.
+
+**In first-party pages only**: `:hover` and `:focus`, host elements, forms, and buttons that open dialogs and popovers or send commands to the app. In untrusted pages, `display: flex` and `grid` are laid out as blocks.
 
 **Left out of flexbox and grid**: `order` and baseline alignment in both; `align-content` and wrapped columns in flexbox; named lines and areas, `grid-auto-flow: column` and `dense`, `justify-content`, `align-content`, auto margins and subgrids in grid. `z-index` isn't read.
 
@@ -74,13 +75,14 @@ The work comes in two stages. `normalize` parses with html5ever, keeps a whiteli
 | Editor | Markdown preview of the user's notes | First-party (generated from the user's Markdown) |
 | This repository's examples | A help viewer, a Markdown preview, a small browser and an HTML-to-PNG tool | Either |
 
-**Two profiles, one engine.** The profile is an option to `normalize`, not a second renderer:
+**Three profiles, one engine.** The profile is an option to `normalize`, not a second renderer:
 
 - **Untrusted** (email, feeds, store descriptions): the smaller whitelist and limits. A layout feature is allowed here only once the fuzzers cover it.
 - **First-party** (store, help, system screens): the same pipeline and tree, with more CSS, interaction and higher limits. Still no JavaScript.
+- **Web** (a page from the web shown as a page of its own, as in the browser example): the first-party CSS with the untrusted limits, and none of what reaches outside the page (commands, forms, host elements, link schemes) or `:hover` and `:focus`.
 - **Mixed pages**: a store page is a first-party template with an untrusted description inside it. The profile applies per subtree, so the description keeps the untrusted rules.
 
-Both profiles share one layout engine, so the correctness tests, fuzzers and benchmarks cover both.
+The profiles share one layout engine, so the correctness tests, fuzzers and benchmarks cover all of them.
 
 **The embedding API.** Apps on IdealOS reach the renderer through the SDK's versioned `html` node, described in m7's [`docs/html-embedding.md`](https://github.com/IdealOS/m7/blob/main/docs/html-embedding.md). Text selection, find in page and lazy pictures live there, on top of what layout returns. In Rust, [PAINT.md](../simplehtml/PAINT.md) is the contract for painters.
 
@@ -151,7 +153,7 @@ No page may crash or hang its embedder. Work is bounded in code, so a bug become
 - **Fuel.** Each layout gets work in proportion to its tree. When that runs out, layout stops, returns what it has, and sets `Layout::truncated`.
 - **Contained panics.** This is the embedder's part. IdealOS's compositor falls back to the page's text.
 
-There are five cargo-fuzz targets: `normalize` (any bytes), `css`, `layout_doc` (any tree within the limits), `email` (HTML from a grammar) and `resize` (a page through random widths). Each runs for a minute on every pull request and for an hour every night, with its corpus kept between nights. A nightly crash files an issue labelled `fuzzing`. Every fixed finding becomes a test in `tests/regressions/`.
+There are six cargo-fuzz targets: `normalize` (any bytes), `css`, `layout_doc` (any tree within the limits), `email` (HTML from a grammar), `web` (the same with flexbox, grid and positioning) and `resize` (a page through random widths). Each runs for a minute on every pull request and for an hour every night, with its corpus kept between nights. A nightly crash files an issue labelled `fuzzing`. Every fixed finding becomes a test in `tests/regressions/`.
 
 To try real mail without committing it, m7 has `make html-replay ARGS=DIR`, which lists any message that panics, runs out of fuel or is slow.
 

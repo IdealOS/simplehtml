@@ -2,7 +2,8 @@
 //! nested layout tables with HTML attributes, inline styles, a `<style>`
 //! sheet with media queries, and any `display` on anything. Random bytes
 //! rarely make a table html5ever keeps; this reaches the table and cascade
-//! code with every input.
+//! code with every input. [`web`] is the same with what web pages are laid out
+//! with besides: flexbox, grid and positioning.
 
 use libfuzzer_sys::arbitrary::{Result, Unstructured};
 
@@ -131,6 +132,44 @@ const VALUES: [&str; 53] = [
     "!important",
     "inherit",
 ];
+/// What a web page is laid out with besides, each with values it takes.
+const WEB: [(&str, &[&str]); 26] = [
+    ("display", &["flex", "grid", "inline-flex", "inline-grid", "block", "none"]),
+    ("position", &["relative", "absolute", "static", "fixed", "sticky", "inherit"]),
+    ("top", &["0", "100%", "-20px", "auto", "1e9px"]),
+    ("right", &["0", "50%", "-99999px", "auto"]),
+    ("bottom", &["0", "100%", "10px", "auto"]),
+    ("left", &["0", "50%", "-9999px", "auto"]),
+    ("inset", &["0", "10px 20px", "auto", "-50%"]),
+    ("flex", &["1", "0 0 50%", "none", "auto", "1 1 0", "99999 1 1px"]),
+    ("flex-direction", &["row", "row-reverse", "column", "column-reverse"]),
+    ("flex-wrap", &["wrap", "nowrap", "wrap-reverse"]),
+    ("flex-basis", &["0", "100%", "auto", "99999px"]),
+    ("flex-grow", &["0", "1", "0.3", "1e30"]),
+    ("flex-shrink", &["0", "1", "1e30"]),
+    ("order", &["-1", "1", "99999"]),
+    ("gap", &["0", "10px", "2em 5px", "99999px"]),
+    ("justify-content", &["center", "space-between", "space-around", "space-evenly", "flex-end"]),
+    ("align-items", &["center", "stretch", "flex-start", "flex-end", "baseline"]),
+    ("align-self", &["center", "stretch", "flex-end", "auto"]),
+    (
+        "grid-template-columns",
+        &[
+            "1fr 1fr",
+            "repeat(auto-fill, minmax(100px, 1fr))",
+            "200px auto",
+            "repeat(9999, 1px)",
+            "min-content 1fr",
+        ],
+    ),
+    ("grid-template-rows", &["50px auto", "1fr 2fr", "repeat(3, minmax(0, 1fr))"]),
+    ("grid-column", &["1 / -1", "span 2", "3", "99999", "-5 / 2"]),
+    ("grid-row", &["1 / 3", "span 3", "2", "1 / span 99999"]),
+    ("aspect-ratio", &["1", "16 / 9", "0 / 1", "99999 / 1"]),
+    ("height", &["100%", "50%", "0", "300px"]),
+    ("box-shadow", &["0 1px 2px red", "inset 0 0 99999px blue"]),
+    ("background-image", &["linear-gradient(red, blue)", "radial-gradient(circle, red, transparent)"]),
+];
 const ATTRIBUTES: [&str; 10] = [
     "width",
     "height",
@@ -178,8 +217,13 @@ fn pick<'a>(u: &mut Unstructured, from: &[&'a str]) -> Result<&'a str> {
     Ok(u.choose(from)?)
 }
 
-fn declarations(u: &mut Unstructured, out: &mut String) -> Result<()> {
+fn declarations(u: &mut Unstructured, web: bool, out: &mut String) -> Result<()> {
     for _ in 0..u.int_in_range(0..=4)? {
+        if web && u.arbitrary()? {
+            let (name, values) = u.choose(&WEB)?;
+            out.push_str(&format!("{name}: {};", pick(u, values)?));
+            continue;
+        }
         out.push_str(pick(u, &PROPERTIES)?);
         out.push(':');
         for _ in 0..u.int_in_range(1..=2)? {
@@ -191,7 +235,7 @@ fn declarations(u: &mut Unstructured, out: &mut String) -> Result<()> {
     Ok(())
 }
 
-fn attributes(u: &mut Unstructured, out: &mut String) -> Result<()> {
+fn attributes(u: &mut Unstructured, web: bool, out: &mut String) -> Result<()> {
     if u.ratio(1, 3)? {
         out.push_str(" class=\"");
         out.push_str(pick(u, &CLASSES)?);
@@ -199,7 +243,7 @@ fn attributes(u: &mut Unstructured, out: &mut String) -> Result<()> {
     }
     if u.ratio(1, 2)? {
         out.push_str(" style=\"");
-        declarations(u, out)?;
+        declarations(u, web, out)?;
         out.push('"');
     }
     for _ in 0..u.int_in_range(0..=2)? {
@@ -212,10 +256,10 @@ fn attributes(u: &mut Unstructured, out: &mut String) -> Result<()> {
     Ok(())
 }
 
-fn open(u: &mut Unstructured, tag: &str, out: &mut String) -> Result<()> {
+fn open(u: &mut Unstructured, web: bool, tag: &str, out: &mut String) -> Result<()> {
     out.push('<');
     out.push_str(tag);
-    attributes(u, out)?;
+    attributes(u, web, out)?;
     if tag == "img" {
         out.push_str(" src=\"cid:x\" alt=\"pic\"");
         if u.ratio(1, 3)? {
@@ -229,16 +273,16 @@ fn open(u: &mut Unstructured, tag: &str, out: &mut String) -> Result<()> {
     Ok(())
 }
 
-fn table(u: &mut Unstructured, depth: u32, out: &mut String) -> Result<()> {
+fn table(u: &mut Unstructured, web: bool, depth: u32, out: &mut String) -> Result<()> {
     if u.ratio(1, 4)? {
         out.push_str("<colgroup><col span=\"2\" width=\"40%\"><col></colgroup>");
     }
     for _ in 0..u.int_in_range(1..=3)? {
-        open(u, "tr", out)?;
+        open(u, web, "tr", out)?;
         for _ in 0..u.int_in_range(1..=3)? {
             let cell = if u.ratio(1, 5)? { "th" } else { "td" };
-            open(u, cell, out)?;
-            content(u, depth + 1, out)?;
+            open(u, web, cell, out)?;
+            content(u, web, depth + 1, out)?;
             out.push_str("</");
             out.push_str(cell);
             out.push('>');
@@ -248,24 +292,24 @@ fn table(u: &mut Unstructured, depth: u32, out: &mut String) -> Result<()> {
     Ok(())
 }
 
-fn content(u: &mut Unstructured, depth: u32, out: &mut String) -> Result<()> {
+fn content(u: &mut Unstructured, web: bool, depth: u32, out: &mut String) -> Result<()> {
     for _ in 0..u.int_in_range(0..=3)? {
         if u.is_empty() {
             break;
         }
         match u.int_in_range(0..=3)? {
             0 => out.push_str(pick(u, &TEXTS)?),
-            1 if depth < 12 => element(u, &INLINES, depth, out)?,
-            2 if depth < 12 => element(u, &BLOCKS, depth, out)?,
+            1 if depth < 12 => element(u, web, &INLINES, depth, out)?,
+            2 if depth < 12 => element(u, web, &BLOCKS, depth, out)?,
             _ => out.push(' '),
         }
     }
     Ok(())
 }
 
-fn element(u: &mut Unstructured, tags: &[&str], depth: u32, out: &mut String) -> Result<()> {
+fn element(u: &mut Unstructured, web: bool, tags: &[&str], depth: u32, out: &mut String) -> Result<()> {
     let tag = pick(u, tags)?;
-    open(u, tag, out)?;
+    open(u, web, tag, out)?;
     match tag {
         "img" => {
             // Sometimes inside a <picture>, after its sources.
@@ -289,25 +333,25 @@ fn element(u: &mut Unstructured, tags: &[&str], depth: u32, out: &mut String) ->
             return Ok(());
         }
         "br" | "hr" => return Ok(()),
-        "table" => table(u, depth, out)?,
+        "table" => table(u, web, depth, out)?,
         "ul" | "ol" => {
             for _ in 0..u.int_in_range(1..=3)? {
-                open(u, "li", out)?;
-                content(u, depth + 1, out)?;
+                open(u, web, "li", out)?;
+                content(u, web, depth + 1, out)?;
                 out.push_str("</li>");
             }
         }
         "dl" => {
             out.push_str("<dt>Term</dt>");
-            open(u, "dd", out)?;
-            content(u, depth + 1, out)?;
+            open(u, web, "dd", out)?;
+            content(u, web, depth + 1, out)?;
             out.push_str("</dd>");
         }
         "details" => {
             out.push_str("<summary>More</summary>");
-            content(u, depth + 1, out)?;
+            content(u, web, depth + 1, out)?;
         }
-        _ => content(u, depth + 1, out)?,
+        _ => content(u, web, depth + 1, out)?,
     }
     out.push_str("</");
     out.push_str(tag);
@@ -317,6 +361,15 @@ fn element(u: &mut Unstructured, tags: &[&str], depth: u32, out: &mut String) ->
 
 /// A whole message: a sheet, maybe with media queries, then the body.
 pub fn html(u: &mut Unstructured) -> Result<String> {
+    page(u, false)
+}
+
+/// A web page: as [`html`], with flexbox, grid and positioning on anything.
+pub fn web(u: &mut Unstructured) -> Result<String> {
+    page(u, true)
+}
+
+fn page(u: &mut Unstructured, web: bool) -> Result<String> {
     let mut out = String::from("<!DOCTYPE html><html><head><style>");
     for _ in 0..u.int_in_range(0..=4)? {
         let media = u.ratio(1, 3)?;
@@ -331,17 +384,17 @@ pub fn html(u: &mut Unstructured) -> Result<String> {
         };
         out.push_str(&selector);
         out.push('{');
-        declarations(u, &mut out)?;
+        declarations(u, web, &mut out)?;
         out.push('}');
         if media {
             out.push('}');
         }
     }
     out.push_str("</style></head><body");
-    attributes(u, &mut out)?;
+    attributes(u, web, &mut out)?;
     out.push('>');
     while !u.is_empty() && out.len() < 64 * 1024 {
-        element(u, &BLOCKS, 0, &mut out)?;
+        element(u, web, &BLOCKS, 0, &mut out)?;
     }
     out.push_str("</body></html>");
     Ok(out)

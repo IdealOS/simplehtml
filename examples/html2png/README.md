@@ -37,8 +37,9 @@ html2png help.html --profile first-party --dark
   - `on` loads pictures from the web as well. A remote picture in an email
     tells its sender the email was opened, so the default leaves them out.
   - `off` loads none.
-- **`--profile untrusted|first-party`**: `untrusted`, the default, is for
-  email and the web. `first-party` is for your own pages: their local
+- **`--profile untrusted|web|first-party`**: `untrusted`, the default, is for
+  email and the web. `web` lays a web page out with flexbox, grid and
+  positioning too. `first-party` is for your own pages: their local
   pictures load and their own link schemes are kept.
 - **`--dump`**: print the page's box tree: its nodes and their computed
   styles.

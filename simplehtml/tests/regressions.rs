@@ -14,7 +14,7 @@
 
 use serde::Deserialize;
 use simplehtml::layout::check_widths;
-use simplehtml::{Doc, Limits, NodeId, normalize};
+use simplehtml::{Doc, Limits, NodeId, normalize, normalize_web};
 
 /// Widths every regression is checked at, besides its own.
 const WIDTHS: [f32; 6] = [1.0, 120.0, 360.0, 600.0, 900.0, 2400.0];
@@ -46,8 +46,12 @@ fn nothing_fuzzing_found_comes_back() {
         let name = path.file_name().unwrap().to_string_lossy().into_owned();
         let text = std::fs::read_to_string(&path).unwrap();
         let outcome = if name.ends_with(".html") {
-            let doc = normalize(&text);
-            check_widths(&doc, &[&WIDTHS[..], &widths_in(&text)].concat(), &|_| None)
+            let widths = [&WIDTHS[..], &widths_in(&text)].concat();
+            // As mail, and as a web page, which reads more CSS.
+            check_widths(&normalize(&text), &widths, &|_| None).and_then(|()| {
+                let web = normalize_web(&text, None, &Limits::default());
+                check_widths(&web, &widths, &|_| None).map_err(|e| format!("as a web page: {e}"))
+            })
         } else if name.ends_with(".tree.json") {
             let tree: Tree = serde_json::from_str(&text).unwrap_or_else(|e| panic!("{name}: {e}"));
             if tree.doc.validate(&Limits::default()).is_err() {

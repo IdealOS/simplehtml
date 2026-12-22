@@ -151,6 +151,12 @@ pub fn normalize_profile(html: &str, profile: Profile) -> Doc {
     normalize_inner(html, None, profile, &Limits::of(profile))
 }
 
+/// A page from the web, at `base`, to show as a page of its own
+/// ([`Profile::Web`]): [`normalize_at`], with flexbox, grid and positioning.
+pub fn normalize_web(html: &str, base: Option<&str>, limits: &Limits) -> Doc {
+    normalize_inner(html, base, Profile::Web, limits)
+}
+
 /// A document of `profile`, within `limits`: for a first-party page whose
 /// links may use the embedder's own schemes ([`Limits::link_schemes`]).
 pub fn normalize_profile_with(html: &str, profile: Profile, limits: &Limits) -> Doc {
@@ -304,7 +310,8 @@ struct Cascade<'k> {
     /// The rules that match, with the specificity each matches by.
     rules: Vec<(usize, u32)>,
     inline: Option<&'k str>,
-    first_party: bool,
+    /// Whether it gets what [`Style::first_party_only`] names.
+    page_styles: bool,
     /// Whether a `<button>` is drawn as one.
     buttons: bool,
     parent_legacy: u64,
@@ -315,7 +322,7 @@ impl Cascade<'_> {
         use std::hash::Hash;
         let mut h = FxHasher::default();
         (self.parent, self.tag, self.attributes, &self.rules, self.inline).hash(&mut h);
-        (self.first_party, self.buttons, self.parent_legacy).hash(&mut h);
+        (self.page_styles, self.buttons, self.parent_legacy).hash(&mut h);
         h.finish()
     }
 }
@@ -326,7 +333,8 @@ struct Computed {
     attributes: Vec<(&'static str, String)>,
     rules: Vec<(usize, u32)>,
     inline: Option<String>,
-    first_party: bool,
+    /// Whether it gets what [`Style::first_party_only`] names.
+    page_styles: bool,
     buttons: bool,
     parent_legacy: u64,
     parent: u16,
@@ -346,7 +354,7 @@ impl Computed {
             && self.attributes == key.attributes
             && self.rules == key.rules
             && self.inline.as_deref() == key.inline
-            && self.first_party == key.first_party
+            && self.page_styles == key.page_styles
             && self.buttons == key.buttons
             && self.parent_legacy == key.parent_legacy
     }
@@ -1479,10 +1487,14 @@ impl<'a> Builder<'a> {
         let attributes = self.attribute_decls(i, tag);
         let parent_of = |n: usize| dom.nodes[n].parent;
         let matched = self.matching(i, &parent_of);
-        // A first-party page's own elements get first-party CSS (flexbox);
-        // untrusted content in it, and untrusted documents, don't.
-        let first_party =
-            self.profile == Profile::FirstParty && !self.untrusted && dom.attr(i, "data-untrusted").is_none();
+        // A first-party page's own elements get flexbox and the like, and so
+        // do a web page's; untrusted content in a first-party page (a web
+        // page can't mark any), and untrusted documents, don't.
+        let page_styles = match self.profile {
+            Profile::Untrusted => false,
+            Profile::FirstParty => !self.untrusted && dom.attr(i, "data-untrusted").is_none(),
+            Profile::Web => true,
+        };
         let buttons = tag == "button" && self.own_content();
         // Checkboxes and radios are small squares; other inputs are fields.
         let check = tag == "input"
@@ -1502,7 +1514,7 @@ impl<'a> Builder<'a> {
             attributes: &attributes,
             rules: matched.iter().map(|&(ri, _, spec)| (ri, spec)).collect(),
             inline,
-            first_party,
+            page_styles,
             buttons,
             parent_legacy,
         };
@@ -1576,7 +1588,7 @@ impl<'a> Builder<'a> {
         let apply = |s: &mut Style, d: &Declared, parent: &Style| {
             if let Some(wide) = style::wide_keyword(&d.value) {
                 s.apply_wide(&d.name, wide, parent)
-            } else if first_party {
+            } else if page_styles {
                 s.apply_first_party(&d.name, &d.value, parent.font_size)
             } else {
                 s.apply(&d.name, &d.value, parent.font_size)
@@ -1623,7 +1635,7 @@ impl<'a> Builder<'a> {
                     legacy_bands |= bit;
                 }
                 background = background.or(picture);
-                if !first_party && s.extras.is_some() {
+                if !page_styles && s.extras.is_some() {
                     // `box-shadow: inherit` in untrusted content in a
                     // first-party page: what it would take isn't its to have.
                     s.extras = None;
@@ -1645,7 +1657,7 @@ impl<'a> Builder<'a> {
                     attributes: attributes.clone(),
                     rules: key.rules,
                     inline: inline.map(str::to_string),
-                    first_party,
+                    page_styles,
                     buttons,
                     parent_legacy,
                     parent: key.parent,

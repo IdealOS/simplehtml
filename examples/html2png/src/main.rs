@@ -33,7 +33,8 @@ Options:
                       first-party page's local files (the default);
                       on: those and pictures from the web too;
                       off: none, boxes instead
-  --profile P         untrusted (the default: email, the web) or
+  --profile P         untrusted (the default: email, the web), web (a page
+                      from the web, with flexbox, grid and positioning) or
                       first-party (your own pages: their local pictures
                       load, and app: links are kept)
   --hover ID          Draw a first-party page with the pointer over the
@@ -133,7 +134,10 @@ fn parse(args: impl IntoIterator<Item = String>) -> Result<Options, String> {
                 o.profile = match args.next().as_deref() {
                     Some("untrusted") => Profile::Untrusted,
                     Some("first-party") => Profile::FirstParty,
-                    other => return Err(format!("--profile is untrusted or first-party, not {other:?}")),
+                    Some("web") => Profile::Web,
+                    other => {
+                        return Err(format!("--profile is untrusted, web or first-party, not {other:?}"));
+                    }
                 }
             }
             a if a.starts_with('-') && a != "-" => return Err(format!("no option {a}")),
@@ -224,6 +228,7 @@ fn normalize(page: &Page, profile: Profile) -> Doc {
         (Profile::Untrusted, Some(url)) => {
             simplehtml::normalize_at(&page.html, Some(url), &Limits::default())
         }
+        (Profile::Web, url) => simplehtml::normalize_web(&page.html, url.as_deref(), &Limits::default()),
         _ => simplehtml::normalize_profile(&page.html, profile),
     }
 }

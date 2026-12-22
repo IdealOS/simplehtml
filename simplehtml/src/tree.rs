@@ -66,6 +66,12 @@ pub struct Limits {
 /// else, mail and feed items above all, is untrusted: today's whitelist and
 /// limits.
 ///
+/// A web page is untrusted content that has the whole view to itself, as in a
+/// browser. It's laid out with the CSS a first-party page gets, and gets
+/// nothing else of it: the limits are the untrusted ones, and it has no
+/// commands, forms, dialogs, host elements, `:hover` styles or links in the
+/// embedder's schemes.
+///
 /// A first-party page can hold untrusted content (an app store listing's
 /// description, say) in an element with the `data-untrusted` attribute: that
 /// subtree is normalized as untrusted, its nodes are marked
@@ -80,9 +86,17 @@ pub enum Profile {
     Untrusted,
     /// An app's or the system's own page, shown by the code that comes with it.
     FirstParty,
+    /// A page from the web, shown as a page of its own.
+    Web,
 }
 
 impl Profile {
+    /// Whether its pages are laid out with flexbox, grid, positioning and the
+    /// rest of what [`Style::first_party_only`] names.
+    pub(crate) fn page_styles(self) -> bool {
+        self != Profile::Untrusted
+    }
+
     #[cfg(feature = "serde")]
     fn is_untrusted(&self) -> bool {
         *self == Profile::Untrusted
@@ -93,7 +107,7 @@ impl Limits {
     /// The limits for a document of `profile`.
     pub fn of(profile: Profile) -> Limits {
         match profile {
-            Profile::Untrusted => Limits::default(),
+            Profile::Untrusted | Profile::Web => Limits::default(),
             // Bigger documents, as docs can be long references. Not deeper and
             // no more bands: those bound layout's recursion and its work per
             // resize whatever the content.
@@ -1061,8 +1075,8 @@ impl Doc {
             if n.link.is_some_and(|l| l as usize >= self.links.len()) {
                 return Err(format!("node {i}'s link"));
             }
-            // Only first-party content is laid out with first-party styles.
-            if (self.profile == Profile::Untrusted || n.untrusted)
+            // Only first-party content and web pages are laid out with these.
+            if (!self.profile.page_styles() || n.untrusted)
                 && self.sets.get(n.style as usize).is_some_and(|set| {
                     set.iter().any(|&s| self.styles.get(s as usize).is_some_and(|s| s.first_party_only()))
                 })

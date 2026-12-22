@@ -28,7 +28,7 @@ pub mod url;
 pub use color::Rgba;
 pub use normalize::{
     Census, Dropped, clean_url, normalize, normalize_at, normalize_census, normalize_first_party,
-    normalize_profile, normalize_profile_with, normalize_with, scheme_link,
+    normalize_profile, normalize_profile_with, normalize_web, normalize_with, scheme_link,
 };
 pub use tree::{
     Command, Control, ControlKind, Doc, Form, Host, Image, ImageSrc, Kind, Limits, Node, NodeId, Profile,

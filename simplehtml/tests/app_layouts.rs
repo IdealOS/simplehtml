@@ -4,12 +4,15 @@
 //! fonts (every character half the font size wide), and each is checked to
 //! be left out of untrusted documents.
 
-use simplehtml::layout::{FixedMeasure as Fixed, GradientShape, Layout, Paint, Rect, layout};
+use simplehtml::layout::{
+    FixedMeasure as Fixed, GradientShape, Intrinsics, Layout, Paint, Rect, check_widths, fitting_width,
+    layout, layout_keeping,
+};
 use simplehtml::style::{
     AspectRatio, Breadth, ColorStop, Gradient, GradientKind, GridLine, Length, ObjectFit, Position,
     RadialSize, Shadow, Track,
 };
-use simplehtml::{Doc, Kind, NodeId, Rgba, normalize, normalize_first_party};
+use simplehtml::{Doc, Kind, Limits, NodeId, Rgba, normalize, normalize_first_party, normalize_web};
 
 fn first_party(html: &str, width: f32) -> (Doc, Layout) {
     let doc = normalize_first_party(html);
@@ -1086,4 +1089,88 @@ fn controls_are_boxes_their_host_draws_in() {
     let hosted = layout(&doc, 600.0, &mut Fixed, &|_| None);
     assert!(texts(&hosted) < texts(&l), "the textarea's text is fallback");
     assert_eq!(hosted.height, l.height);
+}
+
+// ---- Web pages (Profile::Web) ----
+
+fn web(html: &str) -> Doc {
+    let doc = normalize_web(html, Some("https://example.com/a/"), &Limits::default());
+    doc.validate(&Limits::default()).unwrap();
+    doc
+}
+
+const LAYOUTS: &str = "<style>.r { display: flex } .g { display: grid; grid-template-columns: 1fr 1fr }\
+     .p { position: relative; height: 50px } .q { position: absolute; right: 0; top: 10px }</style>\
+     <div class=r><div id=a>aa</div><div id=b>bb</div></div>\
+     <div class=g><div id=c>cc</div><div id=d>dd</div></div>\
+     <div class=p><div id=e class=q>ee</div></div>";
+
+/// Where each text on the page is.
+fn texts(doc: &Doc) -> Vec<(String, f32, f32)> {
+    let l = layout(doc, 400.0, &mut Fixed, &|_| None);
+    l.check(doc).unwrap();
+    l.paints
+        .iter()
+        .filter_map(|p| match p {
+            Paint::Text { x, y, text, .. } => Some((text.to_string(), *x, *y)),
+            _ => None,
+        })
+        .collect()
+}
+
+#[test]
+fn web_pages_are_laid_out_as_first_party_ones_are() {
+    let (as_web, own, mail) =
+        (texts(&web(LAYOUTS)), texts(&normalize_first_party(LAYOUTS)), texts(&normalize(LAYOUTS)));
+    assert_eq!(as_web, own);
+    // Flex and grid items side by side, where mail has them one under another.
+    assert_eq!((as_web[0].2, as_web[2].2), (as_web[1].2, as_web[3].2));
+    assert!(mail[0].2 < mail[1].2 && mail[2].2 < mail[3].2);
+}
+
+#[test]
+fn web_pages_get_nothing_else_of_first_party_ones() {
+    let html = "<style>a:hover { color: red } #x { display: flex }</style>\
+        <a href='app:mail'>app</a><a href='next'>next</a>\
+        <button commandfor=d command='--erase'>go</button>\
+        <dialog id=d>closed</dialog><div popover id=p>popover</div>\
+        <div data-host=install>host</div>\
+        <form action='--go'><input name=q><button>send</button></form>\
+        <div data-untrusted><div id=x>x</div></div>";
+    // Even with limits that name schemes, which only a first-party page's own
+    // links can use.
+    let limits = Limits { link_schemes: &["app:"], image_schemes: &["app:"], ..Limits::default() };
+    let doc = normalize_web(html, Some("https://example.com/a/"), &limits);
+    doc.validate(&Limits::default()).unwrap();
+    assert!(doc.commands.is_empty() && doc.hosts.is_empty());
+    assert!(doc.forms.is_empty() && doc.controls.is_empty() && doc.states.is_empty());
+    assert_eq!(doc.links, ["https://example.com/a/next"]);
+    assert!(!doc.nodes.iter().any(|n| matches!(n.kind, Kind::Dialog { .. } | Kind::Popover { .. })));
+    // `data-untrusted` is a first-party page's to use: here it means nothing.
+    assert!(!doc.nodes.iter().any(|n| n.untrusted));
+    assert_eq!(doc.style(by_id(&doc, "x"), 0).display, simplehtml::style::Display::Flex);
+    assert!((0..doc.nodes.len() as NodeId).all(|id| !doc.first_party(id)));
+}
+
+#[test]
+fn a_web_page_demoted_is_mail() {
+    let mut doc = web(LAYOUTS);
+    doc.demote();
+    doc.validate(&Limits::default()).unwrap();
+    assert_eq!(texts(&doc), texts(&normalize(LAYOUTS)));
+}
+
+#[test]
+fn absolute_boxes_dont_widen_the_page() {
+    // Nor the widths `fitting_width` keeps for the layout after it, which
+    // had the absolute box as wide as what's absolute in it.
+    let html = "<style>* { margin: 0 }</style><div style='position: relative'>\
+        <div id=a style='position: absolute'>a<div style='position: absolute; width: 900px'>b</div></div></div>";
+    for doc in [normalize_first_party(html), web(html)] {
+        let mut kept = Intrinsics::default();
+        assert_eq!(fitting_width(&doc, 300.0, &mut Fixed, &|_| None, &mut kept), 300.0);
+        let l = layout_keeping(&doc, 300.0, &mut Fixed, &|_| None, &mut kept);
+        assert_eq!(l.boxes[&by_id(&doc, "a")].w, 8.0);
+        check_widths(&doc, &[1.0, 300.0], &|_| None).unwrap();
+    }
 }

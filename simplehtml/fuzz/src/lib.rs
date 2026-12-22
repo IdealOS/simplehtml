@@ -48,7 +48,9 @@ pub fn check(doc: &Doc, widths: &[f32], image_size: &dyn Fn(NodeId) -> Option<(f
         if changed && let Err(e) = check_widths(&pressed, &widths[widths.len() - 1..], image_size) {
             panic!("after its commands: {e}");
         }
-        if pressed.dismiss() && let Err(e) = check_widths(&pressed, &widths[widths.len() - 1..], image_size) {
+        if pressed.dismiss()
+            && let Err(e) = check_widths(&pressed, &widths[widths.len() - 1..], image_size)
+        {
             panic!("after Escape: {e}");
         }
     }
@@ -435,7 +437,11 @@ fn style(u: &mut Unstructured) -> Result<Style> {
                 let repeat_columns = if u.ratio(1, 3)? {
                     // Sizes it can count, as parsing makes them.
                     let fixed = Track { min: Breadth::Px(number(u, 1..=400)?), max: grid_breadth(u)? };
-                    Some(AutoRepeat { fit: u.arbitrary()?, at: u.int_in_range(0..=n as u16)?, tracks: vec![fixed] })
+                    Some(AutoRepeat {
+                        fit: u.arbitrary()?,
+                        at: u.int_in_range(0..=n as u16)?,
+                        tracks: vec![fixed],
+                    })
                 } else {
                     Option::None
                 };
@@ -595,8 +601,11 @@ pub fn doc(u: &mut Unstructured) -> Result<Doc> {
     let hosted_form = u.arbitrary::<bool>()?;
     let mut doc = Doc {
         version: VERSION,
-        // First-party, half the time, so its styles (flexbox) are laid out.
-        profile: if u.arbitrary()? { simplehtml::Profile::FirstParty } else { Default::default() },
+        // First-party or a web page, mostly, so its styles (flexbox) are laid out.
+        profile: pick(
+            u,
+            &[simplehtml::Profile::FirstParty, simplehtml::Profile::Web, simplehtml::Profile::Untrusted],
+        )?,
         title: None,
         lang: None,
         bands,
@@ -636,7 +645,11 @@ pub fn doc(u: &mut Unstructured) -> Result<Doc> {
         // Now and then the first is a form, and each host one of its
         // controls (#1044), as normalize makes them.
         let form = hosts_at.first().copied().filter(|_| hosted_form);
-        let kinds = [simplehtml::ControlKind::Text, simplehtml::ControlKind::Checkbox, simplehtml::ControlKind::Select];
+        let kinds = [
+            simplehtml::ControlKind::Text,
+            simplehtml::ControlKind::Checkbox,
+            simplehtml::ControlKind::Select,
+        ];
         doc.hosts = hosts_at
             .iter()
             .enumerate()
