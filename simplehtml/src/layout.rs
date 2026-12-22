@@ -1785,6 +1785,9 @@ enum Piece<'a> {
     Atomic {
         node: NodeId,
         width: f32,
+        /// Its border box's own width: `width` less its margins can round
+        /// to another, and what was laid out aside is kept by exact width.
+        box_width: f32,
         height: f32,
         baseline: f32,
         link: Option<(NodeId, u32)>,
@@ -3845,11 +3848,17 @@ impl<'a> Engine<'a> {
                 let (w, h) = self.image_box(id, img, avail);
                 // The piece holds its margins, as an inline-block's does:
                 // placing it takes them off again.
-                let edges = self.h_padding_border(s, avail)
-                    + px(s.margin[3], avail).max(0.0)
-                    + px(s.margin[1], avail).max(0.0);
+                let box_width = w + self.h_padding_border(s, avail);
+                let margins = px(s.margin[3], avail).max(0.0) + px(s.margin[1], avail).max(0.0);
                 let v = s.border[0].used_width() + s.border[2].used_width();
-                out.push(Piece::Atomic { node: id, width: w + edges, height: h + v, baseline: h + v, link });
+                out.push(Piece::Atomic {
+                    node: id,
+                    width: box_width + margins,
+                    box_width,
+                    height: h + v,
+                    baseline: h + v,
+                    link,
+                });
             }
             Kind::Placeholder(label) => {
                 let font = Font::of(s);
@@ -3860,6 +3869,7 @@ impl<'a> Engine<'a> {
                 out.push(Piece::Atomic {
                     node: id,
                     width: w + margins,
+                    box_width: w,
                     height: h,
                     baseline: h - 4.0 - font.size * 0.3,
                     link,
@@ -3890,7 +3900,14 @@ impl<'a> Engine<'a> {
                 let ml = px(s.margin[3], avail).max(0.0);
                 let mr = px(s.margin[1], avail).max(0.0);
                 let baseline = laid.last_baseline.unwrap_or(laid.height);
-                out.push(Piece::Atomic { node: id, width: w + ml + mr, height: laid.height, baseline, link });
+                out.push(Piece::Atomic {
+                    node: id,
+                    width: w + ml + mr,
+                    box_width: w,
+                    height: laid.height,
+                    baseline,
+                    link,
+                });
             }
             _ => {
                 let left =
@@ -4984,7 +5001,7 @@ impl<'a> Engine<'a> {
                     }
                     pen += wid;
                 }
-                Piece::Atomic { node, width, height, baseline: b, link } => {
+                Piece::Atomic { node, width, box_width, height, baseline: b, link } => {
                     let s = self.style(*node);
                     let ml = px(s.margin[3], of).max(0.0);
                     let top = match s.vertical_align {
@@ -4993,8 +5010,7 @@ impl<'a> Engine<'a> {
                         VerticalAlign::Bottom => y + line_h - height,
                         _ => baseline - b,
                     };
-                    let bw = width - ml - px(s.margin[1], of).max(0.0);
-                    let rect = Rect { x: pen + ml, y: top, w: bw, h: *height };
+                    let rect = Rect { x: pen + ml, y: top, w: *box_width, h: *height };
                     self.atomic(*node, rect, opacity, &mut text_paints);
                     if let Some((ln, l)) = link {
                         self.sink.links.push((*ln, *l, rect));
