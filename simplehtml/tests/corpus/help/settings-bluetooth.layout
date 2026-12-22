@@ -85,12 +85,15 @@ text 61,1214 16px "pair of headphones moves the"
 text 61,1237 16px "sound to them."
 text 16,1296 17px "If something goes wrong"
 border 16,1312 328x64 [1.0, 1.0, 1.0, 1.0]
-text 29,1337 16px "▸ My headphones don't show up when I"
+text 29,1337 16px "▸"
+text 46,1337 16px "My headphones don't show up when I"
 text 29,1360 16px "search"
 border 16,1384 328x41 [1.0, 1.0, 1.0, 1.0]
-text 29,1409 16px "▸ The sound cuts in and out"
+text 29,1409 16px "▸"
+text 46,1409 16px "The sound cuts in and out"
 border 16,1433 328x41 [1.0, 1.0, 1.0, 1.0]
-text 29,1459 16px "▸ The microphone doesn't work"
+text 29,1459 16px "▸"
+text 46,1459 16px "The microphone doesn't work"
 text 16,1507 16px "See also:"
 text 96,1507 16px "Sound and volume"
 fill 96,1509 128x1 [0, 0, 238, 255]
@@ -186,11 +189,14 @@ text 61,798 16px "Only one Bluetooth device plays at a time. Connecting a second
 text 61,821 16px "pair of headphones moves the sound to them."
 text 16,880 17px "If something goes wrong"
 border 16,895 568x41 [1.0, 1.0, 1.0, 1.0]
-text 29,921 16px "▸ My headphones don't show up when I search"
+text 29,921 16px "▸"
+text 46,921 16px "My headphones don't show up when I search"
 border 16,944 568x41 [1.0, 1.0, 1.0, 1.0]
-text 29,970 16px "▸ The sound cuts in and out"
+text 29,970 16px "▸"
+text 46,970 16px "The sound cuts in and out"
 border 16,994 568x41 [1.0, 1.0, 1.0, 1.0]
-text 29,1019 16px "▸ The microphone doesn't work"
+text 29,1019 16px "▸"
+text 46,1019 16px "The microphone doesn't work"
 text 16,1067 16px "See also:"
 text 96,1067 16px "Sound and volume"
 fill 96,1069 128x1 [0, 0, 238, 255]
@@ -280,11 +286,14 @@ text 61,706 16px "Only one Bluetooth device plays at a time. Connecting a second
 text 61,729 16px "them."
 text 16,788 17px "If something goes wrong"
 border 16,803 868x41 [1.0, 1.0, 1.0, 1.0]
-text 29,829 16px "▸ My headphones don't show up when I search"
+text 29,829 16px "▸"
+text 46,829 16px "My headphones don't show up when I search"
 border 16,852 868x41 [1.0, 1.0, 1.0, 1.0]
-text 29,878 16px "▸ The sound cuts in and out"
+text 29,878 16px "▸"
+text 46,878 16px "The sound cuts in and out"
 border 16,902 868x41 [1.0, 1.0, 1.0, 1.0]
-text 29,927 16px "▸ The microphone doesn't work"
+text 29,927 16px "▸"
+text 46,927 16px "The microphone doesn't work"
 text 16,975 16px "See also:"
 text 96,975 16px "Sound and volume"
 fill 96,977 128x1 [0, 0, 238, 255]
