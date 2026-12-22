@@ -18,6 +18,7 @@ use std::path::Path;
 
 use serde::Deserialize;
 use simplehtml::layout::{AhemMeasure, Layout, Measure, Paint, layout};
+use simplehtml::style::TextTransform;
 use simplehtml::{Doc, Kind, normalize, normalize_first_party};
 
 /// How far, in px, a box may be from Chrome's.
@@ -47,6 +48,54 @@ fn fmt(r: [f32; 4]) -> String {
 /// A text node's line boxes, each with its width without a space at its end.
 type Lines = Vec<([f32; 4], f32)>;
 
+/// The letters of each text node as they're drawn (its spaces and soft
+/// hyphens left out), and how many of them have been, to tell which of a
+/// run's text is whose.
+struct Letters<'a> {
+    doc: &'a Doc,
+    drawn: BTreeMap<u32, usize>,
+}
+
+impl Letters<'_> {
+    fn of(&self, node: u32) -> Option<Vec<char>> {
+        let Kind::Text(t) = &self.doc.nodes[node as usize].kind else { return None };
+        let style = &self.doc.styles[self.doc.nodes[node as usize].style as usize];
+        let t = if style.text_transform == TextTransform::Uppercase { t.to_uppercase() } else { t.clone() };
+        Some(t.chars().filter(|c| !c.is_whitespace() && *c != '\u{ad}').collect())
+    }
+
+    /// `text`, a run that starts in `node`, cut where the next nodes' text
+    /// begins: text next to text in the same style is drawn as one run,
+    /// whichever elements it's in. Each part's node, and where it starts.
+    fn cut(&mut self, node: u32, text: &str) -> Vec<(u32, usize)> {
+        let mut parts = vec![(node, 0)];
+        let (mut node, Some(mut letters)) = (node, self.of(node)) else { return parts };
+        for (at, c) in text.char_indices().filter(|(_, c)| !c.is_whitespace()) {
+            let same = |l: &[char], n: usize| l.get(n).is_some_and(|l| l.to_lowercase().eq(c.to_lowercase()));
+            let drawn = self.drawn.entry(node).or_default();
+            if same(&letters, *drawn) {
+                *drawn += 1;
+                continue;
+            }
+            if *drawn < letters.len() {
+                continue;
+            }
+            // Not this node's next letter: the next node's first, unless
+            // it's one layout adds (an ellipsis, the hyphen of a broken word).
+            let next = (node + 1..self.doc.nodes.len() as u32)
+                .find_map(|n| self.of(n).filter(|l| !l.is_empty()).map(|l| (n, l)));
+            if let Some((n, l)) = next
+                && same(&l, 0)
+            {
+                (node, letters) = (n, l);
+                self.drawn.insert(node, 1);
+                parts.push((node, at));
+            }
+        }
+        parts
+    }
+}
+
 /// Each text node's line boxes, in document order: its runs of text on one
 /// baseline joined, from the left of the first to the right of the last. The
 /// box is the font's: from 0.8em above the baseline to 0.2em below. A run's
@@ -54,23 +103,37 @@ type Lines = Vec<([f32; 4], f32)>;
 /// space where a line breaks), for the last run of a line.
 fn text_lines(doc: &Doc, l: &Layout) -> Vec<(u32, Lines)> {
     let mut by_node: BTreeMap<u32, Lines> = BTreeMap::new();
+    let mut letters = Letters { doc, drawn: BTreeMap::new() };
     for p in &l.paints {
         let Paint::Text { x, y, text, font, letter_spacing, node, .. } = p else { continue };
-        let chars = text.chars().count() as f32;
-        let w = AhemMeasure.width(text, font) + letter_spacing * chars;
-        let trimmed = AhemMeasure.width(text.trim_end(), font)
-            + letter_spacing * text.trim_end().chars().count() as f32;
-        let top = y - font.size * 0.8;
-        let lines = by_node.entry(*node).or_default();
-        match lines.iter_mut().find(|(r, _)| (r[1] - top).abs() < 0.5) {
-            Some((r, last_trimmed)) => {
-                let right = (x + w).max(r[0] + r[2]);
-                *last_trimmed = right - (w - trimmed) - r[0].min(*x);
-                r[0] = r[0].min(*x);
-                r[2] = right - r[0];
-                r[3] = r[3].max(font.size);
+        let width = |t: &str| AhemMeasure.width(t, font) + letter_spacing * t.chars().count() as f32;
+        let parts = letters.cut(*node, text);
+        for (i, &(node, from)) in parts.iter().enumerate() {
+            let mut from = from;
+            let part = &text[from..parts.get(i + 1).map_or(text.len(), |p| p.1)];
+            // Chrome was asked for the text from its first letter on, so
+            // without the spaces `pre` keeps before that.
+            let part = if by_node.contains_key(&node) { part } else { part.trim_start_matches(' ') };
+            if part.is_empty() {
+                continue;
             }
-            None => lines.push(([*x, top, w, font.size], trimmed)),
+            if i == 0 {
+                from = text.find(part).unwrap_or(0);
+            }
+            let x = x + width(&text[..from]);
+            let (w, trimmed) = (width(part), width(part.trim_end()));
+            let top = y - font.size * 0.8;
+            let lines = by_node.entry(node).or_default();
+            match lines.iter_mut().find(|(r, _)| (r[1] - top).abs() < 0.5) {
+                Some((r, last_trimmed)) => {
+                    let right = (x + w).max(r[0] + r[2]);
+                    *last_trimmed = right - (w - trimmed) - r[0].min(x);
+                    r[0] = r[0].min(x);
+                    r[2] = right - r[0];
+                    r[3] = r[3].max(font.size);
+                }
+                None => lines.push(([x, top, w, font.size], trimmed)),
+            }
         }
     }
     // Text nodes in document order, as Chrome walks them.
@@ -121,6 +184,18 @@ impl Score {
     }
 }
 
+/// Chrome gives the spaces that hang at the end of a `pre-wrap` line a box
+/// of their own, right after the line's: one line box, as ours is.
+fn join_spaces(rects: &mut Vec<[f32; 4]>) {
+    rects.dedup_by(|next, r| {
+        let joins = next[1] == r[1] && next[3] == r[3] && (r[0] + r[2] - next[0]).abs() < 0.05;
+        if joins {
+            r[2] = next[0] + next[2] - r[0];
+        }
+        joins
+    });
+}
+
 /// `html` with `overflow-wrap` beginning as CSS has it, and Chrome with it:
 /// simplehtml begins with `break-word` on purpose, for mail (see
 /// [`simplehtml::style::Style::overflow_wrap`]), so a word too wide for its
@@ -137,7 +212,8 @@ pub fn compared(dir: &Path, name: &str) -> (Result<(), Vec<String>>, Score) {
     let html = fs::read_to_string(dir.join(format!("{name}.html"))).unwrap();
     let json = fs::read_to_string(dir.join(format!("{name}.json")))
         .unwrap_or_else(|_| panic!("{}/{name}.json is missing", dir.display()));
-    let reference: Reference = serde_json::from_str(&json).unwrap_or_else(|e| panic!("{name}.json: {e}"));
+    let mut reference: Reference = serde_json::from_str(&json).unwrap_or_else(|e| panic!("{name}.json: {e}"));
+    reference.texts.iter_mut().for_each(|t| join_spaces(&mut t.rects));
     // A page for first-party features says so in a comment.
     let first_party = html.contains("<!-- first-party -->");
     let html = as_css_begins(&html);

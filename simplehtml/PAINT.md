@@ -71,6 +71,8 @@ One run of text: one line's worth, in one font and colour.
   the ones your `Measure` reported.
 - `letter_spacing` is extra space after each character, already included in
   `w`.
+- `text` has the spaces `white-space: pre` and `pre-wrap` keep, a line's
+  indent included. Shape it as it is.
 - `node` is the text node it came from, for find-in-page and selection.
 
 ### `Image { rect, node, opacity }`
