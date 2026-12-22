@@ -117,11 +117,11 @@ text 20,3593 17px "puwozalah tocade. Juzutedi"
 text 20,3613 17px "namumadilif mubosu kuma za gugipew."
 text 20,3633 17px "Febizowa ba jijal ze kutuc fufiwah"
 text 20,3653 17px "ficiweja wubutiv ze\u{a0}raro."
-text 243,3709 12px "Ruwi no t Bar Vodi"
-fill 243,3710 108x1 [255, 255, 255, 255]
+text 246,3709 12px "Ruwi no t Bar Vodi"
+fill 246,3710 108x1 [255, 255, 255, 255]
 text 264,3739 12px "Tizokut Cudo"
 text 174,3754 12px "148 Bano Bukapa, CutipuFebof, SE, 83004 FI"
-text 255,3769 12px "(148) 330-8688"
+text 258,3769 12px "(148) 330-8688"
 text 267,3799 12px "vukobavewuh"
 fill 267,3800 66x1 [255, 255, 255, 255]
 fill 0,3823 360x220 [112, 159, 43, 255]
@@ -228,11 +228,11 @@ text 20,3023 17px "Pukih hubebi kuvodu zohelibe ma gukili culonohi bar kizupek"
 text 20,3043 17px "nuwone, bar cinituro sovenecen. Febizowa rocasop puwozalah"
 text 20,3063 17px "tocade. Juzutedi namumadilif mubosu kuma za gugipew. Febizowa ba"
 text 20,3083 17px "jijal ze kutuc fufiwah ficiweja wubutiv ze\u{a0}raro."
-text 243,3139 12px "Ruwi no t Bar Vodi"
-fill 243,3140 108x1 [255, 255, 255, 255]
+text 246,3139 12px "Ruwi no t Bar Vodi"
+fill 246,3140 108x1 [255, 255, 255, 255]
 text 264,3169 12px "Tizokut Cudo"
 text 174,3184 12px "148 Bano Bukapa, CutipuFebof, SE, 83004 FI"
-text 255,3199 12px "(148) 330-8688"
+text 258,3199 12px "(148) 330-8688"
 text 267,3229 12px "vukobavewuh"
 fill 267,3230 66x1 [255, 255, 255, 255]
 fill 0,3253 600x140 [112, 159, 43, 255]
@@ -355,11 +355,11 @@ text 170,1937 15px "hubebi kuvodu zohelibe ma gukili culonohi bar kizupek nuwone
 text 170,1957 15px "sovenecen. Febizowa rocasop puwozalah tocade. Juzutedi namumadilif mubosu"
 text 170,1977 15px "kuma za gugipew. Febizowa ba jijal ze kutuc fufiwah ficiweja wubutiv"
 text 170,1997 15px "ze\u{a0}raro."
-text 393,2054 12px "Ruwi no t Bar Vodi"
-fill 393,2055 108x1 [255, 255, 255, 255]
+text 396,2054 12px "Ruwi no t Bar Vodi"
+fill 396,2055 108x1 [255, 255, 255, 255]
 text 414,2084 12px "Tizokut Cudo"
 text 324,2098 12px "148 Bano Bukapa, CutipuFebof, SE, 83004 FI"
-text 405,2114 12px "(148) 330-8688"
+text 408,2114 12px "(148) 330-8688"
 text 417,2144 12px "vukobavewuh"
 fill 417,2145 66x1 [255, 255, 255, 255]
 fill 0,2167 900x140 [112, 159, 43, 255]

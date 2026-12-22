@@ -5,8 +5,8 @@ anonymous-boxes-inheritance-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 58
 anonymous-inline-whitespace-001: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 block-formatting-contexts-001: pass
 block-formatting-contexts-003: pass
-block-formatting-contexts-005: fail: #div1 is 8,78.4 584x96, Chrome's 8,64 584x96
-block-formatting-contexts-006: fail: #div1 is 8,78.4 101x96, Chrome's 8,64 101x96
+block-formatting-contexts-005: pass
+block-formatting-contexts-006: pass
 block-formatting-contexts-010: pass
 block-formatting-contexts-011: fail: #span1 is 8,78.4 584x19.200005, Chrome's 8,64 112x16
 block-formatting-contexts-012: pass
@@ -52,7 +52,7 @@ block-in-inline-vertical-margins-on-span-ignored: fail: "Two adjacent green squa
 block-in-inline-with-padded-parent: fail: "Green square inside cyan parent with 40p": a line at 8,25.600002 576x16, Chrome's 8,8 576x16
 block-in-inline-zero-height-margin-collapse: fail: "Two green squares with a 40px gap; no re": a line at 8,25.600002 544x16, Chrome's 8,8 544x16
 block-in-inlines-in-different-spans-margin-collapse: fail: "Two green squares separated by a 40px ga": a line at 8,25.600002 512x16, Chrome's 8,8 512x16
-block-non-replaced-height-001: fail: #div1 is 8,97.600006 96x44.399994, Chrome's 8,80 96x38
+block-non-replaced-height-001: pass
 block-non-replaced-height-002: pass
 block-non-replaced-width-005: pass
 block-non-replaced-width-006: pass
@@ -74,7 +74,7 @@ containing-block-030: fail: #containing-block is 8,97.600006 101x192, Chrome's 8
 descendant-display-none-001: pass
 descendant-display-override-001: pass
 display-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-display-002: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+display-002: pass
 display-003: pass
 display-005: pass
 display-006: fail: #row is 10,80.4 370x19.2, Chrome's 8,64 368x16
@@ -163,25 +163,25 @@ inline-block-height-001: pass
 inline-block-height-002: pass
 inline-block-non-replaced-width-001: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 inline-block-non-replaced-width-002: fail: #div1 is 8,116.8 206x206, Chrome's 8,96 206x206
-inline-block-non-replaced-width-003: fail: #wpt-2 is 8,24 584x134.4, Chrome's 8,16 584x112
-inline-block-non-replaced-width-004: fail: #wpt-2 is 8,24 584x134.4, Chrome's 8,16 584x112
+inline-block-non-replaced-width-003: pass
+inline-block-non-replaced-width-004: pass
 inline-block-zorder-001: pass
 inline-block-zorder-002: pass
 inline-block-zorder-003: fail: #after is 8,11.200001 584x19.2, Chrome's 8,8 584x16
 inline-block-zorder-004: fail: #before is 8,8 584x19.2, Chrome's 8,8 584x16
 inline-text-after-block-in-inline-margin: fail: "Green square, 40px gap, then 'XX' on its": a line at 8,25.600002 576x16, Chrome's 8,9 549.77x16
 inlines-002: pass
-inlines-003: fail: #wpt-10 is 439,332.59998 37x42, Chrome's 8,363 234x42
+inlines-003: pass
 inlines-004: fail: #wpt-10 is 200,118.4 16x16, Chrome's 200,96 16x16
-inlines-005: fail: #wpt-10 is 228,141 25x22, Chrome's 228,117 25x22
-inlines-006: fail: #wpt-10 is 315,379.4 3x22, Chrome's 8,397 291x22
+inlines-005: pass
+inlines-006: pass
 inlines-007: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 inlines-016: pass
-inlines-017: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+inlines-017: pass
 intrinsic-size-with-negative-margins: fail: "Test passes if there is a filled green s": a line at 8,25.600002 512x16, Chrome's 8,8 512x16
 ltr-basic: fail: #wpt-2 is 8,8 584x38.4, Chrome's 8,8 584x32
 ltr-ib: fail: #wpt-2 is 8,8 584x38.4, Chrome's 8,8 584x32
-ltr-span-only: fail: #wpt-2 is 8,8 584x38.4, Chrome's 8,8 584x32
+ltr-span-only: pass
 ltr-span-only-ib: fail: #wpt-2 is 8,8 584x38.4, Chrome's 8,8 584x32
 margin-collapse-through-block-in-inline-001: fail: "Test passes if the green bar is 100px be": a line at 8,25.600002 496x16, Chrome's 8,8 496x16
 margin-collapse-through-percentage-height-block: fail: "Test passes if there is a filled green s": a line at 8,25.600002 512x16, Chrome's 8,8 512x16

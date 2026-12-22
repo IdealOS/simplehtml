@@ -23,7 +23,7 @@ text 30,368 16px "077 Wivah Suwew"
 text 30,387 16px "Lonowuru, LU"
 text 30,406 16px "K1D 8I3"
 text 402,346 24px "Kalenit: 09715"
-text 466,368 16px "Visi 7, 6562"
+text 474,368 16px "Visi 7, 6562"
 fill 30,430 540x29 [222, 222, 222, 255]
 text 35,450 16px "Kedumido Puki"
 fill 30,459 540x39 [243, 243, 243, 255]
@@ -65,7 +65,7 @@ text 30,368 16px "077 Wivah Suwew"
 text 30,387 16px "Lonowuru, LU"
 text 30,406 16px "K1D 8I3"
 text 402,346 24px "Kalenit: 09715"
-text 466,368 16px "Visi 7, 6562"
+text 474,368 16px "Visi 7, 6562"
 fill 30,430 540x29 [222, 222, 222, 255]
 text 35,450 16px "Kedumido Puki"
 fill 30,459 540x39 [243, 243, 243, 255]
@@ -107,7 +107,7 @@ text 180,368 16px "077 Wivah Suwew"
 text 180,387 16px "Lonowuru, LU"
 text 180,406 16px "K1D 8I3"
 text 552,346 24px "Kalenit: 09715"
-text 616,368 16px "Visi 7, 6562"
+text 624,368 16px "Visi 7, 6562"
 fill 180,430 540x29 [222, 222, 222, 255]
 text 185,450 16px "Kedumido Puki"
 fill 180,459 540x39 [243, 243, 243, 255]

@@ -1,0 +1,22 @@
+Document
+  Paragraph
+    Text "This week we shipped"
+    Text "a longer label that carries on over the end of its line"
+    Text "and fixed the rest."
+  Paragraph
+    Text "Run"
+    Text "release --channel stable --notify everyone"
+    Text ", or ask"
+    Link "ops" -> mailto:ops@example.com
+      Text "ops"
+    Text "."
+  Paragraph
+    Text "Please read"
+    Text "everything marked in yellow,"
+    Text "and this most of all"
+    Text ", before Friday"
+    Text "."
+  Paragraph
+    Text "Thank you for reading"
+    Link "See all the notes" -> https://example.com/notes
+      Text "See all the notes"

@@ -4,7 +4,7 @@ fill 0,0 360x844 [255, 255, 255, 255]
 fill 0,0 500x844 [249, 248, 248, 255]
 background 0,0 0x0 in 0,0 500x844 [true, false] node 5
 background 0,0 0x0 in 0,0 500x48 [true, true] node 8
-text 198,32 16px "Surocuf Puja"
+text 202,32 16px "Surocuf Puja"
 fill 0,48 500x645 [255, 255, 255, 255]
 text 118,89 16px "Fibak gos lo sofab se Fowujem Cu!"
 fill 55,116 282x52 [255, 254, 234, 255]
@@ -43,7 +43,7 @@ text 50,811 16px "Cozubub Nu\u{a0}\u{a0}|\u{a0}\u{a0} Vulejufo\u{a0}\u{a0}|\u{a0
 fill 0,693 500x1 [179, 179, 179, 255]
 fill 0,768 500x1 [179, 179, 179, 255]
 fill 0,843 500x1 [179, 179, 179, 255]
-link 0 198,19 56x16 254,19 8x16 262,19 32x16 294,19 8x16
+link 0 202,19 56x16 258,19 8x16 266,19 32x16
 link 0 202,502 32x36 234,502 8x36 242,502 16x36 258,502 8x36 266,502 32x36 154,501 192x38
 link 0 50,719 24x24 74,719 8x24 82,719 16x24 98,719 8x24 106,719 40x24
 link 0 50,794 56x24 106,794 8x24 114,794 16x24
@@ -56,7 +56,7 @@ fill 0,0 600x844 [255, 255, 255, 255]
 fill 0,0 600x844 [249, 248, 248, 255]
 background 0,0 0x0 in 0,0 600x844 [true, false] node 5
 background 0,0 0x0 in 0,0 600x48 [true, true] node 8
-text 248,32 16px "Surocuf Puja"
+text 252,32 16px "Surocuf Puja"
 fill 0,48 600x645 [255, 255, 255, 255]
 text 168,89 16px "Fibak gos lo sofab se Fowujem Cu!"
 fill 105,116 282x52 [255, 254, 234, 255]
@@ -95,7 +95,7 @@ text 100,811 16px "Cozubub Nu\u{a0}\u{a0}|\u{a0}\u{a0} Vulejufo\u{a0}\u{a0}|\u{a
 fill 0,693 600x1 [179, 179, 179, 255]
 fill 0,768 600x1 [179, 179, 179, 255]
 fill 0,843 600x1 [179, 179, 179, 255]
-link 0 248,19 56x16 304,19 8x16 312,19 32x16 344,19 8x16
+link 0 252,19 56x16 308,19 8x16 316,19 32x16
 link 0 252,502 32x36 284,502 8x36 292,502 16x36 308,502 8x36 316,502 32x36 204,501 192x38
 link 0 100,719 24x24 124,719 8x24 132,719 16x24 148,719 8x24 156,719 40x24
 link 0 100,794 56x24 156,794 8x24 164,794 16x24
@@ -108,7 +108,7 @@ fill 0,0 900x841 [255, 255, 255, 255]
 fill 0,0 900x841 [249, 248, 248, 255]
 background 0,0 0x0 in 0,0 900x841 [true, false] node 5
 background 0,0 0x0 in 0,0 900x48 [true, true] node 8
-text 398,32 16px "Surocuf Puja"
+text 402,32 16px "Surocuf Puja"
 fill 0,48 900x651 [255, 255, 255, 255]
 text 292,104 30px "Fibak gos lo sofab se"
 text 368,148 30px "Fowujem Cu!"
@@ -146,7 +146,7 @@ text 300,810 12px "Cozubub Nu\u{a0}\u{a0}|\u{a0}\u{a0} Vulejufo\u{a0}\u{a0}|\u{a
 fill 0,699 900x1 [179, 179, 179, 255]
 fill 0,771 900x1 [179, 179, 179, 255]
 fill 0,840 900x1 [179, 179, 179, 255]
-link 0 398,19 56x16 454,19 8x16 462,19 32x16 494,19 8x16
+link 0 402,19 56x16 458,19 8x16 466,19 32x16
 link 0 399,514 34x36 433,514 8x36 442,514 17x36 458,514 8x36 467,514 34x36 354,513 192x38
 link 0 275,725 21x21 296,725 7x21 303,725 14x21 317,725 7x21 324,725 35x21
 link 0 300,797 42x18 342,797 6x18 348,797 12x18

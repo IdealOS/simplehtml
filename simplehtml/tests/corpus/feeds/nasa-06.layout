@@ -248,7 +248,7 @@ fill 8,6819 290x1 [0, 0, 238, 255]
 text 8,6894 16px "Kikozus"
 fill 8,6896 56x1 [0, 0, 238, 255]
 text 8,6952 16px "5 lukap muk"
-fill 8,6954 96x1 [0, 0, 238, 255]
+fill 8,6954 88x1 [0, 0, 238, 255]
 image 48,7021 300x200 node 204
 text 8,7288 16px "2 baj nobi"
 fill 8,7290 80x1 [0, 0, 238, 255]
@@ -265,7 +265,7 @@ fill 8,7430 56x1 [0, 0, 238, 255]
 text 8,7501 16px "Kikozus"
 fill 8,7503 56x1 [0, 0, 238, 255]
 text 8,7559 16px "2 jetohu muk"
-fill 8,7561 104x1 [0, 0, 238, 255]
+fill 8,7561 96x1 [0, 0, 238, 255]
 image 48,7628 300x200 node 238
 text 8,7895 16px "2 baj nobi"
 fill 8,7897 80x1 [0, 0, 238, 255]
@@ -284,7 +284,7 @@ fill 8,8059 256x1 [0, 0, 238, 255]
 text 8,8131 16px "Kikozus"
 fill 8,8133 56x1 [0, 0, 238, 255]
 text 8,8189 16px "1 jetohu muk"
-fill 8,8191 104x1 [0, 0, 238, 255]
+fill 8,8191 96x1 [0, 0, 238, 255]
 text 8,8272 16px "Wuvo Varakijan"
 text 8,8318 24px "Gedomiba Mode Hibufo Deda"
 text 8,8347 24px "ZATE"
@@ -518,7 +518,7 @@ fill 8,5303 103x1 [0, 0, 238, 255]
 text 8,5377 16px "Kikozus"
 fill 8,5379 56x1 [0, 0, 238, 255]
 text 8,5435 16px "5 lukap muk"
-fill 8,5437 96x1 [0, 0, 238, 255]
+fill 8,5437 88x1 [0, 0, 238, 255]
 image 48,5504 300x200 node 204
 text 8,5771 16px "2 baj nobi"
 fill 8,5773 80x1 [0, 0, 238, 255]
@@ -533,7 +533,7 @@ fill 8,5894 152x1 [0, 0, 238, 255]
 text 8,5965 16px "Kikozus"
 fill 8,5967 56x1 [0, 0, 238, 255]
 text 8,6023 16px "2 jetohu muk"
-fill 8,6025 104x1 [0, 0, 238, 255]
+fill 8,6025 96x1 [0, 0, 238, 255]
 image 48,6092 300x200 node 238
 text 8,6359 16px "2 baj nobi"
 fill 8,6361 80x1 [0, 0, 238, 255]
@@ -548,7 +548,7 @@ fill 8,6482 360x1 [0, 0, 238, 255]
 text 8,6553 16px "Kikozus"
 fill 8,6555 56x1 [0, 0, 238, 255]
 text 8,6611 16px "1 jetohu muk"
-fill 8,6613 104x1 [0, 0, 238, 255]
+fill 8,6613 96x1 [0, 0, 238, 255]
 text 8,6694 16px "Wuvo Varakijan"
 text 8,6740 24px "Gedomiba Mode Hibufo Deda ZATE"
 text 8,6835 19px "Suwih Seru Jonub Batigelap"
@@ -735,7 +735,7 @@ fill 8,4570 627x1 [0, 0, 238, 255]
 text 8,4645 16px "Kikozus"
 fill 8,4646 56x1 [0, 0, 238, 255]
 text 8,4702 16px "5 lukap muk"
-fill 8,4704 96x1 [0, 0, 238, 255]
+fill 8,4704 88x1 [0, 0, 238, 255]
 image 48,4771 300x200 node 204
 text 8,5038 16px "2 baj nobi"
 fill 8,5040 80x1 [0, 0, 238, 255]
@@ -746,7 +746,7 @@ fill 8,5119 744x1 [0, 0, 238, 255]
 text 8,5191 16px "Kikozus"
 fill 8,5193 56x1 [0, 0, 238, 255]
 text 8,5248 16px "2 jetohu muk"
-fill 8,5250 104x1 [0, 0, 238, 255]
+fill 8,5250 96x1 [0, 0, 238, 255]
 image 48,5317 300x200 node 238
 text 8,5584 16px "2 baj nobi"
 fill 8,5586 80x1 [0, 0, 238, 255]
@@ -759,7 +759,7 @@ fill 8,5685 88x1 [0, 0, 238, 255]
 text 8,5756 16px "Kikozus"
 fill 8,5758 56x1 [0, 0, 238, 255]
 text 8,5814 16px "1 jetohu muk"
-fill 8,5816 104x1 [0, 0, 238, 255]
+fill 8,5816 96x1 [0, 0, 238, 255]
 text 8,5897 16px "Wuvo Varakijan"
 text 8,5943 24px "Gedomiba Mode Hibufo Deda ZATE"
 text 8,6038 19px "Suwih Seru Jonub Batigelap"

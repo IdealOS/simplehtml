@@ -13,7 +13,7 @@ text 45,589 15px "rehufezo sejikupel. Gadicege jusojud"
 text 82,609 15px "cebatihus gihoru. Wugazide"
 text 49,629 15px "viwavukafuk keloca cado ke fetezah."
 text 52,649 15px "Gadicege be bubif go wadup pevidot"
-text 82,669 15px "faledafo telikoh go\u{a0}luki."
+text 86,669 15px "faledafo telikoh go\u{a0}luki."
 fill 106,695 147x44 [34, 34, 34, 255]
 fill 106,695 147x44 [34, 34, 34, 255]
 border 106,695 147x44 [15.0, 15.0, 15.0, 15.0]
@@ -57,11 +57,11 @@ text 45,2638 15px "kal se, gamihopo dohir. Cugik zekavi"
 text 38,2658 15px "gitalo parodomu wo gogigu nevireru bet"
 text 34,2678 15px "betorer batolo, bet rehufezo sejikupel."
 image 95,2713 170x19 node 100
-text 71,2757 15px "Cugik zekavi gitalo parodomu"
+text 75,2757 15px "Cugik zekavi gitalo parodomu"
 text 34,2797 15px "Wugazide daw caho kasuvitinabu, fetezah"
 text 45,2817 15px "kal se, gamihopo dohir. Cugik zekavi"
 text 38,2837 15px "gitalo parodomu wo gogigu nevireru bet"
-text 30,2857 15px "betorer batolo, bet rehufezo sejikupel."
+text 34,2857 15px "betorer batolo, bet rehufezo sejikupel."
 fill 106,2882 147x44 [34, 34, 34, 255]
 fill 106,2882 147x44 [34, 34, 34, 255]
 border 106,2882 147x44 [15.0, 15.0, 15.0, 15.0]
@@ -69,22 +69,22 @@ text 128,2908 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
 text 154,2908 13px "M Gecupo"
 text 206,2908 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
 image 95,2962 170x19 node 134
-text 71,3006 15px "Cugik zekavi gitalo parodomu"
+text 75,3006 15px "Cugik zekavi gitalo parodomu"
 text 34,3046 15px "Wugazide daw caho kasuvitinabu, fetezah"
 text 45,3066 15px "kal se, gamihopo dohir. Cugik zekavi"
 text 38,3086 15px "gitalo parodomu wo gogigu nevireru bet"
-text 30,3106 15px "betorer batolo, bet rehufezo sejikupel."
+text 34,3106 15px "betorer batolo, bet rehufezo sejikupel."
 fill 106,3131 147x44 [34, 34, 34, 255]
 fill 106,3131 147x44 [34, 34, 34, 255]
 border 106,3131 147x44 [15.0, 15.0, 15.0, 15.0]
 text 128,3157 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
 text 154,3157 13px "M Gecupo"
 text 206,3157 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
-text 123,3254 12px "Baho va m Pog Rono"
-fill 123,3255 108x1 [204, 204, 204, 255]
+text 126,3254 12px "Baho va m Pog Rono"
+fill 126,3255 108x1 [204, 204, 204, 255]
 text 144,3290 12px "Nusohev Towe"
 text 54,3308 12px "657 Jaku Wanebo, FezoboZabot, VU, 44840 DE"
-text 135,3326 12px "(657) 138-6683"
+text 138,3326 12px "(657) 138-6683"
 text 147,3362 12px "zibikuzogij"
 fill 147,3363 66x1 [136, 136, 136, 255]
 link 0 128,710 26x14 154,710 6x14 160,710 6x14 167,710 39x14 206,710 26x14
@@ -101,7 +101,7 @@ text 41,749 15px "Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir
 text 56,769 15px "zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet"
 text 64,789 15px "rehufezo sejikupel. Gadicege jusojud cebatihus gihoru. Wugazide"
 text 68,809 15px "viwavukafuk keloca cado ke fetezah. Gadicege be bubif go wadup"
-text 172,829 15px "pevidot faledafo telikoh go\u{a0}luki."
+text 176,829 15px "pevidot faledafo telikoh go\u{a0}luki."
 fill 226,855 147x44 [34, 34, 34, 255]
 fill 226,855 147x44 [34, 34, 34, 255]
 border 226,855 147x44 [15.0, 15.0, 15.0, 15.0]
@@ -136,10 +136,10 @@ text 41,2618 15px "Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohi
 text 22,2638 15px "zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo"
 text 262,2658 15px "sejikupel."
 image 215,2693 170x19 node 100
-text 191,2737 15px "Cugik zekavi gitalo parodomu"
+text 195,2737 15px "Cugik zekavi gitalo parodomu"
 text 41,2777 15px "Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik"
 text 22,2797 15px "zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo"
-text 259,2817 15px "sejikupel."
+text 262,2817 15px "sejikupel."
 fill 226,2842 147x44 [34, 34, 34, 255]
 fill 226,2842 147x44 [34, 34, 34, 255]
 border 226,2842 147x44 [15.0, 15.0, 15.0, 15.0]
@@ -147,21 +147,21 @@ text 248,2868 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
 text 274,2868 13px "M Gecupo"
 text 326,2868 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
 image 215,2922 170x19 node 134
-text 191,2966 15px "Cugik zekavi gitalo parodomu"
+text 195,2966 15px "Cugik zekavi gitalo parodomu"
 text 41,3006 15px "Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik"
 text 22,3026 15px "zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo"
-text 259,3046 15px "sejikupel."
+text 262,3046 15px "sejikupel."
 fill 226,3071 147x44 [34, 34, 34, 255]
 fill 226,3071 147x44 [34, 34, 34, 255]
 border 226,3071 147x44 [15.0, 15.0, 15.0, 15.0]
 text 248,3097 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
 text 274,3097 13px "M Gecupo"
 text 326,3097 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
-text 243,3194 12px "Baho va m Pog Rono"
-fill 243,3195 108x1 [204, 204, 204, 255]
+text 246,3194 12px "Baho va m Pog Rono"
+fill 246,3195 108x1 [204, 204, 204, 255]
 text 264,3230 12px "Nusohev Towe"
 text 174,3248 12px "657 Jaku Wanebo, FezoboZabot, VU, 44840 DE"
-text 255,3266 12px "(657) 138-6683"
+text 258,3266 12px "(657) 138-6683"
 text 267,3302 12px "zibikuzogij"
 fill 267,3303 66x1 [136, 136, 136, 255]
 link 0 248,870 26x14 274,870 6x14 280,870 6x14 287,870 39x14 326,870 26x14
@@ -178,7 +178,7 @@ text 191,749 15px "Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohi
 text 206,769 15px "zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet"
 text 214,789 15px "rehufezo sejikupel. Gadicege jusojud cebatihus gihoru. Wugazide"
 text 218,809 15px "viwavukafuk keloca cado ke fetezah. Gadicege be bubif go wadup"
-text 322,829 15px "pevidot faledafo telikoh go\u{a0}luki."
+text 326,829 15px "pevidot faledafo telikoh go\u{a0}luki."
 fill 376,855 147x44 [34, 34, 34, 255]
 fill 376,855 147x44 [34, 34, 34, 255]
 border 376,855 147x44 [15.0, 15.0, 15.0, 15.0]
@@ -255,11 +255,11 @@ border 170,2313 147x44 [15.0, 15.0, 15.0, 15.0]
 text 191,2339 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
 text 217,2339 13px "M Gecupo"
 text 269,2339 13px "\u{a0}\u{a0}\u{a0}\u{a0}"
-text 393,2430 12px "Baho va m Pog Rono"
-fill 393,2431 108x1 [204, 204, 204, 255]
+text 396,2430 12px "Baho va m Pog Rono"
+fill 396,2431 108x1 [204, 204, 204, 255]
 text 414,2466 12px "Nusohev Towe"
 text 324,2484 12px "657 Jaku Wanebo, FezoboZabot, VU, 44840 DE"
-text 405,2502 12px "(657) 138-6683"
+text 408,2502 12px "(657) 138-6683"
 text 417,2538 12px "zibikuzogij"
 fill 417,2539 66x1 [136, 136, 136, 255]
 link 0 398,870 26x14 424,870 6x14 430,870 6x14 437,870 39x14 476,870 26x14

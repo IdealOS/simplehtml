@@ -2,7 +2,7 @@
 size 360x485
 fill 0,0 360x485 [244, 244, 247, 255]
 fill 0,0 360x485 [244, 244, 247, 255]
-text 120,39 16px "[Hisumur Jedi]"
+text 124,39 16px "[Hisumur Jedi]"
 fill 0,69 360x262 [255, 255, 255, 255]
 fill 0,69 360x262 [255, 255, 255, 255]
 text 35,119 16px "Kegeme"
@@ -16,10 +16,10 @@ fill 35,276 104x1 [56, 105, 212, 255]
 text 146,274 13px "fo"
 text 165,274 13px "Vohuti limiwiziwifav"
 fill 165,276 130x1 [56, 105, 212, 255]
-text 115,386 13px "[Pezogam Jedi, HID]"
-text 128,407 13px "6140 Gobawa Du."
+text 118,386 13px "[Pezogam Jedi, HID]"
+text 131,407 13px "6140 Gobawa Du."
 text 148,428 13px "Tefeg 6140"
-link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
+link 0 124,25 64x19 188,25 8x19 196,25 40x19
 link 1 51,159 48x19
 link 1 35,260 26x21 61,260 6x21 68,260 20x21 87,260 6x21 94,260 46x21
 link 1 165,260 39x21 204,260 6x21 210,260 84x21
@@ -27,7 +27,7 @@ link 1 165,260 39x21 204,260 6x21 210,260 84x21
 size 600x600
 fill 0,0 600x600 [244, 244, 247, 255]
 fill 0,0 600x485 [244, 244, 247, 255]
-text 240,39 16px "[Hisumur Jedi]"
+text 244,39 16px "[Hisumur Jedi]"
 fill 0,69 600x262 [255, 255, 255, 255]
 fill 0,69 600x262 [255, 255, 255, 255]
 text 35,119 16px "Kegeme"
@@ -41,10 +41,10 @@ fill 35,276 104x1 [56, 105, 212, 255]
 text 146,274 13px "fo"
 text 165,274 13px "Vohuti limiwiziwifav"
 fill 165,276 130x1 [56, 105, 212, 255]
-text 235,386 13px "[Pezogam Jedi, HID]"
-text 248,407 13px "6140 Gobawa Du."
+text 238,386 13px "[Pezogam Jedi, HID]"
+text 251,407 13px "6140 Gobawa Du."
 text 268,428 13px "Tefeg 6140"
-link 0 240,25 64x19 304,25 8x19 312,25 40x19 352,25 8x19
+link 0 244,25 64x19 308,25 8x19 316,25 40x19
 link 1 51,159 48x19
 link 1 35,260 26x21 61,260 6x21 68,260 20x21 87,260 6x21 94,260 46x21
 link 1 165,260 39x21 204,260 6x21 210,260 84x21
@@ -52,7 +52,7 @@ link 1 165,260 39x21 204,260 6x21 210,260 84x21
 size 900x900
 fill 0,0 900x900 [244, 244, 247, 255]
 fill 0,0 900x485 [244, 244, 247, 255]
-text 390,39 16px "[Hisumur Jedi]"
+text 394,39 16px "[Hisumur Jedi]"
 fill 0,69 900x262 [255, 255, 255, 255]
 fill 165,69 570x262 [255, 255, 255, 255]
 text 200,119 16px "Kegeme"
@@ -66,10 +66,10 @@ fill 200,276 104x1 [56, 105, 212, 255]
 text 310,274 13px "fo"
 text 330,274 13px "Vohuti limiwiziwifav"
 fill 330,276 130x1 [56, 105, 212, 255]
-text 385,386 13px "[Pezogam Jedi, HID]"
-text 398,407 13px "6140 Gobawa Du."
+text 388,386 13px "[Pezogam Jedi, HID]"
+text 401,407 13px "6140 Gobawa Du."
 text 418,428 13px "Tefeg 6140"
-link 0 390,25 64x19 454,25 8x19 462,25 40x19 502,25 8x19
+link 0 394,25 64x19 458,25 8x19 466,25 40x19
 link 1 216,159 48x19
 link 1 200,260 26x21 226,260 6x21 232,260 20x21 252,260 6x21 258,260 46x21
 link 1 330,260 39x21 369,260 6x21 376,260 84x21

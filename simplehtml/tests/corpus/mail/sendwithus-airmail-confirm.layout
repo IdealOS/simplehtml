@@ -4,7 +4,7 @@ fill 0,0 360x850 [255, 255, 255, 255]
 fill 0,0 500x850 [249, 248, 248, 255]
 background 0,0 0x0 in 0,0 500x850 [true, false] node 5
 background 0,0 0x0 in 0,0 500x48 [true, true] node 8
-text 198,32 16px "Biwopec Hazu"
+text 202,32 16px "Biwopec Hazu"
 fill 0,48 500x651 [255, 255, 255, 255]
 text 138,89 16px "Puha tatof cah jono kogerog!"
 text 40,133 16px "Sanur Fiz,"
@@ -40,7 +40,7 @@ text 50,817 16px "Cuzojah He\u{a0}\u{a0}|\u{a0}\u{a0} Sufujico\u{a0}\u{a0}|\u{a0
 fill 0,699 500x1 [179, 179, 179, 255]
 fill 0,774 500x1 [179, 179, 179, 255]
 fill 0,849 500x1 [179, 179, 179, 255]
-link 0 198,19 56x16 254,19 8x16 262,19 32x16 294,19 8x16
+link 0 202,19 56x16 258,19 8x16 266,19 32x16
 link 0 40,260 40x24 80,260 8x24 88,260 64x24
 link 0 104,520 16x37 120,520 8x37 128,520 40x37 40,519 192x39
 link 0 50,725 24x24 74,725 8x24 82,725 16x24 98,725 8x24 106,725 40x24
@@ -54,7 +54,7 @@ fill 0,0 600x850 [255, 255, 255, 255]
 fill 0,0 600x850 [249, 248, 248, 255]
 background 0,0 0x0 in 0,0 600x850 [true, false] node 5
 background 0,0 0x0 in 0,0 600x48 [true, true] node 8
-text 248,32 16px "Biwopec Hazu"
+text 252,32 16px "Biwopec Hazu"
 fill 0,48 600x651 [255, 255, 255, 255]
 text 188,89 16px "Puha tatof cah jono kogerog!"
 text 90,133 16px "Sanur Fiz,"
@@ -90,7 +90,7 @@ text 100,817 16px "Cuzojah He\u{a0}\u{a0}|\u{a0}\u{a0} Sufujico\u{a0}\u{a0}|\u{a
 fill 0,699 600x1 [179, 179, 179, 255]
 fill 0,774 600x1 [179, 179, 179, 255]
 fill 0,849 600x1 [179, 179, 179, 255]
-link 0 248,19 56x16 304,19 8x16 312,19 32x16 344,19 8x16
+link 0 252,19 56x16 308,19 8x16 316,19 32x16
 link 0 90,260 40x24 130,260 8x24 138,260 64x24
 link 0 154,520 16x37 170,520 8x37 178,520 40x37 90,519 192x39
 link 0 100,725 24x24 124,725 8x24 132,725 16x24 148,725 8x24 156,725 40x24
@@ -104,7 +104,7 @@ fill 0,0 900x819 [255, 255, 255, 255]
 fill 0,0 900x819 [249, 248, 248, 255]
 background 0,0 0x0 in 0,0 900x819 [true, false] node 5
 background 0,0 0x0 in 0,0 900x48 [true, true] node 8
-text 398,32 16px "Biwopec Hazu"
+text 402,32 16px "Biwopec Hazu"
 fill 0,48 900x629 [255, 255, 255, 255]
 text 240,104 30px "Puha tatof cah jono kogerog!"
 text 240,152 14px "Sanur Fiz,"
@@ -140,7 +140,7 @@ text 300,788 12px "Cuzojah He\u{a0}\u{a0}|\u{a0}\u{a0} Sufujico\u{a0}\u{a0}|\u{a
 fill 0,677 900x1 [179, 179, 179, 255]
 fill 0,749 900x1 [179, 179, 179, 255]
 fill 0,818 900x1 [179, 179, 179, 255]
-link 0 398,19 56x16 454,19 8x16 462,19 32x16 494,19 8x16
+link 0 402,19 56x16 458,19 8x16 466,19 32x16
 link 0 240,263 35x21 275,263 7x21 282,263 56x21
 link 0 302,502 17x37 319,502 8x37 328,502 42x37 240,501 192x39
 link 0 275,703 21x21 296,703 7x21 303,703 14x21 317,703 7x21 324,703 35x21

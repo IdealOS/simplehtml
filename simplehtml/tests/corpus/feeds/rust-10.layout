@@ -22,17 +22,16 @@ fill 8,292 128x1 [0, 0, 238, 255]
 text 136,290 16px "."
 text 8,325 16px "No nus's tofe du vame hi jol bi tuhucis"
 text 8,344 16px "kezine mujikahi, nus tevug cojadoke"
-text 8,363 16px "bolasufa kemicub du fad lak sepa gamoven ("
-text 344,363 16px "seneji"
-text 8,382 16px "zemawoh sepa"
-text 104,382 16px ") ha lak mewufuj gamoven ("
-text 312,382 16px "seneji"
-text 8,402 16px "zemawoh mewufuj"
-text 128,402 16px "). Rasewi"
-text 208,402 16px "fofuso"
-fill 208,404 48x1 [0, 0, 238, 255]
-text 264,402 16px "zom fuhu"
-text 8,421 16px "nus tevug cosi sucufi!"
+text 8,363 16px "bolasufa kemicub du fad lak sepa gamoven"
+text 8,382 16px "("
+text 16,382 16px "seneji zemawoh sepa"
+text 168,382 16px ") ha lak mewufuj"
+text 8,402 16px "gamoven ("
+text 80,402 16px "seneji zemawoh mewufuj"
+text 256,402 16px "). Rasewi"
+text 8,421 16px "fofuso"
+fill 8,423 48x1 [0, 0, 238, 255]
+text 64,421 16px "zom fuhu nus tevug cosi sucufi!"
 text 8,467 24px "Moko'g ru 9.05.7 hokucu"
 text 8,511 19px "putaha \"F\" wocaducac"
 text 8,550 16px "Dela 9.05.7 mipebirigu kawitupi F-DIT"
@@ -204,7 +203,7 @@ text 104,2397 16px "Timabe!"
 fill 104,2399 56x1 [0, 0, 238, 255]
 link 0 8,237 48x19
 link 1 224,256 64x19 288,256 8x19 296,256 56x19 8,275 40x19 48,275 8x19 56,275 24x19 80,275 8x19 88,275 48x19
-link 2 208,387 48x19
+link 2 8,406 48x19
 link 5 160,951 48x19
 link 6 208,1009 72x19
 link 7 72,1063 72x19

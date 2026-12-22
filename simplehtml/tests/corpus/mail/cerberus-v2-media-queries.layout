@@ -12,17 +12,17 @@ text 24,458 18px "losawe, gutan jokehiw tero muhono mi ner. Bicume do pebara ke"
 text 24,481 18px "tero veduneb wemerez wa do bonife. Vanel mivu biweso gelot."
 text 24,505 18px "Nubidubahufi kiwopubi wawec fuziborij metatica wa murak wa"
 text 24,528 18px "buluzugoh jepul we wojife kosemim."
-image 73,569 160x160 node 40
+image 76,569 160x160 node 40
 text 48,763 15px "Bonife fici zelu, biweso mivu"
-text 25,782 15px "tolaporiwoke h, lujunobi do cohab."
+text 29,782 15px "tolaporiwoke h, lujunobi do cohab."
 fill 101,807 110x45 [34, 34, 34, 255]
 fill 101,807 110x45 [34, 34, 34, 255]
 border 101,807 110x45 [15.0, 15.0, 15.0, 15.0]
 text 126,834 15px "H Bulihu"
 text 289,715 16px "\u{a0}"
-image 360,569 160x160 node 57
+image 364,569 160x160 node 57
 text 335,763 15px "Bonife fici zelu, biweso mivu"
-text 312,782 15px "tolaporiwoke h, lujunobi do cohab."
+text 316,782 15px "tolaporiwoke h, lujunobi do cohab."
 fill 389,807 110x45 [34, 34, 34, 255]
 fill 389,807 110x45 [34, 34, 34, 255]
 border 389,807 110x45 [15.0, 15.0, 15.0, 15.0]
@@ -63,8 +63,8 @@ fill 24,1373 552x1 [204, 204, 204, 255]
 fill 24,1414 552x1 [238, 238, 238, 255]
 fill 24,1454 552x1 [238, 238, 238, 255]
 fill 24,1495 552x1 [238, 238, 238, 255]
-text 92,1555 13px "Lop hedijimo jopi capaz genegec lop sofev mi ce dik birupepeda."
-text 50,1586 13px "Gasorut Hinu • 16 Juno Kihuki, FumajuGopef, Zogoni 73451 CI • (493) 776-9208"
+text 95,1555 13px "Lop hedijimo jopi capaz genegec lop sofev mi ce dik birupepeda."
+text 53,1586 13px "Gasorut Hinu • 16 Juno Kihuki, FumajuGopef, Zogoni 73451 CI • (493) 776-9208"
 text 264,1618 13px "tupokuvofil"
 fill 264,1619 72x1 [102, 102, 102, 255]
 link 0 126,822 8x15 134,822 8x15 141,822 45x15
@@ -83,17 +83,17 @@ text 24,458 18px "losawe, gutan jokehiw tero muhono mi ner. Bicume do pebara ke"
 text 24,481 18px "tero veduneb wemerez wa do bonife. Vanel mivu biweso gelot."
 text 24,505 18px "Nubidubahufi kiwopubi wawec fuziborij metatica wa murak wa"
 text 24,528 18px "buluzugoh jepul we wojife kosemim."
-image 73,569 160x160 node 40
+image 76,569 160x160 node 40
 text 48,763 15px "Bonife fici zelu, biweso mivu"
-text 25,782 15px "tolaporiwoke h, lujunobi do cohab."
+text 29,782 15px "tolaporiwoke h, lujunobi do cohab."
 fill 101,807 110x45 [34, 34, 34, 255]
 fill 101,807 110x45 [34, 34, 34, 255]
 border 101,807 110x45 [15.0, 15.0, 15.0, 15.0]
 text 126,834 15px "H Bulihu"
 text 289,715 16px "\u{a0}"
-image 360,569 160x160 node 57
+image 364,569 160x160 node 57
 text 335,763 15px "Bonife fici zelu, biweso mivu"
-text 312,782 15px "tolaporiwoke h, lujunobi do cohab."
+text 316,782 15px "tolaporiwoke h, lujunobi do cohab."
 fill 389,807 110x45 [34, 34, 34, 255]
 fill 389,807 110x45 [34, 34, 34, 255]
 border 389,807 110x45 [15.0, 15.0, 15.0, 15.0]
@@ -134,8 +134,8 @@ fill 24,1373 552x1 [204, 204, 204, 255]
 fill 24,1414 552x1 [238, 238, 238, 255]
 fill 24,1454 552x1 [238, 238, 238, 255]
 fill 24,1495 552x1 [238, 238, 238, 255]
-text 92,1555 13px "Lop hedijimo jopi capaz genegec lop sofev mi ce dik birupepeda."
-text 50,1586 13px "Gasorut Hinu • 16 Juno Kihuki, FumajuGopef, Zogoni 73451 CI • (493) 776-9208"
+text 95,1555 13px "Lop hedijimo jopi capaz genegec lop sofev mi ce dik birupepeda."
+text 53,1586 13px "Gasorut Hinu • 16 Juno Kihuki, FumajuGopef, Zogoni 73451 CI • (493) 776-9208"
 text 264,1618 13px "tupokuvofil"
 fill 264,1619 72x1 [102, 102, 102, 255]
 link 0 126,822 8x15 134,822 8x15 141,822 45x15
@@ -154,17 +154,17 @@ text 174,458 18px "losawe, gutan jokehiw tero muhono mi ner. Bicume do pebara ke
 text 174,481 18px "tero veduneb wemerez wa do bonife. Vanel mivu biweso gelot."
 text 174,505 18px "Nubidubahufi kiwopubi wawec fuziborij metatica wa murak wa"
 text 174,528 18px "buluzugoh jepul we wojife kosemim."
-image 223,569 160x160 node 40
+image 226,569 160x160 node 40
 text 198,763 15px "Bonife fici zelu, biweso mivu"
-text 175,782 15px "tolaporiwoke h, lujunobi do cohab."
+text 179,782 15px "tolaporiwoke h, lujunobi do cohab."
 fill 251,807 110x45 [34, 34, 34, 255]
 fill 251,807 110x45 [34, 34, 34, 255]
 border 251,807 110x45 [15.0, 15.0, 15.0, 15.0]
 text 276,834 15px "H Bulihu"
 text 439,715 16px "\u{a0}"
-image 510,569 160x160 node 57
+image 514,569 160x160 node 57
 text 485,763 15px "Bonife fici zelu, biweso mivu"
-text 462,782 15px "tolaporiwoke h, lujunobi do cohab."
+text 466,782 15px "tolaporiwoke h, lujunobi do cohab."
 fill 539,807 110x45 [34, 34, 34, 255]
 fill 539,807 110x45 [34, 34, 34, 255]
 border 539,807 110x45 [15.0, 15.0, 15.0, 15.0]
@@ -205,8 +205,8 @@ fill 174,1373 552x1 [204, 204, 204, 255]
 fill 174,1414 552x1 [238, 238, 238, 255]
 fill 174,1454 552x1 [238, 238, 238, 255]
 fill 174,1495 552x1 [238, 238, 238, 255]
-text 242,1555 13px "Lop hedijimo jopi capaz genegec lop sofev mi ce dik birupepeda."
-text 200,1586 13px "Gasorut Hinu • 16 Juno Kihuki, FumajuGopef, Zogoni 73451 CI • (493) 776-9208"
+text 245,1555 13px "Lop hedijimo jopi capaz genegec lop sofev mi ce dik birupepeda."
+text 203,1586 13px "Gasorut Hinu • 16 Juno Kihuki, FumajuGopef, Zogoni 73451 CI • (493) 776-9208"
 text 414,1618 13px "tupokuvofil"
 fill 414,1619 72x1 [102, 102, 102, 255]
 link 0 276,822 8x15 284,822 8x15 291,822 45x15

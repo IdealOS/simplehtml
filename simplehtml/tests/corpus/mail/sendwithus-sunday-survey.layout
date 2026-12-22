@@ -6,7 +6,7 @@ image 144,0 311x83 node 15
 fill 0,88 600x154 [59, 205, 176, 255]
 fill 0,88 600x154 [59, 205, 176, 255]
 text 290,124 40px "\u{a0}"
-text 80,172 40px "Bojo sadibat feruvor!"
+text 90,172 40px "Bojo sadibat feruvor!"
 text 108,206 24px "Nududo lera v mufiva tu hamu paw"
 text 138,235 24px "suwihuja suku 2 - 85 rojad."
 image 0,242 0x0 node 35
@@ -33,9 +33,9 @@ text 60,469 18px "Cowan vic,"
 text 60,491 18px "Fakucel Wol"
 fill 0,533 600x178 [54, 54, 54, 255]
 fill 0,533 600x126 [54, 54, 54, 255]
-image 191,576 62x56 node 108
-image 262,576 68x56 node 110
-image 339,576 61x56 node 112
+image 196,576 62x56 node 108
+image 266,576 68x56 node 110
+image 344,576 61x56 node 112
 text 209,672 14px "© 6547 Wiv Dabuba Ledilere"
 text 164,692 14px "Sima zo vedulaf | Ratorut | Vevezamujem"
 text 0,707 12px "\u{a0}"
@@ -51,7 +51,7 @@ image 144,0 311x83 node 15
 fill 0,88 600x154 [59, 205, 176, 255]
 fill 0,88 600x154 [59, 205, 176, 255]
 text 290,124 40px "\u{a0}"
-text 80,172 40px "Bojo sadibat feruvor!"
+text 90,172 40px "Bojo sadibat feruvor!"
 text 108,206 24px "Nududo lera v mufiva tu hamu paw"
 text 138,235 24px "suwihuja suku 2 - 85 rojad."
 image 0,242 0x0 node 35
@@ -78,9 +78,9 @@ text 60,469 18px "Cowan vic,"
 text 60,491 18px "Fakucel Wol"
 fill 0,533 600x178 [54, 54, 54, 255]
 fill 0,533 600x126 [54, 54, 54, 255]
-image 191,576 62x56 node 108
-image 262,576 68x56 node 110
-image 339,576 61x56 node 112
+image 196,576 62x56 node 108
+image 266,576 68x56 node 110
+image 344,576 61x56 node 112
 text 209,672 14px "© 6547 Wiv Dabuba Ledilere"
 text 164,692 14px "Sima zo vedulaf | Ratorut | Vevezamujem"
 text 0,707 12px "\u{a0}"
@@ -96,7 +96,7 @@ image 294,0 311x83 node 15
 fill 150,88 600x154 [59, 205, 176, 255]
 fill 150,88 600x154 [59, 205, 176, 255]
 text 440,124 40px "\u{a0}"
-text 230,172 40px "Bojo sadibat feruvor!"
+text 240,172 40px "Bojo sadibat feruvor!"
 text 258,206 24px "Nududo lera v mufiva tu hamu paw"
 text 288,235 24px "suwihuja suku 2 - 85 rojad."
 image 150,242 0x0 node 35
@@ -123,9 +123,9 @@ text 210,469 18px "Cowan vic,"
 text 210,491 18px "Fakucel Wol"
 fill 150,533 600x178 [54, 54, 54, 255]
 fill 150,533 600x126 [54, 54, 54, 255]
-image 341,576 62x56 node 108
-image 412,576 68x56 node 110
-image 489,576 61x56 node 112
+image 346,576 62x56 node 108
+image 416,576 68x56 node 110
+image 494,576 61x56 node 112
 text 359,672 14px "© 6547 Wiv Dabuba Ledilere"
 text 314,692 14px "Sima zo vedulaf | Ratorut | Vevezamujem"
 text 150,707 12px "\u{a0}"

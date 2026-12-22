@@ -1,8 +1,8 @@
 # Per area: its pages, and how many of Chrome's boxes and line boxes ours
 # match in size and in place (tests/wpt.rs). These can only go up.
-block: 434 pages, 3106 sizes and 2675 places of 3643
-inline: 55 pages, 427 sizes and 387 places of 546
-lists: 64 pages, 333 sizes and 304 places of 666
-margin-collapse: 32 pages, 412 sizes and 363 places of 503
-margin-padding: 492 pages, 3438 sizes and 3441 places of 3912
-tables: 604 pages, 10841 sizes and 10184 places of 12212
+block: 434 pages, 3209 sizes and 3061 places of 3643
+inline: 55 pages, 475 sizes and 425 places of 546
+lists: 64 pages, 335 sizes and 304 places of 666
+margin-collapse: 32 pages, 428 sizes and 413 places of 503
+margin-padding: 492 pages, 3694 sizes and 3695 places of 3912
+tables: 604 pages, 10847 sizes and 10190 places of 12212

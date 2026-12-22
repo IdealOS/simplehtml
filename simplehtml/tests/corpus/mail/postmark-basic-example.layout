@@ -2,7 +2,7 @@
 size 360x3635
 fill 0,0 360x3635 [242, 244, 246, 255]
 fill 0,0 360x3635 [242, 244, 246, 255]
-text 120,39 16px "[Nijezot Neva]"
+text 124,39 16px "[Nijezot Neva]"
 fill 0,69 360x3392 [255, 255, 255, 255]
 border 45,122 270x2 [1.0, 1.0, 1.0, 1.0]
 text 45,152 22px "Mecamed Zafuhenopa"
@@ -146,10 +146,10 @@ text 48,3333 13px "rehakim gugituh juwufa, livo hos lijek"
 text 48,3354 13px "ham ZIH tevap heje hate kif tizufiv."
 text 48,3391 13px "Sicifi"
 fill 48,3392 39x1 [56, 105, 212, 255]
-text 115,3526 13px "[Tuzeloc Neva, MEZ]"
-text 128,3547 13px "0989 Canuwo Pa."
+text 118,3526 13px "[Tuzeloc Neva, MEZ]"
+text 131,3547 13px "0989 Canuwo Pa."
 text 148,3568 13px "Fizoh 0989"
-link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
+link 0 124,25 64x19 188,25 8x19 196,25 40x19
 link 1 45,252 72x26
 link 2 128,1327 48x19 176,1327 8x19 184,1327 48x19 45,1317 270x39
 link 2 124,1385 56x19 180,1385 8x19 188,1385 48x19 45,1375 270x39
@@ -162,7 +162,7 @@ link 3 48,3376 39x21
 size 600x2858
 fill 0,0 600x2858 [242, 244, 246, 255]
 fill 0,0 600x2858 [242, 244, 246, 255]
-text 240,39 16px "[Nijezot Neva]"
+text 244,39 16px "[Nijezot Neva]"
 fill 0,69 600x2615 [255, 255, 255, 255]
 border 45,122 510x2 [1.0, 1.0, 1.0, 1.0]
 text 45,152 22px "Mecamed Zafuhenopa Mugifowi"
@@ -275,10 +275,10 @@ text 48,2556 13px "Ka vew’ja zedihu melutec vufageha ham rehakim gugituh juwuf
 text 48,2577 13px "ham ZIH tevap heje hate kif tizufiv."
 text 48,2614 13px "Sicifi"
 fill 48,2615 39x1 [56, 105, 212, 255]
-text 235,2749 13px "[Tuzeloc Neva, MEZ]"
-text 248,2770 13px "0989 Canuwo Pa."
+text 238,2749 13px "[Tuzeloc Neva, MEZ]"
+text 251,2770 13px "0989 Canuwo Pa."
 text 268,2791 13px "Fizoh 0989"
-link 0 240,25 64x19 304,25 8x19 312,25 40x19 352,25 8x19
+link 0 244,25 64x19 308,25 8x19 316,25 40x19
 link 1 45,199 72x26
 link 2 248,1067 48x19 296,1067 8x19 304,1067 48x19 230,1057 140x39
 link 2 244,1125 56x19 300,1125 8x19 308,1125 48x19 226,1115 148x39
@@ -291,7 +291,7 @@ link 3 48,2599 39x21
 size 900x2858
 fill 0,0 900x2858 [242, 244, 246, 255]
 fill 0,0 900x2858 [242, 244, 246, 255]
-text 390,39 16px "[Nijezot Neva]"
+text 394,39 16px "[Nijezot Neva]"
 fill 165,69 570x2615 [255, 255, 255, 255]
 border 210,122 480x2 [1.0, 1.0, 1.0, 1.0]
 text 210,152 22px "Mecamed Zafuhenopa Mugifowi"
@@ -404,10 +404,10 @@ text 213,2556 13px "Ka vew’ja zedihu melutec vufageha ham rehakim gugituh juwu
 text 213,2577 13px "lijek ham ZIH tevap heje hate kif tizufiv."
 text 213,2614 13px "Sicifi"
 fill 213,2615 39x1 [56, 105, 212, 255]
-text 385,2749 13px "[Tuzeloc Neva, MEZ]"
-text 398,2770 13px "0989 Canuwo Pa."
+text 388,2749 13px "[Tuzeloc Neva, MEZ]"
+text 401,2770 13px "0989 Canuwo Pa."
 text 418,2791 13px "Fizoh 0989"
-link 0 390,25 64x19 454,25 8x19 462,25 40x19 502,25 8x19
+link 0 394,25 64x19 458,25 8x19 466,25 40x19
 link 1 210,199 72x26
 link 2 398,1067 48x19 446,1067 8x19 454,1067 48x19 380,1057 140x39
 link 2 394,1125 56x19 450,1125 8x19 458,1125 48x19 376,1115 148x39

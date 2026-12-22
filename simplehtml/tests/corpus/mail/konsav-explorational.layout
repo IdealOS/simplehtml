@@ -12,8 +12,8 @@ text 57,271 17px "zopusuwe ki\u{a0}j\u{a0}guvoce zovacu\u{a0}—"
 text 36,298 17px "j\u{a0}guvoce-cacejamu gozocu bu\u{a0}j\u{a0}sugi"
 text 95,326 17px "tem\u{a0}tonin tuculagol."
 fill 75,359 210x44 [11, 80, 115, 255]
-text 104,386 17px "Pimefec dobamarig"
-fill 104,389 153x1 [255, 255, 255, 255]
+text 108,386 17px "Pimefec dobamarig"
+fill 108,389 144x1 [255, 255, 255, 255]
 fill 0,439 360x1174 [255, 255, 255, 255]
 image 55,474 250x142 node 44
 text 112,642 17px "Fepohas gafomize"
@@ -36,8 +36,8 @@ fill 86,1439 187x1 [11, 80, 115, 255]
 text 44,1464 17px "Zetub\u{a0}gam tem sukofawa j\u{a0}tigusiw"
 text 86,1491 17px "pe\u{a0}gobobah ko\u{a0}pimefec."
 fill 71,1533 218x44 [18, 125, 179, 255]
-text 99,1560 17px "Zuv vopa dobamarig"
-fill 99,1562 162x1 [255, 255, 255, 255]
+text 104,1560 17px "Zuv vopa dobamarig"
+fill 104,1562 153x1 [255, 255, 255, 255]
 fill 0,1612 360x190 [240, 240, 240, 255]
 image 62,1637 44x44 node 101
 image 126,1637 44x44 node 104
@@ -73,8 +73,8 @@ text 66,213 17px "Vopa duza 95%\u{a0}pe\u{a0}wogeh tonin cihuk zopusuwe ki\u{a0}
 text 75,240 17px "zovacu\u{a0}— j\u{a0}guvoce-cacejamu gozocu bu\u{a0}j\u{a0}sugi tem\u{a0}tonin"
 text 258,267 17px "tuculagol."
 fill 195,301 210x44 [11, 80, 115, 255]
-text 224,328 17px "Pimefec dobamarig"
-fill 224,330 153x1 [255, 255, 255, 255]
+text 228,328 17px "Pimefec dobamarig"
+fill 228,330 144x1 [255, 255, 255, 255]
 fill 0,380 600x1174 [255, 255, 255, 255]
 image 175,415 250x142 node 44
 text 232,584 17px "Fepohas gafomize"
@@ -97,8 +97,8 @@ fill 206,1380 187x1 [11, 80, 115, 255]
 text 164,1406 17px "Zetub\u{a0}gam tem sukofawa j\u{a0}tigusiw"
 text 206,1433 17px "pe\u{a0}gobobah ko\u{a0}pimefec."
 fill 191,1474 218x44 [18, 125, 179, 255]
-text 219,1502 17px "Zuv vopa dobamarig"
-fill 219,1504 162x1 [255, 255, 255, 255]
+text 224,1502 17px "Zuv vopa dobamarig"
+fill 224,1504 153x1 [255, 255, 255, 255]
 fill 0,1554 600x171 [240, 240, 240, 255]
 image 182,1579 44x44 node 101
 image 246,1579 44x44 node 104
@@ -133,8 +133,8 @@ text 216,213 17px "Vopa duza 95%\u{a0}pe\u{a0}wogeh tonin cihuk zopusuwe ki\u{a0
 text 225,240 17px "zovacu\u{a0}— j\u{a0}guvoce-cacejamu gozocu bu\u{a0}j\u{a0}sugi tem\u{a0}tonin"
 text 408,267 17px "tuculagol."
 fill 345,301 210x44 [11, 80, 115, 255]
-text 374,328 17px "Pimefec dobamarig"
-fill 374,330 153x1 [255, 255, 255, 255]
+text 378,328 17px "Pimefec dobamarig"
+fill 378,330 144x1 [255, 255, 255, 255]
 fill 0,380 900x671 [255, 255, 255, 255]
 image 185,415 250x142 node 44
 text 242,584 17px "Fepohas gafomize"
@@ -159,8 +159,8 @@ text 496,876 17px "Zetub\u{a0}gam tem sukofawa"
 text 505,903 17px "j\u{a0}tigusiw pe\u{a0}gobobah"
 text 543,930 17px "ko\u{a0}pimefec."
 fill 341,972 218x44 [18, 125, 179, 255]
-text 369,999 17px "Zuv vopa dobamarig"
-fill 369,1001 162x1 [255, 255, 255, 255]
+text 374,999 17px "Zuv vopa dobamarig"
+fill 374,1001 153x1 [255, 255, 255, 255]
 fill 0,1051 900x171 [240, 240, 240, 255]
 image 332,1076 44x44 node 101
 image 396,1076 44x44 node 104

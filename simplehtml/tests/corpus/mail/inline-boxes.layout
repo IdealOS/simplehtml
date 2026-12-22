@@ -1,0 +1,111 @@
+== 360px
+size 360x346
+fill 184,33 162x24 [230, 247, 238, 255]
+border 184,33 162x24 [2.0, 0.0, 2.0, 2.0]
+text 16,50 16px "This week we shipped"
+text 194,50 16px "a longer label that"
+fill 16,59 290x24 [230, 247, 238, 255]
+border 16,59 290x24 [2.0, 2.0, 2.0, 0.0]
+text 16,76 16px "carries on over the end of its line"
+text 314,76 16px "and"
+text 16,102 16px "fixed the rest."
+fill 48,129 270x20 [244, 244, 244, 255]
+border 48,129 270x20 [1.0, 0.0, 1.0, 1.0]
+text 16,144 16px "Run"
+text 54,144 16px "release --channel stable --notify"
+fill 16,155 70x20 [244, 244, 244, 255]
+border 16,155 70x20 [1.0, 1.0, 1.0, 0.0]
+fill 158,153 44x24 [230, 247, 238, 255]
+border 158,153 44x24 [2.0, 2.0, 2.0, 2.0]
+text 16,170 16px "everyone"
+text 86,170 16px ", or ask"
+text 168,170 16px "ops"
+fill 168,172 24x1 [0, 0, 238, 255]
+text 202,170 16px "."
+fill 112,197 228x20 [255, 224, 138, 255]
+text 16,212 16px "Please read"
+text 116,212 16px "everything marked in yellow,"
+fill 16,223 292x20 [255, 224, 138, 255]
+fill 16,225 168x16 [221, 51, 51, 255]
+text 20,238 16px "and this most of all"
+text 184,238 16px ", before Friday"
+text 308,238 16px "."
+text 97,280 16px "Thank you for reading"
+fill 95,285 172x32 [36, 86, 199, 255]
+text 113,306 16px "See all the notes"
+link 0 168,152 24x26
+link 1 113,288 24x26 137,288 8x26 145,288 24x26 169,288 8x26 177,288 24x26 201,288 8x26 209,288 40x26
+== 600px
+size 600x346
+fill 184,33 162x24 [230, 247, 238, 255]
+border 184,33 162x24 [2.0, 0.0, 2.0, 2.0]
+text 16,50 16px "This week we shipped"
+text 194,50 16px "a longer label that"
+fill 16,59 290x24 [230, 247, 238, 255]
+border 16,59 290x24 [2.0, 2.0, 2.0, 0.0]
+text 16,76 16px "carries on over the end of its line"
+text 314,76 16px "and"
+text 16,102 16px "fixed the rest."
+fill 48,129 270x20 [244, 244, 244, 255]
+border 48,129 270x20 [1.0, 0.0, 1.0, 1.0]
+text 16,144 16px "Run"
+text 54,144 16px "release --channel stable --notify"
+fill 16,155 70x20 [244, 244, 244, 255]
+border 16,155 70x20 [1.0, 1.0, 1.0, 0.0]
+fill 158,153 44x24 [230, 247, 238, 255]
+border 158,153 44x24 [2.0, 2.0, 2.0, 2.0]
+text 16,170 16px "everyone"
+text 86,170 16px ", or ask"
+text 168,170 16px "ops"
+fill 168,172 24x1 [0, 0, 238, 255]
+text 202,170 16px "."
+fill 112,197 228x20 [255, 224, 138, 255]
+text 16,212 16px "Please read"
+text 116,212 16px "everything marked in yellow,"
+fill 16,223 292x20 [255, 224, 138, 255]
+fill 16,225 168x16 [221, 51, 51, 255]
+text 20,238 16px "and this most of all"
+text 184,238 16px ", before Friday"
+text 308,238 16px "."
+text 97,280 16px "Thank you for reading"
+fill 95,285 172x32 [36, 86, 199, 255]
+text 113,306 16px "See all the notes"
+link 0 168,152 24x26
+link 1 113,288 24x26 137,288 8x26 145,288 24x26 169,288 8x26 177,288 24x26 201,288 8x26 209,288 40x26
+== 900px
+size 900x346
+fill 184,33 162x24 [230, 247, 238, 255]
+border 184,33 162x24 [2.0, 0.0, 2.0, 2.0]
+text 16,50 16px "This week we shipped"
+text 194,50 16px "a longer label that"
+fill 16,59 290x24 [230, 247, 238, 255]
+border 16,59 290x24 [2.0, 2.0, 2.0, 0.0]
+text 16,76 16px "carries on over the end of its line"
+text 314,76 16px "and"
+text 16,102 16px "fixed the rest."
+fill 48,129 270x20 [244, 244, 244, 255]
+border 48,129 270x20 [1.0, 0.0, 1.0, 1.0]
+text 16,144 16px "Run"
+text 54,144 16px "release --channel stable --notify"
+fill 16,155 70x20 [244, 244, 244, 255]
+border 16,155 70x20 [1.0, 1.0, 1.0, 0.0]
+fill 158,153 44x24 [230, 247, 238, 255]
+border 158,153 44x24 [2.0, 2.0, 2.0, 2.0]
+text 16,170 16px "everyone"
+text 86,170 16px ", or ask"
+text 168,170 16px "ops"
+fill 168,172 24x1 [0, 0, 238, 255]
+text 202,170 16px "."
+fill 112,197 228x20 [255, 224, 138, 255]
+text 16,212 16px "Please read"
+text 116,212 16px "everything marked in yellow,"
+fill 16,223 292x20 [255, 224, 138, 255]
+fill 16,225 168x16 [221, 51, 51, 255]
+text 20,238 16px "and this most of all"
+text 184,238 16px ", before Friday"
+text 308,238 16px "."
+text 97,280 16px "Thank you for reading"
+fill 95,285 172x32 [36, 86, 199, 255]
+text 113,306 16px "See all the notes"
+link 0 168,152 24x26
+link 1 113,288 24x26 137,288 8x26 145,288 24x26 169,288 8x26 177,288 24x26 201,288 8x26 209,288 40x26

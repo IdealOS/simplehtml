@@ -2,12 +2,12 @@
 size 360x1202
 fill 0,0 360x1202 [255, 255, 255, 255]
 fill 0,0 600x1202 [255, 255, 255, 255]
-text 218,63 30px "Cafepih Go"
+text 225,63 30px "Cafepih Go"
 fill 0,108 600x472 [77, 191, 191, 255]
 image 188,127 224x240 node 25
 text 102,404 36px "Nige cohadec se bagig!"
 text 136,449 16px "Luwi fiha re fonazo nige cohadec godaj fu"
-text 148,468 16px "hesew lun johipo re suni rum rimivem."
+text 152,468 16px "hesew lun johipo re suni rum rimivem."
 fill 200,492 200x50 [23, 143, 143, 255]
 text 260,522 16px "Je Rimivem"
 fill 0,580 600x483 [245, 119, 78, 255]
@@ -17,7 +17,7 @@ text 60,652 16px "426 Lagelo Padod"
 text 60,672 16px "Tomanada, CE"
 text 60,691 16px "C8G 7U3"
 text 60,710 16px "5(326)134-3124"
-text 420,633 16px "Cohadec: 86815"
+text 428,633 16px "Cohadec: 86815"
 text 436,652 16px "Cajez 7, 4492"
 fill 60,753 215x39 [172, 77, 47, 255]
 text 152,778 16px "Mali"
@@ -41,26 +41,26 @@ text 60,981 16px "gelelegow mutamuput rula cohadec."
 text 60,1020 16px "Cafepih Kov"
 fill 0,1063 600x139 [65, 65, 65, 255]
 fill 0,1063 600x82 [65, 65, 65, 255]
-image 194,1101 60x19 node 159
-image 262,1101 68x19 node 161
-image 338,1101 60x19 node 163
-text 180,1155 12px "Suni pe ledubad | Zofufapedik | Zowukiw"
-text 219,1184 12px "© 4492 Men Mutawe Cugamosi"
+image 198,1101 60x19 node 159
+image 266,1101 68x19 node 161
+image 342,1101 60x19 node 163
+text 183,1155 12px "Suni pe ledubad | Zofufapedik | Zowukiw"
+text 222,1184 12px "© 4492 Men Mutawe Cugamosi"
 link 0 260,492 16x50 276,492 8x50 284,492 56x50 200,492 200x50
 link 1 348,948 56x19 404,948 8x19 412,948 16x19
-link 1 180,1145 24x14 204,1145 6x14 210,1145 12x14 222,1145 6x14 228,1145 42x14
-link 1 288,1145 66x14
-link 1 372,1145 42x14
+link 1 183,1145 24x14 207,1145 6x14 213,1145 12x14 225,1145 6x14 231,1145 42x14
+link 1 291,1145 66x14
+link 1 375,1145 42x14
 == 600px
 size 600x1202
 fill 0,0 600x1202 [255, 255, 255, 255]
 fill 0,0 600x1202 [255, 255, 255, 255]
-text 218,63 30px "Cafepih Go"
+text 225,63 30px "Cafepih Go"
 fill 0,108 600x472 [77, 191, 191, 255]
 image 188,127 224x240 node 25
 text 102,404 36px "Nige cohadec se bagig!"
 text 136,449 16px "Luwi fiha re fonazo nige cohadec godaj fu"
-text 148,468 16px "hesew lun johipo re suni rum rimivem."
+text 152,468 16px "hesew lun johipo re suni rum rimivem."
 fill 200,492 200x50 [23, 143, 143, 255]
 text 260,522 16px "Je Rimivem"
 fill 0,580 600x483 [245, 119, 78, 255]
@@ -70,7 +70,7 @@ text 60,652 16px "426 Lagelo Padod"
 text 60,672 16px "Tomanada, CE"
 text 60,691 16px "C8G 7U3"
 text 60,710 16px "5(326)134-3124"
-text 420,633 16px "Cohadec: 86815"
+text 428,633 16px "Cohadec: 86815"
 text 436,652 16px "Cajez 7, 4492"
 fill 60,753 215x39 [172, 77, 47, 255]
 text 152,778 16px "Mali"
@@ -94,26 +94,26 @@ text 60,981 16px "gelelegow mutamuput rula cohadec."
 text 60,1020 16px "Cafepih Kov"
 fill 0,1063 600x139 [65, 65, 65, 255]
 fill 0,1063 600x82 [65, 65, 65, 255]
-image 194,1101 60x19 node 159
-image 262,1101 68x19 node 161
-image 338,1101 60x19 node 163
-text 180,1155 12px "Suni pe ledubad | Zofufapedik | Zowukiw"
-text 219,1184 12px "© 4492 Men Mutawe Cugamosi"
+image 198,1101 60x19 node 159
+image 266,1101 68x19 node 161
+image 342,1101 60x19 node 163
+text 183,1155 12px "Suni pe ledubad | Zofufapedik | Zowukiw"
+text 222,1184 12px "© 4492 Men Mutawe Cugamosi"
 link 0 260,492 16x50 276,492 8x50 284,492 56x50 200,492 200x50
 link 1 348,948 56x19 404,948 8x19 412,948 16x19
-link 1 180,1145 24x14 204,1145 6x14 210,1145 12x14 222,1145 6x14 228,1145 42x14
-link 1 288,1145 66x14
-link 1 372,1145 42x14
+link 1 183,1145 24x14 207,1145 6x14 213,1145 12x14 225,1145 6x14 231,1145 42x14
+link 1 291,1145 66x14
+link 1 375,1145 42x14
 == 900px
 size 900x1202
 fill 0,0 900x1202 [255, 255, 255, 255]
 fill 0,0 900x1202 [255, 255, 255, 255]
-text 368,63 30px "Cafepih Go"
+text 375,63 30px "Cafepih Go"
 fill 150,108 600x472 [77, 191, 191, 255]
 image 338,127 224x240 node 25
 text 252,404 36px "Nige cohadec se bagig!"
 text 286,449 16px "Luwi fiha re fonazo nige cohadec godaj fu"
-text 298,468 16px "hesew lun johipo re suni rum rimivem."
+text 302,468 16px "hesew lun johipo re suni rum rimivem."
 fill 350,492 200x50 [23, 143, 143, 255]
 text 410,522 16px "Je Rimivem"
 fill 150,580 600x483 [245, 119, 78, 255]
@@ -123,7 +123,7 @@ text 210,652 16px "426 Lagelo Padod"
 text 210,672 16px "Tomanada, CE"
 text 210,691 16px "C8G 7U3"
 text 210,710 16px "5(326)134-3124"
-text 570,633 16px "Cohadec: 86815"
+text 578,633 16px "Cohadec: 86815"
 text 586,652 16px "Cajez 7, 4492"
 fill 210,753 215x39 [172, 77, 47, 255]
 text 302,778 16px "Mali"
@@ -147,13 +147,13 @@ text 210,981 16px "gelelegow mutamuput rula cohadec."
 text 210,1020 16px "Cafepih Kov"
 fill 150,1063 600x139 [65, 65, 65, 255]
 fill 150,1063 600x82 [65, 65, 65, 255]
-image 344,1101 60x19 node 159
-image 412,1101 68x19 node 161
-image 488,1101 60x19 node 163
-text 330,1155 12px "Suni pe ledubad | Zofufapedik | Zowukiw"
-text 369,1184 12px "© 4492 Men Mutawe Cugamosi"
+image 348,1101 60x19 node 159
+image 416,1101 68x19 node 161
+image 492,1101 60x19 node 163
+text 333,1155 12px "Suni pe ledubad | Zofufapedik | Zowukiw"
+text 372,1184 12px "© 4492 Men Mutawe Cugamosi"
 link 0 410,492 16x50 426,492 8x50 434,492 56x50 350,492 200x50
 link 1 498,948 56x19 554,948 8x19 562,948 16x19
-link 1 330,1145 24x14 354,1145 6x14 360,1145 12x14 372,1145 6x14 378,1145 42x14
-link 1 438,1145 66x14
-link 1 522,1145 42x14
+link 1 333,1145 24x14 357,1145 6x14 363,1145 12x14 375,1145 6x14 381,1145 42x14
+link 1 441,1145 66x14
+link 1 525,1145 42x14

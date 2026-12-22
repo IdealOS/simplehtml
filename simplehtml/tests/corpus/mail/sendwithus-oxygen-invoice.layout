@@ -45,9 +45,9 @@ text 145,769 14px "Miga Fizam"
 text 145,790 14px "Vijemi zetavu"
 text 320,769 14px "2"
 text 483,769 14px "$22.28"
-text 410,910 14px "Fiwemubu"
-text 445,940 14px "Noj"
-text 410,968 14px "Zibomusu"
+text 417,910 14px "Fiwemubu"
+text 452,940 14px "Noj"
+text 417,968 14px "Zibomusu"
 text 438,998 14px "Saval"
 text 483,910 14px "$68.84"
 text 483,940 14px "$4.28"
@@ -57,8 +57,8 @@ fill 20,613 560x1 [204, 204, 204, 255]
 fill 320,875 260x1 [204, 204, 204, 255]
 fill 0,1062 600x134 [247, 247, 247, 255]
 text 262,1102 14px "Valuwor Hul"
-text 244,1124 14px "7940 Valuwor Wa"
-text 262,1144 14px "Balajokewe"
+text 248,1124 14px "7940 Valuwor Wa"
+text 265,1144 14px "Balajokewe"
 fill 0,536 600x1 [229, 229, 229, 255]
 fill 0,1062 600x1 [229, 229, 229, 255]
 link 0 265,297 14x45 279,297 7x45 286,297 49x45 222,297 155x45
@@ -109,9 +109,9 @@ text 145,769 14px "Miga Fizam"
 text 145,790 14px "Vijemi zetavu"
 text 320,769 14px "2"
 text 483,769 14px "$22.28"
-text 410,910 14px "Fiwemubu"
-text 445,940 14px "Noj"
-text 410,968 14px "Zibomusu"
+text 417,910 14px "Fiwemubu"
+text 452,940 14px "Noj"
+text 417,968 14px "Zibomusu"
 text 438,998 14px "Saval"
 text 483,910 14px "$68.84"
 text 483,940 14px "$4.28"
@@ -121,8 +121,8 @@ fill 20,613 560x1 [204, 204, 204, 255]
 fill 320,875 260x1 [204, 204, 204, 255]
 fill 0,1062 600x134 [247, 247, 247, 255]
 text 262,1102 14px "Valuwor Hul"
-text 244,1124 14px "7940 Valuwor Wa"
-text 262,1144 14px "Balajokewe"
+text 248,1124 14px "7940 Valuwor Wa"
+text 265,1144 14px "Balajokewe"
 fill 0,536 600x1 [229, 229, 229, 255]
 fill 0,1062 600x1 [229, 229, 229, 255]
 link 0 265,297 14x45 279,297 7x45 286,297 49x45 222,297 155x45
@@ -173,9 +173,9 @@ text 295,769 14px "Miga Fizam"
 text 295,790 14px "Vijemi zetavu"
 text 470,769 14px "2"
 text 633,769 14px "$22.28"
-text 560,910 14px "Fiwemubu"
-text 595,940 14px "Noj"
-text 560,968 14px "Zibomusu"
+text 567,910 14px "Fiwemubu"
+text 602,940 14px "Noj"
+text 567,968 14px "Zibomusu"
 text 588,998 14px "Saval"
 text 633,910 14px "$68.84"
 text 633,940 14px "$4.28"
@@ -185,8 +185,8 @@ fill 170,613 560x1 [204, 204, 204, 255]
 fill 470,875 260x1 [204, 204, 204, 255]
 fill 0,1062 900x134 [247, 247, 247, 255]
 text 412,1102 14px "Valuwor Hul"
-text 394,1124 14px "7940 Valuwor Wa"
-text 412,1144 14px "Balajokewe"
+text 398,1124 14px "7940 Valuwor Wa"
+text 415,1144 14px "Balajokewe"
 fill 0,536 900x1 [229, 229, 229, 255]
 fill 0,1062 900x1 [229, 229, 229, 255]
 link 0 415,297 14x45 429,297 7x45 436,297 49x45 372,297 155x45

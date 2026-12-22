@@ -1,7 +1,7 @@
 # Whether each page's layout matches Chrome's (tests/wpt.rs): `NAME: pass`,
 # or `NAME: fail: REASON` (its first difference, when it was recorded).
 list-alignment-001: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x50
-list-bidi-000: fail: #wpt-10 is 72,161.2 456x40.399994, Chrome's 72,134 456x34
+list-bidi-000: pass
 list-style-001: pass
 list-style-002: fail: #wpt-2 is 50,66 500x76.8, Chrome's 50,50 500x64
 list-style-004: fail: #wpt-2 is 50,66 500x76.8, Chrome's 50,50 500x64

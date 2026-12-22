@@ -15,15 +15,15 @@ fill 296,37 32x1 [0, 0, 238, 255]
 text 296,59 16px "Editor"
 fill 296,61 48x1 [0, 0, 238, 255]
 text 16,118 16px "An app's help is a folder of HTML pages."
-fill 320,128 4x18 [242, 242, 242, 255]
 text 16,142 16px "Mail, Feeds and Social keep theirs in"
-fill 132,152 40x18 [242, 242, 242, 255]
-fill 220,152 88x18 [242, 242, 242, 255]
-text 16,166 16px "help/"
-text 60,166 16px ", beside"
-text 136,166 16px "src/"
-text 172,166 16px ", and"
-text 224,166 16px "openHelp()"
+fill 16,152 48x18 [242, 242, 242, 255]
+fill 136,152 40x18 [242, 242, 242, 255]
+fill 224,152 88x18 [242, 242, 242, 255]
+text 20,166 16px "help/"
+text 64,166 16px ", beside"
+text 140,166 16px "src/"
+text 176,166 16px ", and"
+text 228,166 16px "openHelp()"
 text 16,190 16px "shows them in a window of their own, with"
 text 16,214 16px "Back and Contents buttons."
 border 16,237 328x90 [1.0, 1.0, 1.0, 1.0]
@@ -126,10 +126,10 @@ text 118,1625 16px "display: flex"
 text 234,1625 16px "with"
 text 278,1625 16px "gap"
 text 371,1625 16px "Wraps on narrow"
-fill 475,1635 4x18 [242, 242, 242, 255]
 text 371,1649 16px "windows with"
-text 371,1673 16px "flex-wrap"
-text 447,1673 16px "."
+fill 371,1659 80x18 [242, 242, 242, 255]
+text 375,1673 16px "flex-wrap"
+text 451,1673 16px "."
 text 25,1706 16px "Questions"
 text 25,1730 16px "and"
 text 25,1754 16px "answers"
@@ -153,6 +153,7 @@ text 415,1811 16px "commandfor"
 fill 403,1821 92x18 [242, 242, 242, 255]
 text 371,1835 16px "and"
 text 407,1835 16px "command=\"--"
+fill 371,1845 44x18 [242, 242, 242, 255]
 text 371,1859 16px "copy\""
 text 415,1859 16px "."
 text 25,1892 16px "Keys"
@@ -331,13 +332,13 @@ fill 216,1473 56x18 [242, 242, 242, 255]
 text 132,1487 16px "<pre>"
 text 184,1487 16px "and"
 text 220,1487 16px "<code>"
-fill 569,1473 4x18 [242, 242, 242, 255]
 text 385,1487 16px "Add a Copy button with"
-fill 509,1497 4x18 [242, 242, 242, 255]
-text 385,1511 16px "commandfor"
-text 477,1511 16px "and"
-text 385,1535 16px "command=\"--copy\""
-text 517,1535 16px "."
+fill 385,1497 88x18 [242, 242, 242, 255]
+text 389,1511 16px "commandfor"
+text 481,1511 16px "and"
+fill 385,1521 136x18 [242, 242, 242, 255]
+text 389,1535 16px "command=\"--copy\""
+text 521,1535 16px "."
 text 25,1568 16px "Keys"
 fill 128,1554 48x18 [242, 242, 242, 255]
 text 132,1568 16px "<kbd>"
@@ -388,14 +389,14 @@ text 796,32 16px "Open Editor"
 fill 796,34 88x1 [0, 0, 238, 255]
 fill 648,74 48x18 [242, 242, 242, 255]
 fill 768,74 40x18 [242, 242, 242, 255]
-fill 856,74 4x18 [242, 242, 242, 255]
 text 16,88 16px "An app's help is a folder of HTML pages. Mail, Feeds and Social keep theirs in"
 text 652,88 16px "help/"
 text 696,88 16px ", beside"
 text 772,88 16px "src/"
 text 808,88 16px ", and"
-text 16,112 16px "openHelp()"
-text 108,112 16px "shows them in a window of their own, with Back and Contents buttons."
+fill 16,98 88x18 [242, 242, 242, 255]
+text 20,112 16px "openHelp()"
+text 112,112 16px "shows them in a window of their own, with Back and Contents buttons."
 border 16,135 281x90 [1.0, 1.0, 1.0, 1.0]
 text 29,162 15px "The help folder"
 fill 29,164 112x1 [0, 0, 238, 255]
@@ -510,6 +511,7 @@ text 456,1237 16px "Add a Copy button with"
 text 644,1237 16px "commandfor"
 text 736,1237 16px "and"
 text 772,1237 16px "command=\"--"
+fill 456,1247 44x18 [242, 242, 242, 255]
 text 456,1261 16px "copy\""
 text 500,1261 16px "."
 text 25,1294 16px "Keys"

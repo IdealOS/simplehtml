@@ -1,5 +1,5 @@
 == 360px
-size 360x3975
+size 360x3995
 text 8,22 16px "KIRI"
 text 48,74 16px "Degakom"
 fill 48,76 56x1 [0, 0, 238, 255]
@@ -128,7 +128,7 @@ text 8,3222 16px "Jurigupu’d pizov:"
 text 152,3222 16px "zonuwobi nu kah zuzaniv"
 text 31,3276 16px "Nega"
 text 88,3276 16px "Hicefeka 49, 9371"
-text 23,3347 16px "Sosowa"
+text 23,3357 16px "Sosowa"
 text 88,3299 16px "Pizov:"
 text 144,3299 16px "GEJU"
 fill 144,3301 32x1 [0, 0, 238, 255]
@@ -136,82 +136,81 @@ text 176,3299 16px ","
 text 192,3299 16px "FEJeC"
 fill 192,3301 40x1 [0, 0, 238, 255]
 text 232,3299 16px ","
-text 248,3299 16px "Kuratud"
-fill 248,3301 56x1 [0, 0, 238, 255]
-text 304,3299 16px "/"
-text 312,3299 16px "FIDI"
-fill 312,3301 32x1 [0, 0, 238, 255]
-text 344,3299 16px ";"
-text 88,3319 16px "Pizov Tevebifozo:"
-text 232,3319 16px "Guhavi Liluc"
-fill 232,3321 96x1 [0, 0, 238, 255]
-text 336,3319 16px "("
-text 344,3319 16px "FEJeC"
-fill 344,3321 40x1 [0, 0, 238, 255]
-text 384,3319 16px "),"
-text 88,3338 16px "Tutapi SaSolifonu"
-fill 88,3340 136x1 [0, 0, 238, 255]
-text 232,3338 16px "("
-text 240,3338 16px "FEJeC"
-fill 240,3340 40x1 [0, 0, 238, 255]
-text 280,3338 16px "),"
-text 88,3357 16px "Jumasa Vena"
-fill 88,3359 88x1 [0, 0, 238, 255]
-text 184,3357 16px "("
-text 192,3357 16px "Kuratud"
-fill 192,3359 56x1 [0, 0, 238, 255]
-text 248,3357 16px "/"
-text 256,3357 16px "FIDI"
-fill 256,3359 32x1 [0, 0, 238, 255]
-text 288,3357 16px "),"
-text 88,3376 16px "Dejuh Degog"
-fill 88,3378 88x1 [0, 0, 238, 255]
-text 184,3376 16px "("
-text 192,3376 16px "FEJeC"
-fill 192,3378 40x1 [0, 0, 238, 255]
-text 232,3376 16px "),"
-text 256,3376 16px "Fewohe"
-fill 256,3378 48x1 [0, 0, 238, 255]
-text 88,3395 16px "Samij"
-fill 88,3397 40x1 [0, 0, 238, 255]
-text 136,3395 16px "("
-text 144,3395 16px "GEJU"
-fill 144,3397 32x1 [0, 0, 238, 255]
-text 176,3395 16px "–"
-text 184,3395 16px "NEGI"
-fill 184,3397 32x1 [0, 0, 238, 255]
-text 216,3395 16px ")"
-text 11,3428 16px "Rubebod &"
-text 15,3447 16px "zuvewof:"
-text 88,3419 16px "Cegajuc Buzajivo, Jumasa"
-text 88,3438 16px "Hopaweze, Wesic Ducobat,"
-text 88,3457 16px "Zesezipa Mageloceso"
-text 11,3490 16px "W sutupik"
-text 35,3509 16px "be:"
-text 88,3480 16px "VEH"
-fill 88,3482 24x1 [0, 0, 238, 255]
-text 120,3480 16px "pu"
-text 144,3480 16px "GEJU"
-fill 144,3482 32x1 [0, 0, 238, 255]
-text 184,3480 16px "/"
-text 200,3480 16px "NEGI"
-fill 200,3482 32x1 [0, 0, 238, 255]
-text 232,3480 16px ","
-text 88,3499 16px "GEJU Degakom Vumotaduri"
-fill 88,3501 184x1 [0, 0, 238, 255]
-text 280,3499 16px "&"
-text 88,3519 16px "Dowobeve Coju. D."
-fill 88,3521 136x1 [0, 0, 238, 255]
-text 8,3624 16px "Vigeki KIRI Sirokunap"
-fill 8,3626 168x1 [0, 0, 238, 255]
-text 8,3747 16px "Zepusenus’d Pizov"
-fill 8,3749 136x1 [0, 0, 238, 255]
-text 8,3766 16px "KIRI: 9371 Hicefeka 5 – Coja Gitibirad"
-fill 8,3768 304x1 [0, 0, 238, 255]
-text 8,3785 16px "Sobavofoc be Dafagafos Jisozapano"
-fill 8,3787 264x1 [0, 0, 238, 255]
-text 8,3891 16px "Jurigupu’d Pizov"
-fill 8,3893 128x1 [0, 0, 238, 255]
+text 88,3319 16px "Kuratud"
+fill 88,3321 56x1 [0, 0, 238, 255]
+text 144,3319 16px "/"
+text 152,3319 16px "FIDI"
+fill 152,3321 32x1 [0, 0, 238, 255]
+text 184,3319 16px "; Pizov Tevebifozo:"
+text 88,3338 16px "Guhavi Liluc"
+fill 88,3340 96x1 [0, 0, 238, 255]
+text 192,3338 16px "("
+text 200,3338 16px "FEJeC"
+fill 200,3340 40x1 [0, 0, 238, 255]
+text 240,3338 16px "),"
+text 264,3338 16px "Tutapi"
+fill 264,3340 48x1 [0, 0, 238, 255]
+text 88,3357 16px "SaSolifonu"
+fill 88,3359 80x1 [0, 0, 238, 255]
+text 176,3357 16px "("
+text 184,3357 16px "FEJeC"
+fill 184,3359 40x1 [0, 0, 238, 255]
+text 224,3357 16px "),"
+text 248,3357 16px "Jumasa Vena"
+fill 248,3359 88x1 [0, 0, 238, 255]
+text 88,3376 16px "("
+text 96,3376 16px "Kuratud"
+fill 96,3378 56x1 [0, 0, 238, 255]
+text 152,3376 16px "/"
+text 160,3376 16px "FIDI"
+fill 160,3378 32x1 [0, 0, 238, 255]
+text 192,3376 16px "),"
+text 216,3376 16px "Dejuh Degog"
+fill 216,3378 88x1 [0, 0, 238, 255]
+text 88,3395 16px "("
+text 96,3395 16px "FEJeC"
+fill 96,3397 40x1 [0, 0, 238, 255]
+text 136,3395 16px "),"
+text 160,3395 16px "Fewohe Samij"
+fill 160,3397 96x1 [0, 0, 238, 255]
+text 88,3415 16px "("
+text 96,3415 16px "GEJU"
+fill 96,3417 32x1 [0, 0, 238, 255]
+text 128,3415 16px "–"
+text 136,3415 16px "NEGI"
+fill 136,3417 32x1 [0, 0, 238, 255]
+text 168,3415 16px ")"
+text 11,3447 16px "Rubebod &"
+text 15,3467 16px "zuvewof:"
+text 88,3438 16px "Cegajuc Buzajivo, Jumasa"
+text 88,3457 16px "Hopaweze, Wesic Ducobat,"
+text 88,3476 16px "Zesezipa Mageloceso"
+text 11,3509 16px "W sutupik"
+text 35,3528 16px "be:"
+text 88,3499 16px "VEH"
+fill 88,3501 24x1 [0, 0, 238, 255]
+text 120,3499 16px "pu"
+text 144,3499 16px "GEJU"
+fill 144,3501 32x1 [0, 0, 238, 255]
+text 184,3499 16px "/"
+text 200,3499 16px "NEGI"
+fill 200,3501 32x1 [0, 0, 238, 255]
+text 232,3499 16px ","
+text 88,3519 16px "GEJU Degakom Vumotaduri"
+fill 88,3521 184x1 [0, 0, 238, 255]
+text 280,3519 16px "&"
+text 88,3538 16px "Dowobeve Coju. D."
+fill 88,3540 136x1 [0, 0, 238, 255]
+text 8,3643 16px "Vigeki KIRI Sirokunap"
+fill 8,3645 168x1 [0, 0, 238, 255]
+text 8,3766 16px "Zepusenus’d Pizov"
+fill 8,3768 136x1 [0, 0, 238, 255]
+text 8,3785 16px "KIRI: 9371 Hicefeka 5 – Coja Gitibirad"
+fill 8,3787 304x1 [0, 0, 238, 255]
+text 8,3804 16px "Sobavofoc be Dafagafos Jisozapano"
+fill 8,3806 264x1 [0, 0, 238, 255]
+text 8,3910 16px "Jurigupu’d Pizov"
+fill 8,3912 128x1 [0, 0, 238, 255]
 link 0 48,59 56x19
 link 1 48,78 32x19
 link 2 48,133 56x19 104,133 8x19 112,133 32x19
@@ -244,30 +243,30 @@ link 27 168,3115 64x19
 link 28 232,3153 24x19 256,3153 8x19 264,3153 64x19 8,3172 24x19 32,3172 8x19 40,3172 48x19
 link 15 144,3285 32x19
 link 29 192,3285 40x19
-link 30 248,3285 56x19
-link 31 312,3285 32x19
-link 32 232,3304 48x19 280,3304 8x19 288,3304 40x19
-link 29 344,3304 40x19
-link 33 88,3323 48x19 136,3323 8x19 144,3323 80x19
-link 29 240,3323 40x19
-link 34 88,3343 48x19 136,3343 8x19 144,3343 32x19
-link 30 192,3343 56x19
-link 31 256,3343 32x19
-link 35 88,3362 40x19 128,3362 8x19 136,3362 40x19
-link 29 192,3362 40x19
-link 36 256,3362 48x19 88,3381 40x19
-link 15 144,3381 32x19
-link 37 184,3381 32x19
-link 38 88,3466 24x19
-link 15 144,3466 32x19
-link 39 200,3466 32x19
-link 40 88,3485 32x19 120,3485 8x19 128,3485 56x19 184,3485 8x19 192,3485 80x19
-link 41 88,3504 64x19 152,3504 8x19 160,3504 40x19 200,3504 8x19 208,3504 16x19
-link 42 8,3610 48x19 56,3610 8x19 64,3610 32x19 96,3610 8x19 104,3610 72x19
-link 43 8,3732 344x74
-link 44 8,3876 344x35
+link 30 88,3304 56x19
+link 31 152,3304 32x19
+link 32 88,3323 48x19 136,3323 8x19 144,3323 40x19
+link 29 200,3323 40x19
+link 33 264,3323 48x19 88,3343 80x19
+link 29 184,3343 40x19
+link 34 248,3343 48x19 296,3343 8x19 304,3343 32x19
+link 30 96,3362 56x19
+link 31 160,3362 32x19
+link 35 216,3362 40x19 256,3362 8x19 264,3362 40x19
+link 29 96,3381 40x19
+link 36 160,3381 48x19 208,3381 8x19 216,3381 40x19
+link 15 96,3400 32x19
+link 37 136,3400 32x19
+link 38 88,3485 24x19
+link 15 144,3485 32x19
+link 39 200,3485 32x19
+link 40 88,3504 32x19 120,3504 8x19 128,3504 56x19 184,3504 8x19 192,3504 80x19
+link 41 88,3523 64x19 152,3523 8x19 160,3523 40x19 200,3523 8x19 208,3523 16x19
+link 42 8,3629 48x19 56,3629 8x19 64,3629 32x19 96,3629 8x19 104,3629 72x19
+link 43 8,3751 344x74
+link 44 8,3895 344x35
 == 600px
-size 600x3630
+size 600x3649
 text 8,22 16px "KIRI"
 text 48,74 16px "Degakom"
 fill 48,76 56x1 [0, 0, 238, 255]
@@ -381,7 +380,7 @@ text 8,2992 16px "Jurigupu’d pizov:"
 text 152,2992 16px "zonuwobi nu kah zuzaniv"
 text 38,3046 16px "Nega"
 text 102,3046 16px "Hicefeka 49, 9371"
-text 30,3088 16px "Sosowa"
+text 30,3098 16px "Sosowa"
 text 102,3069 16px "Pizov:"
 text 158,3069 16px "GEJU"
 fill 158,3071 32x1 [0, 0, 238, 255]
@@ -411,56 +410,56 @@ fill 374,3090 40x1 [0, 0, 238, 255]
 text 414,3088 16px "),"
 text 438,3088 16px "Jumasa Vena"
 fill 438,3090 88x1 [0, 0, 238, 255]
-text 534,3088 16px "("
-text 542,3088 16px "Kuratud"
-fill 542,3090 56x1 [0, 0, 238, 255]
-text 598,3088 16px "/"
-text 606,3088 16px "FIDI"
-fill 606,3090 32x1 [0, 0, 238, 255]
-text 638,3088 16px "),"
-text 102,3107 16px "Dejuh Degog"
-fill 102,3109 88x1 [0, 0, 238, 255]
-text 198,3107 16px "("
-text 206,3107 16px "FEJeC"
-fill 206,3109 40x1 [0, 0, 238, 255]
-text 246,3107 16px "),"
-text 270,3107 16px "Fewohe Samij"
-fill 270,3109 96x1 [0, 0, 238, 255]
-text 374,3107 16px "("
-text 382,3107 16px "GEJU"
-fill 382,3109 32x1 [0, 0, 238, 255]
-text 414,3107 16px "–"
-text 422,3107 16px "NEGI"
-fill 422,3109 32x1 [0, 0, 238, 255]
-text 454,3107 16px ")"
-text 18,3131 16px "Rubebod &"
-text 22,3150 16px "zuvewof:"
-text 102,3131 16px "Cegajuc Buzajivo, Jumasa Hopaweze, Wesic Ducobat, Zesezipa"
-text 102,3150 16px "Mageloceso"
-text 18,3173 16px "W sutupik"
-text 42,3192 16px "be:"
-text 102,3173 16px "VEH"
-fill 102,3175 24x1 [0, 0, 238, 255]
-text 134,3173 16px "pu"
-text 158,3173 16px "GEJU"
-fill 158,3175 32x1 [0, 0, 238, 255]
-text 198,3173 16px "/"
-text 214,3173 16px "NEGI"
-fill 214,3175 32x1 [0, 0, 238, 255]
-text 246,3173 16px ","
-text 102,3192 16px "GEJU Degakom Vumotaduri"
-fill 102,3194 184x1 [0, 0, 238, 255]
-text 294,3192 16px "&"
-text 310,3192 16px "Dowobeve Coju. D."
-fill 310,3194 136x1 [0, 0, 238, 255]
-text 8,3298 16px "Vigeki KIRI Sirokunap"
-fill 8,3300 168x1 [0, 0, 238, 255]
-text 8,3420 16px "Zepusenus’d Pizov"
-fill 8,3422 136x1 [0, 0, 238, 255]
-text 8,3439 16px "KIRI: 9371 Hicefeka 5 – Coja Gitibirad Sobavofoc be Dafagafos Jisozapano"
-fill 8,3441 576x1 [0, 0, 238, 255]
-text 8,3545 16px "Jurigupu’d Pizov"
-fill 8,3547 128x1 [0, 0, 238, 255]
+text 102,3107 16px "("
+text 110,3107 16px "Kuratud"
+fill 110,3109 56x1 [0, 0, 238, 255]
+text 166,3107 16px "/"
+text 174,3107 16px "FIDI"
+fill 174,3109 32x1 [0, 0, 238, 255]
+text 206,3107 16px "),"
+text 230,3107 16px "Dejuh Degog"
+fill 230,3109 88x1 [0, 0, 238, 255]
+text 326,3107 16px "("
+text 334,3107 16px "FEJeC"
+fill 334,3109 40x1 [0, 0, 238, 255]
+text 374,3107 16px "),"
+text 398,3107 16px "Fewohe Samij"
+fill 398,3109 96x1 [0, 0, 238, 255]
+text 102,3127 16px "("
+text 110,3127 16px "GEJU"
+fill 110,3129 32x1 [0, 0, 238, 255]
+text 142,3127 16px "–"
+text 150,3127 16px "NEGI"
+fill 150,3129 32x1 [0, 0, 238, 255]
+text 182,3127 16px ")"
+text 18,3150 16px "Rubebod &"
+text 22,3169 16px "zuvewof:"
+text 102,3150 16px "Cegajuc Buzajivo, Jumasa Hopaweze, Wesic Ducobat, Zesezipa"
+text 102,3169 16px "Mageloceso"
+text 18,3192 16px "W sutupik"
+text 42,3211 16px "be:"
+text 102,3192 16px "VEH"
+fill 102,3194 24x1 [0, 0, 238, 255]
+text 134,3192 16px "pu"
+text 158,3192 16px "GEJU"
+fill 158,3194 32x1 [0, 0, 238, 255]
+text 198,3192 16px "/"
+text 214,3192 16px "NEGI"
+fill 214,3194 32x1 [0, 0, 238, 255]
+text 246,3192 16px ","
+text 102,3211 16px "GEJU Degakom Vumotaduri"
+fill 102,3213 184x1 [0, 0, 238, 255]
+text 294,3211 16px "&"
+text 310,3211 16px "Dowobeve Coju. D."
+fill 310,3213 136x1 [0, 0, 238, 255]
+text 8,3317 16px "Vigeki KIRI Sirokunap"
+fill 8,3319 168x1 [0, 0, 238, 255]
+text 8,3439 16px "Zepusenus’d Pizov"
+fill 8,3441 136x1 [0, 0, 238, 255]
+text 8,3459 16px "KIRI: 9371 Hicefeka 5 – Coja Gitibirad Sobavofoc be Dafagafos Jisozapano"
+fill 8,3461 576x1 [0, 0, 238, 255]
+text 8,3564 16px "Jurigupu’d Pizov"
+fill 8,3566 128x1 [0, 0, 238, 255]
 link 0 48,59 56x19
 link 1 48,78 32x19
 link 2 48,133 56x19 104,133 8x19 112,133 32x19
@@ -500,21 +499,21 @@ link 29 158,3074 40x19
 link 33 222,3074 48x19 270,3074 8x19 278,3074 80x19
 link 29 374,3074 40x19
 link 34 438,3074 48x19 486,3074 8x19 494,3074 32x19
-link 30 542,3074 56x19
-link 31 606,3074 32x19
-link 35 102,3093 40x19 142,3093 8x19 150,3093 40x19
-link 29 206,3093 40x19
-link 36 270,3093 48x19 318,3093 8x19 326,3093 40x19
-link 15 382,3093 32x19
-link 37 422,3093 32x19
-link 38 102,3159 24x19
-link 15 158,3159 32x19
-link 39 214,3159 32x19
-link 40 102,3178 32x19 134,3178 8x19 142,3178 56x19 198,3178 8x19 206,3178 80x19
-link 41 310,3178 64x19 374,3178 8x19 382,3178 40x19 422,3178 8x19 430,3178 16x19
-link 42 8,3283 48x19 56,3283 8x19 64,3283 32x19 96,3283 8x19 104,3283 72x19
-link 43 8,3406 584x54
-link 44 8,3531 584x35
+link 30 110,3093 56x19
+link 31 174,3093 32x19
+link 35 230,3093 40x19 270,3093 8x19 278,3093 40x19
+link 29 334,3093 40x19
+link 36 398,3093 48x19 446,3093 8x19 454,3093 40x19
+link 15 110,3112 32x19
+link 37 150,3112 32x19
+link 38 102,3178 24x19
+link 15 158,3178 32x19
+link 39 214,3178 32x19
+link 40 102,3197 32x19 134,3197 8x19 142,3197 56x19 198,3197 8x19 206,3197 80x19
+link 41 310,3197 64x19 374,3197 8x19 382,3197 40x19 422,3197 8x19 430,3197 16x19
+link 42 8,3302 48x19 56,3302 8x19 64,3302 32x19 96,3302 8x19 104,3302 72x19
+link 43 8,3425 584x54
+link 44 8,3550 584x35
 == 900px
 size 900x3457
 text 8,22 16px "KIRI"
@@ -570,55 +569,57 @@ text 112,2649 16px "Kufur cav 889 pawizus hewas nu kah ditu zilagebilo witegov b
 text 648,2649 16px "pizov"
 fill 648,2651 40x1 [0, 0, 238, 255]
 text 696,2649 16px "nade kah"
-text 768,2649 16px "Watutodo Lorole"
-fill 768,2651 120x1 [0, 0, 238, 255]
-text 888,2649 16px "."
-text 8,2668 16px "Na si jep be kah kedas hefih jomema nade"
-text 336,2668 16px "GEJU"
-fill 336,2670 32x1 [0, 0, 238, 255]
-text 368,2668 16px "‘d"
-text 392,2668 16px "Cujad Siguz Mulocataj gusehamo pima huwa"
-fill 392,2670 168x1 [0, 0, 238, 255]
-fill 568,2670 144x1 [0, 0, 238, 255]
-text 712,2668 16px ". Tabur cok ropaje nu"
-text 8,2688 16px "Nusiva 85, 9371"
-fill 8,2690 120x1 [0, 0, 238, 255]
-text 128,2688 16px ", Cujad huzimabum cok nawil-meciv"
-text 400,2688 16px "nisofof"
-fill 400,2690 56x1 [0, 0, 238, 255]
-text 464,2688 16px "bu Z9, fi\u{a0}"
-text 544,2688 16px "Kapib-Kuz Zabegipu sesob"
-fill 544,2690 192x1 [0, 0, 238, 255]
-text 736,2688 16px ". Kah"
-text 784,2688 16px "kedas jomema"
-fill 784,2690 96x1 [0, 0, 238, 255]
-text 880,2688 16px ","
-text 8,2707 16px "davicoci godaro cok"
-text 168,2707 16px "tagehitipivil"
-fill 168,2709 104x1 [0, 0, 238, 255]
-text 280,2707 16px "nucis, zubifino cok lahineheba jetuzafuweno. Lot felosam, Cujad woro tenado"
-text 8,2726 16px "lot"
-text 40,2726 16px "jisozapano"
-fill 40,2728 80x1 [0, 0, 238, 255]
-text 128,2726 16px "nu num paka fibu. Jep si carefeti lol wetakugo cozowug suzaw si lagesoma da w rabuku"
-text 808,2726 16px "majakusimu"
-fill 808,2728 80x1 [0, 0, 238, 255]
-text 8,2745 16px "nu bobar be kah sopi. Vucesuc si jogej w casakavidu sopi"
-text 464,2745 16px "ra w wuco"
-fill 464,2747 72x1 [0, 0, 238, 255]
-text 544,2745 16px "bu wuwacig w tesu tonibej sopi, gej balocuc"
-text 8,2764 16px "lot w rabuku tecozafor nu kah wuco. Kah coje pos bu wukahuke dik tazofik si bu gulode buvo hewas, gej kah"
-text 8,2784 16px "Watutodo Lorole si kah cevi"
-text 232,2784 16px "wijagid"
-fill 232,2786 56x1 [0, 0, 238, 255]
-text 296,2784 16px "cozowug hebej nu kah mat. Jep be Cujad’d"
-text 624,2784 16px "gakarazu"
-fill 624,2786 64x1 [0, 0, 238, 255]
-text 696,2784 16px "si bu wafurobuvu pizov"
-text 8,2803 16px "pima hebej, wolob na si basavihu bu wukahuke fomane"
-text 424,2803 16px "706 widosoba dik nilabi"
-fill 424,2805 184x1 [0, 0, 238, 255]
-text 608,2803 16px "."
+text 768,2649 16px "Watutodo"
+fill 768,2651 64x1 [0, 0, 238, 255]
+text 8,2668 16px "Lorole"
+fill 8,2670 48x1 [0, 0, 238, 255]
+text 56,2668 16px ". Na si jep be kah kedas hefih jomema nade"
+text 400,2668 16px "GEJU"
+fill 400,2670 32x1 [0, 0, 238, 255]
+text 432,2668 16px "‘d"
+text 456,2668 16px "Cujad Siguz Mulocataj gusehamo pima huwa"
+fill 456,2670 168x1 [0, 0, 238, 255]
+fill 632,2670 144x1 [0, 0, 238, 255]
+text 776,2668 16px ". Tabur cok"
+text 8,2688 16px "ropaje nu"
+text 88,2688 16px "Nusiva 85, 9371"
+fill 88,2690 120x1 [0, 0, 238, 255]
+text 208,2688 16px ", Cujad huzimabum cok nawil-meciv"
+text 480,2688 16px "nisofof"
+fill 480,2690 56x1 [0, 0, 238, 255]
+text 544,2688 16px "bu Z9, fi\u{a0}"
+text 624,2688 16px "Kapib-Kuz Zabegipu sesob"
+fill 624,2690 192x1 [0, 0, 238, 255]
+text 816,2688 16px ". Kah"
+text 8,2707 16px "kedas jomema"
+fill 8,2709 96x1 [0, 0, 238, 255]
+text 104,2707 16px ", davicoci godaro cok"
+text 280,2707 16px "tagehitipivil"
+fill 280,2709 104x1 [0, 0, 238, 255]
+text 392,2707 16px "nucis, zubifino cok lahineheba jetuzafuweno. Lot felosam,"
+text 8,2726 16px "Cujad woro tenado lot"
+text 184,2726 16px "jisozapano"
+fill 184,2728 80x1 [0, 0, 238, 255]
+text 272,2726 16px "nu num paka fibu. Jep si carefeti lol wetakugo cozowug suzaw si lagesoma da w"
+text 8,2745 16px "rabuku"
+text 64,2745 16px "majakusimu"
+fill 64,2747 80x1 [0, 0, 238, 255]
+text 152,2745 16px "nu bobar be kah sopi. Vucesuc si jogej w casakavidu sopi"
+text 608,2745 16px "ra w wuco"
+fill 608,2747 72x1 [0, 0, 238, 255]
+text 688,2745 16px "bu wuwacig w tesu tonibej"
+text 8,2764 16px "sopi, gej balocuc lot w rabuku tecozafor nu kah wuco. Kah coje pos bu wukahuke dik tazofik si bu gulode buvo"
+text 8,2784 16px "hewas, gej kah Watutodo Lorole si kah cevi"
+text 352,2784 16px "wijagid"
+fill 352,2786 56x1 [0, 0, 238, 255]
+text 416,2784 16px "cozowug hebej nu kah mat. Jep be Cujad’d"
+text 744,2784 16px "gakarazu"
+fill 744,2786 64x1 [0, 0, 238, 255]
+text 816,2784 16px "si bu"
+text 8,2803 16px "wafurobuvu pizov pima hebej, wolob na si basavihu bu wukahuke fomane"
+text 560,2803 16px "706 widosoba dik nilabi"
+fill 560,2805 184x1 [0, 0, 238, 255]
+text 744,2803 16px "."
 text 8,2838 16px "Jurigupu’d pizov:"
 text 152,2838 16px "zonuwobi nu kah zuzaniv"
 text 47,2892 16px "Nega"
@@ -645,34 +646,34 @@ fill 647,2917 40x1 [0, 0, 238, 255]
 text 687,2915 16px "),"
 text 711,2915 16px "Tutapi SaSolifonu"
 fill 711,2917 136x1 [0, 0, 238, 255]
-text 855,2915 16px "("
-text 863,2915 16px "FEJeC"
-fill 863,2917 40x1 [0, 0, 238, 255]
-text 903,2915 16px "),"
-text 119,2935 16px "Jumasa Vena"
-fill 119,2937 88x1 [0, 0, 238, 255]
-text 215,2935 16px "("
-text 223,2935 16px "Kuratud"
-fill 223,2937 56x1 [0, 0, 238, 255]
-text 279,2935 16px "/"
-text 287,2935 16px "FIDI"
-fill 287,2937 32x1 [0, 0, 238, 255]
-text 319,2935 16px "),"
-text 343,2935 16px "Dejuh Degog"
-fill 343,2937 88x1 [0, 0, 238, 255]
-text 439,2935 16px "("
-text 447,2935 16px "FEJeC"
-fill 447,2937 40x1 [0, 0, 238, 255]
-text 487,2935 16px "),"
-text 511,2935 16px "Fewohe Samij"
-fill 511,2937 96x1 [0, 0, 238, 255]
-text 615,2935 16px "("
-text 623,2935 16px "GEJU"
-fill 623,2937 32x1 [0, 0, 238, 255]
-text 655,2935 16px "–"
-text 663,2935 16px "NEGI"
-fill 663,2937 32x1 [0, 0, 238, 255]
-text 695,2935 16px ")"
+text 119,2935 16px "("
+text 127,2935 16px "FEJeC"
+fill 127,2937 40x1 [0, 0, 238, 255]
+text 167,2935 16px "),"
+text 191,2935 16px "Jumasa Vena"
+fill 191,2937 88x1 [0, 0, 238, 255]
+text 287,2935 16px "("
+text 295,2935 16px "Kuratud"
+fill 295,2937 56x1 [0, 0, 238, 255]
+text 351,2935 16px "/"
+text 359,2935 16px "FIDI"
+fill 359,2937 32x1 [0, 0, 238, 255]
+text 391,2935 16px "),"
+text 415,2935 16px "Dejuh Degog"
+fill 415,2937 88x1 [0, 0, 238, 255]
+text 511,2935 16px "("
+text 519,2935 16px "FEJeC"
+fill 519,2937 40x1 [0, 0, 238, 255]
+text 559,2935 16px "),"
+text 583,2935 16px "Fewohe Samij"
+fill 583,2937 96x1 [0, 0, 238, 255]
+text 687,2935 16px "("
+text 695,2935 16px "GEJU"
+fill 695,2937 32x1 [0, 0, 238, 255]
+text 727,2935 16px "–"
+text 735,2935 16px "NEGI"
+fill 735,2937 32x1 [0, 0, 238, 255]
+text 767,2935 16px ")"
 text 27,2958 16px "Rubebod &"
 text 31,2977 16px "zuvewof:"
 text 119,2967 16px "Cegajuc Buzajivo, Jumasa Hopaweze, Wesic Ducobat, Zesezipa Mageloceso"
@@ -714,21 +715,21 @@ link 10 48,306 56x19
 link 11 8,446 64x19 72,446 8x19 80,446 24x19 104,446 8x19 112,446 56x19
 link 12 48,501 1851x2048
 link 13 648,2635 40x19
-link 14 768,2635 64x19 832,2635 8x19 840,2635 48x19
-link 15 336,2654 32x19
-link 16 392,2654 40x19 432,2654 8x19 440,2654 40x19 480,2654 8x19 488,2654 72x19
-link 17 568,2654 64x19 632,2654 8x19 640,2654 32x19 672,2654 8x19 680,2654 32x19
-link 18 8,2673 48x19 56,2673 8x19 64,2673 24x19 88,2673 8x19 96,2673 32x19
-link 19 400,2673 56x19
-link 20 544,2673 72x19 616,2673 8x19 624,2673 64x19 688,2673 8x19 696,2673 40x19
-link 21 784,2673 40x19 824,2673 8x19 832,2673 48x19
-link 22 168,2692 104x19
-link 23 40,2712 80x19
-link 24 808,2712 80x19
-link 25 464,2731 16x19 480,2731 8x19 488,2731 8x19 496,2731 8x19 504,2731 32x19
-link 26 232,2769 56x19
-link 27 624,2769 64x19
-link 28 424,2788 24x19 448,2788 8x19 456,2788 64x19 520,2788 8x19 528,2788 24x19 552,2788 8x19 560,2788 48x19
+link 14 768,2635 64x19 8,2654 48x19
+link 15 400,2654 32x19
+link 16 456,2654 40x19 496,2654 8x19 504,2654 40x19 544,2654 8x19 552,2654 72x19
+link 17 632,2654 64x19 696,2654 8x19 704,2654 32x19 736,2654 8x19 744,2654 32x19
+link 18 88,2673 48x19 136,2673 8x19 144,2673 24x19 168,2673 8x19 176,2673 32x19
+link 19 480,2673 56x19
+link 20 624,2673 72x19 696,2673 8x19 704,2673 64x19 768,2673 8x19 776,2673 40x19
+link 21 8,2692 40x19 48,2692 8x19 56,2692 48x19
+link 22 280,2692 104x19
+link 23 184,2712 80x19
+link 24 64,2731 80x19
+link 25 608,2731 16x19 624,2731 8x19 632,2731 8x19 640,2731 8x19 648,2731 32x19
+link 26 352,2769 56x19
+link 27 744,2769 64x19
+link 28 560,2788 24x19 584,2788 8x19 592,2788 64x19 656,2788 8x19 664,2788 24x19 688,2788 8x19 696,2788 48x19
 link 15 175,2901 32x19
 link 29 223,2901 40x19
 link 30 279,2901 56x19
@@ -736,15 +737,15 @@ link 31 343,2901 32x19
 link 32 535,2901 48x19 583,2901 8x19 591,2901 40x19
 link 29 647,2901 40x19
 link 33 711,2901 48x19 759,2901 8x19 767,2901 80x19
-link 29 863,2901 40x19
-link 34 119,2920 48x19 167,2920 8x19 175,2920 32x19
-link 30 223,2920 56x19
-link 31 287,2920 32x19
-link 35 343,2920 40x19 383,2920 8x19 391,2920 40x19
-link 29 447,2920 40x19
-link 36 511,2920 48x19 559,2920 8x19 567,2920 40x19
-link 15 623,2920 32x19
-link 37 663,2920 32x19
+link 29 127,2920 40x19
+link 34 191,2920 48x19 239,2920 8x19 247,2920 32x19
+link 30 295,2920 56x19
+link 31 359,2920 32x19
+link 35 415,2920 40x19 455,2920 8x19 463,2920 40x19
+link 29 519,2920 40x19
+link 36 583,2920 48x19 631,2920 8x19 639,2920 40x19
+link 15 695,2920 32x19
+link 37 735,2920 32x19
 link 38 119,2986 24x19
 link 15 175,2986 32x19
 link 39 231,2986 32x19

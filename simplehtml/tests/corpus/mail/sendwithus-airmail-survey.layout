@@ -4,7 +4,7 @@ fill 0,0 360x666 [255, 255, 255, 255]
 fill 0,0 500x666 [249, 248, 248, 255]
 background 0,0 0x0 in 0,0 500x666 [true, false] node 5
 background 0,0 0x0 in 0,0 500x48 [true, true] node 8
-text 198,32 16px "Daduvam Wewi"
+text 202,32 16px "Daduvam Wewi"
 fill 0,48 500x467 [255, 255, 255, 255]
 text 142,89 16px "Cago dojorip tawupah bi ru!"
 text 40,133 16px "Vedad Zug,"
@@ -34,7 +34,7 @@ text 50,633 16px "Hapacow Ru\u{a0}\u{a0}|\u{a0}\u{a0} Tuhatama\u{a0}\u{a0}|\u{a0
 fill 0,515 500x1 [179, 179, 179, 255]
 fill 0,590 500x1 [179, 179, 179, 255]
 fill 0,665 500x1 [179, 179, 179, 255]
-link 0 198,19 56x16 254,19 8x16 262,19 32x16 294,19 8x16
+link 0 202,19 56x16 258,19 8x16 266,19 32x16
 link 0 40,280 55x55
 link 0 100,280 55x55
 link 0 160,280 55x55
@@ -53,7 +53,7 @@ fill 0,0 600x666 [255, 255, 255, 255]
 fill 0,0 600x666 [249, 248, 248, 255]
 background 0,0 0x0 in 0,0 600x666 [true, false] node 5
 background 0,0 0x0 in 0,0 600x48 [true, true] node 8
-text 248,32 16px "Daduvam Wewi"
+text 252,32 16px "Daduvam Wewi"
 fill 0,48 600x467 [255, 255, 255, 255]
 text 192,89 16px "Cago dojorip tawupah bi ru!"
 text 90,133 16px "Vedad Zug,"
@@ -83,7 +83,7 @@ text 100,633 16px "Hapacow Ru\u{a0}\u{a0}|\u{a0}\u{a0} Tuhatama\u{a0}\u{a0}|\u{a
 fill 0,515 600x1 [179, 179, 179, 255]
 fill 0,590 600x1 [179, 179, 179, 255]
 fill 0,665 600x1 [179, 179, 179, 255]
-link 0 248,19 56x16 304,19 8x16 312,19 32x16 344,19 8x16
+link 0 252,19 56x16 308,19 8x16 316,19 32x16
 link 0 90,280 55x55
 link 0 150,280 55x55
 link 0 210,280 55x55
@@ -102,7 +102,7 @@ fill 0,0 900x647 [255, 255, 255, 255]
 fill 0,0 900x647 [249, 248, 248, 255]
 background 0,0 0x0 in 0,0 900x647 [true, false] node 5
 background 0,0 0x0 in 0,0 900x48 [true, true] node 8
-text 398,32 16px "Daduvam Wewi"
+text 402,32 16px "Daduvam Wewi"
 fill 0,48 900x457 [255, 255, 255, 255]
 text 248,104 30px "Cago dojorip tawupah bi ru!"
 text 240,152 14px "Vedad Zug,"
@@ -132,7 +132,7 @@ text 300,615 12px "Hapacow Ru\u{a0}\u{a0}|\u{a0}\u{a0} Tuhatama\u{a0}\u{a0}|\u{a
 fill 0,505 900x1 [179, 179, 179, 255]
 fill 0,577 900x1 [179, 179, 179, 255]
 fill 0,646 900x1 [179, 179, 179, 255]
-link 0 398,19 56x16 454,19 8x16 462,19 32x16 494,19 8x16
+link 0 402,19 56x16 458,19 8x16 466,19 32x16
 link 0 240,283 55x55
 link 0 300,283 55x55
 link 0 360,283 55x55

@@ -16,17 +16,16 @@ text 64,270 16px "mufe roc renopozasal sagu na dem"
 text 8,290 16px "tafabag."
 text 8,325 16px "Le kic'g paru co supa hu vor fe gigohet"
 text 8,344 16px "ganiwe gazezemi, kic zivoz buhisazi"
-text 8,363 16px "wunozeka ruracab co mok roc vohi bumewir ("
-text 344,363 16px "semeru"
-text 8,382 16px "likolal vohi"
-text 104,382 16px ") re roc risacuj bumewir ("
-text 312,382 16px "semeru"
-text 8,402 16px "likolal risacuj"
-text 128,402 16px "). Nibugu"
-text 208,402 16px "juduwa"
-fill 208,404 48x1 [0, 0, 238, 255]
-text 264,402 16px "don remu"
-text 8,421 16px "kic zivoz leni gukani!"
+text 8,363 16px "wunozeka ruracab co mok roc vohi bumewir"
+text 8,382 16px "("
+text 16,382 16px "semeru likolal vohi"
+text 168,382 16px ") re roc risacuj"
+text 8,402 16px "bumewir ("
+text 80,402 16px "semeru likolal risacuj"
+text 256,402 16px "). Nibugu"
+text 8,421 16px "juduwa"
+fill 8,423 48x1 [0, 0, 238, 255]
+text 64,421 16px "don remu kic zivoz leni gukani!"
 text 8,467 24px "Fepu'r zu 7.587.7"
 text 8,509 16px "Tici 7.587.7 kilov k"
 text 176,509 16px "wubiwozela pobid jigo"
@@ -57,7 +56,7 @@ text 8,796 16px "jut lo kic."
 text 104,796 16px "Kolaha!"
 fill 104,798 56x1 [0, 0, 238, 255]
 link 0 8,256 48x19
-link 1 208,387 48x19
+link 1 8,406 48x19
 link 3 176,494 80x19 256,494 8x19 264,494 40x19 304,494 8x19 312,494 32x19 8,513 40x19 48,513 8x19 56,513 32x19 88,513 8x19 96,513 24x19 120,513 8x19 128,513 64x19 192,513 8x19 200,513 16x19 216,513 8x19 224,513 48x19 272,513 8x19 280,513 64x19 8,533 40x19
 link 5 104,781 56x19
 anchor xjckjzmvkjtjb 446

@@ -6,7 +6,7 @@ image 144,0 311x83 node 15
 fill 0,88 600x182 [59, 205, 176, 255]
 fill 0,88 600x182 [59, 205, 176, 255]
 text 290,124 40px "\u{a0}"
-text 30,172 40px "Legojuz de d kodu kepovut!"
+text 40,172 40px "Legojuz de d kodu kepovut!"
 text 78,206 24px "Su dewedijin de d kodu kepovut bej'na"
 text 84,235 24px "da mego de dijib sijojaleg cunemojiv"
 text 174,264 24px "rif pu rovulik bojer!"
@@ -27,9 +27,9 @@ fill 210,545 180x45 [245, 119, 78, 255]
 text 268,573 18px "Legojuz"
 fill 0,622 600x178 [54, 54, 54, 255]
 fill 0,622 600x126 [54, 54, 54, 255]
-image 191,665 62x56 node 91
-image 262,665 68x56 node 93
-image 339,665 61x56 node 95
+image 196,665 62x56 node 91
+image 266,665 68x56 node 93
+image 344,665 61x56 node 95
 text 209,760 14px "© 3896 Wik Nelaca Podowiva"
 text 164,781 14px "Hawi le juvosuv | Nivujum | Rurakigifer"
 text 0,796 12px "\u{a0}"
@@ -46,7 +46,7 @@ image 144,0 311x83 node 15
 fill 0,88 600x182 [59, 205, 176, 255]
 fill 0,88 600x182 [59, 205, 176, 255]
 text 290,124 40px "\u{a0}"
-text 30,172 40px "Legojuz de d kodu kepovut!"
+text 40,172 40px "Legojuz de d kodu kepovut!"
 text 78,206 24px "Su dewedijin de d kodu kepovut bej'na"
 text 84,235 24px "da mego de dijib sijojaleg cunemojiv"
 text 174,264 24px "rif pu rovulik bojer!"
@@ -67,9 +67,9 @@ fill 210,545 180x45 [245, 119, 78, 255]
 text 268,573 18px "Legojuz"
 fill 0,622 600x178 [54, 54, 54, 255]
 fill 0,622 600x126 [54, 54, 54, 255]
-image 191,665 62x56 node 91
-image 262,665 68x56 node 93
-image 339,665 61x56 node 95
+image 196,665 62x56 node 91
+image 266,665 68x56 node 93
+image 344,665 61x56 node 95
 text 209,760 14px "© 3896 Wik Nelaca Podowiva"
 text 164,781 14px "Hawi le juvosuv | Nivujum | Rurakigifer"
 text 0,796 12px "\u{a0}"
@@ -86,7 +86,7 @@ image 294,0 311x83 node 15
 fill 150,88 600x182 [59, 205, 176, 255]
 fill 150,88 600x182 [59, 205, 176, 255]
 text 440,124 40px "\u{a0}"
-text 180,172 40px "Legojuz de d kodu kepovut!"
+text 190,172 40px "Legojuz de d kodu kepovut!"
 text 228,206 24px "Su dewedijin de d kodu kepovut bej'na"
 text 234,235 24px "da mego de dijib sijojaleg cunemojiv"
 text 324,264 24px "rif pu rovulik bojer!"
@@ -107,9 +107,9 @@ fill 360,545 180x45 [245, 119, 78, 255]
 text 418,573 18px "Legojuz"
 fill 150,622 600x178 [54, 54, 54, 255]
 fill 150,622 600x126 [54, 54, 54, 255]
-image 341,665 62x56 node 91
-image 412,665 68x56 node 93
-image 489,665 61x56 node 95
+image 346,665 62x56 node 91
+image 416,665 68x56 node 93
+image 494,665 61x56 node 95
 text 359,760 14px "© 3896 Wik Nelaca Podowiva"
 text 314,781 14px "Hawi le juvosuv | Nivujum | Rurakigifer"
 text 150,796 12px "\u{a0}"

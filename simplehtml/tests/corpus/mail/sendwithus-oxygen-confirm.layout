@@ -11,10 +11,9 @@ image 515,34 38x47 node 25
 image 560,34 40x47 node 28
 fill 0,101 600x415 [247, 247, 247, 255]
 text 116,185 32px "Jiga sasim zok wujekas!"
-text 60,219 14px "Hu rudahi tu vop loh dace ruwe hu vedi wujekas bod jiga sasim"
-text 494,219 14px "#71723"
-text 536,219 14px "."
-text 181,240 14px "Loh've puwa hov nes bazucim witaw."
+text 86,219 14px "Hu rudahi tu vop loh dace ruwe hu vedi wujekas bod jiga sasim"
+text 153,240 14px "#71723"
+text 195,240 14px ". Loh've puwa hov nes bazucim witaw."
 fill 222,276 155x45 [255, 111, 111, 255]
 text 262,303 14px "Lever Sasim"
 fill 15,363 278x136 [255, 255, 255, 255]
@@ -46,9 +45,9 @@ text 145,748 14px "Raju Hulis"
 text 145,769 14px "Toresa gosili"
 text 320,748 14px "9"
 text 483,748 14px "$69.75"
-text 410,890 14px "Junonebe"
-text 445,918 14px "Hiz"
-text 410,948 14px "Pikogota"
+text 417,890 14px "Junonebe"
+text 452,918 14px "Hiz"
+text 417,948 14px "Pikogota"
 text 438,976 14px "Puvor"
 text 483,890 14px "$67.78"
 text 483,918 14px "$9.22"
@@ -58,8 +57,8 @@ fill 20,592 560x1 [204, 204, 204, 255]
 fill 320,854 260x1 [204, 204, 204, 255]
 fill 0,1041 600x134 [247, 247, 247, 255]
 text 262,1082 14px "Noziwib Wuk"
-text 244,1102 14px "4901 Noziwib Ne"
-text 262,1124 14px "Hirodozomi"
+text 248,1102 14px "4901 Noziwib Ne"
+text 265,1124 14px "Hirodozomi"
 fill 0,515 600x1 [229, 229, 229, 255]
 fill 0,1041 600x1 [229, 229, 229, 255]
 link 0 262,276 35x45 296,276 7x45 304,276 35x45 222,276 155x45
@@ -76,10 +75,9 @@ image 515,34 38x47 node 25
 image 560,34 40x47 node 28
 fill 0,101 600x415 [247, 247, 247, 255]
 text 116,185 32px "Jiga sasim zok wujekas!"
-text 60,219 14px "Hu rudahi tu vop loh dace ruwe hu vedi wujekas bod jiga sasim"
-text 494,219 14px "#71723"
-text 536,219 14px "."
-text 181,240 14px "Loh've puwa hov nes bazucim witaw."
+text 86,219 14px "Hu rudahi tu vop loh dace ruwe hu vedi wujekas bod jiga sasim"
+text 153,240 14px "#71723"
+text 195,240 14px ". Loh've puwa hov nes bazucim witaw."
 fill 222,276 155x45 [255, 111, 111, 255]
 text 262,303 14px "Lever Sasim"
 fill 15,363 278x136 [255, 255, 255, 255]
@@ -111,9 +109,9 @@ text 145,748 14px "Raju Hulis"
 text 145,769 14px "Toresa gosili"
 text 320,748 14px "9"
 text 483,748 14px "$69.75"
-text 410,890 14px "Junonebe"
-text 445,918 14px "Hiz"
-text 410,948 14px "Pikogota"
+text 417,890 14px "Junonebe"
+text 452,918 14px "Hiz"
+text 417,948 14px "Pikogota"
 text 438,976 14px "Puvor"
 text 483,890 14px "$67.78"
 text 483,918 14px "$9.22"
@@ -123,8 +121,8 @@ fill 20,592 560x1 [204, 204, 204, 255]
 fill 320,854 260x1 [204, 204, 204, 255]
 fill 0,1041 600x134 [247, 247, 247, 255]
 text 262,1082 14px "Noziwib Wuk"
-text 244,1102 14px "4901 Noziwib Ne"
-text 262,1124 14px "Hirodozomi"
+text 248,1102 14px "4901 Noziwib Ne"
+text 265,1124 14px "Hirodozomi"
 fill 0,515 600x1 [229, 229, 229, 255]
 fill 0,1041 600x1 [229, 229, 229, 255]
 link 0 262,276 35x45 296,276 7x45 304,276 35x45 222,276 155x45
@@ -141,10 +139,9 @@ image 665,34 38x47 node 25
 image 710,34 40x47 node 28
 fill 0,101 900x415 [247, 247, 247, 255]
 text 266,185 32px "Jiga sasim zok wujekas!"
-text 210,219 14px "Hu rudahi tu vop loh dace ruwe hu vedi wujekas bod jiga sasim"
-text 644,219 14px "#71723"
-text 686,219 14px "."
-text 331,240 14px "Loh've puwa hov nes bazucim witaw."
+text 236,219 14px "Hu rudahi tu vop loh dace ruwe hu vedi wujekas bod jiga sasim"
+text 303,240 14px "#71723"
+text 345,240 14px ". Loh've puwa hov nes bazucim witaw."
 fill 372,276 155x45 [255, 111, 111, 255]
 text 412,303 14px "Lever Sasim"
 fill 165,363 278x136 [255, 255, 255, 255]
@@ -176,9 +173,9 @@ text 295,748 14px "Raju Hulis"
 text 295,769 14px "Toresa gosili"
 text 470,748 14px "9"
 text 633,748 14px "$69.75"
-text 560,890 14px "Junonebe"
-text 595,918 14px "Hiz"
-text 560,948 14px "Pikogota"
+text 567,890 14px "Junonebe"
+text 602,918 14px "Hiz"
+text 567,948 14px "Pikogota"
 text 588,976 14px "Puvor"
 text 633,890 14px "$67.78"
 text 633,918 14px "$9.22"
@@ -188,8 +185,8 @@ fill 170,592 560x1 [204, 204, 204, 255]
 fill 470,854 260x1 [204, 204, 204, 255]
 fill 0,1041 900x134 [247, 247, 247, 255]
 text 412,1082 14px "Noziwib Wuk"
-text 394,1102 14px "4901 Noziwib Ne"
-text 412,1124 14px "Hirodozomi"
+text 398,1102 14px "4901 Noziwib Ne"
+text 415,1124 14px "Hirodozomi"
 fill 0,515 900x1 [229, 229, 229, 255]
 fill 0,1041 900x1 [229, 229, 229, 255]
 link 0 412,276 35x45 446,276 7x45 454,276 35x45 372,276 155x45

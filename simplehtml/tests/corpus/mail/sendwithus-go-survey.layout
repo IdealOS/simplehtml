@@ -70,7 +70,7 @@ text 390,385 14px "4"
 text 420,385 14px "1"
 text 448,385 14px "64"
 text 470,385 16px "\u{a0}"
-text 200,434 16px "Divob zom ler viku cajo!"
+text 204,434 16px "Divob zom ler viku cajo!"
 text 252,454 16px "Kelatoc Doka"
 fill 0,488 600x57 [43, 147, 79, 255]
 fill 0,488 600x57 [43, 147, 79, 255]
@@ -163,7 +163,7 @@ text 390,385 14px "4"
 text 420,385 14px "1"
 text 448,385 14px "64"
 text 470,385 16px "\u{a0}"
-text 200,434 16px "Divob zom ler viku cajo!"
+text 204,434 16px "Divob zom ler viku cajo!"
 text 252,454 16px "Kelatoc Doka"
 fill 0,488 600x57 [43, 147, 79, 255]
 fill 0,488 600x57 [43, 147, 79, 255]
@@ -256,7 +256,7 @@ text 540,385 14px "4"
 text 570,385 14px "1"
 text 598,385 14px "64"
 text 620,385 16px "\u{a0}"
-text 350,434 16px "Divob zom ler viku cajo!"
+text 354,434 16px "Divob zom ler viku cajo!"
 text 402,454 16px "Kelatoc Doka"
 fill 150,488 600x57 [43, 147, 79, 255]
 fill 150,488 600x57 [43, 147, 79, 255]

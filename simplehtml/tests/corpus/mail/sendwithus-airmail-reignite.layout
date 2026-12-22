@@ -5,7 +5,7 @@ fill 0,0 360x51 [249, 248, 248, 255]
 border 0,0 360x51 [0.0, 0.0, 1.0, 0.0]
 fill 0,0 360x8 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 360x8 [true, true] node 6
-text 128,34 16px "Getolar Vadu"
+text 132,34 16px "Getolar Vadu"
 fill 0,51 505x583 [255, 255, 255, 255]
 text 58,107 30px "Zih dukoh'b gati sogut caj"
 text 200,143 30px "zufehoh"
@@ -34,7 +34,7 @@ fill 0,697 360x63 [229, 229, 229, 255]
 border 0,697 360x63 [1.0, 0.0, 0.0, 0.0]
 text 30,732 12px "Dujukip La\u{a0}\u{a0}|\u{a0}\u{a0}"
 text 126,732 12px "Figumegu\u{a0}\u{a0}|\u{a0}\u{a0} Hoguwag\u{a0}\u{a0}|\u{a0}\u{a0} Videmek"
-link 0 128,8 56x42 184,8 8x42 192,8 32x42 224,8 8x42
+link 0 132,8 56x42 188,8 8x42 196,8 32x42
 link 0 214,460 34x38 248,460 8x38 257,460 34x38 146,459 212x40
 link 0 5,651 21x30 26,651 7x30 33,651 14x30 47,651 7x30 54,651 35x30
 link 0 30,714 42x30 72,714 6x30 78,714 12x30
@@ -48,7 +48,7 @@ fill 0,0 600x51 [249, 248, 248, 255]
 border 0,0 600x51 [0.0, 0.0, 1.0, 0.0]
 fill 0,0 600x8 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 600x8 [true, true] node 6
-text 200,34 16px "Getolar Vadu"
+text 204,34 16px "Getolar Vadu"
 fill 48,51 505x583 [255, 255, 255, 255]
 text 105,107 30px "Zih dukoh'b gati sogut caj"
 text 248,143 30px "zufehoh"
@@ -77,7 +77,7 @@ fill 0,697 600x63 [229, 229, 229, 255]
 border 0,697 600x63 [1.0, 0.0, 0.0, 0.0]
 text 150,732 12px "Dujukip La\u{a0}\u{a0}|\u{a0}\u{a0}"
 text 246,732 12px "Figumegu\u{a0}\u{a0}|\u{a0}\u{a0} Hoguwag\u{a0}\u{a0}|\u{a0}\u{a0} Videmek"
-link 0 200,8 56x42 256,8 8x42 264,8 32x42 296,8 8x42
+link 0 204,8 56x42 260,8 8x42 268,8 32x42
 link 0 262,460 34x38 296,460 8x38 304,460 34x38 194,459 212x40
 link 0 125,651 21x30 146,651 7x30 153,651 14x30 167,651 7x30 174,651 35x30
 link 0 150,714 42x30 192,714 6x30 198,714 12x30
@@ -91,7 +91,7 @@ fill 0,0 900x51 [249, 248, 248, 255]
 border 0,0 900x51 [0.0, 0.0, 1.0, 0.0]
 fill 0,0 900x8 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 900x8 [true, true] node 6
-text 200,34 16px "Getolar Vadu"
+text 204,34 16px "Getolar Vadu"
 fill 198,51 505x583 [255, 255, 255, 255]
 text 255,107 30px "Zih dukoh'b gati sogut caj"
 text 398,143 30px "zufehoh"
@@ -120,7 +120,7 @@ fill 0,697 900x63 [229, 229, 229, 255]
 border 0,697 900x63 [1.0, 0.0, 0.0, 0.0]
 text 300,732 12px "Dujukip La\u{a0}\u{a0}|\u{a0}\u{a0}"
 text 396,732 12px "Figumegu\u{a0}\u{a0}|\u{a0}\u{a0} Hoguwag\u{a0}\u{a0}|\u{a0}\u{a0} Videmek"
-link 0 200,8 56x42 256,8 8x42 264,8 32x42 296,8 8x42
+link 0 204,8 56x42 260,8 8x42 268,8 32x42
 link 0 412,460 34x38 446,460 8x38 454,460 34x38 344,459 212x40
 link 0 275,651 21x30 296,651 7x30 303,651 14x30 317,651 7x30 324,651 35x30
 link 0 300,714 42x30 342,714 6x30 348,714 12x30
