@@ -1872,6 +1872,7 @@ dependencies = [
  "simplehtml",
  "simplehtml-fonts",
  "tiny-skia",
+ "unicode-script",
 ]
 
 [[package]]

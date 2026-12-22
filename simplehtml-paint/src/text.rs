@@ -52,6 +52,25 @@ fn names(family: HtmlFamily) -> &'static [&'static str] {
     }
 }
 
+/// The weight to ask for, for text in `font`: the nearest there is, as
+/// cosmic-text may go to another family for one its font lacks.
+#[cfg(feature = "fonts")]
+fn weight(db: &Database, font: &Font) -> u16 {
+    use simplehtml_fonts::ARIAL_FAMILY;
+    let family = match font.family {
+        // Drawn in the built-in font too, where there's no other.
+        HtmlFamily::Sans if db.family_name(&Family::SansSerif) == ARIAL_FAMILY => HtmlFamily::Arial,
+        family => family,
+    };
+    simplehtml_fonts::weight(family, font.weight)
+}
+
+/// The weight to ask for: the font's, as the system's may have it.
+#[cfg(not(feature = "fonts"))]
+fn weight(_: &Database, font: &Font) -> u16 {
+    font.weight
+}
+
 /// The first of `names` that `db` has (a generic name always counts), or
 /// sans-serif.
 fn family(db: &Database, names: &'static [&'static str]) -> Family<'static> {
@@ -70,7 +89,7 @@ fn family(db: &Database, names: &'static [&'static str]) -> Family<'static> {
 }
 
 fn attrs(db: &Database, font: &Font) -> Attrs<'static> {
-    let attrs = Attrs::new().family(family(db, names(font.family))).weight(Weight(font.weight));
+    let attrs = Attrs::new().family(family(db, names(font.family))).weight(Weight(weight(db, font)));
     if font.italic { attrs.style(cosmic_text::Style::Italic) } else { attrs }
 }
 
@@ -223,5 +242,40 @@ mod tests {
         let mut clear = [0, 0, 0, 0];
         blend(&mut clear, [255, 0, 0, 128]);
         assert_eq!(clear, [128, 0, 0, 128]);
+    }
+
+    /// Text of any weight is in its own family, also in a font system that
+    /// never falls back to these fonts (as an embedder's may not).
+    #[cfg(feature = "fonts")]
+    #[test]
+    fn text_of_any_weight_is_in_its_own_family() {
+        use super::{Font, FontSystem, HtmlFamily::*, attrs, line};
+        struct NoFallback;
+        impl cosmic_text::Fallback for NoFallback {
+            fn common_fallback(&self) -> &[&'static str] {
+                &[]
+            }
+            fn forbidden_fallback(&self) -> &[&'static str] {
+                &simplehtml_fonts::FAMILIES
+            }
+            fn script_fallback(&self, _: unicode_script::Script, _: &str) -> &[&'static str] {
+                &[]
+            }
+        }
+        let (locale, db) = crate::bundled_fonts().into_locale_and_db();
+        let mut fonts = FontSystem::new_with_locale_and_db_and_fallback(locale, db, NoFallback);
+        for family in [Sans, Serif, Mono, Arial, Times, Courier, Georgia, Calibri, Cambria] {
+            let mut used = |weight| {
+                let attrs = attrs(fonts.db(), &Font { family, size: 16.0, weight, italic: false });
+                let buffer = line(&mut fonts, "Order 42", &attrs, 16.0);
+                let ids: Vec<_> = buffer.layout_runs().flat_map(|r| r.glyphs).map(|g| g.font_id).collect();
+                ids.iter().map(|&id| fonts.db().face(id).unwrap().families[0].0.clone()).collect::<Vec<_>>()
+            };
+            let own = used(400);
+            assert!(own.iter().all(|n| *n == own[0]), "{own:?}");
+            for weight in [1, 300, 500, 600, 650, 800, 1000] {
+                assert_eq!(used(weight), own, "{family:?} {weight}");
+            }
+        }
     }
 }
