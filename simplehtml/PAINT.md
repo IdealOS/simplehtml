@@ -74,6 +74,9 @@ One run of text: one line's worth, in one font and colour.
 - `text` has the spaces `white-space: pre` and `pre-wrap` keep, a line's
   indent included. Shape it as it is.
 - `node` is the text node it came from, for find-in-page and selection.
+- A `<summary>`'s disclosure triangle is a run of its own, `▸` (closed) or `▾`
+  (open), with the `<summary>` as its `node`. Few fonts have the character:
+  draw a triangle 0.66 of the font size wide, which is the room `w` gives it.
 
 ### `Image { rect, node, opacity }`
 An image node's picture, stretched to `rect`. (With `object-fit`, in

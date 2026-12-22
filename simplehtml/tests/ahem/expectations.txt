@@ -3,7 +3,8 @@
 block-flow: pass
 blocks-misc: pass
 box-model: pass
-details: fail: details and summary are laid out differently (no marker, summary below)
+details: pass
+details-marker: pass
 font-size: pass
 hidden: pass
 images: pass

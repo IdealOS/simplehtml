@@ -3929,9 +3929,17 @@ impl<'a> Engine<'a> {
         if self.node(id).role == Role::Button
             && let Kind::Details { open } = self.node(self.parents[id as usize]).kind
         {
-            let marker = if open { "▾ " } else { "▸ " };
-            let width = self.width(marker, &Font::of(self.style(id)));
-            out.push(Piece::Word { node: id, text: Cow::Borrowed(marker), width, link });
+            let size = self.style(id).font_size;
+            if size == 0.0 {
+                return;
+            }
+            let marker = Cow::Borrowed(if open { "▾" } else { "▸" });
+            // As wide as Chrome's, whatever the font has for it: painters
+            // may draw it as a shape. The gap after it is no space of the
+            // text's (its natural width isn't its own), so the marker stays
+            // a run of its own.
+            out.push(Piece::Word { node: id, text: marker, width: size * 0.66, link });
+            out.push(Piece::Space { node: id, width: size * 0.4, natural: 0.0, link, keep: false });
         }
     }
 
@@ -5387,24 +5395,25 @@ impl<'a> Engine<'a> {
             self.grid_intrinsic(id)
         } else {
             let kids = self.shown_children(id);
-            self.content_intrinsic(&kids)
+            self.content_intrinsic(id, &kids)
         };
         self.in_intrinsic = !outermost;
         self.intrinsic.insert(id, v);
         v
     }
 
-    /// Content's (min-content, max-content) widths. Nothing, past [`MAX_DEPTH`].
-    fn content_intrinsic(&mut self, kids: &[NodeId]) -> (f32, f32) {
+    /// The (min-content, max-content) widths of `kids`, which are in
+    /// `container`. Nothing, past [`MAX_DEPTH`].
+    fn content_intrinsic(&mut self, container: NodeId, kids: &[NodeId]) -> (f32, f32) {
         if !self.spend() || !self.descend() {
             return (0.0, 0.0);
         }
-        let v = self.content_intrinsic_within(kids);
+        let v = self.content_intrinsic_within(container, kids);
         self.ascend();
         v
     }
 
-    fn content_intrinsic_within(&mut self, kids: &[NodeId]) -> (f32, f32) {
+    fn content_intrinsic_within(&mut self, container: NodeId, kids: &[NodeId]) -> (f32, f32) {
         let mut flow = Vec::new();
         self.flow(kids, None, &mut flow);
         let (mut min, mut max) = (0.0f32, 0.0f32);
@@ -5432,6 +5441,9 @@ impl<'a> Engine<'a> {
                     }
                     let mut pieces = Vec::new();
                     let was = std::mem::replace(&mut self.widths_only, true);
+                    if start == 0 {
+                        self.summary_marker(container, None, &mut pieces);
+                    }
                     for f in &flow[start..i] {
                         if let Flow::Inline(id, link) = *f {
                             self.pieces(id, link, 0.0, &mut pieces);
@@ -6156,7 +6168,7 @@ impl<'a> Engine<'a> {
                 (min + edges, max + edges, w)
             }
             None => {
-                let (min, max) = self.content_intrinsic(&slot.anon);
+                let (min, max) = self.content_intrinsic(slot.style_from, &slot.anon);
                 (min + b[1] + b[3], max + b[1] + b[3], Length::Auto)
             }
         }

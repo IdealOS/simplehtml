@@ -509,9 +509,11 @@ fn closed_details_show_only_their_summary() {
         400.0,
     );
     let t: Vec<String> = texts(&l).into_iter().map(|t| t.2).collect();
-    assert!(t.contains(&"▸ More".to_string()), "{t:?}");
+    assert!(t.contains(&"▸".to_string()) && t.contains(&"More".to_string()), "{t:?}");
     assert!(!t.contains(&"hidden".to_string()));
-    assert!(t.contains(&"shown".to_string()) && t.contains(&"▾ Open".to_string()));
+    assert!(
+        t.contains(&"shown".to_string()) && t.contains(&"▾".to_string()) && t.contains(&"Open".to_string())
+    );
 }
 
 #[test]
