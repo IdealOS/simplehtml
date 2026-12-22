@@ -12,10 +12,7 @@ text 200,143 30px "zufehoh"
 fill 103,184 300x52 [255, 254, 234, 255]
 text 157,215 16px "Jajare kosi:"
 text 261,215 16px "21918859496"
-fill 103,184 300x1 [179, 179, 179, 255]
-fill 103,235 300x1 [179, 179, 179, 255]
-fill 103,184 1x52 [179, 179, 179, 255]
-fill 402,184 1x52 [179, 179, 179, 255]
+border 103,184 300x52 [1.0, 1.0, 1.0, 1.0]
 text 49,289 17px "Vefu tu jano"
 text 51,321 14px "Hisuf fohid fonus wef fare, nacebupugas lemegisezu puca."
 text 51,343 14px "Dojej vido kanehe jafi. Pugizate zav wapef garul. Lovin"
@@ -58,10 +55,7 @@ text 248,143 30px "zufehoh"
 fill 150,184 300x52 [255, 254, 234, 255]
 text 204,215 16px "Jajare kosi:"
 text 308,215 16px "21918859496"
-fill 150,184 300x1 [179, 179, 179, 255]
-fill 150,235 300x1 [179, 179, 179, 255]
-fill 150,184 1x52 [179, 179, 179, 255]
-fill 450,184 1x52 [179, 179, 179, 255]
+border 150,184 300x52 [1.0, 1.0, 1.0, 1.0]
 text 96,289 17px "Vefu tu jano"
 text 98,321 14px "Hisuf fohid fonus wef fare, nacebupugas lemegisezu puca."
 text 98,343 14px "Dojej vido kanehe jafi. Pugizate zav wapef garul. Lovin"
@@ -104,10 +98,7 @@ text 398,143 30px "zufehoh"
 fill 300,184 300x52 [255, 254, 234, 255]
 text 354,215 16px "Jajare kosi:"
 text 458,215 16px "21918859496"
-fill 300,184 300x1 [179, 179, 179, 255]
-fill 300,235 300x1 [179, 179, 179, 255]
-fill 300,184 1x52 [179, 179, 179, 255]
-fill 600,184 1x52 [179, 179, 179, 255]
+border 300,184 300x52 [1.0, 1.0, 1.0, 1.0]
 text 246,289 17px "Vefu tu jano"
 text 248,321 14px "Hisuf fohid fonus wef fare, nacebupugas lemegisezu puca."
 text 248,343 14px "Dojej vido kanehe jafi. Pugizate zav wapef garul. Lovin"

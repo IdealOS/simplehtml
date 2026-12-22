@@ -1024,7 +1024,8 @@ pub struct Intrinsics {
     /// room for as many, so its list needn't grow by doubling.
     paints: usize,
     /// Which inlines hold blocks (laid out as blocks among the text), as
-    /// found so far in this band: 0 not known yet, 1 no, 2 yes.
+    /// found so far in this band: 0 not known yet, 1 no, 2 yes. Tables with
+    /// collapsed borders have whether there are any (`Engine::any_borders`).
     holds: Vec<Cell<u8>>,
     /// The style sets of the nodes a first-party page's states change
     /// ([`Doc::states`]), as last laid out: when they differ, what's kept
@@ -1061,12 +1062,6 @@ type TableKey = (NodeId, NodeId);
 #[derive(Debug, Default, Clone)]
 struct Tables {
     shapes: FxHashMap<TableKey, Arc<TableShape>>,
-    /// Grids worked out for their collapsed borders, until their table's
-    /// shape is made of them.
-    grids: FxHashMap<TableKey, Grid>,
-    /// Tables' collapsed borders outside their cells ([`Collapsed::edges`]),
-    /// None for those whose borders aren't collapsed.
-    edges: FxHashMap<NodeId, Option<[f32; 4]>>,
     /// The width last shared among a table's columns (as bits), and how.
     widths: FxHashMap<TableKey, (u32, Vec<f32>)>,
 }
@@ -3339,7 +3334,7 @@ impl<'a> Engine<'a> {
                         })
                         .collect();
                     cursor += pending.take().map_or(0.0, |p| self.collapsed_bottom(p, w));
-                    let laid = self.table_from(container, &parts, x, cursor, w, opacity);
+                    let laid = self.table_from(container, Some(&parts), x, cursor, w, opacity);
                     out.first_baseline = out.first_baseline.or(laid.first_baseline);
                     cursor += laid.height;
                     first = false;
@@ -5042,7 +5037,7 @@ impl<'a> Engine<'a> {
             if outermost { tracing::info_span!("layout.intrinsic_widths") } else { tracing::Span::none() };
         let _in = span.enter();
         let v = if self.display(id) == Display::Table {
-            let shape = self.table_shape(id, &self.shown_children(id));
+            let shape = self.table_shape(id, None);
             let Columns { min, max, .. } = &shape.columns;
             let spacing = self.spacing(id) * (shape.grid.ncols as f32 + 1.0);
             let (min, max) = (min.iter().sum::<f32>() + spacing, max.iter().sum::<f32>() + spacing);
@@ -5216,29 +5211,46 @@ impl<'a> Engine<'a> {
     }
 
     fn table(&mut self, id: NodeId, x: f32, y: f32, w: f32, opacity: f32) -> Laid {
-        let kids = self.shown_children(id);
-        self.table_from(id, &kids, x, y, w, opacity)
+        self.table_from(id, None, x, y, w, opacity)
     }
 
-    /// Lays out a table whose rows come from `parts` (its children, or the
-    /// orphan table parts of an anonymous table) with its border box at
+    /// Lays out a table whose rows come from `parts` (the orphan table parts
+    /// of an anonymous table; None for its children) with its border box at
     /// (`x`, `y`), `w` wide.
-    fn table_from(&mut self, id: NodeId, parts: &[NodeId], x: f32, y: f32, w: f32, opacity: f32) -> Laid {
+    fn table_from(
+        &mut self,
+        id: NodeId,
+        parts: Option<&[NodeId]>,
+        x: f32,
+        y: f32,
+        w: f32,
+        opacity: f32,
+    ) -> Laid {
         if !self.spend() {
             return Laid::default();
         }
-        self.pass((id, parts.first().copied().unwrap_or(NodeId::MAX)));
+        let key = self.table_key(id, parts);
+        self.pass(key);
         let outermost = !std::mem::replace(&mut self.in_table, true);
         let span = if outermost { tracing::info_span!("layout.tables") } else { tracing::Span::none() };
-        let laid = span.in_scope(|| self.table_within(id, parts, x, y, w, opacity));
+        let laid = span.in_scope(|| self.table_within(key, parts, x, y, w, opacity));
         self.in_table = !outermost;
         laid
     }
 
-    fn table_within(&mut self, id: NodeId, parts: &[NodeId], x: f32, y: f32, w: f32, opacity: f32) -> Laid {
+    fn table_within(
+        &mut self,
+        key: TableKey,
+        parts: Option<&[NodeId]>,
+        x: f32,
+        y: f32,
+        w: f32,
+        opacity: f32,
+    ) -> Laid {
+        let id = key.0;
         let anonymous = self.display(id) != Display::Table;
         let s = self.style(id);
-        let shape = self.table_shape(id, parts);
+        let shape = self.table_shape_at(key, parts);
         let grid = &shape.grid;
         let collapsed = grid.collapsed.as_ref();
         let (b, pad) = match collapsed {
@@ -5252,7 +5264,6 @@ impl<'a> Engine<'a> {
         if !anonymous && let Some(a) = &self.node(id).anchor {
             self.sink.anchors.push((a.clone(), y));
         }
-        let key = (id, parts.first().copied().unwrap_or(NodeId::MAX));
         // The table's own paints go first, filled in once its height is known.
         let paint_start = self.sink.paints.len();
         let table_n = if anonymous { 0 } else { self.reserve_box_paints(Some(id), s, collapsed.is_none()) };
@@ -5562,8 +5573,9 @@ impl<'a> Engine<'a> {
         flush_loose(&mut loose, None, &mut rows);
         const MAX_COLS: usize = 1000;
         let mut taken: Vec<usize> = Vec::new(); // rows left for each column, from rowspans above
+        g.rows.reserve_exact(rows.len());
         for (node, group, kids) in rows {
-            let mut cells = Vec::new();
+            let mut cells = Vec::with_capacity(kids.len());
             let mut col = 0;
             let mut anon: Vec<NodeId> = Vec::new();
             let mut place = |slot_node: Option<NodeId>,
@@ -5807,19 +5819,27 @@ impl<'a> Engine<'a> {
 
     /// Table `id`'s grid of `parts` and its columns, worked out once a band
     /// (that's a pass over it, counted).
-    fn table_shape(&mut self, id: NodeId, parts: &[NodeId]) -> Arc<TableShape> {
-        let key = (id, parts.first().copied().unwrap_or(NodeId::MAX));
+    fn table_shape(&mut self, id: NodeId, parts: Option<&[NodeId]>) -> Arc<TableShape> {
+        self.table_shape_at(self.table_key(id, parts), parts)
+    }
+
+    /// What's kept of table `id` made of `parts`, or of its children, is under
+    /// this: found without listing them.
+    fn table_key(&self, id: NodeId, parts: Option<&[NodeId]>) -> TableKey {
+        let first = parts.map_or_else(|| self.shown(id).next(), |p| p.first().copied());
+        (id, first.unwrap_or(NodeId::MAX))
+    }
+
+    fn table_shape_at(&mut self, key: TableKey, parts: Option<&[NodeId]>) -> Arc<TableShape> {
+        let id = key.0;
         if let Some(t) = self.tables.shapes.get(&key) {
             return t.clone();
         }
         self.pass(key);
-        let grid = match self.tables.grids.remove(&key) {
-            Some(g) => g,
-            None => self.grid(id, parts),
+        let grid = match parts {
+            Some(parts) => self.grid(id, parts),
+            None => self.grid(id, &self.shown_children(id)),
         };
-        if self.style(id).border_collapse && self.display(id) == Display::Table {
-            self.tables.edges.insert(id, grid.collapsed.as_ref().map(|c| c.edges));
-        }
         let columns = self.columns(&grid, id);
         let shape = Arc::new(TableShape { grid, columns });
         self.tables.shapes.insert(key, shape.clone());

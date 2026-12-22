@@ -19,7 +19,13 @@ const PLACES: usize = 1024;
 pub(super) struct Collapsed {
     /// How far the borders reach outside the cells: top, right, bottom, left.
     pub(super) edges: [f32; 4],
-    /// The borders to draw, the strongest last, so it's on top where they meet.
+    /// How many rows the grid has.
+    rows: usize,
+    /// The border round the whole grid, when it's one solid line all the way:
+    /// drawn as a box's border is, not a side at a time.
+    ring: Option<Edge>,
+    /// The other borders to draw, the strongest last, so it's on top where
+    /// they meet.
     runs: Vec<Run>,
 }
 
@@ -48,6 +54,16 @@ struct Edge {
     side: usize,
 }
 
+/// In [`Engine::holds`], where inlines have whether they hold blocks: what
+/// [`Engine::any_borders`] found of a table.
+const NO_BORDERS: u8 = 3;
+const BORDERS: u8 = 4;
+
+/// Whether `s` has a border on any side.
+fn bordered(s: &Style) -> bool {
+    s.border.iter().any(|b| b.style != BorderStyle::None && b.width > 0.0)
+}
+
 const NO_EDGE: Edge = Edge { width: 0.0, style: BorderStyle::None, node: 0, side: 0 };
 
 impl Edge {
@@ -70,31 +86,40 @@ impl Edge {
 struct Lines {
     rows: usize,
     cols: usize,
-    across: Vec<Edge>,
-    down: Vec<Edge>,
-    /// The cell at each place, `u32::MAX` where there's none.
+    /// The lines across, then those down.
+    edges: Vec<Edge>,
+    /// The cell at each place, `u32::MAX` where there's none. Empty when no
+    /// cell spans, so no line crosses one.
     cells: Vec<u32>,
 }
 
 impl Lines {
     fn across(&self, line: usize, col: usize) -> &Edge {
-        &self.across[line * self.cols + col]
+        &self.edges[line * self.cols + col]
     }
 
     fn down(&self, line: usize, row: usize) -> &Edge {
-        &self.down[line * self.rows + row]
+        &self.edges[self.down_at(line, row)]
+    }
+
+    fn down_at(&self, line: usize, row: usize) -> usize {
+        (self.rows + 1) * self.cols + line * self.rows + row
     }
 
     /// Whether places `a` and `b` are both inside one cell, so no border
     /// goes between them.
     fn joined(&self, a: (usize, usize), b: (usize, usize)) -> bool {
         let at = |(row, col): (usize, usize)| self.cells[row * self.cols + col];
-        at(a) == at(b) && at(a) != u32::MAX
+        !self.cells.is_empty() && at(a) == at(b) && at(a) != u32::MAX
     }
 
     /// Offers `s`'s borders, `node`'s, to the lines round `rows` and `cols`,
     /// where they don't cross a cell.
     fn offer(&mut self, node: NodeId, s: &Style, rows: Range<usize>, cols: Range<usize>, rtl: bool) {
+        // Most have none: a row, or a cell with a border on one side.
+        if !bordered(s) {
+            return;
+        }
         let edge = |side: usize| Edge {
             width: s.border[side].used_width(),
             style: s.border[side].style,
@@ -109,8 +134,8 @@ impl Lines {
             for c in cols.clone() {
                 let inside = line > 0 && line < self.rows && self.joined((line - 1, c), (line, c));
                 let at = line * self.cols + c;
-                if !inside && e.beats(&self.across[at]) {
-                    self.across[at] = e;
+                if !inside && e.beats(&self.edges[at]) {
+                    self.edges[at] = e;
                 }
             }
         }
@@ -123,9 +148,9 @@ impl Lines {
             }
             for r in rows.clone() {
                 let inside = line > 0 && line < self.cols && self.joined((r, line - 1), (r, line));
-                let at = line * self.rows + r;
-                if !inside && e.beats(&self.down[at]) {
-                    self.down[at] = e;
+                let at = self.down_at(line, r);
+                if !inside && e.beats(&self.edges[at]) {
+                    self.edges[at] = e;
                 }
             }
         }
@@ -147,15 +172,7 @@ impl Engine<'_> {
     /// share of them, and the table what's left. None when the grid is too
     /// big for its cells, whose borders are then left as they are.
     pub(super) fn collapse_borders(&self, table: NodeId, grid: &mut Grid) -> Option<Collapsed> {
-        let bordered = |n: NodeId| self.style(n).border.iter().any(|b| b.used_width() > 0.0);
-        let any = bordered(table)
-            || grid.cols.iter().any(|&c| bordered(c))
-            || grid.rows.iter().any(|r| {
-                r.node.is_some_and(bordered)
-                    || r.group.is_some_and(bordered)
-                    || r.cells.iter().any(|c| c.node.is_some_and(bordered))
-            });
-        if !any {
+        if !self.any_borders(table) {
             return Some(Collapsed::default());
         }
         let (rows, cols) = (grid.rows.len(), grid.ncols);
@@ -167,18 +184,20 @@ impl Engine<'_> {
         let mut lines = Lines {
             rows,
             cols,
-            across: vec![NO_EDGE; (rows + 1) * cols],
-            down: vec![NO_EDGE; (cols + 1) * rows],
-            cells: vec![u32::MAX; rows * cols],
+            edges: vec![NO_EDGE; (rows + 1) * cols + (cols + 1) * rows],
+            cells: Vec::new(),
         };
         // Where each cell is, then the borders, those that win a tie first.
-        let mut n = 0;
-        for (ri, row) in grid.rows.iter().enumerate() {
-            for slot in &row.cells {
-                for r in ri..ri + slot.rowspan {
-                    lines.cells[r * cols + slot.col..][..slot.colspan].fill(n);
+        if grid.rows.iter().any(|r| r.cells.iter().any(|c| c.colspan > 1 || c.rowspan > 1)) {
+            lines.cells = vec![u32::MAX; rows * cols];
+            let mut n = 0;
+            for (ri, row) in grid.rows.iter().enumerate() {
+                for slot in &row.cells {
+                    for r in ri..ri + slot.rowspan {
+                        lines.cells[r * cols + slot.col..][..slot.colspan].fill(n);
+                    }
+                    n += 1;
                 }
-                n += 1;
             }
         }
         for (ri, row) in grid.rows.iter().enumerate() {
@@ -219,11 +238,26 @@ impl Engine<'_> {
                 slot.edges = Some(lines.halves(r, c, rtl));
             }
         }
-        Some(Collapsed { edges: lines.halves(0..rows, 0..cols, rtl), runs: self.runs_of(&lines) })
+        let ring = self.ring_of(&lines);
+        let runs = self.runs_of(&lines, ring.is_some());
+        Some(Collapsed { edges: lines.halves(0..rows, 0..cols, rtl), rows, ring, runs })
     }
 
-    /// The borders along `lines`, neighbours that look the same as one.
-    fn runs_of(&self, lines: &Lines) -> Vec<Run> {
+    /// The border round the whole grid, if it's one solid line.
+    fn ring_of(&self, lines: &Lines) -> Option<Edge> {
+        let (rows, cols) = (lines.rows, lines.cols);
+        let first = *lines.across(0, 0);
+        let same = |e: &Edge| self.look_alike(&first, e);
+        let ring = first.width > 0.0
+            && first.style == BorderStyle::Solid
+            && (0..cols).all(|c| same(lines.across(0, c)) && same(lines.across(rows, c)))
+            && (0..rows).all(|r| same(lines.down(0, r)) && same(lines.down(cols, r)));
+        ring.then_some(first)
+    }
+
+    /// The borders along `lines`, neighbours that look the same as one; only
+    /// those inside the grid if there's a `ring` round it.
+    fn runs_of(&self, lines: &Lines, ring: bool) -> Vec<Run> {
         let (rows, cols) = (lines.rows, lines.cols);
         // Half the widest border going the other way at a corner.
         let corner = |across: bool, line: usize, at: usize| {
@@ -240,7 +274,7 @@ impl Engine<'_> {
         };
         let mut runs: Vec<Run> = Vec::new();
         for (across, count, length) in [(true, rows + 1, cols), (false, cols + 1, rows)] {
-            for line in 0..count {
+            for line in usize::from(ring)..count - usize::from(ring) {
                 let edge = |i| if across { *lines.across(line, i) } else { *lines.down(line, i) };
                 let mut i = 0;
                 while i < length {
@@ -282,36 +316,72 @@ impl Engine<'_> {
     /// Draws a table's collapsed borders: `col_x` are its columns' edges and
     /// `row_y` its rows' (fewer than the grid's, when the page is cut short).
     pub(super) fn paint_collapsed(&mut self, c: &Collapsed, col_x: &[f32], row_y: &[f32], opacity: f32) {
+        // Rows not laid out have no borders.
         let last = row_y.len() - 1;
-        for run in &c.runs {
-            let Run { across, line, from, to, ends, edge } = *run;
-            let color = self.edge_color(&edge, opacity);
-            // Rows not laid out have no borders.
-            let to = if across { to } else { to.min(last) };
-            if color.0[3] == 0 || from >= to || across && line > last {
-                continue;
-            }
-            // Right to left, columns' edges go down as they're counted.
-            let along = if across { col_x } else { row_y };
-            let (a, b) = (along[from], along[to]);
-            let (a, b) = if a <= b { (a - ends[0], b + ends[1]) } else { (b - ends[1], a + ends[0]) };
-            let at = if across { row_y[line] } else { col_x[line] } - edge.width / 2.0;
-            let rect = if across {
-                Rect { x: a, y: at, w: b - a, h: edge.width }
-            } else {
-                Rect { x: at, y: a, w: edge.width, h: b - a }
-            };
-            self.sink.paints.push(if edge.style == BorderStyle::Solid {
-                Paint::Fill { rect, color, radius: Corners::SQUARE }
-            } else {
-                // One side of a box as thin as the border: its top, or its left.
-                let side = if across { 0 } else { 3 };
-                let mut widths = [0.0; 4];
-                let mut styles = [BorderStyle::None; 4];
-                (widths[side], styles[side]) = (edge.width, edge.style);
-                Paint::Border { rect, widths, colors: [color; 4], styles, radius: Corners::SQUARE }
-            });
+        let under = c.ring.map_or(0, |ring| c.runs.partition_point(|r| r.edge.width < ring.width));
+        for run in &c.runs[..under] {
+            self.paint_run(run, col_x, row_y, opacity);
         }
+        if let Some(edge) = c.ring {
+            let (cols, half) = (col_x.len() - 1, edge.width / 2.0);
+            if last == c.rows {
+                let (a, b) = (col_x[0].min(col_x[cols]), col_x[0].max(col_x[cols]));
+                let color = self.edge_color(&edge, opacity);
+                if color.0[3] > 0 {
+                    self.sink.paints.push(Paint::Border {
+                        rect: Rect {
+                            x: a - half,
+                            y: row_y[0] - half,
+                            w: b - a + edge.width,
+                            h: row_y[last] - row_y[0] + edge.width,
+                        },
+                        widths: [edge.width; 4],
+                        colors: [color; 4],
+                        styles: [edge.style; 4],
+                        radius: Corners::SQUARE,
+                    });
+                }
+            } else {
+                // Cut short: its top and sides.
+                for (across, line, to) in [(true, 0, cols), (false, 0, last), (false, cols, last)] {
+                    let run = Run { across, line, from: 0, to, ends: [half; 2], edge };
+                    self.paint_run(&run, col_x, row_y, opacity);
+                }
+            }
+        }
+        for run in &c.runs[under..] {
+            self.paint_run(run, col_x, row_y, opacity);
+        }
+    }
+
+    fn paint_run(&mut self, run: &Run, col_x: &[f32], row_y: &[f32], opacity: f32) {
+        let last = row_y.len() - 1;
+        let Run { across, line, from, to, ends, edge } = *run;
+        let color = self.edge_color(&edge, opacity);
+        let to = if across { to } else { to.min(last) };
+        if color.0[3] == 0 || from >= to || across && line > last {
+            return;
+        }
+        // Right to left, columns' edges go down as they're counted.
+        let along = if across { col_x } else { row_y };
+        let (a, b) = (along[from], along[to]);
+        let (a, b) = if a <= b { (a - ends[0], b + ends[1]) } else { (b - ends[1], a + ends[0]) };
+        let at = if across { row_y[line] } else { col_x[line] } - edge.width / 2.0;
+        let rect = if across {
+            Rect { x: a, y: at, w: b - a, h: edge.width }
+        } else {
+            Rect { x: at, y: a, w: edge.width, h: b - a }
+        };
+        self.sink.paints.push(if edge.style == BorderStyle::Solid {
+            Paint::Fill { rect, color, radius: Corners::SQUARE }
+        } else {
+            // One side of a box as thin as the border: its top, or its left.
+            let side = if across { 0 } else { 3 };
+            let mut widths = [0.0; 4];
+            let mut styles = [BorderStyle::None; 4];
+            (widths[side], styles[side]) = (edge.width, edge.style);
+            Paint::Border { rect, widths, colors: [color; 4], styles, radius: Corners::SQUARE }
+        });
     }
 
     /// Table `id`'s own borders and padding at the sides: half its outermost
@@ -329,15 +399,36 @@ impl Engine<'_> {
 
     /// [`Collapsed::edges`] of table `id`, worked out once a band.
     fn collapsed_edges(&mut self, id: NodeId) -> Option<[f32; 4]> {
-        if let Some(e) = self.tables.edges.get(&id) {
-            return *e;
+        if !self.any_borders(id) {
+            return Some([0.0; 4]);
         }
-        let parts = self.shown_children(id);
-        let grid = self.grid(id, &parts);
-        let e = grid.collapsed.as_ref().map(|c| c.edges);
-        self.tables.edges.insert(id, e);
-        // For the table's columns, wanted next.
-        self.tables.grids.insert((id, parts.first().copied().unwrap_or(NodeId::MAX)), grid);
-        e
+        // Its columns are wanted next, so they're worked out too.
+        self.table_shape(id, None).grid.collapsed.as_ref().map(|c| c.edges)
+    }
+
+    /// Whether table `id` or any part of it has a border, found once a band:
+    /// most have none, so there's nothing to collapse.
+    fn any_borders(&self, id: NodeId) -> bool {
+        let known = self.holds.get(id as usize);
+        if let Some(known @ (NO_BORDERS | BORDERS)) = known.map(Cell::get) {
+            return known == BORDERS;
+        }
+        let bordered = |n: NodeId| bordered(self.style(n));
+        let kids = |n: NodeId| self.node(n).children.iter().copied();
+        let any = bordered(id)
+            || kids(id).any(|p| {
+                bordered(p)
+                    || match self.display(p) {
+                        Display::TableRow | Display::TableColumn => kids(p).any(bordered),
+                        Display::TableRowGroup => kids(p).any(|r| {
+                            bordered(r) || self.display(r) == Display::TableRow && kids(r).any(bordered)
+                        }),
+                        _ => false,
+                    }
+            });
+        if let Some(known) = known {
+            known.set(if any { BORDERS } else { NO_BORDERS });
+        }
+        any
     }
 }

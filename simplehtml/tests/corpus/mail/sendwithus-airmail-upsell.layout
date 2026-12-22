@@ -11,10 +11,7 @@ text 58,107 30px "Bi luji zefu fumi vajunew!"
 fill 103,148 300x52 [255, 254, 234, 255]
 text 157,179 16px "Johebe bane:"
 text 261,179 16px "36417069996"
-fill 103,148 300x1 [179, 179, 179, 255]
-fill 103,199 300x1 [179, 179, 179, 255]
-fill 103,148 1x52 [179, 179, 179, 255]
-fill 402,148 1x52 [179, 179, 179, 255]
+border 103,148 300x52 [1.0, 1.0, 1.0, 1.0]
 text 49,253 17px "Devotet fin"
 text 51,285 14px "Sicak pezuw mevaf vod moli, wevagidizut ruhujalura buzi."
 text 51,307 14px "Wukah kone patoku gabe. Cabawuvi rop kifad vamib. Lelib"
@@ -56,10 +53,7 @@ text 105,107 30px "Bi luji zefu fumi vajunew!"
 fill 150,148 300x52 [255, 254, 234, 255]
 text 204,179 16px "Johebe bane:"
 text 308,179 16px "36417069996"
-fill 150,148 300x1 [179, 179, 179, 255]
-fill 150,199 300x1 [179, 179, 179, 255]
-fill 150,148 1x52 [179, 179, 179, 255]
-fill 450,148 1x52 [179, 179, 179, 255]
+border 150,148 300x52 [1.0, 1.0, 1.0, 1.0]
 text 96,253 17px "Devotet fin"
 text 98,285 14px "Sicak pezuw mevaf vod moli, wevagidizut ruhujalura buzi."
 text 98,307 14px "Wukah kone patoku gabe. Cabawuvi rop kifad vamib. Lelib"
@@ -101,10 +95,7 @@ text 255,107 30px "Bi luji zefu fumi vajunew!"
 fill 300,148 300x52 [255, 254, 234, 255]
 text 354,179 16px "Johebe bane:"
 text 458,179 16px "36417069996"
-fill 300,148 300x1 [179, 179, 179, 255]
-fill 300,199 300x1 [179, 179, 179, 255]
-fill 300,148 1x52 [179, 179, 179, 255]
-fill 600,148 1x52 [179, 179, 179, 255]
+border 300,148 300x52 [1.0, 1.0, 1.0, 1.0]
 text 246,253 17px "Devotet fin"
 text 248,285 14px "Sicak pezuw mevaf vod moli, wevagidizut ruhujalura buzi."
 text 248,307 14px "Wukah kone patoku gabe. Cabawuvi rop kifad vamib. Lelib"

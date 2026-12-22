@@ -1594,15 +1594,23 @@ fn an_empty_list_item_has_room_for_its_marker() {
     assert_eq!(markers[..3], [14.8, 34.8, 54.8], "on the lines' baselines");
 }
 
-/// The solid bars drawn, as (rectangle, red): the borders in the tests below.
+/// The solid bars drawn, as (rectangle, red), a box's border as its top,
+/// bottom, left and right: the borders in the tests below.
 fn bars(l: &Layout) -> Vec<([f32; 4], u8)> {
-    l.paints
-        .iter()
-        .filter_map(|p| match p {
-            Paint::Fill { rect, color, .. } => Some(([rect.x, rect.y, rect.w, rect.h], color.0[0])),
-            _ => None,
-        })
-        .collect()
+    let mut bars = Vec::new();
+    for p in &l.paints {
+        match p {
+            Paint::Fill { rect: r, color, .. } => bars.push(([r.x, r.y, r.w, r.h], color.0[0])),
+            Paint::Border { rect: r, widths: b, colors, .. } => bars.extend([
+                ([r.x, r.y, r.w, b[0]], colors[0].0[0]),
+                ([r.x, r.y + r.h - b[2], r.w, b[2]], colors[2].0[0]),
+                ([r.x, r.y, b[3], r.h], colors[3].0[0]),
+                ([r.x + r.w - b[1], r.y, b[1], r.h], colors[1].0[0]),
+            ]),
+            _ => {}
+        }
+    }
+    bars
 }
 
 /// Collapsed borders are each drawn once, a row's as one line; the widest
@@ -1631,8 +1639,33 @@ fn collapsed_borders_are_drawn_once_the_strongest_on_top() {
             ([51.0 - 2.0, y - 1.0, 4.0, bottom + 0.5 - y + 1.0], 0x30),
         ]
     );
-    assert!(!l.paints.iter().any(|p| matches!(p, Paint::Border { .. })), "no cell draws its own");
+    let boxes = l.paints.iter().filter(|p| matches!(p, Paint::Border { .. })).count();
+    assert_eq!(boxes, 1, "the grid's, and no cell draws its own");
     l.check(&doc).unwrap();
+}
+
+/// A frame round a table cut short has its top and sides, as far as they go.
+#[test]
+fn a_collapsed_frame_cut_short_has_no_bottom() {
+    let rows = "<tr><td style='padding:0'>x".repeat(50);
+    let html = format!(
+        "<body style='margin:0;line-height:20px'><table width=100 style='border-collapse:collapse;border:2px solid #500000'>{rows}</table>"
+    );
+    let doc = simplehtml::normalize(&html);
+    let mut kept = Default::default();
+    let l = simplehtml::layout::layout_until(
+        &doc,
+        400.0,
+        400.0,
+        100.0,
+        &mut simplehtml::layout::FixedMeasure,
+        &|_| None,
+        &mut kept,
+    );
+    let frame: Vec<_> = bars(&l).into_iter().map(|b| b.0).collect();
+    assert_eq!(frame.len(), 3, "{frame:?}");
+    assert_eq!(frame[0], [0.0, 0.0, 100.0, 2.0]);
+    assert!(frame[1..].iter().all(|b| b[2] == 2.0 && b[3] >= 100.0), "{frame:?}");
 }
 
 /// No border crosses a cell that spans the line it's on, whoever asks for it.

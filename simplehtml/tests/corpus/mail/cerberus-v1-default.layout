@@ -73,13 +73,10 @@ text 411,1748 16px "...rej sanikaw"
 text 411,1770 16px "huwejabeje lefazi"
 text 411,1792 16px "rej bomamiv ke"
 text 411,1814 16px "heboga rilihin."
-fill 0,245 602x1 [229, 229, 229, 255]
+border 0,245 602x1651 [1.0, 1.0, 1.0, 1.0]
 fill 0,898 602x1 [229, 229, 229, 255]
 fill 0,1159 602x1 [229, 229, 229, 255]
 fill 0,1510 602x1 [229, 229, 229, 255]
-fill 0,1895 602x1 [229, 229, 229, 255]
-fill 0,245 1x1651 [229, 229, 229, 255]
-fill 601,245 1x1651 [229, 229, 229, 255]
 text 30,1928 12px "Me soj bo fuluje nusu fi dubivoj zevas tipuwu, soj"
 text 132,1946 12px "foh"
 text 156,1946 12px "wuvuzemihov"
@@ -173,13 +170,10 @@ text 411,1748 16px "...rej sanikaw"
 text 411,1770 16px "huwejabeje lefazi"
 text 411,1792 16px "rej bomamiv ke"
 text 411,1814 16px "heboga rilihin."
-fill 0,245 602x1 [229, 229, 229, 255]
+border 0,245 602x1651 [1.0, 1.0, 1.0, 1.0]
 fill 0,898 602x1 [229, 229, 229, 255]
 fill 0,1159 602x1 [229, 229, 229, 255]
 fill 0,1510 602x1 [229, 229, 229, 255]
-fill 0,1895 602x1 [229, 229, 229, 255]
-fill 0,245 1x1651 [229, 229, 229, 255]
-fill 601,245 1x1651 [229, 229, 229, 255]
 text 99,1928 12px "Me soj bo fuluje nusu fi dubivoj zevas tipuwu, soj foh"
 text 429,1928 12px "wuvuzemihov"
 fill 429,1930 66x1 [68, 68, 68, 255]
@@ -271,13 +265,10 @@ text 560,1748 16px "...rej sanikaw"
 text 560,1770 16px "huwejabeje lefazi"
 text 560,1792 16px "rej bomamiv ke"
 text 560,1814 16px "heboga rilihin."
-fill 149,245 602x1 [229, 229, 229, 255]
+border 149,245 602x1651 [1.0, 1.0, 1.0, 1.0]
 fill 149,898 602x1 [229, 229, 229, 255]
 fill 149,1159 602x1 [229, 229, 229, 255]
 fill 149,1510 602x1 [229, 229, 229, 255]
-fill 149,1895 602x1 [229, 229, 229, 255]
-fill 149,245 1x1651 [229, 229, 229, 255]
-fill 750,245 1x1651 [229, 229, 229, 255]
 text 249,1928 12px "Me soj bo fuluje nusu fi dubivoj zevas tipuwu, soj foh"
 text 579,1928 12px "wuvuzemihov"
 fill 579,1930 66x1 [68, 68, 68, 255]

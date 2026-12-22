@@ -11,10 +11,7 @@ text 88,107 30px "Dahipav zo Tawicot Se!"
 fill 103,148 300x52 [255, 254, 234, 255]
 text 157,179 16px "Bapife kofu:"
 text 261,179 16px "72077905540"
-fill 103,148 300x1 [179, 179, 179, 255]
-fill 103,199 300x1 [179, 179, 179, 255]
-fill 103,148 1x52 [179, 179, 179, 255]
-fill 402,148 1x52 [179, 179, 179, 255]
+border 103,148 300x52 [1.0, 1.0, 1.0, 1.0]
 text 49,253 17px "Mat Momule, tazaze zal pivasej ja"
 text 51,285 14px "Be'wu volelo jacedab zal zuf zo cijo pun wavefufag!"
 text 51,307 14px "Zuf'wu toti fil zepew migu pazi visopuva mibo bimubog."
@@ -52,10 +49,7 @@ text 135,107 30px "Dahipav zo Tawicot Se!"
 fill 150,148 300x52 [255, 254, 234, 255]
 text 204,179 16px "Bapife kofu:"
 text 308,179 16px "72077905540"
-fill 150,148 300x1 [179, 179, 179, 255]
-fill 150,199 300x1 [179, 179, 179, 255]
-fill 150,148 1x52 [179, 179, 179, 255]
-fill 450,148 1x52 [179, 179, 179, 255]
+border 150,148 300x52 [1.0, 1.0, 1.0, 1.0]
 text 96,253 17px "Mat Momule, tazaze zal pivasej ja"
 text 98,285 14px "Be'wu volelo jacedab zal zuf zo cijo pun wavefufag!"
 text 98,307 14px "Zuf'wu toti fil zepew migu pazi visopuva mibo bimubog."
@@ -93,10 +87,7 @@ text 285,107 30px "Dahipav zo Tawicot Se!"
 fill 300,148 300x52 [255, 254, 234, 255]
 text 354,179 16px "Bapife kofu:"
 text 458,179 16px "72077905540"
-fill 300,148 300x1 [179, 179, 179, 255]
-fill 300,199 300x1 [179, 179, 179, 255]
-fill 300,148 1x52 [179, 179, 179, 255]
-fill 600,148 1x52 [179, 179, 179, 255]
+border 300,148 300x52 [1.0, 1.0, 1.0, 1.0]
 text 246,253 17px "Mat Momule, tazaze zal pivasej ja"
 text 248,285 14px "Be'wu volelo jacedab zal zuf zo cijo pun wavefufag!"
 text 248,307 14px "Zuf'wu toti fil zepew migu pazi visopuva mibo bimubog."

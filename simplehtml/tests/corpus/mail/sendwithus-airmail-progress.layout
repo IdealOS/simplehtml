@@ -24,13 +24,10 @@ text 264,184 15px "Mege\u{a0}6"
 fill 330,146 136x66 [255, 253, 224, 255]
 text 374,173 16px "Mege\u{a0}4"
 text 366,196 16px "Miz Delu"
-fill 19,146 447x1 [179, 179, 179, 255]
-fill 19,212 447x1 [179, 179, 179, 255]
-fill 19,146 1x67 [179, 179, 179, 255]
+border 19,146 447x67 [1.0, 1.0, 1.0, 1.0]
 fill 118,146 1x67 [179, 179, 179, 255]
 fill 217,146 1x67 [179, 179, 179, 255]
 fill 329,146 1x67 [179, 179, 179, 255]
-fill 465,146 1x67 [179, 179, 179, 255]
 text 49,264 17px "6 ja 4 wenum cezadeheh"
 text 51,296 14px "Kogeb sajum cadus hor rubo, runeheroter tupicusedi muce."
 text 51,318 14px "Welih faci hetija ruzu. Temaneka zuc votib bemid. Hajir"
@@ -85,13 +82,10 @@ text 312,184 15px "Mege\u{a0}6"
 fill 377,146 136x66 [255, 253, 224, 255]
 text 421,173 16px "Mege\u{a0}4"
 text 413,196 16px "Miz Delu"
-fill 66,146 447x1 [179, 179, 179, 255]
-fill 66,212 447x1 [179, 179, 179, 255]
-fill 66,146 1x67 [179, 179, 179, 255]
+border 66,146 447x67 [1.0, 1.0, 1.0, 1.0]
 fill 165,146 1x67 [179, 179, 179, 255]
 fill 264,146 1x67 [179, 179, 179, 255]
 fill 377,146 1x67 [179, 179, 179, 255]
-fill 513,146 1x67 [179, 179, 179, 255]
 text 96,264 17px "6 ja 4 wenum cezadeheh"
 text 98,296 14px "Kogeb sajum cadus hor rubo, runeheroter tupicusedi muce."
 text 98,318 14px "Welih faci hetija ruzu. Temaneka zuc votib bemid. Hajir"
@@ -146,13 +140,10 @@ text 462,184 15px "Mege\u{a0}6"
 fill 527,146 136x66 [255, 253, 224, 255]
 text 571,173 16px "Mege\u{a0}4"
 text 563,196 16px "Miz Delu"
-fill 216,146 447x1 [179, 179, 179, 255]
-fill 216,212 447x1 [179, 179, 179, 255]
-fill 216,146 1x67 [179, 179, 179, 255]
+border 216,146 447x67 [1.0, 1.0, 1.0, 1.0]
 fill 315,146 1x67 [179, 179, 179, 255]
 fill 414,146 1x67 [179, 179, 179, 255]
 fill 527,146 1x67 [179, 179, 179, 255]
-fill 663,146 1x67 [179, 179, 179, 255]
 text 246,264 17px "6 ja 4 wenum cezadeheh"
 text 248,296 14px "Kogeb sajum cadus hor rubo, runeheroter tupicusedi muce."
 text 248,318 14px "Welih faci hetija ruzu. Temaneka zuc votib bemid. Hajir"
