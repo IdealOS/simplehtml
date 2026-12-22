@@ -4448,11 +4448,17 @@ impl<'a> Engine<'a> {
         // The tallest boxes aligned to the line's top and to its bottom,
         // which fit to the line rather than its baseline.
         let (mut to_top, mut to_bottom) = (0.0f32, 0.0f32);
-        // Vertical metrics of what's on the line.
+        // Vertical metrics of what's on the line. Text next to text in the
+        // same style, as most is, is as high as that.
+        let mut measured: Option<&Style> = None;
         for p in line {
             match p {
                 Piece::Word { node, .. } | Piece::Space { node, .. } => {
                     let s = self.style(*node);
+                    if measured.is_some_and(|m| std::ptr::eq(m, s)) {
+                        continue;
+                    }
+                    measured = Some(s);
                     let f = Font::of(s);
                     let (a, d) = (self.ascent(&f), self.descent(&f));
                     let lh = self.line_height(s);
