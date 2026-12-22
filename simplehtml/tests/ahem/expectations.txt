@@ -36,3 +36,4 @@ grid: pass
 table-rtl: pass
 table-collapse-borders: pass
 word-spacing: pass
+percent-height: pass

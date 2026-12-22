@@ -1599,8 +1599,8 @@ struct Engine<'a> {
     /// flex item's.
     forced_height: Option<f32>,
     /// What a percentage `height` of the next [`Engine::block_box`] is of:
-    /// an absolute box's containing block's height. (In the flow, where a
-    /// block's height is its content's, it's taken of the width.)
+    /// an absolute box's containing block's height. (In the flow, it's of
+    /// [`Self::containing_height`].)
     height_base: Option<f32>,
     /// The floats placed so far in the block formatting context being laid
     /// out, in the coordinates of what's being laid out now.
@@ -1611,6 +1611,10 @@ struct Engine<'a> {
     /// The content width of the block being laid out: what the percentage
     /// offsets of a relatively positioned box in it are of.
     containing_width: f32,
+    /// The content height of the block being laid out, if it's known before
+    /// its content is (its `height` is given): what percentage heights in it
+    /// are of. In any other block, they're `auto` (CSS 2.1 10.5).
+    containing_height: Option<f32>,
     /// The page's width: absolute boxes with no positioned ancestor are
     /// placed in the page (as wide as this, as high as what's laid out).
     page_width: f32,
@@ -2304,6 +2308,7 @@ impl<'a> Engine<'a> {
             floats: Vec::new(),
             absolutes: FxHashMap::default(),
             containing_width: 0.0,
+            containing_height: None,
             page_width: 0.0,
             layered: false,
         }
@@ -2902,8 +2907,14 @@ impl<'a> Engine<'a> {
     fn block_box_in(&mut self, id: NodeId, x: f32, y: f32, w: f32, opacity: f32) -> Laid {
         self.stats.boxes += 1;
         let forced = self.forced_height.take();
-        let height_base = self.height_base.take().unwrap_or(w);
+        let height_base = self.height_base.take().or(self.containing_height);
         let s = self.style(id);
+        // A percentage of a height that isn't known is `auto`.
+        let given_height = match s.height {
+            Length::Percent(_) if height_base.is_none() => Length::Auto,
+            h => h,
+        };
+        let height_base = height_base.unwrap_or(0.0);
         let opacity = opacity * s.opacity;
         if self.display(id) == Display::Table {
             return self.table(id, x, y, w, opacity);
@@ -2922,6 +2933,7 @@ impl<'a> Engine<'a> {
             self.sink.anchors.push((a.clone(), y));
         }
         let outer_width = std::mem::replace(&mut self.containing_width, cwid);
+        let outer_height = self.containing_height;
         let clip = s.overflow_hidden;
         // The box's own paints (and its clip) go under its content; they're
         // held here and filled in once the height is known, so the content
@@ -2944,7 +2956,7 @@ impl<'a> Engine<'a> {
         // A height its `aspect-ratio` gives, when its own is `auto`: as if
         // it were given (and like one, content can make the box taller,
         // unless it's clipped). Not when a flex line stretches it.
-        let ratio_height = match (s.height, s.aspect_ratio()) {
+        let ratio_height = match (given_height, s.aspect_ratio()) {
             (Length::Auto, Some(a)) if !cell && forced.is_none() => Some(if s.border_box {
                 (w / a.ratio - edges).max(0.0)
             } else {
@@ -2953,12 +2965,18 @@ impl<'a> Engine<'a> {
             _ => None,
         }
         .map(|h| h.clamp(0.0, crate::style::MAX_LENGTH));
-        let cap = match (s.height, ratio_height) {
+        let cap = match (given_height, ratio_height) {
             (Length::Px(_) | Length::Percent(_), _) => {
                 content_size(s, s.height, height_base, edges).min(hi).max(lo)
             }
             (_, Some(h)) => h.min(hi).max(lo),
             _ => hi.max(lo),
+        };
+        self.containing_height = match given_height {
+            // Stretched between an absolute box's `top` and `bottom`, or by
+            // a flex line.
+            Length::Auto => ratio_height.map(|_| cap).or(forced.map(|f| (f - edges).max(0.0))),
+            _ => Some(cap),
         };
         // Clipped to nothing (a preheader), with no padding below for it to
         // show in: what's inside can't be seen, so isn't laid out.
@@ -2966,8 +2984,10 @@ impl<'a> Engine<'a> {
         let kids = if shut { Vec::new() } else { self.shown_children(id) };
         let link = self.link_of(id).map(|l| (id, l));
         let mut flow = if self.display(id) == Display::Flex {
-            let given = match (s.height, ratio_height) {
-                (Length::Px(_), _) => Some(content_size(s, s.height, w, edges)),
+            let given = match (given_height, ratio_height) {
+                (Length::Px(_) | Length::Percent(_), _) => {
+                    Some(content_size(s, s.height, height_base, edges))
+                }
                 (_, Some(h)) => Some(h.min(hi).max(lo)),
                 _ => forced.map(|f| (f - pt - pb - b[0] - b[2]).max(0.0)),
             };
@@ -2976,8 +2996,10 @@ impl<'a> Engine<'a> {
             self.floats = outer;
             laid
         } else if s.is_grid() {
-            let given = match (s.height, ratio_height) {
-                (Length::Px(_), _) => Some(content_size(s, s.height, w, edges)),
+            let given = match (given_height, ratio_height) {
+                (Length::Px(_) | Length::Percent(_), _) => {
+                    Some(content_size(s, s.height, height_base, edges))
+                }
                 (_, Some(h)) => Some(h.min(hi).max(lo)),
                 _ => forced.map(|f| (f - pt - pb - b[0] - b[2]).max(0.0)),
             };
@@ -3006,7 +3028,7 @@ impl<'a> Engine<'a> {
         if let Some(f) = forced {
             height = height.max(f);
         }
-        if let Length::Px(_) | Length::Percent(_) = s.height {
+        if let Length::Px(_) | Length::Percent(_) = given_height {
             let want = content_size(s, s.height, height_base, edges).min(hi).max(lo) + edges;
             height = if clip { want } else { height.max(want) };
         } else if let Some(h) = ratio_height {
@@ -3021,7 +3043,7 @@ impl<'a> Engine<'a> {
         let rect = Rect { x, y, w, h: height };
         self.sink.boxes.push((id, rect, true));
         self.fill_box_paints(paint_start, under_n, Some(id), s, rect, opacity, true);
-        self.containing_width = outer_width;
+        (self.containing_width, self.containing_height) = (outer_width, outer_height);
         // Over its content, and cut to it if it clips.
         if !self.absolutes.is_empty() {
             self.place_absolutes(id, rect, opacity);
@@ -6039,9 +6061,10 @@ impl<'a> Engine<'a> {
                     self.sink.anchors.push((a.clone(), 0.0));
                 }
                 let outer_width = std::mem::replace(&mut self.containing_width, cw);
+                let outer_height = self.containing_height.take();
                 let mut laid =
                     self.content(n, &kids, link, b[3] + pad[3], b[0] + pad[0], cw, opacity * s.opacity);
-                self.containing_width = outer_width;
+                (self.containing_width, self.containing_height) = (outer_width, outer_height);
                 // Its content's height: what `height` asks for (of its row)
                 // is in [`Self::cell_height`], as `vertical-align` needs this.
                 laid.height += b[0] + b[2] + pad[0] + pad[2];
