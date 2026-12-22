@@ -6,7 +6,7 @@ image 144,0 311x83 node 15
 fill 0,88 600x154 [59, 205, 176, 255]
 fill 0,88 600x154 [59, 205, 176, 255]
 text 290,124 40px "\u{a0}"
-text 220,172 40px "Volijo!"
+text 230,172 40px "Volijo!"
 text 114,206 24px "Bidu busejut geloriko veku kiki"
 text 252,235 24px "vipofiw."
 image 0,242 0x0 node 35
@@ -23,9 +23,9 @@ fill 190,468 220x45 [245, 119, 78, 255]
 text 196,496 18px "Siceme Busejut Geloriko"
 fill 0,545 600x178 [54, 54, 54, 255]
 fill 0,545 600x126 [54, 54, 54, 255]
-image 191,588 62x56 node 77
-image 262,588 68x56 node 79
-image 339,588 61x56 node 81
+image 196,588 62x56 node 77
+image 266,588 68x56 node 79
+image 344,588 61x56 node 81
 text 209,683 14px "© 5858 Tah Cukugo Watofage"
 text 164,704 14px "Nodu fi vodises | Demojef | Jiwadedosaz"
 text 0,719 12px "\u{a0}"
@@ -43,7 +43,7 @@ image 144,0 311x83 node 15
 fill 0,88 600x154 [59, 205, 176, 255]
 fill 0,88 600x154 [59, 205, 176, 255]
 text 290,124 40px "\u{a0}"
-text 220,172 40px "Volijo!"
+text 230,172 40px "Volijo!"
 text 114,206 24px "Bidu busejut geloriko veku kiki"
 text 252,235 24px "vipofiw."
 image 0,242 0x0 node 35
@@ -60,9 +60,9 @@ fill 190,468 220x45 [245, 119, 78, 255]
 text 196,496 18px "Siceme Busejut Geloriko"
 fill 0,545 600x178 [54, 54, 54, 255]
 fill 0,545 600x126 [54, 54, 54, 255]
-image 191,588 62x56 node 77
-image 262,588 68x56 node 79
-image 339,588 61x56 node 81
+image 196,588 62x56 node 77
+image 266,588 68x56 node 79
+image 344,588 61x56 node 81
 text 209,683 14px "© 5858 Tah Cukugo Watofage"
 text 164,704 14px "Nodu fi vodises | Demojef | Jiwadedosaz"
 text 0,719 12px "\u{a0}"
@@ -80,7 +80,7 @@ image 294,0 311x83 node 15
 fill 150,88 600x154 [59, 205, 176, 255]
 fill 150,88 600x154 [59, 205, 176, 255]
 text 440,124 40px "\u{a0}"
-text 370,172 40px "Volijo!"
+text 380,172 40px "Volijo!"
 text 264,206 24px "Bidu busejut geloriko veku kiki"
 text 402,235 24px "vipofiw."
 image 150,242 0x0 node 35
@@ -97,9 +97,9 @@ fill 340,468 220x45 [245, 119, 78, 255]
 text 346,496 18px "Siceme Busejut Geloriko"
 fill 150,545 600x178 [54, 54, 54, 255]
 fill 150,545 600x126 [54, 54, 54, 255]
-image 341,588 62x56 node 77
-image 412,588 68x56 node 79
-image 489,588 61x56 node 81
+image 346,588 62x56 node 77
+image 416,588 68x56 node 79
+image 494,588 61x56 node 81
 text 359,683 14px "© 5858 Tah Cukugo Watofage"
 text 314,704 14px "Nodu fi vodises | Demojef | Jiwadedosaz"
 text 150,719 12px "\u{a0}"

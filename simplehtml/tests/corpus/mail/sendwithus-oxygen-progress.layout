@@ -36,8 +36,8 @@ image 310,936 140x140 node 115
 image 460,936 140x140 node 118
 fill 0,1118 609x134 [247, 247, 247, 255]
 text 266,1158 14px "Vonibik Law"
-text 248,1179 14px "6240 Vonibik Fa"
-text 266,1200 14px "Vaviganuro"
+text 252,1179 14px "6240 Vonibik Fa"
+text 270,1200 14px "Vaviganuro"
 fill 0,664 609x1 [229, 229, 229, 255]
 fill 0,1117 609x1 [229, 229, 229, 255]
 link 0 256,498 42x45 298,498 7x45 304,498 49x45 227,498 155x45
@@ -79,8 +79,8 @@ image 310,936 140x140 node 115
 image 460,936 140x140 node 118
 fill 0,1118 609x134 [247, 247, 247, 255]
 text 266,1158 14px "Vonibik Law"
-text 248,1179 14px "6240 Vonibik Fa"
-text 266,1200 14px "Vaviganuro"
+text 252,1179 14px "6240 Vonibik Fa"
+text 270,1200 14px "Vaviganuro"
 fill 0,664 609x1 [229, 229, 229, 255]
 fill 0,1117 609x1 [229, 229, 229, 255]
 link 0 256,498 42x45 298,498 7x45 304,498 49x45 227,498 155x45
@@ -122,8 +122,8 @@ image 455,936 140x140 node 115
 image 605,936 140x140 node 118
 fill 0,1118 900x134 [247, 247, 247, 255]
 text 412,1158 14px "Vonibik Law"
-text 394,1179 14px "6240 Vonibik Fa"
-text 412,1200 14px "Vaviganuro"
+text 398,1179 14px "6240 Vonibik Fa"
+text 415,1200 14px "Vaviganuro"
 fill 0,664 900x1 [229, 229, 229, 255]
 fill 0,1117 900x1 [229, 229, 229, 255]
 link 0 401,498 42x45 443,498 7x45 450,498 49x45 372,498 155x45

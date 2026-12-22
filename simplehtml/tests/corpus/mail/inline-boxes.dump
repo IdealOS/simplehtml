@@ -1,0 +1,32 @@
+title: Some("Your release notes")
+lang: None
+bands: [0]
+
+== from 0px
+Document Block {color #222222, Arial, width Px(330.0), padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)]}
+  Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    "This week we shipped "
+    Generic Inline {bg #e6f7ee, padding [Px(2.0), Px(8.0), Px(2.0), Px(8.0)], border [2.0, 2.0, 2.0, 2.0]}
+      "a longer label that carries on over the end of its line"
+    " and fixed the rest."
+  Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    "Run "
+    Generic Inline {bg #f4f4f4, Courier, padding [Px(1.0), Px(5.0), Px(1.0), Px(5.0)], border [1.0, 1.0, 1.0, 1.0]}
+      "release --channel stable --notify everyone"
+    ", or ask "
+    Link Inline {color #0000ee, bg #e6f7ee, padding [Px(2.0), Px(8.0), Px(2.0), Px(8.0)], border [2.0, 2.0, 2.0, 2.0], underline true} -> mailto:ops@example.com
+      "ops"
+    "."
+  Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    "Please read "
+    Generic Inline {bg #ffe08a, padding [Px(2.0), Px(4.0), Px(2.0), Px(4.0)]}
+      "everything marked in yellow, "
+      Generic Inline {color #ffffff, bg #dd3333, weight 700, padding [Px(0.0), Px(4.0), Px(0.0), Px(4.0)]}
+        "and this most of all"
+      ", before Friday"
+    "."
+  Paragraph Block {align Center, margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    "Thank you for reading "
+    br
+    Link Inline {color #ffffff, bg #2456c7, padding [Px(8.0), Px(18.0), Px(8.0), Px(18.0)]} -> https://example.com/notes
+      "See all the notes"

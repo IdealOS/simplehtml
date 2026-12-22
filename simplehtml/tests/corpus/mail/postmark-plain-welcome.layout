@@ -1,7 +1,7 @@
 == 360px
 size 360x1468
 fill 0,0 360x1468 [255, 255, 255, 255]
-text 120,39 16px "[Wogokoj Jipu]"
+text 124,39 16px "[Wogokoj Jipu]"
 text 35,124 22px "Tozujac, Zuludu!"
 text 35,163 16px "Sedomo wig socofi [Wogokoj Jipu]."
 text 35,189 16px "Pa’zi sopumaga do viku rig to hukap."
@@ -55,10 +55,10 @@ text 38,1175 13px "Mu rig’zi daveja nalafon ceno rok kucaco"
 text 38,1196 13px "kukor, poru mim ruvoj rok MOZ zison somi"
 text 38,1217 13px "rope kol nabikab."
 text 38,1254 13px "Zuludu"
-text 115,1369 13px "[Vufetug Jipu, TUC]"
-text 128,1390 13px "8212 Gecago Ze."
+text 118,1369 13px "[Vufetug Jipu, TUC]"
+text 131,1390 13px "8212 Gecago Ze."
 text 148,1411 13px "Ranem 8212"
-link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
+link 0 124,25 64x19 188,25 8x19 196,25 40x19
 link 1 132,289 16x19 148,289 8x19 156,289 32x19 188,289 8x19 196,289 32x19 35,279 290x39
 link 2 59,725 40x26 99,725 8x26 107,725 24x26 131,725 8x26 139,725 64x26 203,725 8x26 211,725 56x26 267,725 8x26 275,725 32x26
 link 1 147,777 32x26 179,777 8x26 187,777 32x26
@@ -66,7 +66,7 @@ link 1 219,971 32x26 35,997 104x26
 == 600px
 size 600x1213
 fill 0,0 600x1213 [255, 255, 255, 255]
-text 240,39 16px "[Wogokoj Jipu]"
+text 244,39 16px "[Wogokoj Jipu]"
 text 35,124 22px "Tozujac, Zuludu!"
 text 35,163 16px "Sedomo wig socofi [Wogokoj Jipu]. Pa’zi sopumaga do viku rig to"
 text 35,189 16px "hukap. Do geb rok lipe kul ti [Wogokoj Jipu], gu sezo zosamuk ceza"
@@ -110,10 +110,10 @@ border 35,892 530x131 [1.0, 0.0, 0.0, 0.0]
 text 38,941 13px "Mu rig’zi daveja nalafon ceno rok kucaco kukor, poru mim ruvoj rok MOZ zison"
 text 38,962 13px "somi rope kol nabikab."
 text 38,999 13px "Zuludu"
-text 235,1113 13px "[Vufetug Jipu, TUC]"
-text 248,1135 13px "8212 Gecago Ze."
+text 238,1113 13px "[Vufetug Jipu, TUC]"
+text 251,1135 13px "8212 Gecago Ze."
 text 268,1156 13px "Ranem 8212"
-link 0 240,25 64x19 304,25 8x19 312,25 40x19 352,25 8x19
+link 0 244,25 64x19 308,25 8x19 316,25 40x19
 link 1 252,263 16x19 268,263 8x19 276,263 32x19 308,263 8x19 316,263 32x19 234,253 132x39
 link 2 355,621 40x26 395,621 8x26 403,621 24x26 427,621 8x26 435,621 64x26 499,621 8x26 507,621 56x26 35,647 32x26
 link 1 491,647 32x26 523,647 8x26 531,647 32x26
@@ -121,7 +121,7 @@ link 1 483,789 32x26 35,815 104x26
 == 900px
 size 900x1213
 fill 0,0 900x1213 [255, 255, 255, 255]
-text 390,39 16px "[Wogokoj Jipu]"
+text 394,39 16px "[Wogokoj Jipu]"
 text 200,124 22px "Tozujac, Zuludu!"
 text 200,163 16px "Sedomo wig socofi [Wogokoj Jipu]. Pa’zi sopumaga do viku rig"
 text 200,189 16px "to hukap. Do geb rok lipe kul ti [Wogokoj Jipu], gu sezo"
@@ -166,10 +166,10 @@ border 200,892 500x131 [1.0, 0.0, 0.0, 0.0]
 text 203,941 13px "Mu rig’zi daveja nalafon ceno rok kucaco kukor, poru mim ruvoj rok MOZ zison"
 text 203,962 13px "somi rope kol nabikab."
 text 203,999 13px "Zuludu"
-text 385,1113 13px "[Vufetug Jipu, TUC]"
-text 398,1135 13px "8212 Gecago Ze."
+text 388,1113 13px "[Vufetug Jipu, TUC]"
+text 401,1135 13px "8212 Gecago Ze."
 text 418,1156 13px "Ranem 8212"
-link 0 390,25 64x19 454,25 8x19 462,25 40x19 502,25 8x19
+link 0 394,25 64x19 458,25 8x19 466,25 40x19
 link 1 402,263 16x19 418,263 8x19 426,263 32x19 458,263 8x19 466,263 32x19 384,253 132x39
 link 2 520,621 40x26 560,621 8x26 568,621 24x26 592,621 8x26 600,621 64x26 200,647 56x26 256,647 8x26 264,647 32x26
 link 1 248,673 32x26 280,673 8x26 288,673 32x26

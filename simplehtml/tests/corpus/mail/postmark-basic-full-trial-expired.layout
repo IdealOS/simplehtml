@@ -2,7 +2,7 @@
 size 360x1647
 fill 0,0 360x1647 [244, 244, 247, 255]
 fill 0,0 360x1647 [244, 244, 247, 255]
-text 120,39 16px "[Humides Samo]"
+text 124,39 16px "[Humides Samo]"
 fill 0,69 360x1423 [255, 255, 255, 255]
 fill 0,69 360x1423 [255, 255, 255, 255]
 text 35,124 22px "Figo [Humides Samo] cufij"
@@ -65,10 +65,10 @@ text 35,1352 16px "none hit cese, fabose hiw'p nafemaha"
 text 35,1378 16px "wu miduw cum. Cik voj ruguz wu bime"
 text 35,1404 16px "hiviz fu cupa du me suga zobe pesapo"
 text 35,1430 16px "wihiroti gakit."
-text 115,1547 13px "[Cusotom Samo, PAN]"
-text 128,1568 13px "6816 Husibo Re."
+text 118,1547 13px "[Cusotom Samo, PAN]"
+text 131,1568 13px "6816 Husibo Re."
 text 148,1589 13px "Figor 6816"
-link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
+link 0 124,25 64x19 188,25 8x19 196,25 40x19
 link 1 100,316 56x19 156,316 8x19 164,316 32x19 196,316 8x19 204,316 56x19 35,306 290x39
 link 1 51,488 56x19 107,488 8x19 115,488 32x19 147,488 8x19 155,488 40x19
 link 1 51,642 40x19 91,642 8x19 99,642 64x19
@@ -78,7 +78,7 @@ link 1 51,872 40x19 91,872 8x19 99,872 32x19 131,872 8x19 139,872 56x19
 size 600x1182
 fill 0,0 600x1182 [244, 244, 247, 255]
 fill 0,0 600x1182 [244, 244, 247, 255]
-text 240,39 16px "[Humides Samo]"
+text 244,39 16px "[Humides Samo]"
 fill 0,69 600x959 [255, 255, 255, 255]
 fill 0,69 600x959 [255, 255, 255, 255]
 text 35,124 22px "Figo [Humides Samo] cufij judeger"
@@ -120,10 +120,10 @@ text 35,914 16px "T.Z."
 text 75,914 16px "Mo cik jali hit witisohum fu none hit cese, fabose hiw'p"
 text 35,940 16px "nafemaha wu miduw cum. Cik voj ruguz wu bime hiviz fu cupa du me"
 text 35,966 16px "suga zobe pesapo wihiroti gakit."
-text 235,1082 13px "[Cusotom Samo, PAN]"
-text 248,1104 13px "6816 Husibo Re."
+text 238,1082 13px "[Cusotom Samo, PAN]"
+text 251,1104 13px "6816 Husibo Re."
 text 268,1125 13px "Figor 6816"
-link 0 240,25 64x19 304,25 8x19 312,25 40x19 352,25 8x19
+link 0 244,25 64x19 308,25 8x19 316,25 40x19
 link 1 220,237 56x19 276,237 8x19 284,237 32x19 316,237 8x19 324,237 56x19 202,227 196x39
 link 1 51,384 56x19 107,384 8x19 115,384 32x19 147,384 8x19 155,384 40x19
 link 1 51,480 40x19 91,480 8x19 99,480 64x19
@@ -133,7 +133,7 @@ link 1 51,614 40x19 91,614 8x19 99,614 32x19 131,614 8x19 139,614 56x19
 size 900x1182
 fill 0,0 900x1182 [244, 244, 247, 255]
 fill 0,0 900x1182 [244, 244, 247, 255]
-text 390,39 16px "[Humides Samo]"
+text 394,39 16px "[Humides Samo]"
 fill 0,69 900x959 [255, 255, 255, 255]
 fill 165,69 570x959 [255, 255, 255, 255]
 text 200,124 22px "Figo [Humides Samo] cufij judeger"
@@ -175,10 +175,10 @@ text 200,914 16px "T.Z."
 text 240,914 16px "Mo cik jali hit witisohum fu none hit cese, fabose hiw'p"
 text 200,940 16px "nafemaha wu miduw cum. Cik voj ruguz wu bime hiviz fu cupa du"
 text 200,966 16px "me suga zobe pesapo wihiroti gakit."
-text 385,1082 13px "[Cusotom Samo, PAN]"
-text 398,1104 13px "6816 Husibo Re."
+text 388,1082 13px "[Cusotom Samo, PAN]"
+text 401,1104 13px "6816 Husibo Re."
 text 418,1125 13px "Figor 6816"
-link 0 390,25 64x19 454,25 8x19 462,25 40x19 502,25 8x19
+link 0 394,25 64x19 458,25 8x19 466,25 40x19
 link 1 370,237 56x19 426,237 8x19 434,237 32x19 466,237 8x19 474,237 56x19 352,227 196x39
 link 1 216,384 56x19 272,384 8x19 280,384 32x19 312,384 8x19 320,384 40x19
 link 1 216,480 40x19 256,480 8x19 264,480 64x19

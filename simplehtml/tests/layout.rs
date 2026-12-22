@@ -1,7 +1,7 @@
 //! Layout with a fixed-width stand-in for fonts: every character is half the
 //! font size wide, the ascent is 0.8 of it and the descent 0.2.
 
-use simplehtml::layout::{FixedMeasure as Fixed, Layout, Paint, Rect, layout};
+use simplehtml::layout::{Corners, FixedMeasure as Fixed, Layout, Paint, Rect, layout};
 use simplehtml::{Doc, NodeId, normalize};
 
 fn lay(html: &str, width: f32) -> (Doc, Layout) {
@@ -1185,14 +1185,20 @@ fn a_text_indent_past_the_edge_keeps_inline_padding_a_share_of_the_block() {
     let page = |indent: &str| {
         format!(
             "<body style='margin:0'><div style='text-indent:{indent}'>\
-             <span style='padding:10% 0'>word</span></div>"
+             <span style='padding:10% 0;background:red'>word</span></div>"
         )
     };
-    let (doc, plain) = lay(&page("0"), 200.0);
-    let (_, pushed) = lay(&page("300px"), 200.0);
-    let span = node_with_text(&doc, "word");
-    assert_eq!(pushed.boxes[&span].h, plain.boxes[&span].h);
-    assert!(plain.boxes[&span].h >= 40.0, "{:?}", plain.boxes[&span]);
+    // Its height on each line it's on (pushed, it breaks over more than one).
+    let heights = |indent: &str| -> Vec<f32> {
+        let (_, l) = lay(&page(indent), 200.0);
+        l.paints
+            .iter()
+            .filter_map(|p| if let Paint::Fill { rect, .. } = p { Some(rect.h) } else { None })
+            .collect()
+    };
+    let (plain, pushed) = (heights("0"), heights("300px"));
+    assert_eq!(plain, [56.0]);
+    assert!(!pushed.is_empty() && pushed.iter().all(|h| *h == 56.0), "{pushed:?}");
 }
 
 #[test]
@@ -1695,4 +1701,53 @@ fn a_huge_grid_of_few_cells_keeps_its_borders_apart() {
     );
     assert_eq!(l.paints.iter().filter(|p| matches!(p, Paint::Border { .. })).count(), 200);
     l.check(&doc).unwrap();
+}
+
+#[test]
+fn an_inline_box_over_two_lines_has_its_edges_at_its_ends() {
+    let (doc, l) = lay(
+        "<body style='margin:0'><div style='width:100px'>ab <span style='padding:0 4px;border:2px solid;\
+         border-radius:6px;background:red'>cdef ghij</span></div></body>",
+        400.0,
+    );
+    let borders: Vec<_> = l
+        .paints
+        .iter()
+        .filter_map(|p| match p {
+            Paint::Border { rect, widths, radius, .. } => Some((*rect, *widths, *radius)),
+            _ => None,
+        })
+        .collect();
+    let [(first, w1, r1), (last, w2, r2)] = borders[..] else { panic!("{borders:?}") };
+    assert_eq!((w1, w2), ([2.0, 0.0, 2.0, 2.0], [2.0, 2.0, 2.0, 0.0]), "open where it carries on");
+    assert_eq!((first.x, first.w), (24.0, 38.0), "its left edge and a word");
+    assert_eq!((last.x, last.w), (0.0, 38.0), "a word and its right edge");
+    assert_eq!(r1, Corners::new([[6.0; 2], [0.0; 2], [0.0; 2], [6.0; 2]]));
+    assert_eq!(r2, Corners::new([[0.0; 2], [6.0; 2], [6.0; 2], [0.0; 2]]));
+    // The page's box for it is around both.
+    let all = l.boxes[&node_with_text(&doc, "cdef ghij")];
+    assert_eq!((all.x, all.w), (0.0, 62.0));
+    assert_eq!(all.y + all.h, last.y + last.h);
+}
+
+#[test]
+fn an_inline_box_is_drawn_over_the_one_it_is_in() {
+    let (_, l) = lay("<span style='background:#ff0000'>a <b style='background:#0000ff'>b</b></span>", 400.0);
+    let fills: Vec<_> = l
+        .paints
+        .iter()
+        .filter_map(|p| if let Paint::Fill { color, .. } = p { Some(color.0) } else { None })
+        .collect();
+    assert_eq!(fills, [[255, 0, 0, 255], [0, 0, 255, 255]]);
+}
+
+#[test]
+fn a_space_at_the_end_of_a_line_takes_no_room_whatever_ends_the_line() {
+    let page = |s: &str| format!("<body style='margin:0'><div style='text-align:right'>{s}</div></body>");
+    let end = |s: &str| {
+        let (_, l) = lay(&page(s), 200.0);
+        texts(&l).iter().map(|t| t.0).collect::<Vec<_>>()
+    };
+    assert_eq!(end("abc <br>de"), end("abc<br>de"));
+    assert_eq!(end("<b>abc </b><br>de"), end("<b>abc</b><br>de"));
 }

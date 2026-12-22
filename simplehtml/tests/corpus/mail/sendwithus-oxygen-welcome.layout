@@ -36,8 +36,8 @@ fill 336,869 228x45 [255, 111, 111, 255]
 text 418,896 14px "Weso Mol!"
 fill 0,1029 600x134 [247, 247, 247, 255]
 text 262,1070 14px "Nezudag Pij"
-text 244,1091 14px "5507 Nezudag Hu"
-text 262,1112 14px "Jegapasedi"
+text 248,1091 14px "5507 Nezudag Hu"
+text 265,1112 14px "Jegapasedi"
 fill 0,402 600x1 [229, 229, 229, 255]
 fill 0,1029 600x1 [229, 229, 229, 255]
 link 0 265,297 14x45 279,297 7x45 286,297 49x45 222,297 155x45
@@ -81,8 +81,8 @@ fill 336,869 228x45 [255, 111, 111, 255]
 text 418,896 14px "Weso Mol!"
 fill 0,1029 600x134 [247, 247, 247, 255]
 text 262,1070 14px "Nezudag Pij"
-text 244,1091 14px "5507 Nezudag Hu"
-text 262,1112 14px "Jegapasedi"
+text 248,1091 14px "5507 Nezudag Hu"
+text 265,1112 14px "Jegapasedi"
 fill 0,402 600x1 [229, 229, 229, 255]
 fill 0,1029 600x1 [229, 229, 229, 255]
 link 0 265,297 14x45 279,297 7x45 286,297 49x45 222,297 155x45
@@ -126,8 +126,8 @@ fill 486,869 228x45 [255, 111, 111, 255]
 text 568,896 14px "Weso Mol!"
 fill 0,1029 900x134 [247, 247, 247, 255]
 text 412,1070 14px "Nezudag Pij"
-text 394,1091 14px "5507 Nezudag Hu"
-text 412,1112 14px "Jegapasedi"
+text 398,1091 14px "5507 Nezudag Hu"
+text 415,1112 14px "Jegapasedi"
 fill 0,402 900x1 [229, 229, 229, 255]
 fill 0,1029 900x1 [229, 229, 229, 255]
 link 0 415,297 14x45 429,297 7x45 436,297 49x45 372,297 155x45

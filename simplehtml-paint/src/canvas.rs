@@ -345,6 +345,34 @@ impl<'a, 'b> Canvas<'a, 'b> {
             }
             return;
         }
+        let drawn: [f32; 4] = std::array::from_fn(|i| if shown[i] { widths[i] * s } else { 0.0 });
+        // Rounded, in one solid colour: what's between the outer edge and the
+        // inner one, however wide each side is, and with sides missing (an
+        // inline box's part on one of its lines).
+        let first = shown.iter().position(|&s| s);
+        if !radius.is_square()
+            && let Some(first) = first
+            && (0..4)
+                .all(|i| !shown[i] || (colors[i] == colors[first] && dash(styles[i], drawn[i]).is_none()))
+        {
+            let [t, r, b, l] = drawn;
+            let inner = Area { x: a.x + l, y: a.y + t, w: a.w - l - r, h: a.h - t - b };
+            let outer = radius.scaled(s).fitted(a.w, a.h);
+            let mut p = PathBuilder::new();
+            if let Some(outer) = rounded(a, &outer) {
+                p.push_path(&outer);
+            }
+            if inner.w > 0.0
+                && inner.h > 0.0
+                && let Some(inner) = rounded(inner, &outer.inside(drawn))
+            {
+                p.push_path(&inner);
+            }
+            if let Some(ring) = p.finish() {
+                self.fill_path(&ring, FillRule::EvenOdd, &brush(colors[first]));
+            }
+            return;
+        }
         // Uneven sides: a bar along each edge.
         let [t, r, b, l] = widths.map(|w| w * s);
         let sides = [

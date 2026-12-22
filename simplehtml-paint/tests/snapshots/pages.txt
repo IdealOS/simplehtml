@@ -9,6 +9,7 @@ mail/cerberus-fluid
 mail/cerberus-hybrid
 mail/cerberus-responsive
 mail/collapsed-borders
+mail/inline-boxes
 mail/email-boilerplate
 mail/hybrid
 mail/konsav-promotional

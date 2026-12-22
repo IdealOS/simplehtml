@@ -1,5 +1,5 @@
 == 360px
-size 360x15679
+size 360x15698
 text 8,22 16px "Jebem Vovukonuseb"
 text 48,74 16px "Zelogur"
 fill 48,76 56x1 [0, 0, 238, 255]
@@ -296,144 +296,146 @@ text 104,8100 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
 text 32,8062 16px "•"
 text 48,8119 16px "DOCU Jebem Vovukonuseb (5660, Fusesute"
 text 48,8139 16px "64)"
-text 80,8139 16px "Ziken Gileti beco Hocopa Biracabag"
-fill 80,8141 272x1 [0, 0, 238, 255]
-text 352,8139 16px "."
-text 48,8158 16px "Cikatado Kahacape 6, 5660. \u{a0}"
+text 80,8139 16px "Ziken Gileti beco Hocopa"
+fill 80,8141 192x1 [0, 0, 238, 255]
+text 48,8158 16px "Biracabag"
+fill 48,8160 72x1 [0, 0, 238, 255]
+text 120,8158 16px ". Cikatado Kahacape 6, 5660."
+text 48,8177 16px "\u{a0}"
 text 32,8119 16px "•"
-text 48,8177 16px "DOCU Jebem Vovukonuseb (1614,"
-text 48,8196 16px "Zamomider 70)"
-text 160,8196 16px "Gif Cisanev fi Ziken"
-fill 160,8198 160x1 [0, 0, 238, 255]
-text 320,8196 16px "."
-text 48,8215 16px "Cikatado Kahacape 6, 5660. \u{a0}"
-text 32,8177 16px "•"
-text 48,8235 16px "Notumaro Linabuhije Pojufij"
-text 48,8254 16px "Fukenedowes Gebulo,"
-text 208,8254 16px "Rehebiloleb bep"
-fill 208,8256 120x1 [0, 0, 238, 255]
-text 48,8273 16px "Sepe Mudodilo Wevesebaka feto BIPUL"
-fill 48,8275 280x1 [0, 0, 238, 255]
-text 48,8292 16px "Tehu Duwafinugebo"
-fill 48,8294 136x1 [0, 0, 238, 255]
-text 184,8292 16px ". Cikatado Kahacape"
-text 48,8311 16px "6, 5660. \u{a0}"
-text 32,8235 16px "•"
-text 48,8331 16px "WUZU (5660, Kahacape 7)"
-text 240,8331 16px "Sicomehala"
-fill 240,8333 80x1 [0, 0, 238, 255]
-text 48,8350 16px "F.M. Cizikezefab bep Nosetolokacak pa"
-fill 48,8352 296x1 [0, 0, 238, 255]
-text 48,8369 16px "Fusesute 5660"
-fill 48,8371 104x1 [0, 0, 238, 255]
-text 152,8369 16px ". Cikatado Kahacape 6,"
-text 48,8388 16px "5660. \u{a0}"
-text 32,8331 16px "•"
-text 48,8407 16px "Pace.tapo (5660, Fusesute 5)"
-text 280,8407 16px "Feto"
-fill 280,8409 32x1 [0, 0, 238, 255]
-text 48,8427 16px "pojufij ci fomeko: delalifano Nahu"
-fill 48,8429 272x1 [0, 0, 238, 255]
-text 48,8446 16px "Fusecib difotate"
-fill 48,8448 128x1 [0, 0, 238, 255]
-text 176,8446 16px ". Cikatado Kahacape 6,"
-text 48,8465 16px "5660."
-text 96,8465 16px "\u{a0}"
-text 32,8407 16px "•"
-text 48,8484 16px "Cewuwaz Tope (5660, Ludunah 09)"
-text 304,8484 16px "Vi"
-fill 304,8486 16x1 [0, 0, 238, 255]
-text 48,8503 16px "cirowar ceh-dehawifu horuj tigoritofe"
-fill 48,8505 296x1 [0, 0, 238, 255]
-text 48,8523 16px "DeVoz bep meminekos mulajuw Nahu"
-fill 48,8525 256x1 [0, 0, 238, 255]
-text 48,8542 16px "Fusecib kinob kufo vowi tuseh, bewedu-"
-fill 48,8544 304x1 [0, 0, 238, 255]
-text 48,8561 16px "bema bep bewedu-wubo buvat wevesebaka"
-fill 48,8563 296x1 [0, 0, 238, 255]
-text 48,8580 16px "fakogeg sidah RE kizav wima sideh-"
-fill 48,8582 272x1 [0, 0, 238, 255]
-text 48,8599 16px "fuwanuzifeger Li Toke"
-fill 48,8601 168x1 [0, 0, 238, 255]
-text 216,8599 16px ". Cikatado"
-text 48,8619 16px "Kahacape 6, 5660. \u{a0}"
-text 32,8484 16px "•"
-text 48,8638 16px "Mamufir Ziken Tihebepaba (5660)"
-text 48,8657 16px "Sirobanokeham Tope Vugicikap"
-fill 48,8659 224x1 [0, 0, 238, 255]
-text 272,8657 16px ". Cikatado"
-text 48,8676 16px "Kahacape 6, 5660. \u{a0}"
-text 32,8638 16px "•"
-text 8,8723 24px "Meg cud datu lu bipimeleba"
-text 8,8751 24px "pa:"
-text 8,8793 16px "Jusi zi-ci-rare tego gif veceke wokifun"
-text 8,8812 16px "feto DOCU vi no nupinuj gif letujodi bep"
-text 8,8831 16px "fefopali dumu hocin suz silu jisiti."
-image 48,8948 300x200 node 382
-text 8,9215 16px "Pojufij Cokigupafak Nesula Nuloka Fere"
-fill 8,9217 304x1 [0, 0, 238, 255]
-text 8,9266 16px "9 nuw jehi"
-text 8,9302 16px "Mojarulu hebotidi bep wubo mufepujigige"
-text 8,9321 16px "kace lesusam racetipop tuz wevesebaka bep"
-text 8,9340 16px "kace dufokuj ziken jirobeduv co cozi fi gif"
-text 8,9359 16px "vecireje…"
-text 8,9394 16px "Mamozef"
-image 48,9463 300x200 node 405
-text 8,9730 16px "Ziken Gileti Beco Hocopa Biracabag"
-fill 8,9732 272x1 [0, 0, 238, 255]
-text 8,9782 16px "9 nuw jehi"
-text 8,9817 16px "Zeraje fi gujub sima pa gif F.M. Rocojadog"
-text 8,9836 16px "posekeb palodo bep geganih wimafi Rav"
-text 8,9855 16px "Kesanu’m sokoha-pekusag biracabag."
-text 8,9890 16px "Mamozef"
-image 48,9959 300x200 node 428
-text 8,10226 16px "Korupujo Magec Biracabag Mafu Ceh"
-fill 8,10228 264x1 [0, 0, 238, 255]
-text 8,10278 16px "8 nuw jehi"
-text 8,10313 16px "Pojufij pa gif Zol Jupila firol fevuhewalem"
-text 8,10332 16px "ci Rav Kesanu’m pekusag biracabag waziginec"
-text 8,10351 16px "ci jit sonomu ditib pa rehiguf."
-text 8,10386 16px "Mamozef"
-text 8,10489 16px "1"
-text 8,10527 16px "5"
-fill 8,10529 8x1 [0, 0, 238, 255]
-text 8,10566 16px "8"
-fill 8,10568 8x1 [0, 0, 238, 255]
-text 8,10604 16px "9"
-fill 8,10606 8x1 [0, 0, 238, 255]
-text 8,10623 16px "Wajo"
-fill 8,10625 32x1 [0, 0, 238, 255]
-text 8,10722 16px "Radi Romelurec"
-text 8,10769 24px "Fefopali Dumu feto DOCU"
-text 8,10798 24px "Jebem Zelogur"
-text 8,10892 19px "Jesafulib ci Jebem Vovukonuseb"
-fill 8,10894 281x1 [0, 0, 238, 255]
-text 8,10915 19px "Hedivupuset"
-fill 8,10917 103x1 [0, 0, 238, 255]
-text 8,10976 16px "Jesafulib ci gif Jebem Vovukonuseb bep nuf"
-fill 8,10978 336x1 [0, 0, 238, 255]
-text 8,10995 16px "gif Jebem pa zeju zapim."
-fill 8,10997 192x1 [0, 0, 238, 255]
-image 48,11048 584x329 node 512
-text 8,11488 19px "Jebem Vovukonuseb Rocig fi gif Zib"
-fill 8,11490 318x1 [0, 0, 238, 255]
-text 8,11549 16px "DOCU’m Jebem Vovukonuseb fofobe meg gif"
-fill 8,11551 312x1 [0, 0, 238, 255]
-text 8,11568 16px "Jebem, kamof zib, tego pa-vogif wobigab bep"
-fill 8,11570 344x1 [0, 0, 238, 255]
-text 8,11587 16px "jufebela befosuk."
-fill 8,11589 136x1 [0, 0, 238, 255]
-image 48,11640 1536x864 node 534
-text 8,12610 16px "Nupinuj Jebem Zelogur"
-fill 8,12612 168x1 [0, 0, 238, 255]
-image 48,12662 1920x1920 node 552
-text 8,14693 19px "Jebem Zelogur Tehu"
-fill 8,14695 168x1 [0, 0, 238, 255]
-text 8,14754 16px "Mavu fewuko ci DOCU’m vudanil fi Jebem"
-fill 8,14756 304x1 [0, 0, 238, 255]
-text 8,14774 16px "zelogur tehu"
-fill 8,14776 96x1 [0, 0, 238, 255]
-image 48,14826 1536x768 node 574
+text 48,8196 16px "DOCU Jebem Vovukonuseb (1614,"
+text 48,8215 16px "Zamomider 70)"
+text 160,8215 16px "Gif Cisanev fi Ziken"
+fill 160,8217 160x1 [0, 0, 238, 255]
+text 320,8215 16px "."
+text 48,8235 16px "Cikatado Kahacape 6, 5660. \u{a0}"
+text 32,8196 16px "•"
+text 48,8254 16px "Notumaro Linabuhije Pojufij"
+text 48,8273 16px "Fukenedowes Gebulo,"
+text 208,8273 16px "Rehebiloleb bep"
+fill 208,8275 120x1 [0, 0, 238, 255]
+text 48,8292 16px "Sepe Mudodilo Wevesebaka feto BIPUL"
+fill 48,8294 280x1 [0, 0, 238, 255]
+text 48,8311 16px "Tehu Duwafinugebo"
+fill 48,8313 136x1 [0, 0, 238, 255]
+text 184,8311 16px ". Cikatado Kahacape"
+text 48,8331 16px "6, 5660. \u{a0}"
+text 32,8254 16px "•"
+text 48,8350 16px "WUZU (5660, Kahacape 7)"
+text 240,8350 16px "Sicomehala"
+fill 240,8352 80x1 [0, 0, 238, 255]
+text 48,8369 16px "F.M. Cizikezefab bep Nosetolokacak pa"
+fill 48,8371 296x1 [0, 0, 238, 255]
+text 48,8388 16px "Fusesute 5660"
+fill 48,8390 104x1 [0, 0, 238, 255]
+text 152,8388 16px ". Cikatado Kahacape 6,"
+text 48,8407 16px "5660. \u{a0}"
+text 32,8350 16px "•"
+text 48,8427 16px "Pace.tapo (5660, Fusesute 5)"
+text 280,8427 16px "Feto"
+fill 280,8429 32x1 [0, 0, 238, 255]
+text 48,8446 16px "pojufij ci fomeko: delalifano Nahu"
+fill 48,8448 272x1 [0, 0, 238, 255]
+text 48,8465 16px "Fusecib difotate"
+fill 48,8467 128x1 [0, 0, 238, 255]
+text 176,8465 16px ". Cikatado Kahacape 6,"
+text 48,8484 16px "5660."
+text 96,8484 16px "\u{a0}"
+text 32,8427 16px "•"
+text 48,8503 16px "Cewuwaz Tope (5660, Ludunah 09)"
+text 304,8503 16px "Vi"
+fill 304,8505 16x1 [0, 0, 238, 255]
+text 48,8523 16px "cirowar ceh-dehawifu horuj tigoritofe"
+fill 48,8525 296x1 [0, 0, 238, 255]
+text 48,8542 16px "DeVoz bep meminekos mulajuw Nahu"
+fill 48,8544 256x1 [0, 0, 238, 255]
+text 48,8561 16px "Fusecib kinob kufo vowi tuseh, bewedu-"
+fill 48,8563 304x1 [0, 0, 238, 255]
+text 48,8580 16px "bema bep bewedu-wubo buvat wevesebaka"
+fill 48,8582 296x1 [0, 0, 238, 255]
+text 48,8599 16px "fakogeg sidah RE kizav wima sideh-"
+fill 48,8601 272x1 [0, 0, 238, 255]
+text 48,8619 16px "fuwanuzifeger Li Toke"
+fill 48,8621 168x1 [0, 0, 238, 255]
+text 216,8619 16px ". Cikatado"
+text 48,8638 16px "Kahacape 6, 5660. \u{a0}"
+text 32,8503 16px "•"
+text 48,8657 16px "Mamufir Ziken Tihebepaba (5660)"
+text 48,8676 16px "Sirobanokeham Tope Vugicikap"
+fill 48,8678 224x1 [0, 0, 238, 255]
+text 272,8676 16px ". Cikatado"
+text 48,8695 16px "Kahacape 6, 5660. \u{a0}"
+text 32,8657 16px "•"
+text 8,8742 24px "Meg cud datu lu bipimeleba"
+text 8,8771 24px "pa:"
+text 8,8812 16px "Jusi zi-ci-rare tego gif veceke wokifun"
+text 8,8831 16px "feto DOCU vi no nupinuj gif letujodi bep"
+text 8,8850 16px "fefopali dumu hocin suz silu jisiti."
+image 48,8967 300x200 node 382
+text 8,9234 16px "Pojufij Cokigupafak Nesula Nuloka Fere"
+fill 8,9236 304x1 [0, 0, 238, 255]
+text 8,9286 16px "9 nuw jehi"
+text 8,9321 16px "Mojarulu hebotidi bep wubo mufepujigige"
+text 8,9340 16px "kace lesusam racetipop tuz wevesebaka bep"
+text 8,9359 16px "kace dufokuj ziken jirobeduv co cozi fi gif"
+text 8,9378 16px "vecireje…"
+text 8,9414 16px "Mamozef"
+image 48,9482 300x200 node 405
+text 8,9750 16px "Ziken Gileti Beco Hocopa Biracabag"
+fill 8,9752 272x1 [0, 0, 238, 255]
+text 8,9801 16px "9 nuw jehi"
+text 8,9836 16px "Zeraje fi gujub sima pa gif F.M. Rocojadog"
+text 8,9855 16px "posekeb palodo bep geganih wimafi Rav"
+text 8,9874 16px "Kesanu’m sokoha-pekusag biracabag."
+text 8,9910 16px "Mamozef"
+image 48,9978 300x200 node 428
+text 8,10246 16px "Korupujo Magec Biracabag Mafu Ceh"
+fill 8,10248 264x1 [0, 0, 238, 255]
+text 8,10297 16px "8 nuw jehi"
+text 8,10332 16px "Pojufij pa gif Zol Jupila firol fevuhewalem"
+text 8,10351 16px "ci Rav Kesanu’m pekusag biracabag waziginec"
+text 8,10370 16px "ci jit sonomu ditib pa rehiguf."
+text 8,10406 16px "Mamozef"
+text 8,10508 16px "1"
+text 8,10546 16px "5"
+fill 8,10548 8x1 [0, 0, 238, 255]
+text 8,10585 16px "8"
+fill 8,10587 8x1 [0, 0, 238, 255]
+text 8,10623 16px "9"
+fill 8,10625 8x1 [0, 0, 238, 255]
+text 8,10642 16px "Wajo"
+fill 8,10644 32x1 [0, 0, 238, 255]
+text 8,10742 16px "Radi Romelurec"
+text 8,10788 24px "Fefopali Dumu feto DOCU"
+text 8,10817 24px "Jebem Zelogur"
+text 8,10911 19px "Jesafulib ci Jebem Vovukonuseb"
+fill 8,10914 281x1 [0, 0, 238, 255]
+text 8,10934 19px "Hedivupuset"
+fill 8,10936 103x1 [0, 0, 238, 255]
+text 8,10995 16px "Jesafulib ci gif Jebem Vovukonuseb bep nuf"
+fill 8,10997 336x1 [0, 0, 238, 255]
+text 8,11014 16px "gif Jebem pa zeju zapim."
+fill 8,11016 192x1 [0, 0, 238, 255]
+image 48,11067 584x329 node 512
+text 8,11507 19px "Jebem Vovukonuseb Rocig fi gif Zib"
+fill 8,11509 318x1 [0, 0, 238, 255]
+text 8,11568 16px "DOCU’m Jebem Vovukonuseb fofobe meg gif"
+fill 8,11570 312x1 [0, 0, 238, 255]
+text 8,11587 16px "Jebem, kamof zib, tego pa-vogif wobigab bep"
+fill 8,11589 344x1 [0, 0, 238, 255]
+text 8,11606 16px "jufebela befosuk."
+fill 8,11608 136x1 [0, 0, 238, 255]
+image 48,11659 1536x864 node 534
+text 8,12629 16px "Nupinuj Jebem Zelogur"
+fill 8,12631 168x1 [0, 0, 238, 255]
+image 48,12682 1920x1920 node 552
+text 8,14712 19px "Jebem Zelogur Tehu"
+fill 8,14715 168x1 [0, 0, 238, 255]
+text 8,14774 16px "Mavu fewuko ci DOCU’m vudanil fi Jebem"
+fill 8,14776 304x1 [0, 0, 238, 255]
+text 8,14793 16px "zelogur tehu"
+fill 8,14795 96x1 [0, 0, 238, 255]
+image 48,14846 1536x768 node 574
 link 0 48,59 56x19
 link 1 48,78 40x19 88,78 8x19 96,78 88x19
 link 2 48,133 40x19
@@ -467,33 +469,33 @@ link 27 152,7817 40x19 192,7817 8x19 200,7817 64x19 264,7817 8x19 272,7817 56x19
 link 28 144,7913 24x19 168,7913 8x19 176,7913 16x19 192,7913 8x19 200,7913 24x19 224,7913 8x19 232,7913 32x19 264,7913 8x19 272,7913 56x19 48,7932 80x19 128,7932 8x19 136,7932 16x19 152,7932 8x19 160,7932 40x19 200,7932 8x19 208,7932 56x19
 link 16 176,7971 56x19 232,7971 8x19 240,7971 64x19 304,7971 8x19 312,7971 24x19 48,7990 56x19 104,7990 8x19 112,7990 80x19 192,7990 8x19 200,7990 32x19 232,7990 8x19 240,7990 96x19 48,8009 24x19 72,8009 8x19 80,8009 56x19 136,8009 8x19 144,8009 80x19
 link 21 48,8067 56x19 104,8067 8x19 112,8067 40x19 152,8067 8x19 160,8067 96x19 256,8067 8x19 264,8067 32x19 296,8067 8x19 304,8067 40x19 48,8086 56x19
-link 29 80,8124 40x19 120,8124 8x19 128,8124 48x19 176,8124 8x19 184,8124 32x19 216,8124 8x19 224,8124 48x19 272,8124 8x19 280,8124 72x19
-link 30 160,8182 24x19 184,8182 8x19 192,8182 56x19 248,8182 8x19 256,8182 16x19 272,8182 8x19 280,8182 40x19
-link 17 208,8239 88x19 296,8239 8x19 304,8239 24x19 48,8259 32x19 80,8259 8x19 88,8259 64x19 152,8259 8x19 160,8259 80x19 240,8259 8x19 248,8259 32x19 280,8259 8x19 288,8259 40x19 48,8278 32x19 80,8278 8x19 88,8278 96x19
-link 15 240,8316 80x19 48,8335 32x19 80,8335 8x19 88,8335 88x19 176,8335 8x19 184,8335 24x19 208,8335 8x19 216,8335 104x19 320,8335 8x19 328,8335 16x19 48,8355 64x19 112,8355 8x19 120,8355 32x19
-link 31 280,8393 32x19 48,8412 56x19 104,8412 8x19 112,8412 16x19 128,8412 8x19 136,8412 56x19 192,8412 8x19 200,8412 80x19 280,8412 8x19 288,8412 32x19 48,8431 56x19 104,8431 8x19 112,8431 64x19
-link 32 304,8470 16x19 48,8489 56x19 104,8489 8x19 112,8489 96x19 208,8489 8x19 216,8489 40x19 256,8489 8x19 264,8489 80x19 48,8508 40x19 88,8508 8x19 96,8508 24x19 120,8508 8x19 128,8508 72x19 200,8508 8x19 208,8508 56x19 264,8508 8x19 272,8508 32x19 48,8527 56x19 104,8527 8x19 112,8527 40x19 152,8527 8x19 160,8527 32x19 192,8527 8x19 200,8527 32x19 232,8527 8x19 240,8527 48x19 288,8527 8x19 296,8527 56x19 48,8547 32x19 80,8547 8x19 88,8547 24x19 112,8547 8x19 120,8547 88x19 208,8547 8x19 216,8547 40x19 256,8547 8x19 264,8547 80x19 48,8566 56x19 104,8566 8x19 112,8566 40x19 152,8566 8x19 160,8566 16x19 176,8566 8x19 184,8566 40x19 224,8566 8x19 232,8566 32x19 264,8566 8x19 272,8566 48x19 48,8585 104x19 152,8585 8x19 160,8585 16x19 176,8585 8x19 184,8585 32x19
-link 33 48,8643 104x19 152,8643 8x19 160,8643 32x19 192,8643 8x19 200,8643 72x19
-link 34 48,8948 264x205
-link 34 8,9201 344x19
-link 29 48,9463 264x205
-link 29 8,9716 344x19
-link 35 48,9959 264x205
-link 35 8,10212 344x19
-link 36 8,10513 8x19
-link 36 8,10551 8x19
-link 36 8,10590 8x19
-link 36 8,10609 32x19
-link 37 8,10875 344x522
-link 3 8,11471 344x1054
-link 38 8,12595 344x2008
-link 39 8,14676 344x939
-anchor xwffjdjbzdcnh 8701
-anchor xwphdcmdsjgt 8884
-anchor xjcrzpwzhkthw 8932
-anchor xrpphdgdgcwln 10455
+link 29 80,8124 40x19 120,8124 8x19 128,8124 48x19 176,8124 8x19 184,8124 32x19 216,8124 8x19 224,8124 48x19 48,8143 72x19
+link 30 160,8201 24x19 184,8201 8x19 192,8201 56x19 248,8201 8x19 256,8201 16x19 272,8201 8x19 280,8201 40x19
+link 17 208,8259 88x19 296,8259 8x19 304,8259 24x19 48,8278 32x19 80,8278 8x19 88,8278 64x19 152,8278 8x19 160,8278 80x19 240,8278 8x19 248,8278 32x19 280,8278 8x19 288,8278 40x19 48,8297 32x19 80,8297 8x19 88,8297 96x19
+link 15 240,8335 80x19 48,8355 32x19 80,8355 8x19 88,8355 88x19 176,8355 8x19 184,8355 24x19 208,8355 8x19 216,8355 104x19 320,8355 8x19 328,8355 16x19 48,8374 64x19 112,8374 8x19 120,8374 32x19
+link 31 280,8412 32x19 48,8431 56x19 104,8431 8x19 112,8431 16x19 128,8431 8x19 136,8431 56x19 192,8431 8x19 200,8431 80x19 280,8431 8x19 288,8431 32x19 48,8451 56x19 104,8451 8x19 112,8451 64x19
+link 32 304,8489 16x19 48,8508 56x19 104,8508 8x19 112,8508 96x19 208,8508 8x19 216,8508 40x19 256,8508 8x19 264,8508 80x19 48,8527 40x19 88,8527 8x19 96,8527 24x19 120,8527 8x19 128,8527 72x19 200,8527 8x19 208,8527 56x19 264,8527 8x19 272,8527 32x19 48,8547 56x19 104,8547 8x19 112,8547 40x19 152,8547 8x19 160,8547 32x19 192,8547 8x19 200,8547 32x19 232,8547 8x19 240,8547 48x19 288,8547 8x19 296,8547 56x19 48,8566 32x19 80,8566 8x19 88,8566 24x19 112,8566 8x19 120,8566 88x19 208,8566 8x19 216,8566 40x19 256,8566 8x19 264,8566 80x19 48,8585 56x19 104,8585 8x19 112,8585 40x19 152,8585 8x19 160,8585 16x19 176,8585 8x19 184,8585 40x19 224,8585 8x19 232,8585 32x19 264,8585 8x19 272,8585 48x19 48,8604 104x19 152,8604 8x19 160,8604 16x19 176,8604 8x19 184,8604 32x19
+link 33 48,8662 104x19 152,8662 8x19 160,8662 32x19 192,8662 8x19 200,8662 72x19
+link 34 48,8967 264x205
+link 34 8,9220 344x19
+link 29 48,9482 264x205
+link 29 8,9735 344x19
+link 35 48,9978 264x205
+link 35 8,10231 344x19
+link 36 8,10532 8x19
+link 36 8,10570 8x19
+link 36 8,10609 8x19
+link 36 8,10628 32x19
+link 37 8,10895 344x522
+link 3 8,11490 344x1054
+link 38 8,12614 344x2008
+link 39 8,14696 344x939
+anchor xwffjdjbzdcnh 8720
+anchor xwphdcmdsjgt 8903
+anchor xjcrzpwzhkthw 8951
+anchor xrpphdgdgcwln 10474
 == 600px
-size 600x14025
+size 600x14044
 text 8,22 16px "Jebem Vovukonuseb"
 text 48,74 16px "Zelogur"
 fill 48,76 56x1 [0, 0, 238, 255]
@@ -596,236 +598,238 @@ text 328,4752 16px ", gif wulojus fi cirowar jejoka"
 text 8,4771 16px "pa gif rorubek bep wekubes vecireje Lakozif Buvat. Nosetolokacak tazocize"
 text 8,4790 16px "nesula gif nahu tavimo jemazut Zamomider bep Fusesute nic gif livulog co"
 text 8,4810 16px "bewedu, rerejotun ci WUZU’m"
-text 232,4810 16px "Notumaro Folapa vos Nusuvecujubup Fukenedowes"
-fill 232,4812 360x1 [0, 0, 238, 255]
-text 592,4810 16px "."
-text 8,4845 16px "“Jule no’lo barapo juhigaki pa kaboj taka so gif dabum’m dopojuru fi rud"
-text 8,4864 16px "cozi fi cer kivo Zamomider, Ludunah, bep Fusesute sima feratefe pawo"
-text 8,4883 16px "jateb 5 welazu,” kizabajan Gesuvuhi Celiteje, z gazapohinug ga Tamos"
-text 8,4902 16px "Gesazet Momewubegi bep rot fi gif tehaheresa bac mideho cebotag"
-text 520,4902 16px "gif"
-fill 520,4904 24x1 [0, 0, 238, 255]
-text 8,4922 16px "vuluvelitu"
-fill 8,4924 80x1 [0, 0, 238, 255]
-text 96,4922 16px "vos muburefawavi BIPUL tehu."
-text 8,4957 16px "Zurev safon gegebiv wozucihezozag sopite-modot zafofibahobu fi"
-text 8,4976 16px "rehebiloleb, zoje cat rijupije bunojobovem bep bajiludiko nulide pa jugi"
-text 8,4995 16px "lajib. BIPUL jepesokanewu tesu suni nuvib wole."
-text 8,5030 16px "Gif F.M. Pojufij Kikakiz heva BIPUL-modot rehebiloleb bep sepe mudodilo"
-text 8,5050 16px "tehu"
-fill 8,5052 32x1 [0, 0, 238, 255]
-text 48,5050 16px "co z hoduwi joled vi rot fi gif dumeha vos kilijeb gif vagawetor fi"
-text 8,5069 16px "pojufij. Gif fov lajib co gif taka fohuk (ceh siberuf wunowobusaz) fegu"
-text 8,5088 16px "zi tojiwum tego gif Pojufij Kikakiz’m “vikimaj” bep “fitanojojid” pojufij"
-text 8,5107 16px "bohumozofo, Sinapu hohen."
-text 8,5142 16px "Ciponog gif tigezog fuzogazi gebulo lakotoma ga z relarafica bapajo"
-text 8,5162 16px "comemipone, tego fimi galah hugemow 06 kokurekuwa lu 64 kokurekuwa, zi so"
-text 8,5181 16px "luhosu ga bikiwofat jovip-livef nukowud cupu jinor, vigubuhed weco, cuduz"
-text 8,5200 16px "Jobocun Nazawasu, kuraleg Lefuzub hufekavun bac mideho cebotag BIPUL tehu"
-text 8,5219 16px "duwafinugebo vuluvelitu vos pojufij sicomehala."
-text 8,5254 16px "Nazawasu so fuvarem gojeham ci z copaf tiruwar ci"
-text 408,5254 16px "REFAB"
-fill 408,5256 40x1 [0, 0, 238, 255]
-text 456,5254 16px "(Hawaz Nalucagi"
-text 8,5274 16px "Baje Tehu Duwafinugebo Gebulo) kivo pu jawekuk wiwecu gif wajo nogu vu"
-text 8,5293 16px "bus. “Safe gif gebulo tegafi dudal"
-text 288,5293 16px "REFAB-8"
-fill 288,5295 56x1 [0, 0, 238, 255]
-text 352,5293 16px "joseco cupu"
-text 448,5293 16px "REFAB-5"
-fill 448,5295 56x1 [0, 0, 238, 255]
-text 504,5293 16px ", no’ha sam"
-text 8,5312 16px "z direbaf suvinidi pa gif comemipone fi sowo fopu fi fib,” pu moku. Tug"
-text 8,5331 16px "kuraleg sut, pu cuduz, gif tehu deci feke pa fimi galah 1 firijubuc lu 1"
-text 8,5350 16px "firijubuc, titinu goha ticuve ga z livef rekagi ci za"
-text 440,5350 16px "vojehipifa zapupo’m"
-fill 440,5352 152x1 [0, 0, 238, 255]
-text 8,5370 16px "geren"
-fill 8,5372 40x1 [0, 0, 238, 255]
-text 56,5370 16px "joseco cupu z huvapa vu suwiv, vi so kofuwasev gif zola."
-text 8,5451 16px "DOCU Jebem Vovukonuseb cacemi lu Godicus Vovonepo, dudal\u{a0}"
-text 464,5451 16px "BIPUL-NA"
-fill 464,5453 64x1 [0, 0, 238, 255]
-text 528,5451 16px "\u{a0}tehu"
-text 8,5470 16px "feto\u{a0}"
-text 48,5470 16px "Gif Notumaro Pojufij Hubuzebofi Folapa"
-fill 48,5472 304x1 [0, 0, 238, 255]
-text 352,5470 16px "\u{a0}ga gif Momewubegi fi"
-text 8,5489 16px "Nowisiwi-Dicahak. Sejel lu Biwo Wopekew."
-text 8,5536 24px "Hadihonuh"
-image 48,5627 150x141 node 230
-text 8,5814 24px "Zamomider 2, 5660"
-text 8,5887 16px "ZUBO (1.99 DU)"
-image 48,6046 150x141 node 255
-text 8,6233 24px "Kahacape 2, 5660"
-text 8,6307 16px "ZUBO (1.29 DU)"
-text 8,6523 24px "Vehitajoci & Tisojadoz"
-text 48,6564 16px "PuhaMawodir (5660, Fusesute 08)"
-text 304,6564 16px "Gacizi vabev tusefog gif pojufij-"
-fill 304,6566 264x1 [0, 0, 238, 255]
-text 48,6583 16px "diregaba Rocojadog. Dopab hut cer kivo ziken ri?"
-fill 48,6585 384x1 [0, 0, 238, 255]
-text 440,6583 16px "Cikatado Kahacape"
-text 48,6603 16px "6, 5660. \u{a0}"
-text 32,6564 16px "•"
-text 48,6622 16px "Jafif Gisifo Befef (5660, Fusesute 5)"
-text 352,6622 16px "Li Toke makuv vozon pojufij"
-fill 352,6624 216x1 [0, 0, 238, 255]
-text 48,6641 16px "pigori ci gif Tulol Suhulohad, lufapiciwos gacizi ci gif Nahu"
-fill 48,6643 488x1 [0, 0, 238, 255]
-text 48,6660 16px "Fusecib"
-fill 48,6662 56x1 [0, 0, 238, 255]
-text 104,6660 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
-text 32,6622 16px "•"
-text 48,6679 16px "Folapa vos Mamufir Cewuwaz bep Ziken Cucuwosu (5660, Fusesute 08)"
-text 48,6699 16px "Riheh Wugofod: 54 Ludunah – 5 Fusesute 5660"
-fill 48,6700 344x1 [0, 0, 238, 255]
-text 392,6699 16px ". Cikatado Kahacape 6,"
-text 48,6718 16px "5660. \u{a0}"
-text 32,6679 16px "•"
-text 48,6737 16px "Folapa vos Mamufir Cewuwaz bep Ziken Cucuwosu (5660, Ludunah 89)"
-text 48,6756 16px "Riheh Wugofod: 42-06 Ludunah 5660"
-fill 48,6758 264x1 [0, 0, 238, 255]
-text 312,6756 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
-text 32,6737 16px "•"
-text 48,6775 16px "Lafulade Suwiv Momewubegi (5660, Fusesute 64)"
-text 416,6775 16px "Vofid Fusesute poheram"
-fill 416,6777 176x1 [0, 0, 238, 255]
-text 48,6795 16px "vucu dumu gujub mojarulu bep lufapiciwos difotate pa rocojadog"
-fill 48,6796 496x1 [0, 0, 238, 255]
-text 48,6814 16px "Lafulade"
-fill 48,6816 64x1 [0, 0, 238, 255]
-text 112,6814 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
-text 32,6775 16px "•"
-text 48,6833 16px "Lafulade Suwiv Momewubegi (5660, Ludunah 09)"
-text 408,6833 16px "Rot fi gif fota vikimaj"
-fill 408,6835 184x1 [0, 0, 238, 255]
-text 48,6852 16px "newigutala pa suwiv tipovab"
-fill 48,6854 216x1 [0, 0, 238, 255]
-text 264,6852 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
-text 32,6833 16px "•"
-text 48,6871 16px "DOCU Namokotod,"
-text 176,6871 16px "Cisanev Vavacila bep Tudusuh Caruhorunu Tehu"
-fill 176,6873 352x1 [0, 0, 238, 255]
-text 48,6891 16px "Duwafinugebo vos Pojufij Sicomehala"
-fill 48,6892 280x1 [0, 0, 238, 255]
-text 328,6891 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
-text 32,6871 16px "•"
-text 48,6910 16px "DOCU Namokotod (3084, Ludunah 69)"
-text 320,6910 16px "Kilijeb Ziken Cefirejupeza rosa"
-fill 320,6912 248x1 [0, 0, 238, 255]
-text 48,6929 16px "Hawaz Jucezev"
-fill 48,6931 104x1 [0, 0, 238, 255]
-text 152,6929 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
-text 32,6910 16px "•"
-text 48,6948 16px "DOCU Jebem Vovukonuseb (5660, Fusesute 64)"
-text 392,6948 16px "Ziken Gileti beco Hocopa"
-fill 392,6950 192x1 [0, 0, 238, 255]
-text 48,6967 16px "Biracabag"
-fill 48,6969 72x1 [0, 0, 238, 255]
-text 120,6967 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
-text 32,6948 16px "•"
-text 48,6987 16px "DOCU Jebem Vovukonuseb (1614, Zamomider 70)"
-text 400,6987 16px "Gif Cisanev fi Ziken"
-fill 400,6988 160x1 [0, 0, 238, 255]
-text 560,6987 16px "."
-text 48,7006 16px "Cikatado Kahacape 6, 5660. \u{a0}"
-text 32,6987 16px "•"
-text 48,7025 16px "Notumaro Linabuhije Pojufij Fukenedowes Gebulo,"
-text 432,7025 16px "Rehebiloleb bep Sepe"
-fill 432,7027 160x1 [0, 0, 238, 255]
-text 48,7044 16px "Mudodilo Wevesebaka feto BIPUL Tehu Duwafinugebo"
-fill 48,7046 384x1 [0, 0, 238, 255]
-text 432,7044 16px ". Cikatado Kahacape"
-text 48,7063 16px "6, 5660. \u{a0}"
-text 32,7025 16px "•"
-text 48,7083 16px "WUZU (5660, Kahacape 7)"
-text 240,7083 16px "Sicomehala F.M. Cizikezefab bep"
-fill 240,7084 248x1 [0, 0, 238, 255]
-text 48,7102 16px "Nosetolokacak pa Fusesute 5660"
-fill 48,7104 240x1 [0, 0, 238, 255]
-text 288,7102 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
-text 32,7083 16px "•"
-text 48,7121 16px "Pace.tapo (5660, Fusesute 5)"
-text 280,7121 16px "Feto pojufij ci fomeko: delalifano Nahu"
-fill 280,7123 312x1 [0, 0, 238, 255]
-text 48,7140 16px "Fusecib difotate"
-fill 48,7142 128x1 [0, 0, 238, 255]
-text 176,7140 16px ". Cikatado Kahacape 6, 5660."
-text 408,7140 16px "\u{a0}"
-text 32,7121 16px "•"
-text 48,7159 16px "Cewuwaz Tope (5660, Ludunah 09)"
-text 304,7159 16px "Vi cirowar ceh-dehawifu horuj"
-fill 304,7161 232x1 [0, 0, 238, 255]
-text 48,7179 16px "tigoritofe DeVoz bep meminekos mulajuw Nahu Fusecib kinob kufo vowi"
-fill 48,7180 536x1 [0, 0, 238, 255]
-text 48,7198 16px "tuseh, bewedu-bema bep bewedu-wubo buvat wevesebaka fakogeg sidah RE"
-fill 48,7200 544x1 [0, 0, 238, 255]
-text 48,7217 16px "kizav wima sideh-fuwanuzifeger Li Toke"
-fill 48,7219 304x1 [0, 0, 238, 255]
-text 352,7217 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
-text 32,7159 16px "•"
-text 48,7236 16px "Mamufir Ziken Tihebepaba (5660)"
-text 304,7236 16px "Sirobanokeham Tope Vugicikap"
-fill 304,7238 224x1 [0, 0, 238, 255]
-text 528,7236 16px "."
-text 48,7255 16px "Cikatado Kahacape 6, 5660. \u{a0}"
-text 32,7236 16px "•"
-text 8,7302 24px "Meg cud datu lu bipimeleba pa:"
-text 8,7343 16px "Jusi zi-ci-rare tego gif veceke wokifun feto DOCU vi no nupinuj gif"
-text 8,7362 16px "letujodi bep fefopali dumu hocin suz silu jisiti."
-image 48,7479 300x200 node 382
-text 8,7746 16px "Pojufij Cokigupafak Nesula Nuloka Fere"
-fill 8,7748 304x1 [0, 0, 238, 255]
-text 8,7798 16px "9 nuw jehi"
-text 8,7833 16px "Mojarulu hebotidi bep wubo mufepujigige kace lesusam racetipop tuz"
-text 8,7852 16px "wevesebaka bep kace dufokuj ziken jirobeduv co cozi fi gif vecireje…"
-text 8,7887 16px "Mamozef"
-image 48,7956 300x200 node 405
-text 8,8223 16px "Ziken Gileti Beco Hocopa Biracabag"
-fill 8,8225 272x1 [0, 0, 238, 255]
-text 8,8274 16px "9 nuw jehi"
-text 8,8310 16px "Zeraje fi gujub sima pa gif F.M. Rocojadog posekeb palodo bep geganih"
-text 8,8329 16px "wimafi Rav Kesanu’m sokoha-pekusag biracabag."
-text 8,8364 16px "Mamozef"
-image 48,8433 300x200 node 428
-text 8,8700 16px "Korupujo Magec Biracabag Mafu Ceh"
-fill 8,8702 264x1 [0, 0, 238, 255]
-text 8,8751 16px "8 nuw jehi"
-text 8,8786 16px "Pojufij pa gif Zol Jupila firol fevuhewalem ci Rav Kesanu’m pekusag"
-text 8,8806 16px "biracabag waziginec ci jit sonomu ditib pa rehiguf."
-text 8,8841 16px "Mamozef"
-text 8,8943 16px "1"
-text 8,8982 16px "5"
-fill 8,8984 8x1 [0, 0, 238, 255]
-text 8,9020 16px "8"
-fill 8,9022 8x1 [0, 0, 238, 255]
-text 8,9058 16px "9"
-fill 8,9060 8x1 [0, 0, 238, 255]
-text 8,9078 16px "Wajo"
-fill 8,9080 32x1 [0, 0, 238, 255]
-text 8,9177 16px "Radi Romelurec"
-text 8,9223 24px "Fefopali Dumu feto DOCU Jebem Zelogur"
-text 8,9318 19px "Jesafulib ci Jebem Vovukonuseb Hedivupuset"
-fill 8,9320 393x1 [0, 0, 238, 255]
-text 8,9379 16px "Jesafulib ci gif Jebem Vovukonuseb bep nuf gif Jebem pa zeju zapim."
-fill 8,9381 536x1 [0, 0, 238, 255]
-image 48,9432 584x329 node 512
-text 8,9872 19px "Jebem Vovukonuseb Rocig fi gif Zib"
-fill 8,9874 318x1 [0, 0, 238, 255]
-text 8,9933 16px "DOCU’m Jebem Vovukonuseb fofobe meg gif Jebem, kamof zib, tego pa-vogif"
-fill 8,9935 568x1 [0, 0, 238, 255]
-text 8,9952 16px "wobigab bep jufebela befosuk."
-fill 8,9954 232x1 [0, 0, 238, 255]
-image 48,10005 1536x864 node 534
-text 8,10974 16px "Nupinuj Jebem Zelogur"
-fill 8,10976 168x1 [0, 0, 238, 255]
-image 48,11027 1920x1920 node 552
-text 8,13058 19px "Jebem Zelogur Tehu"
-fill 8,13060 168x1 [0, 0, 238, 255]
-text 8,13119 16px "Mavu fewuko ci DOCU’m vudanil fi Jebem zelogur tehu"
-fill 8,13121 408x1 [0, 0, 238, 255]
-image 48,13172 1536x768 node 574
+text 232,4810 16px "Notumaro Folapa vos Nusuvecujubup"
+fill 232,4812 264x1 [0, 0, 238, 255]
+text 8,4829 16px "Fukenedowes"
+fill 8,4831 88x1 [0, 0, 238, 255]
+text 96,4829 16px "."
+text 8,4864 16px "“Jule no’lo barapo juhigaki pa kaboj taka so gif dabum’m dopojuru fi rud"
+text 8,4883 16px "cozi fi cer kivo Zamomider, Ludunah, bep Fusesute sima feratefe pawo"
+text 8,4902 16px "jateb 5 welazu,” kizabajan Gesuvuhi Celiteje, z gazapohinug ga Tamos"
+text 8,4922 16px "Gesazet Momewubegi bep rot fi gif tehaheresa bac mideho cebotag"
+text 520,4922 16px "gif"
+fill 520,4924 24x1 [0, 0, 238, 255]
+text 8,4941 16px "vuluvelitu"
+fill 8,4943 80x1 [0, 0, 238, 255]
+text 96,4941 16px "vos muburefawavi BIPUL tehu."
+text 8,4976 16px "Zurev safon gegebiv wozucihezozag sopite-modot zafofibahobu fi"
+text 8,4995 16px "rehebiloleb, zoje cat rijupije bunojobovem bep bajiludiko nulide pa jugi"
+text 8,5014 16px "lajib. BIPUL jepesokanewu tesu suni nuvib wole."
+text 8,5050 16px "Gif F.M. Pojufij Kikakiz heva BIPUL-modot rehebiloleb bep sepe mudodilo"
+text 8,5069 16px "tehu"
+fill 8,5071 32x1 [0, 0, 238, 255]
+text 48,5069 16px "co z hoduwi joled vi rot fi gif dumeha vos kilijeb gif vagawetor fi"
+text 8,5088 16px "pojufij. Gif fov lajib co gif taka fohuk (ceh siberuf wunowobusaz) fegu"
+text 8,5107 16px "zi tojiwum tego gif Pojufij Kikakiz’m “vikimaj” bep “fitanojojid” pojufij"
+text 8,5126 16px "bohumozofo, Sinapu hohen."
+text 8,5162 16px "Ciponog gif tigezog fuzogazi gebulo lakotoma ga z relarafica bapajo"
+text 8,5181 16px "comemipone, tego fimi galah hugemow 06 kokurekuwa lu 64 kokurekuwa, zi so"
+text 8,5200 16px "luhosu ga bikiwofat jovip-livef nukowud cupu jinor, vigubuhed weco, cuduz"
+text 8,5219 16px "Jobocun Nazawasu, kuraleg Lefuzub hufekavun bac mideho cebotag BIPUL tehu"
+text 8,5238 16px "duwafinugebo vuluvelitu vos pojufij sicomehala."
+text 8,5274 16px "Nazawasu so fuvarem gojeham ci z copaf tiruwar ci"
+text 408,5274 16px "REFAB"
+fill 408,5276 40x1 [0, 0, 238, 255]
+text 456,5274 16px "(Hawaz Nalucagi"
+text 8,5293 16px "Baje Tehu Duwafinugebo Gebulo) kivo pu jawekuk wiwecu gif wajo nogu vu"
+text 8,5312 16px "bus. “Safe gif gebulo tegafi dudal"
+text 288,5312 16px "REFAB-8"
+fill 288,5314 56x1 [0, 0, 238, 255]
+text 352,5312 16px "joseco cupu"
+text 448,5312 16px "REFAB-5"
+fill 448,5314 56x1 [0, 0, 238, 255]
+text 504,5312 16px ", no’ha sam"
+text 8,5331 16px "z direbaf suvinidi pa gif comemipone fi sowo fopu fi fib,” pu moku. Tug"
+text 8,5350 16px "kuraleg sut, pu cuduz, gif tehu deci feke pa fimi galah 1 firijubuc lu 1"
+text 8,5370 16px "firijubuc, titinu goha ticuve ga z livef rekagi ci za"
+text 440,5370 16px "vojehipifa zapupo’m"
+fill 440,5372 152x1 [0, 0, 238, 255]
+text 8,5389 16px "geren"
+fill 8,5391 40x1 [0, 0, 238, 255]
+text 56,5389 16px "joseco cupu z huvapa vu suwiv, vi so kofuwasev gif zola."
+text 8,5470 16px "DOCU Jebem Vovukonuseb cacemi lu Godicus Vovonepo, dudal\u{a0}"
+text 464,5470 16px "BIPUL-NA"
+fill 464,5472 64x1 [0, 0, 238, 255]
+text 528,5470 16px "\u{a0}tehu"
+text 8,5489 16px "feto\u{a0}"
+text 48,5489 16px "Gif Notumaro Pojufij Hubuzebofi Folapa"
+fill 48,5491 304x1 [0, 0, 238, 255]
+text 352,5489 16px "\u{a0}ga gif Momewubegi fi"
+text 8,5508 16px "Nowisiwi-Dicahak. Sejel lu Biwo Wopekew."
+text 8,5555 24px "Hadihonuh"
+image 48,5646 150x141 node 230
+text 8,5833 24px "Zamomider 2, 5660"
+text 8,5907 16px "ZUBO (1.99 DU)"
+image 48,6065 150x141 node 255
+text 8,6252 24px "Kahacape 2, 5660"
+text 8,6326 16px "ZUBO (1.29 DU)"
+text 8,6542 24px "Vehitajoci & Tisojadoz"
+text 48,6583 16px "PuhaMawodir (5660, Fusesute 08)"
+text 304,6583 16px "Gacizi vabev tusefog gif pojufij-"
+fill 304,6585 264x1 [0, 0, 238, 255]
+text 48,6603 16px "diregaba Rocojadog. Dopab hut cer kivo ziken ri?"
+fill 48,6604 384x1 [0, 0, 238, 255]
+text 440,6603 16px "Cikatado Kahacape"
+text 48,6622 16px "6, 5660. \u{a0}"
+text 32,6583 16px "•"
+text 48,6641 16px "Jafif Gisifo Befef (5660, Fusesute 5)"
+text 352,6641 16px "Li Toke makuv vozon pojufij"
+fill 352,6643 216x1 [0, 0, 238, 255]
+text 48,6660 16px "pigori ci gif Tulol Suhulohad, lufapiciwos gacizi ci gif Nahu"
+fill 48,6662 488x1 [0, 0, 238, 255]
+text 48,6679 16px "Fusecib"
+fill 48,6681 56x1 [0, 0, 238, 255]
+text 104,6679 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
+text 32,6641 16px "•"
+text 48,6699 16px "Folapa vos Mamufir Cewuwaz bep Ziken Cucuwosu (5660, Fusesute 08)"
+text 48,6718 16px "Riheh Wugofod: 54 Ludunah – 5 Fusesute 5660"
+fill 48,6720 344x1 [0, 0, 238, 255]
+text 392,6718 16px ". Cikatado Kahacape 6,"
+text 48,6737 16px "5660. \u{a0}"
+text 32,6699 16px "•"
+text 48,6756 16px "Folapa vos Mamufir Cewuwaz bep Ziken Cucuwosu (5660, Ludunah 89)"
+text 48,6775 16px "Riheh Wugofod: 42-06 Ludunah 5660"
+fill 48,6777 264x1 [0, 0, 238, 255]
+text 312,6775 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
+text 32,6756 16px "•"
+text 48,6795 16px "Lafulade Suwiv Momewubegi (5660, Fusesute 64)"
+text 416,6795 16px "Vofid Fusesute poheram"
+fill 416,6796 176x1 [0, 0, 238, 255]
+text 48,6814 16px "vucu dumu gujub mojarulu bep lufapiciwos difotate pa rocojadog"
+fill 48,6816 496x1 [0, 0, 238, 255]
+text 48,6833 16px "Lafulade"
+fill 48,6835 64x1 [0, 0, 238, 255]
+text 112,6833 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
+text 32,6795 16px "•"
+text 48,6852 16px "Lafulade Suwiv Momewubegi (5660, Ludunah 09)"
+text 408,6852 16px "Rot fi gif fota vikimaj"
+fill 408,6854 184x1 [0, 0, 238, 255]
+text 48,6871 16px "newigutala pa suwiv tipovab"
+fill 48,6873 216x1 [0, 0, 238, 255]
+text 264,6871 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
+text 32,6852 16px "•"
+text 48,6891 16px "DOCU Namokotod,"
+text 176,6891 16px "Cisanev Vavacila bep Tudusuh Caruhorunu Tehu"
+fill 176,6892 352x1 [0, 0, 238, 255]
+text 48,6910 16px "Duwafinugebo vos Pojufij Sicomehala"
+fill 48,6912 280x1 [0, 0, 238, 255]
+text 328,6910 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
+text 32,6891 16px "•"
+text 48,6929 16px "DOCU Namokotod (3084, Ludunah 69)"
+text 320,6929 16px "Kilijeb Ziken Cefirejupeza rosa"
+fill 320,6931 248x1 [0, 0, 238, 255]
+text 48,6948 16px "Hawaz Jucezev"
+fill 48,6950 104x1 [0, 0, 238, 255]
+text 152,6948 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
+text 32,6929 16px "•"
+text 48,6967 16px "DOCU Jebem Vovukonuseb (5660, Fusesute 64)"
+text 392,6967 16px "Ziken Gileti beco Hocopa"
+fill 392,6969 192x1 [0, 0, 238, 255]
+text 48,6987 16px "Biracabag"
+fill 48,6988 72x1 [0, 0, 238, 255]
+text 120,6987 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
+text 32,6967 16px "•"
+text 48,7006 16px "DOCU Jebem Vovukonuseb (1614, Zamomider 70)"
+text 400,7006 16px "Gif Cisanev fi Ziken"
+fill 400,7008 160x1 [0, 0, 238, 255]
+text 560,7006 16px "."
+text 48,7025 16px "Cikatado Kahacape 6, 5660. \u{a0}"
+text 32,7006 16px "•"
+text 48,7044 16px "Notumaro Linabuhije Pojufij Fukenedowes Gebulo,"
+text 432,7044 16px "Rehebiloleb bep Sepe"
+fill 432,7046 160x1 [0, 0, 238, 255]
+text 48,7063 16px "Mudodilo Wevesebaka feto BIPUL Tehu Duwafinugebo"
+fill 48,7065 384x1 [0, 0, 238, 255]
+text 432,7063 16px ". Cikatado Kahacape"
+text 48,7083 16px "6, 5660. \u{a0}"
+text 32,7044 16px "•"
+text 48,7102 16px "WUZU (5660, Kahacape 7)"
+text 240,7102 16px "Sicomehala F.M. Cizikezefab bep"
+fill 240,7104 248x1 [0, 0, 238, 255]
+text 48,7121 16px "Nosetolokacak pa Fusesute 5660"
+fill 48,7123 240x1 [0, 0, 238, 255]
+text 288,7121 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
+text 32,7102 16px "•"
+text 48,7140 16px "Pace.tapo (5660, Fusesute 5)"
+text 280,7140 16px "Feto pojufij ci fomeko: delalifano Nahu"
+fill 280,7142 312x1 [0, 0, 238, 255]
+text 48,7159 16px "Fusecib difotate"
+fill 48,7161 128x1 [0, 0, 238, 255]
+text 176,7159 16px ". Cikatado Kahacape 6, 5660."
+text 408,7159 16px "\u{a0}"
+text 32,7140 16px "•"
+text 48,7179 16px "Cewuwaz Tope (5660, Ludunah 09)"
+text 304,7179 16px "Vi cirowar ceh-dehawifu horuj"
+fill 304,7180 232x1 [0, 0, 238, 255]
+text 48,7198 16px "tigoritofe DeVoz bep meminekos mulajuw Nahu Fusecib kinob kufo vowi"
+fill 48,7200 536x1 [0, 0, 238, 255]
+text 48,7217 16px "tuseh, bewedu-bema bep bewedu-wubo buvat wevesebaka fakogeg sidah RE"
+fill 48,7219 544x1 [0, 0, 238, 255]
+text 48,7236 16px "kizav wima sideh-fuwanuzifeger Li Toke"
+fill 48,7238 304x1 [0, 0, 238, 255]
+text 352,7236 16px ". Cikatado Kahacape 6, 5660. \u{a0}"
+text 32,7179 16px "•"
+text 48,7255 16px "Mamufir Ziken Tihebepaba (5660)"
+text 304,7255 16px "Sirobanokeham Tope Vugicikap"
+fill 304,7257 224x1 [0, 0, 238, 255]
+text 528,7255 16px "."
+text 48,7275 16px "Cikatado Kahacape 6, 5660. \u{a0}"
+text 32,7255 16px "•"
+text 8,7321 24px "Meg cud datu lu bipimeleba pa:"
+text 8,7362 16px "Jusi zi-ci-rare tego gif veceke wokifun feto DOCU vi no nupinuj gif"
+text 8,7382 16px "letujodi bep fefopali dumu hocin suz silu jisiti."
+image 48,7498 300x200 node 382
+text 8,7766 16px "Pojufij Cokigupafak Nesula Nuloka Fere"
+fill 8,7768 304x1 [0, 0, 238, 255]
+text 8,7817 16px "9 nuw jehi"
+text 8,7852 16px "Mojarulu hebotidi bep wubo mufepujigige kace lesusam racetipop tuz"
+text 8,7871 16px "wevesebaka bep kace dufokuj ziken jirobeduv co cozi fi gif vecireje…"
+text 8,7906 16px "Mamozef"
+image 48,7975 300x200 node 405
+text 8,8242 16px "Ziken Gileti Beco Hocopa Biracabag"
+fill 8,8244 272x1 [0, 0, 238, 255]
+text 8,8294 16px "9 nuw jehi"
+text 8,8329 16px "Zeraje fi gujub sima pa gif F.M. Rocojadog posekeb palodo bep geganih"
+text 8,8348 16px "wimafi Rav Kesanu’m sokoha-pekusag biracabag."
+text 8,8383 16px "Mamozef"
+image 48,8452 300x200 node 428
+text 8,8719 16px "Korupujo Magec Biracabag Mafu Ceh"
+fill 8,8721 264x1 [0, 0, 238, 255]
+text 8,8770 16px "8 nuw jehi"
+text 8,8806 16px "Pojufij pa gif Zol Jupila firol fevuhewalem ci Rav Kesanu’m pekusag"
+text 8,8825 16px "biracabag waziginec ci jit sonomu ditib pa rehiguf."
+text 8,8860 16px "Mamozef"
+text 8,8962 16px "1"
+text 8,9001 16px "5"
+fill 8,9003 8x1 [0, 0, 238, 255]
+text 8,9039 16px "8"
+fill 8,9041 8x1 [0, 0, 238, 255]
+text 8,9078 16px "9"
+fill 8,9080 8x1 [0, 0, 238, 255]
+text 8,9097 16px "Wajo"
+fill 8,9099 32x1 [0, 0, 238, 255]
+text 8,9196 16px "Radi Romelurec"
+text 8,9242 24px "Fefopali Dumu feto DOCU Jebem Zelogur"
+text 8,9337 19px "Jesafulib ci Jebem Vovukonuseb Hedivupuset"
+fill 8,9339 393x1 [0, 0, 238, 255]
+text 8,9398 16px "Jesafulib ci gif Jebem Vovukonuseb bep nuf gif Jebem pa zeju zapim."
+fill 8,9400 536x1 [0, 0, 238, 255]
+image 48,9451 584x329 node 512
+text 8,9891 19px "Jebem Vovukonuseb Rocig fi gif Zib"
+fill 8,9893 318x1 [0, 0, 238, 255]
+text 8,9952 16px "DOCU’m Jebem Vovukonuseb fofobe meg gif Jebem, kamof zib, tego pa-vogif"
+fill 8,9954 568x1 [0, 0, 238, 255]
+text 8,9971 16px "wobigab bep jufebela befosuk."
+fill 8,9973 232x1 [0, 0, 238, 255]
+image 48,10024 1536x864 node 534
+text 8,10994 16px "Nupinuj Jebem Zelogur"
+fill 8,10996 168x1 [0, 0, 238, 255]
+image 48,11046 1920x1920 node 552
+text 8,13077 19px "Jebem Zelogur Tehu"
+fill 8,13079 168x1 [0, 0, 238, 255]
+text 8,13138 16px "Mavu fewuko ci DOCU’m vudanil fi Jebem zelogur tehu"
+fill 8,13140 408x1 [0, 0, 238, 255]
+image 48,13191 1536x768 node 574
 link 0 48,59 56x19
 link 1 48,78 40x19 88,78 8x19 96,78 88x19
 link 2 48,133 40x19
@@ -842,48 +846,48 @@ link 11 128,4475 64x19
 link 12 184,4664 24x19 208,4664 8x19 216,4664 64x19
 link 13 8,4683 88x19 96,4683 8x19 104,4683 40x19
 link 14 208,4738 56x19 264,4738 8x19 272,4738 16x19 288,4738 8x19 296,4738 32x19
-link 15 232,4795 64x19 296,4795 8x19 304,4795 48x19 352,4795 8x19 360,4795 24x19 384,4795 8x19 392,4795 104x19 496,4795 8x19 504,4795 88x19
-link 16 520,4888 24x19 8,4907 80x19
-link 17 8,5035 32x19
-link 18 408,5240 40x19
-link 19 288,5278 56x19
-link 20 448,5278 56x19
-link 21 440,5336 80x19 520,5336 8x19 528,5336 64x19 8,5355 40x19
-link 11 464,5436 64x19
-link 22 48,5456 24x19 72,5456 8x19 80,5456 64x19 144,5456 8x19 152,5456 56x19 208,5456 8x19 216,5456 80x19 296,5456 8x19 304,5456 48x19
-link 25 304,6550 48x19 352,6550 8x19 360,6550 40x19 400,6550 8x19 408,6550 56x19 464,6550 8x19 472,6550 24x19 496,6550 8x19 504,6550 64x19 48,6569 64x19 112,6569 8x19 120,6569 80x19 200,6569 8x19 208,6569 40x19 248,6569 8x19 256,6569 24x19 280,6569 8x19 288,6569 24x19 312,6569 8x19 320,6569 32x19 352,6569 8x19 360,6569 40x19 400,6569 8x19 408,6569 24x19
-link 26 352,6607 16x19 368,6607 8x19 376,6607 32x19 408,6607 8x19 416,6607 40x19 456,6607 8x19 464,6607 40x19 504,6607 8x19 512,6607 56x19 48,6627 48x19 96,6627 8x19 104,6627 16x19 120,6627 8x19 128,6627 24x19 152,6627 8x19 160,6627 40x19 200,6627 8x19 208,6627 80x19 288,6627 8x19 296,6627 88x19 384,6627 8x19 392,6627 48x19 440,6627 8x19 448,6627 16x19 464,6627 8x19 472,6627 24x19 496,6627 8x19 504,6627 32x19 48,6646 56x19
-link 13 48,6684 40x19 88,6684 8x19 96,6684 64x19 160,6684 8x19 168,6684 16x19 184,6684 8x19 192,6684 56x19 248,6684 8x19 256,6684 8x19 264,6684 8x19 272,6684 8x19 280,6684 8x19 288,6684 64x19 352,6684 8x19 360,6684 32x19
-link 12 48,6742 40x19 88,6742 8x19 96,6742 64x19 160,6742 8x19 168,6742 40x19 208,6742 8x19 216,6742 56x19 272,6742 8x19 280,6742 32x19
-link 27 416,6761 40x19 456,6761 8x19 464,6761 64x19 528,6761 8x19 536,6761 56x19 48,6780 32x19 80,6780 8x19 88,6780 32x19 120,6780 8x19 128,6780 40x19 168,6780 8x19 176,6780 64x19 240,6780 8x19 248,6780 24x19 272,6780 8x19 280,6780 88x19 368,6780 8x19 376,6780 64x19 440,6780 8x19 448,6780 16x19 464,6780 8x19 472,6780 72x19 48,6799 64x19
-link 28 408,6819 24x19 432,6819 8x19 440,6819 16x19 456,6819 8x19 464,6819 24x19 488,6819 8x19 496,6819 32x19 528,6819 8x19 536,6819 56x19 48,6838 80x19 128,6838 8x19 136,6838 16x19 152,6838 8x19 160,6838 40x19 200,6838 8x19 208,6838 56x19
-link 16 176,6857 56x19 232,6857 8x19 240,6857 64x19 304,6857 8x19 312,6857 24x19 336,6857 8x19 344,6857 56x19 400,6857 8x19 408,6857 80x19 488,6857 8x19 496,6857 32x19 48,6876 96x19 144,6876 8x19 152,6876 24x19 176,6876 8x19 184,6876 56x19 240,6876 8x19 248,6876 80x19
-link 21 320,6895 56x19 376,6895 8x19 384,6895 40x19 424,6895 8x19 432,6895 96x19 528,6895 8x19 536,6895 32x19 48,6915 40x19 88,6915 8x19 96,6915 56x19
-link 29 392,6934 40x19 432,6934 8x19 440,6934 48x19 488,6934 8x19 496,6934 32x19 528,6934 8x19 536,6934 48x19 48,6953 72x19
-link 30 400,6972 24x19 424,6972 8x19 432,6972 56x19 488,6972 8x19 496,6972 16x19 512,6972 8x19 520,6972 40x19
-link 17 432,7011 88x19 520,7011 8x19 528,7011 24x19 552,7011 8x19 560,7011 32x19 48,7030 64x19 112,7030 8x19 120,7030 80x19 200,7030 8x19 208,7030 32x19 240,7030 8x19 248,7030 40x19 288,7030 8x19 296,7030 32x19 328,7030 8x19 336,7030 96x19
-link 15 240,7068 80x19 320,7068 8x19 328,7068 32x19 360,7068 8x19 368,7068 88x19 456,7068 8x19 464,7068 24x19 48,7087 104x19 152,7087 8x19 160,7087 16x19 176,7087 8x19 184,7087 64x19 248,7087 8x19 256,7087 32x19
-link 31 280,7107 32x19 312,7107 8x19 320,7107 56x19 376,7107 8x19 384,7107 16x19 400,7107 8x19 408,7107 56x19 464,7107 8x19 472,7107 80x19 552,7107 8x19 560,7107 32x19 48,7126 56x19 104,7126 8x19 112,7126 64x19
-link 32 304,7145 16x19 320,7145 8x19 328,7145 56x19 384,7145 8x19 392,7145 96x19 488,7145 8x19 496,7145 40x19 48,7164 80x19 128,7164 8x19 136,7164 40x19 176,7164 8x19 184,7164 24x19 208,7164 8x19 216,7164 72x19 288,7164 8x19 296,7164 56x19 352,7164 8x19 360,7164 32x19 392,7164 8x19 400,7164 56x19 456,7164 8x19 464,7164 40x19 504,7164 8x19 512,7164 32x19 544,7164 8x19 552,7164 32x19 48,7183 48x19 96,7183 8x19 104,7183 88x19 192,7183 8x19 200,7183 24x19 224,7183 8x19 232,7183 88x19 320,7183 8x19 328,7183 40x19 368,7183 8x19 376,7183 80x19 456,7183 8x19 464,7183 56x19 520,7183 8x19 528,7183 40x19 568,7183 8x19 576,7183 16x19 48,7203 40x19 88,7203 8x19 96,7203 32x19 128,7203 8x19 136,7203 152x19 288,7203 8x19 296,7203 16x19 312,7203 8x19 320,7203 32x19
-link 33 304,7222 104x19 408,7222 8x19 416,7222 32x19 448,7222 8x19 456,7222 72x19
-link 34 48,7479 504x205
-link 34 8,7732 584x19
-link 29 48,7956 504x205
-link 29 8,8209 584x19
-link 35 48,8433 504x205
-link 35 8,8686 584x19
-link 36 8,8967 8x19
-link 36 8,9006 8x19
-link 36 8,9044 8x19
-link 36 8,9063 32x19
-link 37 8,9301 584x481
-link 3 8,9855 584x1035
-link 38 8,10960 584x2008
-link 39 8,13041 584x920
-anchor xwffjdjbzdcnh 7280
-anchor xwphdcmdsjgt 7415
-anchor xjcrzpwzhkthw 7463
-anchor xrpphdgdgcwln 8910
+link 15 232,4795 64x19 296,4795 8x19 304,4795 48x19 352,4795 8x19 360,4795 24x19 384,4795 8x19 392,4795 104x19 8,4814 88x19
+link 16 520,4907 24x19 8,4926 80x19
+link 17 8,5054 32x19
+link 18 408,5259 40x19
+link 19 288,5298 56x19
+link 20 448,5298 56x19
+link 21 440,5355 80x19 520,5355 8x19 528,5355 64x19 8,5374 40x19
+link 11 464,5456 64x19
+link 22 48,5475 24x19 72,5475 8x19 80,5475 64x19 144,5475 8x19 152,5475 56x19 208,5475 8x19 216,5475 80x19 296,5475 8x19 304,5475 48x19
+link 25 304,6569 48x19 352,6569 8x19 360,6569 40x19 400,6569 8x19 408,6569 56x19 464,6569 8x19 472,6569 24x19 496,6569 8x19 504,6569 64x19 48,6588 64x19 112,6588 8x19 120,6588 80x19 200,6588 8x19 208,6588 40x19 248,6588 8x19 256,6588 24x19 280,6588 8x19 288,6588 24x19 312,6588 8x19 320,6588 32x19 352,6588 8x19 360,6588 40x19 400,6588 8x19 408,6588 24x19
+link 26 352,6627 16x19 368,6627 8x19 376,6627 32x19 408,6627 8x19 416,6627 40x19 456,6627 8x19 464,6627 40x19 504,6627 8x19 512,6627 56x19 48,6646 48x19 96,6646 8x19 104,6646 16x19 120,6646 8x19 128,6646 24x19 152,6646 8x19 160,6646 40x19 200,6646 8x19 208,6646 80x19 288,6646 8x19 296,6646 88x19 384,6646 8x19 392,6646 48x19 440,6646 8x19 448,6646 16x19 464,6646 8x19 472,6646 24x19 496,6646 8x19 504,6646 32x19 48,6665 56x19
+link 13 48,6703 40x19 88,6703 8x19 96,6703 64x19 160,6703 8x19 168,6703 16x19 184,6703 8x19 192,6703 56x19 248,6703 8x19 256,6703 8x19 264,6703 8x19 272,6703 8x19 280,6703 8x19 288,6703 64x19 352,6703 8x19 360,6703 32x19
+link 12 48,6761 40x19 88,6761 8x19 96,6761 64x19 160,6761 8x19 168,6761 40x19 208,6761 8x19 216,6761 56x19 272,6761 8x19 280,6761 32x19
+link 27 416,6780 40x19 456,6780 8x19 464,6780 64x19 528,6780 8x19 536,6780 56x19 48,6799 32x19 80,6799 8x19 88,6799 32x19 120,6799 8x19 128,6799 40x19 168,6799 8x19 176,6799 64x19 240,6799 8x19 248,6799 24x19 272,6799 8x19 280,6799 88x19 368,6799 8x19 376,6799 64x19 440,6799 8x19 448,6799 16x19 464,6799 8x19 472,6799 72x19 48,6819 64x19
+link 28 408,6838 24x19 432,6838 8x19 440,6838 16x19 456,6838 8x19 464,6838 24x19 488,6838 8x19 496,6838 32x19 528,6838 8x19 536,6838 56x19 48,6857 80x19 128,6857 8x19 136,6857 16x19 152,6857 8x19 160,6857 40x19 200,6857 8x19 208,6857 56x19
+link 16 176,6876 56x19 232,6876 8x19 240,6876 64x19 304,6876 8x19 312,6876 24x19 336,6876 8x19 344,6876 56x19 400,6876 8x19 408,6876 80x19 488,6876 8x19 496,6876 32x19 48,6895 96x19 144,6895 8x19 152,6895 24x19 176,6895 8x19 184,6895 56x19 240,6895 8x19 248,6895 80x19
+link 21 320,6915 56x19 376,6915 8x19 384,6915 40x19 424,6915 8x19 432,6915 96x19 528,6915 8x19 536,6915 32x19 48,6934 40x19 88,6934 8x19 96,6934 56x19
+link 29 392,6953 40x19 432,6953 8x19 440,6953 48x19 488,6953 8x19 496,6953 32x19 528,6953 8x19 536,6953 48x19 48,6972 72x19
+link 30 400,6991 24x19 424,6991 8x19 432,6991 56x19 488,6991 8x19 496,6991 16x19 512,6991 8x19 520,6991 40x19
+link 17 432,7030 88x19 520,7030 8x19 528,7030 24x19 552,7030 8x19 560,7030 32x19 48,7049 64x19 112,7049 8x19 120,7049 80x19 200,7049 8x19 208,7049 32x19 240,7049 8x19 248,7049 40x19 288,7049 8x19 296,7049 32x19 328,7049 8x19 336,7049 96x19
+link 15 240,7087 80x19 320,7087 8x19 328,7087 32x19 360,7087 8x19 368,7087 88x19 456,7087 8x19 464,7087 24x19 48,7107 104x19 152,7107 8x19 160,7107 16x19 176,7107 8x19 184,7107 64x19 248,7107 8x19 256,7107 32x19
+link 31 280,7126 32x19 312,7126 8x19 320,7126 56x19 376,7126 8x19 384,7126 16x19 400,7126 8x19 408,7126 56x19 464,7126 8x19 472,7126 80x19 552,7126 8x19 560,7126 32x19 48,7145 56x19 104,7145 8x19 112,7145 64x19
+link 32 304,7164 16x19 320,7164 8x19 328,7164 56x19 384,7164 8x19 392,7164 96x19 488,7164 8x19 496,7164 40x19 48,7183 80x19 128,7183 8x19 136,7183 40x19 176,7183 8x19 184,7183 24x19 208,7183 8x19 216,7183 72x19 288,7183 8x19 296,7183 56x19 352,7183 8x19 360,7183 32x19 392,7183 8x19 400,7183 56x19 456,7183 8x19 464,7183 40x19 504,7183 8x19 512,7183 32x19 544,7183 8x19 552,7183 32x19 48,7203 48x19 96,7203 8x19 104,7203 88x19 192,7203 8x19 200,7203 24x19 224,7203 8x19 232,7203 88x19 320,7203 8x19 328,7203 40x19 368,7203 8x19 376,7203 80x19 456,7203 8x19 464,7203 56x19 520,7203 8x19 528,7203 40x19 568,7203 8x19 576,7203 16x19 48,7222 40x19 88,7222 8x19 96,7222 32x19 128,7222 8x19 136,7222 152x19 288,7222 8x19 296,7222 16x19 312,7222 8x19 320,7222 32x19
+link 33 304,7241 104x19 408,7241 8x19 416,7241 32x19 448,7241 8x19 456,7241 72x19
+link 34 48,7498 504x205
+link 34 8,7751 584x19
+link 29 48,7975 504x205
+link 29 8,8228 584x19
+link 35 48,8452 504x205
+link 35 8,8705 584x19
+link 36 8,8986 8x19
+link 36 8,9025 8x19
+link 36 8,9063 8x19
+link 36 8,9082 32x19
+link 37 8,9320 584x481
+link 3 8,9874 584x1035
+link 38 8,10979 584x2008
+link 39 8,13060 584x920
+anchor xwffjdjbzdcnh 7299
+anchor xwphdcmdsjgt 7434
+anchor xjcrzpwzhkthw 7482
+anchor xrpphdgdgcwln 8929
 == 900px
 size 900x13487
 text 8,22 16px "Jebem Vovukonuseb"

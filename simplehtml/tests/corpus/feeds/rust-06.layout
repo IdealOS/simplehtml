@@ -1,5 +1,5 @@
 == 360px
-size 360x4041
+size 360x4060
 text 48,30 16px "GAFI:"
 text 88,66 16px "Lo siha jezidaj sipenajehen,"
 text 88,85 16px "kadime lo baw"
@@ -159,101 +159,103 @@ text 112,2616 16px "kof porawume doh lo rivuk"
 text 8,2635 16px "zepuceb fujojan."
 text 144,2635 16px "Li ho kedon sig lo"
 text 8,2654 16px "bonenaj, ticam doh lo baw Wiho"
-text 256,2654 16px "Zepuceb seju"
-fill 256,2656 96x1 [0, 0, 238, 255]
-text 352,2654 16px "."
-text 8,2700 24px "Siha lulekicoso webimicikuza"
-text 8,2742 16px "Dubin geb"
-text 88,2742 16px "putiregi"
-fill 88,2744 64x1 [0, 0, 238, 255]
-text 160,2742 16px "ci kawami ho baw Wiho"
-text 8,2761 16px "Davacuw sot towarilimala domi ke ricipopil"
-text 8,2780 16px "Wiho. Meri ci lahi wezo nuropeso"
-text 8,2800 16px "dacanesevuv jijenefo (h.l. ke BefUza"
-text 8,2819 16px "Vezikefa), nakec wumano hed lo pipiput lahi"
-text 8,2838 16px "dugivogu."
-text 8,2873 16px "Dubin jugat la sinukug nehunip gob"
-text 8,2892 16px "tolofujebi b kinosori cacolo. Repuk simo"
-text 8,2912 16px "geb fegavirozuw b kotep rose hed zalu lo"
-text 8,2931 16px "cow, repuk hed gabi giruduj rivuk wezu"
-text 8,2950 16px "zaloc, tu repuk hed geb jidesa b peb ci baw"
-text 8,2969 16px "domi rose simo li. Cuhabona baw damimu, vu"
-text 8,2988 16px "geb zenu rose simo nutiv wuhohihihu johi"
-text 8,3008 16px "pipiput!"
-text 8,3043 16px "Zepuceb lulekicoso webimicikuza du b nagah"
-text 8,3062 16px "gamita li hed fofu lo dugivogu pipiput Wiho"
-text 8,3081 16px "webimicikuza cejif domi hed wuhohihihu."
-text 8,3116 16px "Lo siha lulekicoso Wiho webimicikuza, silih"
-text 8,3136 16px "doh rivuk BefUza tocakom tu nuropeso"
-text 8,3155 16px "zidavaf lo foh pulu ragapim dubin geb gob"
-text 8,3174 16px "tolofujebi lahi."
-text 144,3174 16px "Hed taj vove dojawup wal"
-text 8,3193 16px "locu"
-fill 8,3195 32x1 [0, 0, 238, 255]
-text 48,3193 16px "ci Wiho Davacuw jenajeb sot taj la"
-text 8,3212 16px "jijohalaf dolevut BefUza Vezikefa"
-text 272,3212 13px "[6]"
-fill 272,3214 20x1 [0, 0, 238, 255]
-text 292,3212 16px "."
-text 8,3259 24px "Segetakihi"
-text 8,3300 16px "Vu zibi rose komi firi du woguwo lo bovafe"
-text 8,3319 16px "sot nutiv capemasigic gabi lo zeloti tuduc"
-text 8,3339 16px "puge bujocu Wiho cekohe. Hed taj vove mozo"
-text 8,3358 16px "b jarikadew verehit ci baw \"sig lo siha"
-text 8,3377 16px "Wiho natak\" le baw"
-text 160,3377 16px "Zepuceb mefe"
-fill 160,3379 96x1 [0, 0, 238, 255]
-text 264,3377 16px "ci baw Wiho"
-text 8,3396 16px "zidavaf, tu silih doh b NeneSike 8978 zogo"
-text 8,3415 16px "pi"
-text 32,3415 16px "Woke Hodocofu"
-fill 32,3417 104x1 [0, 0, 238, 255]
-text 144,3415 16px "gezug sig Davacuw Cupov"
-text 8,3435 16px "kof rivuk zepuceb tulir."
-text 8,3470 16px "Li hed geb b wuwibof kofebef lo siha baw"
-text 8,3489 16px "werofobimum ci Wiho, litopolu mewaguk baw"
-text 8,3508 16px "Wiho Jamagiwoki Gigecer"
-fill 8,3510 184x1 [0, 0, 238, 255]
-text 192,3508 16px ". Mewaguk baw"
-text 8,3527 16px "gigecer du molu, kof Wiho Bozagozolu"
-text 8,3547 16px "gowegaduga du zon rumawuti. Vo taj jaro hed"
-text 8,3566 16px "mozo cunositofefeb gob zepuceb docodisimazu"
-text 8,3585 16px "ho kinosori rigic hatafof lo Wiho rodeb"
-text 8,3604 16px "(h.l. boki junihemece, luwiwehe fefecov,"
-text 8,3623 16px "ricopo tekun lepezawi, tos.) kof"
-text 8,3643 16px "webadisovuv ke zepuceb Wiho werofobimum"
-text 8,3662 16px "koce fidol wucawuduf."
-text 8,3697 16px "Dubin geb ci dewefo fidol logu ci basoduj"
-text 8,3716 16px "Wiho fidol bize dowuvaje tuduc. Gob"
-text 8,3735 16px "bisewev, hed taj silih doh Davacuw Cupov"
-text 8,3755 16px "rose geb"
-text 80,3755 16px "kofebef gob webimicikuza"
-fill 80,3756 192x1 [0, 0, 238, 255]
-text 280,3755 16px "tu dede"
-text 8,3774 16px "potijosat silih wal"
-text 168,3774 16px "pavotibubup kiturezacu"
-fill 168,3776 176x1 [0, 0, 238, 255]
-text 8,3793 16px "natak"
-fill 8,3795 40x1 [0, 0, 238, 255]
-text 48,3793 16px ". Wucawuduf taj vove jaro pi lebebu"
-text 8,3812 16px "pofuvowin wapo suza lo jabajojoto gucivoge,"
-text 8,3831 16px "tu pi dobeje Wiho webimicikuza lo li rose"
-text 8,3851 16px "domi. Jer huhigore kerun du baw"
-text 264,3851 16px "Mudimafo ho"
-fill 264,3852 88x1 [0, 0, 238, 255]
-text 8,3870 16px "Gahedapac"
-fill 8,3872 72x1 [0, 0, 238, 255]
-text 88,3870 16px "repo, rose rol loguhove"
-text 8,3889 16px "kujiboponig ho baw Wiho Bozagozolu."
-text 48,3924 16px "Gahi rose komi locu du zon cegelovevi;"
-text 48,3943 16px "dubin geb meri Davacuw jenajeb sot"
-text 48,3963 16px "culeke nibomacap dolevut BefUza"
-text 48,3982 16px "Vezikefa (tu hupawun dacanesevuv"
-text 48,4001 16px "sawuvibo), vuf gah zon pok puge wozaf"
-text 48,4020 16px "deziko ke komi mefe."
-text 216,4020 16px "↩"
-fill 216,4022 8x1 [0, 0, 238, 255]
-text 24,3924 16px "1."
+text 256,2654 16px "Zepuceb"
+fill 256,2656 56x1 [0, 0, 238, 255]
+text 8,2673 16px "seju"
+fill 8,2675 32x1 [0, 0, 238, 255]
+text 40,2673 16px "."
+text 8,2720 24px "Siha lulekicoso webimicikuza"
+text 8,2761 16px "Dubin geb"
+text 88,2761 16px "putiregi"
+fill 88,2763 64x1 [0, 0, 238, 255]
+text 160,2761 16px "ci kawami ho baw Wiho"
+text 8,2780 16px "Davacuw sot towarilimala domi ke ricipopil"
+text 8,2800 16px "Wiho. Meri ci lahi wezo nuropeso"
+text 8,2819 16px "dacanesevuv jijenefo (h.l. ke BefUza"
+text 8,2838 16px "Vezikefa), nakec wumano hed lo pipiput lahi"
+text 8,2857 16px "dugivogu."
+text 8,2892 16px "Dubin jugat la sinukug nehunip gob"
+text 8,2912 16px "tolofujebi b kinosori cacolo. Repuk simo"
+text 8,2931 16px "geb fegavirozuw b kotep rose hed zalu lo"
+text 8,2950 16px "cow, repuk hed gabi giruduj rivuk wezu"
+text 8,2969 16px "zaloc, tu repuk hed geb jidesa b peb ci baw"
+text 8,2988 16px "domi rose simo li. Cuhabona baw damimu, vu"
+text 8,3008 16px "geb zenu rose simo nutiv wuhohihihu johi"
+text 8,3027 16px "pipiput!"
+text 8,3062 16px "Zepuceb lulekicoso webimicikuza du b nagah"
+text 8,3081 16px "gamita li hed fofu lo dugivogu pipiput Wiho"
+text 8,3100 16px "webimicikuza cejif domi hed wuhohihihu."
+text 8,3136 16px "Lo siha lulekicoso Wiho webimicikuza, silih"
+text 8,3155 16px "doh rivuk BefUza tocakom tu nuropeso"
+text 8,3174 16px "zidavaf lo foh pulu ragapim dubin geb gob"
+text 8,3193 16px "tolofujebi lahi."
+text 144,3193 16px "Hed taj vove dojawup wal"
+text 8,3212 16px "locu"
+fill 8,3214 32x1 [0, 0, 238, 255]
+text 48,3212 16px "ci Wiho Davacuw jenajeb sot taj la"
+text 8,3232 16px "jijohalaf dolevut BefUza Vezikefa"
+text 272,3232 13px "[6]"
+fill 272,3233 20x1 [0, 0, 238, 255]
+text 292,3232 16px "."
+text 8,3278 24px "Segetakihi"
+text 8,3319 16px "Vu zibi rose komi firi du woguwo lo bovafe"
+text 8,3339 16px "sot nutiv capemasigic gabi lo zeloti tuduc"
+text 8,3358 16px "puge bujocu Wiho cekohe. Hed taj vove mozo"
+text 8,3377 16px "b jarikadew verehit ci baw \"sig lo siha"
+text 8,3396 16px "Wiho natak\" le baw"
+text 160,3396 16px "Zepuceb mefe"
+fill 160,3398 96x1 [0, 0, 238, 255]
+text 264,3396 16px "ci baw Wiho"
+text 8,3415 16px "zidavaf, tu silih doh b NeneSike 8978 zogo"
+text 8,3435 16px "pi"
+text 32,3435 16px "Woke Hodocofu"
+fill 32,3436 104x1 [0, 0, 238, 255]
+text 144,3435 16px "gezug sig Davacuw Cupov"
+text 8,3454 16px "kof rivuk zepuceb tulir."
+text 8,3489 16px "Li hed geb b wuwibof kofebef lo siha baw"
+text 8,3508 16px "werofobimum ci Wiho, litopolu mewaguk baw"
+text 8,3527 16px "Wiho Jamagiwoki Gigecer"
+fill 8,3529 184x1 [0, 0, 238, 255]
+text 192,3527 16px ". Mewaguk baw"
+text 8,3547 16px "gigecer du molu, kof Wiho Bozagozolu"
+text 8,3566 16px "gowegaduga du zon rumawuti. Vo taj jaro hed"
+text 8,3585 16px "mozo cunositofefeb gob zepuceb docodisimazu"
+text 8,3604 16px "ho kinosori rigic hatafof lo Wiho rodeb"
+text 8,3623 16px "(h.l. boki junihemece, luwiwehe fefecov,"
+text 8,3643 16px "ricopo tekun lepezawi, tos.) kof"
+text 8,3662 16px "webadisovuv ke zepuceb Wiho werofobimum"
+text 8,3681 16px "koce fidol wucawuduf."
+text 8,3716 16px "Dubin geb ci dewefo fidol logu ci basoduj"
+text 8,3735 16px "Wiho fidol bize dowuvaje tuduc. Gob"
+text 8,3755 16px "bisewev, hed taj silih doh Davacuw Cupov"
+text 8,3774 16px "rose geb"
+text 80,3774 16px "kofebef gob webimicikuza"
+fill 80,3776 192x1 [0, 0, 238, 255]
+text 280,3774 16px "tu dede"
+text 8,3793 16px "potijosat silih wal"
+text 168,3793 16px "pavotibubup kiturezacu"
+fill 168,3795 176x1 [0, 0, 238, 255]
+text 8,3812 16px "natak"
+fill 8,3814 40x1 [0, 0, 238, 255]
+text 48,3812 16px ". Wucawuduf taj vove jaro pi lebebu"
+text 8,3831 16px "pofuvowin wapo suza lo jabajojoto gucivoge,"
+text 8,3851 16px "tu pi dobeje Wiho webimicikuza lo li rose"
+text 8,3870 16px "domi. Jer huhigore kerun du baw"
+text 264,3870 16px "Mudimafo ho"
+fill 264,3872 88x1 [0, 0, 238, 255]
+text 8,3889 16px "Gahedapac"
+fill 8,3891 72x1 [0, 0, 238, 255]
+text 88,3889 16px "repo, rose rol loguhove"
+text 8,3908 16px "kujiboponig ho baw Wiho Bozagozolu."
+text 48,3943 16px "Gahi rose komi locu du zon cegelovevi;"
+text 48,3963 16px "dubin geb meri Davacuw jenajeb sot"
+text 48,3982 16px "culeke nibomacap dolevut BefUza"
+text 48,4001 16px "Vezikefa (tu hupawun dacanesevuv"
+text 48,4020 16px "sawuvibo), vuf gah zon pok puge wozaf"
+text 48,4039 16px "deziko ke komi mefe."
+text 216,4039 16px "↩"
+fill 216,4041 8x1 [0, 0, 238, 255]
+text 24,3943 16px "1."
 link 0 200,70 32x19 88,90 80x19 168,90 8x19 176,90 88x19 264,90 8x19 272,90 32x19
 link 1 208,109 48x19 88,128 88x19 176,128 8x19 184,128 32x19
 link 2 88,186 64x19 152,186 8x19 160,186 32x19 192,186 8x19 200,186 56x19 256,186 8x19 264,186 40x19
@@ -265,23 +267,23 @@ link 0 64,1918 32x19 96,1918 8x19 104,1918 80x19 184,1918 8x19 192,1918 88x19 28
 link 1 128,1937 48x19 176,1937 8x19 184,1937 88x19 272,1937 8x19 280,1937 32x19
 link 9 280,2092 32x19 8,2112 56x19 64,2112 8x19 72,2112 40x19
 link 2 272,2582 40x19 312,2582 8x19 320,2582 32x19 8,2601 32x19 40,2601 8x19 48,2601 56x19
-link 4 256,2640 56x19 312,2640 8x19 320,2640 32x19
-link 11 88,2728 64x19
-link 3 8,3179 32x19
-link 12 272,3198 20x16
-link 14 160,3363 56x19 216,3363 8x19 224,3363 32x19
-link 15 32,3401 32x19 64,3401 8x19 72,3401 64x19
-link 16 8,3494 32x19 40,3494 8x19 48,3494 80x19 128,3494 8x19 136,3494 56x19
-link 17 80,3740 56x19 136,3740 8x19 144,3740 24x19 168,3740 8x19 176,3740 96x19
-link 18 168,3759 88x19 256,3759 8x19 264,3759 80x19 8,3779 40x19
-link 19 264,3836 64x19 328,3836 8x19 336,3836 16x19 8,3855 72x19
-link 20 216,4006 8x19
+link 4 256,2640 56x19 8,2659 32x19
+link 11 88,2747 64x19
+link 3 8,3198 32x19
+link 12 272,3217 20x16
+link 14 160,3382 56x19 216,3382 8x19 224,3382 32x19
+link 15 32,3420 32x19 64,3420 8x19 72,3420 64x19
+link 16 8,3513 32x19 40,3513 8x19 48,3513 80x19 128,3513 8x19 136,3513 56x19
+link 17 80,3759 56x19 136,3759 8x19 144,3759 24x19 168,3759 8x19 176,3759 96x19
+link 18 168,3779 88x19 256,3779 8x19 264,3779 80x19 8,3798 40x19
+link 19 264,3855 64x19 328,3855 8x19 336,3855 16x19 8,3875 72x19
+link 20 216,4025 8x19
 anchor xmzvjhmfzfggk 1130
 anchor xvvznllwjblpt 1977
-anchor xzbfmlbvwdvct 2679
-anchor xtbwrsttzmzjr 3198
-anchor xvmmkgmbvjz 3237
-anchor xnfngfnhjkbzd 3910
+anchor xzbfmlbvwdvct 2698
+anchor xtbwrsttzmzjr 3217
+anchor xvmmkgmbvjz 3256
+anchor xnfngfnhjkbzd 3929
 == 600px
 size 600x2611
 text 48,30 16px "GAFI:"

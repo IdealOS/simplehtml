@@ -5,15 +5,15 @@ text 16,58 26px "Garden plan"
 text 16,89 14px "Notes for the"
 text 114,89 14px "spring"
 text 163,89 14px "planting, with links to"
-fill 310,99 4x15 [239, 241, 243, 255]
 text 16,110 14px "the"
 text 44,110 14px "seed list"
 fill 44,112 63x1 [9, 105, 218, 255]
 text 114,110 14px "and"
 text 142,110 14px "rough"
 text 184,110 14px "dates. Water with"
-text 16,131 13px "drip-2"
-text 66,131 14px "on the timer."
+fill 16,120 47x15 [239, 241, 243, 255]
+text 20,131 13px "drip-2"
+text 70,131 14px "on the timer."
 text 16,176 22px "Beds"
 text 38,206 14px "Tomatoes along the fence"
 text 17,206 14px "1."

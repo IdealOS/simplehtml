@@ -2,7 +2,7 @@
 size 360x1234
 fill 0,0 360x1234 [242, 244, 246, 255]
 fill 0,0 360x1234 [242, 244, 246, 255]
-text 120,39 16px "[Jerehij Nigu]"
+text 124,39 16px "[Jerehij Nigu]"
 fill 0,69 360x991 [255, 255, 255, 255]
 text 45,134 22px "Ke Semelu,"
 text 45,173 16px "Kufija ben coser [Jerehij Nigu]."
@@ -41,17 +41,17 @@ text 48,911 13px "Ri lir’he tevati rocafig dije ket jibuho"
 text 48,932 13px "jodej, dinu cud sehuk ket BUK bobam vesi"
 text 48,954 13px "hujo mis josasod."
 text 48,990 13px "Semelu"
-text 115,1125 13px "[Rohikuw Nigu, JEF]"
-text 128,1146 13px "0350 Domino Ra."
+text 118,1125 13px "[Rohikuw Nigu, JEF]"
+text 131,1146 13px "0350 Domino Ra."
 text 148,1167 13px "Pason 0350"
-link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
+link 0 124,25 64x19 188,25 8x19 196,25 40x19
 link 1 136,363 24x19 160,363 8x19 168,363 56x19 45,353 270x39
 link 1 45,741 56x26 101,741 8x26 109,741 32x26
 == 600px
 size 600x1135
 fill 0,0 600x1135 [242, 244, 246, 255]
 fill 0,0 600x1135 [242, 244, 246, 255]
-text 240,39 16px "[Jerehij Nigu]"
+text 244,39 16px "[Jerehij Nigu]"
 fill 0,69 600x892 [255, 255, 255, 255]
 text 45,134 22px "Ke Semelu,"
 text 45,173 16px "Kufija ben coser [Jerehij Nigu]. Jebi bo ni giladoj ben hujo"
@@ -87,17 +87,17 @@ border 45,785 510x131 [1.0, 0.0, 0.0, 0.0]
 text 48,833 13px "Ri lir’he tevati rocafig dije ket jibuho jodej, dinu cud sehuk ket BUK bobam"
 text 48,854 13px "vesi hujo mis josasod."
 text 48,891 13px "Semelu"
-text 235,1026 13px "[Rohikuw Nigu, JEF]"
-text 248,1047 13px "0350 Domino Ra."
+text 238,1026 13px "[Rohikuw Nigu, JEF]"
+text 251,1047 13px "0350 Domino Ra."
 text 268,1068 13px "Pason 0350"
-link 0 240,25 64x19 304,25 8x19 312,25 40x19 352,25 8x19
+link 0 244,25 64x19 308,25 8x19 316,25 40x19
 link 1 256,337 24x19 280,337 8x19 288,337 56x19 238,327 124x39
 link 1 293,663 56x26 349,663 8x26 357,663 32x26
 == 900px
 size 900x1135
 fill 0,0 900x1135 [242, 244, 246, 255]
 fill 0,0 900x1135 [242, 244, 246, 255]
-text 390,39 16px "[Jerehij Nigu]"
+text 394,39 16px "[Jerehij Nigu]"
 fill 165,69 570x892 [255, 255, 255, 255]
 text 210,134 22px "Ke Semelu,"
 text 210,173 16px "Kufija ben coser [Jerehij Nigu]. Jebi bo ni giladoj ben hujo"
@@ -133,9 +133,9 @@ border 210,785 480x131 [1.0, 0.0, 0.0, 0.0]
 text 213,833 13px "Ri lir’he tevati rocafig dije ket jibuho jodej, dinu cud sehuk ket BUK"
 text 213,854 13px "bobam vesi hujo mis josasod."
 text 213,891 13px "Semelu"
-text 385,1026 13px "[Rohikuw Nigu, JEF]"
-text 398,1047 13px "0350 Domino Ra."
+text 388,1026 13px "[Rohikuw Nigu, JEF]"
+text 401,1047 13px "0350 Domino Ra."
 text 418,1068 13px "Pason 0350"
-link 0 390,25 64x19 454,25 8x19 462,25 40x19 502,25 8x19
+link 0 394,25 64x19 458,25 8x19 466,25 40x19
 link 1 406,337 24x19 430,337 8x19 438,337 56x19 388,327 124x39
 link 1 482,663 56x26 538,663 8x26 546,663 32x26

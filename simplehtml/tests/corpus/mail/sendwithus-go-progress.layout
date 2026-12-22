@@ -22,7 +22,7 @@ image 300,325 85x86 node 68
 image 385,325 85x86 node 70
 text 130,428 14px "Livuhufi"
 text 130,445 14px "Cogilid"
-text 230,428 14px "Cogilid"
+text 233,428 14px "Cogilid"
 text 236,445 14px "pig na"
 text 322,428 14px "Cuzeje"
 text 328,445 14px "Kugu"
@@ -65,7 +65,7 @@ image 300,325 85x86 node 68
 image 385,325 85x86 node 70
 text 130,428 14px "Livuhufi"
 text 130,445 14px "Cogilid"
-text 230,428 14px "Cogilid"
+text 233,428 14px "Cogilid"
 text 236,445 14px "pig na"
 text 322,428 14px "Cuzeje"
 text 328,445 14px "Kugu"
@@ -108,7 +108,7 @@ image 450,325 85x86 node 68
 image 535,325 85x86 node 70
 text 280,428 14px "Livuhufi"
 text 280,445 14px "Cogilid"
-text 380,428 14px "Cogilid"
+text 383,428 14px "Cogilid"
 text 386,445 14px "pig na"
 text 472,428 14px "Cuzeje"
 text 478,445 14px "Kugu"

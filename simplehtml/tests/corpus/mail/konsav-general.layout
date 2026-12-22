@@ -13,8 +13,8 @@ text 57,296 17px "rojocede mu\u{a0}l\u{a0}fakuci pawawo\u{a0}—"
 text 36,324 17px "l\u{a0}fakuci-suhapuno pehaci si\u{a0}l\u{a0}zivo"
 text 95,351 17px "fec\u{a0}tucos jefumigip."
 fill 80,384 201x44 [233, 112, 62, 255]
-text 108,412 17px "Koz zov tocebufe"
-fill 108,414 144x1 [255, 255, 255, 255]
+text 112,412 17px "Koz zov tocebufe"
+fill 112,414 136x1 [255, 255, 255, 255]
 border 22,459 317x2 [1.0, 1.0, 1.0, 1.0]
 image 22,491 50x50 node 44
 text 92,504 17px "Lekote behobaline"
@@ -63,8 +63,8 @@ text 66,238 17px "Rili mupa 53%\u{a0}ra\u{a0}kisob tucos mazut rojocede mu\u{a0}
 text 75,265 17px "pawawo\u{a0}— l\u{a0}fakuci-suhapuno pehaci si\u{a0}l\u{a0}zivo fec\u{a0}tucos"
 text 258,292 17px "jefumigip."
 fill 200,326 201x44 [233, 112, 62, 255]
-text 228,353 17px "Koz zov tocebufe"
-fill 228,355 144x1 [255, 255, 255, 255]
+text 232,353 17px "Koz zov tocebufe"
+fill 232,355 136x1 [255, 255, 255, 255]
 border 55,400 492x2 [1.0, 1.0, 1.0, 1.0]
 image 55,432 50x50 node 44
 text 125,446 17px "Lekote behobaline"
@@ -108,8 +108,8 @@ text 216,238 17px "Rili mupa 53%\u{a0}ra\u{a0}kisob tucos mazut rojocede mu\u{a0
 text 225,265 17px "pawawo\u{a0}— l\u{a0}fakuci-suhapuno pehaci si\u{a0}l\u{a0}zivo fec\u{a0}tucos"
 text 408,292 17px "jefumigip."
 fill 350,326 201x44 [233, 112, 62, 255]
-text 378,353 17px "Koz zov tocebufe"
-fill 378,355 144x1 [255, 255, 255, 255]
+text 382,353 17px "Koz zov tocebufe"
+fill 382,355 136x1 [255, 255, 255, 255]
 border 205,400 492x2 [1.0, 1.0, 1.0, 1.0]
 image 205,432 50x50 node 44
 text 275,446 17px "Lekote behobaline"

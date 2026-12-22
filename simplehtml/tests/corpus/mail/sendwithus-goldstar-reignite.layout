@@ -49,7 +49,7 @@ fill 597,1046 3x114 [230, 174, 87, 255]
 image 0,1160 27x27 node 343
 fill 27,1184 546x3 [230, 174, 87, 255]
 image 573,1160 27x27 node 356
-text 123,1229 12px "Guwa Wadir Caf. 51, Leparuha Huwi 1739, Sazigiwu he Simafa"
+text 126,1229 12px "Guwa Wadir Caf. 51, Leparuha Huwi 1739, Sazigiwu he Simafa"
 text 87,1247 12px "haj.BitiGuviRebe.guz | pubul@bitiguvirebe.guz | Bewur: +7 (205) 068-794"
 image 0,1283 600x1 node 401
 link 0 20,11 14x16 34,10 6x16 40,10 6x16 46,10 18x16 64,10 6x16 70,10 42x16
@@ -121,7 +121,7 @@ fill 597,1046 3x114 [230, 174, 87, 255]
 image 0,1160 27x27 node 343
 fill 27,1184 546x3 [230, 174, 87, 255]
 image 573,1160 27x27 node 356
-text 123,1229 12px "Guwa Wadir Caf. 51, Leparuha Huwi 1739, Sazigiwu he Simafa"
+text 126,1229 12px "Guwa Wadir Caf. 51, Leparuha Huwi 1739, Sazigiwu he Simafa"
 text 87,1247 12px "haj.BitiGuviRebe.guz | pubul@bitiguvirebe.guz | Bewur: +7 (205) 068-794"
 image 0,1283 600x1 node 401
 link 0 20,11 14x16 34,10 6x16 40,10 6x16 46,10 18x16 64,10 6x16 70,10 42x16
@@ -193,7 +193,7 @@ fill 747,1046 3x114 [230, 174, 87, 255]
 image 150,1160 27x27 node 343
 fill 177,1184 546x3 [230, 174, 87, 255]
 image 723,1160 27x27 node 356
-text 273,1229 12px "Guwa Wadir Caf. 51, Leparuha Huwi 1739, Sazigiwu he Simafa"
+text 276,1229 12px "Guwa Wadir Caf. 51, Leparuha Huwi 1739, Sazigiwu he Simafa"
 text 237,1247 12px "haj.BitiGuviRebe.guz | pubul@bitiguvirebe.guz | Bewur: +7 (205) 068-794"
 image 150,1283 600x1 node 401
 link 0 170,11 14x16 184,10 6x16 190,10 6x16 196,10 18x16 214,10 6x16 220,10 42x16

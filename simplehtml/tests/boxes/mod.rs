@@ -121,6 +121,17 @@ impl Score {
     }
 }
 
+/// `html` with `overflow-wrap` beginning as CSS has it, and Chrome with it:
+/// simplehtml begins with `break-word` on purpose, for mail (see
+/// [`simplehtml::style::Style::overflow_wrap`]), so a word too wide for its
+/// box would break here and stick out there. The page's own rules still win.
+fn as_css_begins(html: &str) -> String {
+    const RULE: &str = "<style>html{overflow-wrap:normal}</style>";
+    let head = html.to_ascii_lowercase().find("<head").and_then(|i| Some(i + html[i..].find('>')? + 1));
+    let at = head.unwrap_or(0);
+    format!("{}{RULE}{}", &html[..at], &html[at..])
+}
+
 /// [`compare`], and the page's [`Score`].
 pub fn compared(dir: &Path, name: &str) -> (Result<(), Vec<String>>, Score) {
     let html = fs::read_to_string(dir.join(format!("{name}.html"))).unwrap();
@@ -128,8 +139,9 @@ pub fn compared(dir: &Path, name: &str) -> (Result<(), Vec<String>>, Score) {
         .unwrap_or_else(|_| panic!("{}/{name}.json is missing", dir.display()));
     let reference: Reference = serde_json::from_str(&json).unwrap_or_else(|e| panic!("{name}.json: {e}"));
     // A page for first-party features says so in a comment.
-    let doc =
-        if html.contains("<!-- first-party -->") { normalize_first_party(&html) } else { normalize(&html) };
+    let first_party = html.contains("<!-- first-party -->");
+    let html = as_css_begins(&html);
+    let doc = if first_party { normalize_first_party(&html) } else { normalize(&html) };
     let l = layout(&doc, reference.width, &mut AhemMeasure, &|_| None);
     let mut errors = Vec::new();
     let mut score = Score::default();

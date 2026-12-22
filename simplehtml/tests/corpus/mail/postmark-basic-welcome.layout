@@ -2,7 +2,7 @@
 size 360x1560
 fill 0,0 360x1560 [242, 244, 246, 255]
 fill 0,0 360x1560 [242, 244, 246, 255]
-text 120,39 16px "[Perudet Facu]"
+text 124,39 16px "[Perudet Facu]"
 fill 0,69 360x1317 [255, 255, 255, 255]
 text 45,134 22px "Rasinac, Fujoku!"
 text 45,173 16px "Dovire rup sabowu [Perudet Facu]."
@@ -59,10 +59,10 @@ text 48,1237 13px "Fe bor’nu himepa rikojiw bete wud cusudi"
 text 48,1258 13px "kicuc, fozo leb cirid wud RAK dinit wepo"
 text 48,1279 13px "koso sif dulazuv."
 text 48,1316 13px "Fujoku"
-text 115,1451 13px "[Pododig Facu, DAV]"
-text 128,1472 13px "8584 Zijive Le."
+text 118,1451 13px "[Pododig Facu, DAV]"
+text 131,1472 13px "8584 Zijive Le."
 text 148,1493 13px "Hahag 8584"
-link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
+link 0 124,25 64x19 188,25 8x19 196,25 40x19
 link 1 132,325 16x19 148,325 8x19 156,325 32x19 188,325 8x19 196,325 32x19 45,315 270x39
 link 2 109,787 40x26 149,787 8x26 157,787 24x26 181,787 8x26 189,787 64x26 45,813 56x26 101,813 8x26 109,813 32x26
 link 1 45,865 32x26 77,865 8x26 85,865 32x26
@@ -71,7 +71,7 @@ link 1 229,1033 32x26 45,1059 104x26
 size 600x1253
 fill 0,0 600x1253 [242, 244, 246, 255]
 fill 0,0 600x1253 [242, 244, 246, 255]
-text 240,39 16px "[Perudet Facu]"
+text 244,39 16px "[Perudet Facu]"
 fill 0,69 600x1010 [255, 255, 255, 255]
 text 45,134 22px "Rasinac, Fujoku!"
 text 45,173 16px "Dovire rup sabowu [Perudet Facu]. Li’nu kinivebe la kohu bor ra"
@@ -117,10 +117,10 @@ border 45,902 510x131 [1.0, 0.0, 0.0, 0.0]
 text 48,951 13px "Fe bor’nu himepa rikojiw bete wud cusudi kicuc, fozo leb cirid wud RAK dinit"
 text 48,972 13px "wepo koso sif dulazuv."
 text 48,1009 13px "Fujoku"
-text 235,1143 13px "[Pododig Facu, DAV]"
-text 248,1165 13px "8584 Zijive Le."
+text 238,1143 13px "[Pododig Facu, DAV]"
+text 251,1165 13px "8584 Zijive Le."
 text 268,1186 13px "Hahag 8584"
-link 0 240,25 64x19 304,25 8x19 312,25 40x19 352,25 8x19
+link 0 244,25 64x19 308,25 8x19 316,25 40x19
 link 1 252,273 16x19 268,273 8x19 276,273 32x19 308,273 8x19 316,273 32x19 234,263 132x39
 link 2 365,631 40x26 405,631 8x26 413,631 24x26 437,631 8x26 445,631 64x26 45,657 56x26 101,657 8x26 109,657 32x26
 link 1 93,683 32x26 125,683 8x26 133,683 32x26
@@ -129,7 +129,7 @@ link 1 493,799 32x26 45,825 104x26
 size 900x1253
 fill 0,0 900x1253 [242, 244, 246, 255]
 fill 0,0 900x1253 [242, 244, 246, 255]
-text 390,39 16px "[Perudet Facu]"
+text 394,39 16px "[Perudet Facu]"
 fill 165,69 570x1010 [255, 255, 255, 255]
 text 210,134 22px "Rasinac, Fujoku!"
 text 210,173 16px "Dovire rup sabowu [Perudet Facu]. Li’nu kinivebe la kohu bor"
@@ -175,10 +175,10 @@ border 210,902 480x131 [1.0, 0.0, 0.0, 0.0]
 text 213,951 13px "Fe bor’nu himepa rikojiw bete wud cusudi kicuc, fozo leb cirid wud RAK"
 text 213,972 13px "dinit wepo koso sif dulazuv."
 text 213,1009 13px "Fujoku"
-text 385,1143 13px "[Pododig Facu, DAV]"
-text 398,1165 13px "8584 Zijive Le."
+text 388,1143 13px "[Pododig Facu, DAV]"
+text 401,1165 13px "8584 Zijive Le."
 text 418,1186 13px "Hahag 8584"
-link 0 390,25 64x19 454,25 8x19 462,25 40x19 502,25 8x19
+link 0 394,25 64x19 458,25 8x19 466,25 40x19
 link 1 402,273 16x19 418,273 8x19 426,273 32x19 458,273 8x19 466,273 32x19 384,263 132x39
 link 2 530,631 40x26 570,631 8x26 578,631 24x26 602,631 8x26 610,631 64x26 210,657 56x26 266,657 8x26 274,657 32x26
 link 1 258,683 32x26 290,683 8x26 298,683 32x26

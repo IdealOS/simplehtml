@@ -8,7 +8,8 @@ font-size: pass
 hidden: pass
 images: pass
 inline-block: pass
-inline-boxes: fail: an inline with padding and a border doesn't break over lines
+inline-box-parts: pass
+inline-boxes: pass
 inline-wrap: pass
 line-height-normal: pass
 lists: pass

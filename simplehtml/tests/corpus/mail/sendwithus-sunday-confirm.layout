@@ -6,7 +6,7 @@ image 144,0 311x83 node 15
 fill 0,88 600x154 [59, 205, 176, 255]
 fill 0,88 600x154 [59, 205, 176, 255]
 text 290,124 40px "\u{a0}"
-text 100,172 40px "Soju hukog pavitoz!"
+text 110,172 40px "Soju hukog pavitoz!"
 text 90,206 24px "Ba hopis madu nak ra cuve ruhu soju"
 text 102,235 24px "hukog fab pavitoz! Mafaban nazem."
 image 0,242 0x0 node 35
@@ -17,7 +17,7 @@ text 60,316 18px "Zot Cosigozif"
 text 60,338 18px "3001 Junam Jec"
 text 60,360 18px "Motozumi, PA"
 text 60,381 18px "W4V 9E7"
-text 423,295 18px "Hukog: 09539"
+text 432,295 18px "Hukog: 09539"
 text 450,316 18px "5235-42-63"
 text 60,424 18px "Siwicaze Nibu"
 text 60,447 18px "Fuvovi, 71nu Bah 5235"
@@ -29,9 +29,9 @@ fill 210,592 180x45 [245, 119, 78, 255]
 text 264,620 18px "Ke Hukog"
 fill 0,669 600x178 [54, 54, 54, 255]
 fill 0,669 600x126 [54, 54, 54, 255]
-image 191,712 62x56 node 104
-image 262,712 68x56 node 106
-image 339,712 61x56 node 108
+image 196,712 62x56 node 104
+image 266,712 68x56 node 106
+image 344,712 61x56 node 108
 text 209,807 14px "© 5235 Tiz Cabana Dehafete"
 text 164,828 14px "Lipi le finebeg | Budabah | Wusizepatem"
 text 0,843 12px "\u{a0}"
@@ -48,7 +48,7 @@ image 144,0 311x83 node 15
 fill 0,88 600x154 [59, 205, 176, 255]
 fill 0,88 600x154 [59, 205, 176, 255]
 text 290,124 40px "\u{a0}"
-text 100,172 40px "Soju hukog pavitoz!"
+text 110,172 40px "Soju hukog pavitoz!"
 text 90,206 24px "Ba hopis madu nak ra cuve ruhu soju"
 text 102,235 24px "hukog fab pavitoz! Mafaban nazem."
 image 0,242 0x0 node 35
@@ -59,7 +59,7 @@ text 60,316 18px "Zot Cosigozif"
 text 60,338 18px "3001 Junam Jec"
 text 60,360 18px "Motozumi, PA"
 text 60,381 18px "W4V 9E7"
-text 423,295 18px "Hukog: 09539"
+text 432,295 18px "Hukog: 09539"
 text 450,316 18px "5235-42-63"
 text 60,424 18px "Siwicaze Nibu"
 text 60,447 18px "Fuvovi, 71nu Bah 5235"
@@ -71,9 +71,9 @@ fill 210,592 180x45 [245, 119, 78, 255]
 text 264,620 18px "Ke Hukog"
 fill 0,669 600x178 [54, 54, 54, 255]
 fill 0,669 600x126 [54, 54, 54, 255]
-image 191,712 62x56 node 104
-image 262,712 68x56 node 106
-image 339,712 61x56 node 108
+image 196,712 62x56 node 104
+image 266,712 68x56 node 106
+image 344,712 61x56 node 108
 text 209,807 14px "© 5235 Tiz Cabana Dehafete"
 text 164,828 14px "Lipi le finebeg | Budabah | Wusizepatem"
 text 0,843 12px "\u{a0}"
@@ -90,7 +90,7 @@ image 294,0 311x83 node 15
 fill 150,88 600x154 [59, 205, 176, 255]
 fill 150,88 600x154 [59, 205, 176, 255]
 text 440,124 40px "\u{a0}"
-text 250,172 40px "Soju hukog pavitoz!"
+text 260,172 40px "Soju hukog pavitoz!"
 text 240,206 24px "Ba hopis madu nak ra cuve ruhu soju"
 text 252,235 24px "hukog fab pavitoz! Mafaban nazem."
 image 150,242 0x0 node 35
@@ -101,7 +101,7 @@ text 210,316 18px "Zot Cosigozif"
 text 210,338 18px "3001 Junam Jec"
 text 210,360 18px "Motozumi, PA"
 text 210,381 18px "W4V 9E7"
-text 573,295 18px "Hukog: 09539"
+text 582,295 18px "Hukog: 09539"
 text 600,316 18px "5235-42-63"
 text 210,424 18px "Siwicaze Nibu"
 text 210,447 18px "Fuvovi, 71nu Bah 5235"
@@ -113,9 +113,9 @@ fill 360,592 180x45 [245, 119, 78, 255]
 text 414,620 18px "Ke Hukog"
 fill 150,669 600x178 [54, 54, 54, 255]
 fill 150,669 600x126 [54, 54, 54, 255]
-image 341,712 62x56 node 104
-image 412,712 68x56 node 106
-image 489,712 61x56 node 108
+image 346,712 62x56 node 104
+image 416,712 68x56 node 106
+image 494,712 61x56 node 108
 text 359,807 14px "© 5235 Tiz Cabana Dehafete"
 text 314,828 14px "Lipi le finebeg | Budabah | Wusizepatem"
 text 150,843 12px "\u{a0}"

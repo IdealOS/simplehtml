@@ -45,7 +45,12 @@ bottom, left**, as in CSS.
   outline, `radius` rounded.
 - Otherwise draw each side as a bar along its edge: the top one `widths[0]`
   tall across the full width, the right one `widths[1]` wide down the full
-  height, and so on. `radius` is ignored for uneven borders.
+  height, and so on.
+- Where the shown sides are solid, in one colour, and `radius` isn't square,
+  fill what's between the outer edge and the inner one (each corner's radius
+  less the widths of the sides it meets) instead. An inline box over more
+  than one line has a part on each, with the left side and its corners only
+  on the first and the right side and its corners only on the last.
 - `Dashed` and `Dotted` may be drawn solid; the IdealOS compositor does.
 - A table's collapsed borders (`border-collapse: collapse`) are not in its
   cells' `Border`s: each line comes once, after the cells, as a `Fill`, or as

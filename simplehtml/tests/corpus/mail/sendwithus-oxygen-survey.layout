@@ -27,8 +27,8 @@ text 278,424 14px "Zezefod"
 text 426,424 14px "Bivasulot"
 fill 0,552 600x134 [255, 255, 255, 255]
 text 262,592 14px "Zenopir Mek"
-text 244,613 14px "7019 Zenopir Ze"
-text 262,634 14px "Zafiselowu"
+text 248,613 14px "7019 Zenopir Ze"
+text 265,634 14px "Zafiselowu"
 fill 0,551 600x1 [204, 204, 204, 255]
 == 600px
 size 600x686
@@ -59,8 +59,8 @@ text 278,424 14px "Zezefod"
 text 426,424 14px "Bivasulot"
 fill 0,552 600x134 [255, 255, 255, 255]
 text 262,592 14px "Zenopir Mek"
-text 244,613 14px "7019 Zenopir Ze"
-text 262,634 14px "Zafiselowu"
+text 248,613 14px "7019 Zenopir Ze"
+text 265,634 14px "Zafiselowu"
 fill 0,551 600x1 [204, 204, 204, 255]
 == 900px
 size 900x900
@@ -91,6 +91,6 @@ text 428,424 14px "Zezefod"
 text 576,424 14px "Bivasulot"
 fill 0,552 900x134 [255, 255, 255, 255]
 text 412,592 14px "Zenopir Mek"
-text 394,613 14px "7019 Zenopir Ze"
-text 412,634 14px "Zafiselowu"
+text 398,613 14px "7019 Zenopir Ze"
+text 415,634 14px "Zafiselowu"
 fill 0,551 900x1 [204, 204, 204, 255]

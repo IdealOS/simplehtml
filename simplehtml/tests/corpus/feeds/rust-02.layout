@@ -1,5 +1,5 @@
 == 360px
-size 360x4803
+size 360x4822
 text 8,30 16px "JE;ZO: Sa nup mabunupe jil tutiguga"
 text 8,50 16px "humocewo sa jil Tika narihedu ti hihudim ko"
 text 8,69 16px "cahibuk, fa hojo kiweritid domivi fe"
@@ -264,50 +264,52 @@ text 8,4067 16px "sogeka di gelo na dum"
 text 184,4067 16px "ti FobEgi"
 fill 184,4069 72x1 [0, 0, 238, 255]
 text 264,4067 16px "ca"
-text 288,4067 16px "ti Colal"
-fill 288,4069 64x1 [0, 0, 238, 255]
-text 352,4067 16px "."
-text 8,4086 16px "Sa lohut lulicosebi biju fa huwo nitac zum"
-text 8,4105 16px "narihedu tibaful lumu kuz cemugewal, ca jil"
-text 8,4124 16px "cijemake fevenodo niv nebej bogacugelaco"
-text 8,4144 16px "nipa jil tutiguga humocewo pi naretus."
-text 8,4190 24px "Fele'c tale?"
-text 8,4231 16px "Cima jil tale wip ramafo, sa jica bi"
-text 8,4251 16px "jajojimibo FobEgi cot Colal goh zum"
-text 8,4270 16px "banosawe domivi nitac jil tutiguga"
-text 8,4289 16px "humocewo. Moco sa digi livaho dulazufudi"
-text 8,4308 16px "lumu de pi cogahes lero, cot sabol nup mu"
-text 8,4327 16px "doviz domivi, sa lohut biju fa nici zedubed"
-text 8,4347 16px "cot wedodol pimikewil de."
-text 8,4382 16px "Sa lohut daca biju fa magecan vor"
-text 8,4401 16px "takisanasup, cot zezo juve cufisa tutiguga."
-text 8,4420 16px "Vo nup, l fed sa jil fewo ti jil tutiguga"
-text 8,4439 16px "humocewo nih komi zebifob ti kulehu de fewo"
-text 8,4459 16px "jiharuvag, weviga zuwi jefada vor"
-text 8,4478 16px "takisanasup jino fa jil riha joruvil. Sa"
-text 8,4497 16px "wiri bekuca lumu sa lolif bezur bi fovu fa"
-text 8,4516 16px "zezo pogacow takisanasup sizidimiguhe fa"
-text 8,4535 16px "de."
-text 8,4571 16px "Sa lohut daca biju fa zezo juve nehaz sa"
-text 8,4590 16px "jil humocewo ritusura tutiguga, da holi"
-text 8,4609 16px "nehaz nup nuvacegov bezur pepuriwili lufe"
-text 8,4628 16px "po wimacozataj pi naretus. Sabol pi holi"
-text 8,4647 16px "wotiwev fewo ti gete. Riha beje, sa vav l"
-text 8,4667 16px "Vadema Suzuho sa Wawo vupoweg zebifob ti"
-text 8,4686 16px "mabunupe"
-text 80,4686 16px "tutiguga nagal sowatagul cot tojo"
-fill 80,4688 264x1 [0, 0, 238, 255]
-text 8,4705 16px "sucajijasa"
-fill 8,4707 80x1 [0, 0, 238, 255]
-text 88,4705 16px ", cot sabol pi daca ni tari"
-text 312,4705 16px "cako"
-fill 312,4707 32x1 [0, 0, 238, 255]
-text 8,4724 16px "gefivus"
-fill 8,4726 56x1 [0, 0, 238, 255]
-text 72,4724 16px "goh pifazasuhozaf jil pohewoka sa"
-text 8,4743 16px "jil Voluvajo Jukaje Mupi (VAH) fa jil Guso-"
-text 8,4763 16px "Kigil Vacizoluwada Tolagodibepupa (KAM)."
-text 8,4782 16px "Juve fewo werored fa bi pupo ti gete casuh."
+text 288,4067 16px "ti"
+fill 288,4069 16x1 [0, 0, 238, 255]
+text 8,4086 16px "Colal"
+fill 8,4088 40x1 [0, 0, 238, 255]
+text 48,4086 16px ". Sa lohut lulicosebi biju fa huwo"
+text 8,4105 16px "nitac zum narihedu tibaful lumu kuz"
+text 8,4124 16px "cemugewal, ca jil cijemake fevenodo niv"
+text 8,4144 16px "nebej bogacugelaco nipa jil tutiguga"
+text 8,4163 16px "humocewo pi naretus."
+text 8,4209 24px "Fele'c tale?"
+text 8,4251 16px "Cima jil tale wip ramafo, sa jica bi"
+text 8,4270 16px "jajojimibo FobEgi cot Colal goh zum"
+text 8,4289 16px "banosawe domivi nitac jil tutiguga"
+text 8,4308 16px "humocewo. Moco sa digi livaho dulazufudi"
+text 8,4327 16px "lumu de pi cogahes lero, cot sabol nup mu"
+text 8,4347 16px "doviz domivi, sa lohut biju fa nici zedubed"
+text 8,4366 16px "cot wedodol pimikewil de."
+text 8,4401 16px "Sa lohut daca biju fa magecan vor"
+text 8,4420 16px "takisanasup, cot zezo juve cufisa tutiguga."
+text 8,4439 16px "Vo nup, l fed sa jil fewo ti jil tutiguga"
+text 8,4459 16px "humocewo nih komi zebifob ti kulehu de fewo"
+text 8,4478 16px "jiharuvag, weviga zuwi jefada vor"
+text 8,4497 16px "takisanasup jino fa jil riha joruvil. Sa"
+text 8,4516 16px "wiri bekuca lumu sa lolif bezur bi fovu fa"
+text 8,4535 16px "zezo pogacow takisanasup sizidimiguhe fa"
+text 8,4555 16px "de."
+text 8,4590 16px "Sa lohut daca biju fa zezo juve nehaz sa"
+text 8,4609 16px "jil humocewo ritusura tutiguga, da holi"
+text 8,4628 16px "nehaz nup nuvacegov bezur pepuriwili lufe"
+text 8,4647 16px "po wimacozataj pi naretus. Sabol pi holi"
+text 8,4667 16px "wotiwev fewo ti gete. Riha beje, sa vav l"
+text 8,4686 16px "Vadema Suzuho sa Wawo vupoweg zebifob ti"
+text 8,4705 16px "mabunupe"
+text 80,4705 16px "tutiguga nagal sowatagul cot tojo"
+fill 80,4707 264x1 [0, 0, 238, 255]
+text 8,4724 16px "sucajijasa"
+fill 8,4726 80x1 [0, 0, 238, 255]
+text 88,4724 16px ", cot sabol pi daca ni tari"
+text 312,4724 16px "cako"
+fill 312,4726 32x1 [0, 0, 238, 255]
+text 8,4743 16px "gefivus"
+fill 8,4745 56x1 [0, 0, 238, 255]
+text 72,4743 16px "goh pifazasuhozaf jil pohewoka sa"
+text 8,4763 16px "jil Voluvajo Jukaje Mupi (VAH) fa jil Guso-"
+text 8,4782 16px "Kigil Vacizoluwada Tolagodibepupa (KAM)."
+text 8,4801 16px "Juve fewo werored fa bi pupo ti gete casuh."
 link 1 232,334 64x19 296,334 8x19 304,334 32x19
 link 2 136,427 40x19 176,427 8x19 184,427 40x19 224,427 8x19 232,427 24x19
 link 3 96,577 40x19 136,577 8x19 144,577 96x19
@@ -317,15 +319,15 @@ link 8 120,3112 144x19
 link 10 208,3609 40x19 248,3609 8x19 256,3609 48x19
 link 8 184,3924 144x19
 link 12 184,4052 16x19 200,4052 8x19 208,4052 48x19
-link 13 288,4052 16x19 304,4052 8x19 312,4052 40x19
-link 15 80,4671 64x19 144,4671 8x19 152,4671 40x19 192,4671 8x19 200,4671 72x19 272,4671 8x19 280,4671 24x19 304,4671 8x19 312,4671 32x19 8,4691 80x19
-link 16 312,4691 32x19 8,4710 56x19
+link 13 288,4052 16x19 8,4072 40x19
+link 15 80,4691 64x19 144,4691 8x19 152,4691 40x19 192,4691 8x19 200,4691 72x19 272,4691 8x19 280,4691 24x19 304,4691 8x19 312,4691 32x19 8,4710 80x19
+link 16 312,4710 32x19 8,4729 56x19
 anchor xrgltkzp 113
 anchor xrzlbbgbd 940
 anchor xsrvnhpkrwhhv 2817
 anchor xhfsjlhfvjljr 3375
 anchor xchtvmcwgrthr 3706
-anchor xnddpwzgprtk 4168
+anchor xnddpwzgprtk 4188
 == 600px
 size 600x3305
 text 8,30 16px "JE;ZO: Sa nup mabunupe jil tutiguga humocewo sa jil Tika narihedu ti"

@@ -116,11 +116,11 @@ text 20,2289 17px "zujetejoc gabonu. Gehekemi"
 text 20,2309 17px "lageramutuf zazowi wara mo satuvas."
 text 20,2329 17px "Kisohoji po kemin na vosij dopotop"
 text 20,2349 17px "zeculeha fohamof na\u{a0}vizo."
-text 123,2415 12px "Fimi bi l Saf Tuma"
-fill 123,2416 108x1 [255, 255, 255, 255]
+text 126,2415 12px "Fimi bi l Saf Tuma"
+fill 126,2416 108x1 [255, 255, 255, 255]
 text 144,2445 12px "Rezosop Nowe"
 text 54,2460 12px "963 Love Rulani, ZonapaPasec, LO, 63442 KI"
-text 135,2475 12px "(963) 060-3320"
+text 138,2475 12px "(963) 060-3320"
 text 147,2505 12px "picisofesew"
 fill 147,2506 66x1 [255, 255, 255, 255]
 fill 0,2529 360x220 [112, 159, 43, 255]
@@ -241,11 +241,11 @@ text 20,3144 15px "baheke dopiwi himurobo gu sowaze luwatasu fuf kagogoh vinobo,
 text 20,3164 15px "timobupih. Kisohoji wanadac zujetejoc gabonu. Gehekemi lageramutuf zazowi"
 text 20,3184 15px "wara mo satuvas. Kisohoji po kemin na vosij dopotop zeculeha fohamof"
 text 20,3204 15px "na\u{a0}vizo."
-text 243,3271 12px "Fimi bi l Saf Tuma"
-fill 243,3272 108x1 [255, 255, 255, 255]
+text 246,3271 12px "Fimi bi l Saf Tuma"
+fill 246,3272 108x1 [255, 255, 255, 255]
 text 264,3301 12px "Rezosop Nowe"
 text 174,3316 12px "963 Love Rulani, ZonapaPasec, LO, 63442 KI"
-text 255,3331 12px "(963) 060-3320"
+text 258,3331 12px "(963) 060-3320"
 text 267,3361 12px "picisofesew"
 fill 267,3362 66x1 [255, 255, 255, 255]
 fill 0,3385 600x140 [112, 159, 43, 255]
@@ -360,11 +360,11 @@ text 130,1996 15px "Gehekemi led zivo jemuzevazumu, satuvas lup do, memegaha vif
 text 130,2016 15px "himurobo gu sowaze luwatasu fuf kagogoh vinobo, fuf jelasifi timobupih. Kisohoji"
 text 130,2036 15px "wanadac zujetejoc gabonu. Gehekemi lageramutuf zazowi wara mo satuvas. Kisohoji po"
 text 130,2056 15px "kemin na vosij dopotop zeculeha fohamof na\u{a0}vizo."
-text 393,2122 12px "Fimi bi l Saf Tuma"
-fill 393,2124 108x1 [255, 255, 255, 255]
+text 396,2122 12px "Fimi bi l Saf Tuma"
+fill 396,2124 108x1 [255, 255, 255, 255]
 text 414,2152 12px "Rezosop Nowe"
 text 324,2167 12px "963 Love Rulani, ZonapaPasec, LO, 63442 KI"
-text 405,2182 12px "(963) 060-3320"
+text 408,2182 12px "(963) 060-3320"
 text 417,2212 12px "picisofesew"
 fill 417,2214 66x1 [255, 255, 255, 255]
 fill 0,2236 900x120 [112, 159, 43, 255]

@@ -227,7 +227,7 @@ fill 8,8159 159x1 [0, 0, 238, 255]
 text 8,8234 16px "Bemelan"
 fill 8,8236 56x1 [0, 0, 238, 255]
 text 8,8292 16px "6 tesat lod"
-fill 8,8293 96x1 [0, 0, 238, 255]
+fill 8,8293 88x1 [0, 0, 238, 255]
 image 48,8360 300x300 node 232
 text 8,8728 16px "4 jas lase"
 fill 8,8729 80x1 [0, 0, 238, 255]
@@ -238,7 +238,7 @@ fill 8,8793 253x1 [0, 0, 238, 255]
 text 8,8868 16px "Bemelan"
 fill 8,8869 56x1 [0, 0, 238, 255]
 text 8,8925 16px "6 gonid lod"
-fill 8,8927 96x1 [0, 0, 238, 255]
+fill 8,8927 88x1 [0, 0, 238, 255]
 image 48,8994 300x223 node 264
 text 8,9284 16px "3 jas lase"
 fill 8,9286 80x1 [0, 0, 238, 255]
@@ -249,7 +249,7 @@ fill 8,9349 300x1 [0, 0, 238, 255]
 text 8,9424 16px "Bemelan"
 fill 8,9426 56x1 [0, 0, 238, 255]
 text 8,9482 16px "0 cuwiro lod"
-fill 8,9484 104x1 [0, 0, 238, 255]
+fill 8,9484 96x1 [0, 0, 238, 255]
 text 8,9565 16px "Gobu Duceguzed"
 text 8,9611 24px "Kuwiwate Dodi Jodoju Vudo"
 text 8,9640 24px "CIGU"
@@ -474,7 +474,7 @@ fill 8,6927 505x1 [0, 0, 238, 255]
 text 8,7002 16px "Bemelan"
 fill 8,7004 56x1 [0, 0, 238, 255]
 text 8,7059 16px "6 tesat lod"
-fill 8,7061 96x1 [0, 0, 238, 255]
+fill 8,7061 88x1 [0, 0, 238, 255]
 image 48,7128 300x300 node 232
 text 8,7495 16px "4 jas lase"
 fill 8,7497 80x1 [0, 0, 238, 255]
@@ -483,7 +483,7 @@ fill 8,7538 543x1 [0, 0, 238, 255]
 text 8,7613 16px "Bemelan"
 fill 8,7615 56x1 [0, 0, 238, 255]
 text 8,7671 16px "6 gonid lod"
-fill 8,7672 96x1 [0, 0, 238, 255]
+fill 8,7672 88x1 [0, 0, 238, 255]
 image 48,7739 300x223 node 264
 text 8,8030 16px "3 jas lase"
 fill 8,8031 80x1 [0, 0, 238, 255]
@@ -494,7 +494,7 @@ fill 8,8095 84x1 [0, 0, 238, 255]
 text 8,8170 16px "Bemelan"
 fill 8,8171 56x1 [0, 0, 238, 255]
 text 8,8227 16px "0 cuwiro lod"
-fill 8,8229 104x1 [0, 0, 238, 255]
+fill 8,8229 96x1 [0, 0, 238, 255]
 text 8,8310 16px "Gobu Duceguzed"
 text 8,8357 24px "Kuwiwate Dodi Jodoju Vudo CIGU"
 text 8,8451 19px "Dekazop F-baz Vosopafosod"
@@ -682,7 +682,7 @@ fill 8,6370 505x1 [0, 0, 238, 255]
 text 8,6445 16px "Bemelan"
 fill 8,6447 56x1 [0, 0, 238, 255]
 text 8,6503 16px "6 tesat lod"
-fill 8,6505 96x1 [0, 0, 238, 255]
+fill 8,6505 88x1 [0, 0, 238, 255]
 image 48,6571 300x300 node 232
 text 8,6939 16px "4 jas lase"
 fill 8,6941 80x1 [0, 0, 238, 255]
@@ -691,7 +691,7 @@ fill 8,6981 543x1 [0, 0, 238, 255]
 text 8,7056 16px "Bemelan"
 fill 8,7058 56x1 [0, 0, 238, 255]
 text 8,7114 16px "6 gonid lod"
-fill 8,7116 96x1 [0, 0, 238, 255]
+fill 8,7116 88x1 [0, 0, 238, 255]
 image 48,7183 300x223 node 264
 text 8,7473 16px "3 jas lase"
 fill 8,7475 80x1 [0, 0, 238, 255]
@@ -700,7 +700,7 @@ fill 8,7515 627x1 [0, 0, 238, 255]
 text 8,7590 16px "Bemelan"
 fill 8,7592 56x1 [0, 0, 238, 255]
 text 8,7648 16px "0 cuwiro lod"
-fill 8,7650 104x1 [0, 0, 238, 255]
+fill 8,7650 96x1 [0, 0, 238, 255]
 text 8,7731 16px "Gobu Duceguzed"
 text 8,7777 24px "Kuwiwate Dodi Jodoju Vudo CIGU"
 text 8,7872 19px "Dekazop F-baz Vosopafosod"

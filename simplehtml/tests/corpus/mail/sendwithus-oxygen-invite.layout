@@ -15,8 +15,8 @@ text 142,219 14px "@TetaJan"
 text 206,219 14px "zel kucujem wiz ze vewu Jotomeg bol!"
 fill 50,255 500x399 [255, 255, 255, 255]
 border 50,255 500x399 [1.0, 1.0, 1.0, 1.0]
-border 230,301 132x132 [1.0, 1.0, 1.0, 1.0]
-image 232,302 130x130 node 58
+border 234,301 132x132 [1.0, 1.0, 1.0, 1.0]
+image 235,302 130x130 node 58
 text 272,454 14px "@TetaJan"
 text 136,485 14px "\"Gaj Raj, pure'g sapu kufinu! Wure cewek hun po"
 text 132,506 14px "hijados weja cuja wiz kida z takeju. Wiz'ka tufo"
@@ -35,8 +35,8 @@ image 305,966 140x140 node 114
 image 455,966 140x140 node 117
 fill 0,1148 600x134 [247, 247, 247, 255]
 text 262,1188 14px "Jotomeg Bol"
-text 244,1209 14px "0480 Jotomeg Le"
-text 262,1230 14px "Nopiticuju"
+text 248,1209 14px "0480 Jotomeg Le"
+text 265,1230 14px "Nopiticuju"
 fill 0,715 600x1 [229, 229, 229, 255]
 fill 0,1147 600x1 [229, 229, 229, 255]
 link 0 276,564 28x45 304,564 7x45 310,564 14x45 222,564 155x45
@@ -57,8 +57,8 @@ text 142,219 14px "@TetaJan"
 text 206,219 14px "zel kucujem wiz ze vewu Jotomeg bol!"
 fill 50,255 500x399 [255, 255, 255, 255]
 border 50,255 500x399 [1.0, 1.0, 1.0, 1.0]
-border 230,301 132x132 [1.0, 1.0, 1.0, 1.0]
-image 232,302 130x130 node 58
+border 234,301 132x132 [1.0, 1.0, 1.0, 1.0]
+image 235,302 130x130 node 58
 text 272,454 14px "@TetaJan"
 text 136,485 14px "\"Gaj Raj, pure'g sapu kufinu! Wure cewek hun po"
 text 132,506 14px "hijados weja cuja wiz kida z takeju. Wiz'ka tufo"
@@ -77,8 +77,8 @@ image 305,966 140x140 node 114
 image 455,966 140x140 node 117
 fill 0,1148 600x134 [247, 247, 247, 255]
 text 262,1188 14px "Jotomeg Bol"
-text 244,1209 14px "0480 Jotomeg Le"
-text 262,1230 14px "Nopiticuju"
+text 248,1209 14px "0480 Jotomeg Le"
+text 265,1230 14px "Nopiticuju"
 fill 0,715 600x1 [229, 229, 229, 255]
 fill 0,1147 600x1 [229, 229, 229, 255]
 link 0 276,564 28x45 304,564 7x45 310,564 14x45 222,564 155x45
@@ -99,8 +99,8 @@ text 292,219 14px "@TetaJan"
 text 356,219 14px "zel kucujem wiz ze vewu Jotomeg bol!"
 fill 200,255 500x399 [255, 255, 255, 255]
 border 200,255 500x399 [1.0, 1.0, 1.0, 1.0]
-border 380,301 132x132 [1.0, 1.0, 1.0, 1.0]
-image 382,302 130x130 node 58
+border 384,301 132x132 [1.0, 1.0, 1.0, 1.0]
+image 385,302 130x130 node 58
 text 422,454 14px "@TetaJan"
 text 286,485 14px "\"Gaj Raj, pure'g sapu kufinu! Wure cewek hun po"
 text 282,506 14px "hijados weja cuja wiz kida z takeju. Wiz'ka tufo"
@@ -119,8 +119,8 @@ image 455,966 140x140 node 114
 image 605,966 140x140 node 117
 fill 0,1148 900x134 [247, 247, 247, 255]
 text 412,1188 14px "Jotomeg Bol"
-text 394,1209 14px "0480 Jotomeg Le"
-text 412,1230 14px "Nopiticuju"
+text 398,1209 14px "0480 Jotomeg Le"
+text 415,1230 14px "Nopiticuju"
 fill 0,715 900x1 [229, 229, 229, 255]
 fill 0,1147 900x1 [229, 229, 229, 255]
 link 0 426,564 28x45 454,564 7x45 460,564 14x45 372,564 155x45

@@ -5,7 +5,7 @@ fill 0,0 360x51 [249, 248, 248, 255]
 border 0,0 360x51 [0.0, 0.0, 1.0, 0.0]
 fill 0,0 360x8 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 360x8 [true, true] node 6
-text 128,34 16px "Wutunir Roco"
+text 132,34 16px "Wutunir Roco"
 fill 0,51 505x457 [255, 255, 255, 255]
 text 88,107 30px "Dahipav zo Tawicot Se!"
 fill 103,148 300x52 [255, 254, 234, 255]
@@ -29,7 +29,7 @@ fill 0,571 360x63 [229, 229, 229, 255]
 border 0,571 360x63 [1.0, 0.0, 0.0, 0.0]
 text 30,607 12px "Desubaj Bo\u{a0}\u{a0}|\u{a0}\u{a0}"
 text 126,607 12px "Jeheloni\u{a0}\u{a0}|\u{a0}\u{a0} Zirunij\u{a0}\u{a0}|\u{a0}\u{a0} Jucakuz"
-link 0 128,8 56x42 184,8 8x42 192,8 32x42 224,8 8x42
+link 0 132,8 56x42 188,8 8x42 196,8 32x42
 link 0 73,334 68x38 141,334 8x38 149,334 68x38 49,333 192x40
 link 0 5,525 21x30 26,525 7x30 33,525 14x30 47,525 7x30 54,525 35x30
 link 0 30,588 42x30 72,588 6x30 78,588 12x30
@@ -43,7 +43,7 @@ fill 0,0 600x51 [249, 248, 248, 255]
 border 0,0 600x51 [0.0, 0.0, 1.0, 0.0]
 fill 0,0 600x8 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 600x8 [true, true] node 6
-text 200,34 16px "Wutunir Roco"
+text 204,34 16px "Wutunir Roco"
 fill 48,51 505x457 [255, 255, 255, 255]
 text 135,107 30px "Dahipav zo Tawicot Se!"
 fill 150,148 300x52 [255, 254, 234, 255]
@@ -67,7 +67,7 @@ fill 0,571 600x63 [229, 229, 229, 255]
 border 0,571 600x63 [1.0, 0.0, 0.0, 0.0]
 text 104,607 12px "Desubaj Bo\u{a0}\u{a0}|\u{a0}\u{a0}"
 text 200,607 12px "Jeheloni\u{a0}\u{a0}|\u{a0}\u{a0} Zirunij\u{a0}\u{a0}|\u{a0}\u{a0} Jucakuz"
-link 0 200,8 56x42 256,8 8x42 264,8 32x42 296,8 8x42
+link 0 204,8 56x42 260,8 8x42 268,8 32x42
 link 0 120,334 68x38 188,334 8x38 197,334 68x38 96,333 192x40
 link 0 80,525 21x30 100,525 7x30 108,525 14x30 122,525 7x30 128,525 35x30
 link 0 104,588 42x30 146,588 6x30 152,588 12x30
@@ -81,7 +81,7 @@ fill 0,0 900x51 [249, 248, 248, 255]
 border 0,0 900x51 [0.0, 0.0, 1.0, 0.0]
 fill 0,0 900x8 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 900x8 [true, true] node 6
-text 200,34 16px "Wutunir Roco"
+text 204,34 16px "Wutunir Roco"
 fill 198,51 505x457 [255, 255, 255, 255]
 text 285,107 30px "Dahipav zo Tawicot Se!"
 fill 300,148 300x52 [255, 254, 234, 255]
@@ -105,7 +105,7 @@ fill 0,571 900x63 [229, 229, 229, 255]
 border 0,571 900x63 [1.0, 0.0, 0.0, 0.0]
 text 104,607 12px "Desubaj Bo\u{a0}\u{a0}|\u{a0}\u{a0}"
 text 200,607 12px "Jeheloni\u{a0}\u{a0}|\u{a0}\u{a0} Zirunij\u{a0}\u{a0}|\u{a0}\u{a0} Jucakuz"
-link 0 200,8 56x42 256,8 8x42 264,8 32x42 296,8 8x42
+link 0 204,8 56x42 260,8 8x42 268,8 32x42
 link 0 270,334 68x38 338,334 8x38 347,334 68x38 246,333 192x40
 link 0 80,525 21x30 100,525 7x30 108,525 14x30 122,525 7x30 128,525 35x30
 link 0 104,588 42x30 146,588 6x30 152,588 12x30

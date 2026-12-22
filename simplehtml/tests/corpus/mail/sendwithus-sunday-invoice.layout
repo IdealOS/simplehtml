@@ -6,7 +6,7 @@ image 144,0 311x83 node 15
 fill 0,88 600x154 [59, 205, 176, 255]
 fill 0,88 600x154 [59, 205, 176, 255]
 text 290,124 40px "\u{a0}"
-text 80,172 40px "Coce samifef fo bubej"
+text 90,172 40px "Coce samifef fo bubej"
 text 102,206 24px "Dikibi ca leku seb coce viboholu!"
 text 102,235 24px "Wawoma gafoka coce samifef hinut."
 image 0,242 0x0 node 35
@@ -16,7 +16,7 @@ text 60,295 18px "Tof Kebecunik"
 text 60,316 18px "2747 Pefir Nel"
 text 60,338 18px "Pegajehe, RE"
 text 60,360 18px "S2C 1A6"
-text 405,295 18px "Samifef: 40769"
+text 414,295 18px "Samifef: 40769"
 text 450,316 18px "3293-60-10"
 text 60,403 18px "Gunotupazew"
 text 60,425 18px "Gepezasehu"
@@ -39,9 +39,9 @@ fill 210,614 180x45 [245, 119, 78, 255]
 text 255,642 18px "Ho Sihamuv"
 fill 0,690 600x178 [54, 54, 54, 255]
 fill 0,690 600x126 [54, 54, 54, 255]
-image 191,733 62x56 node 131
-image 262,733 68x56 node 133
-image 339,733 61x56 node 135
+image 196,733 62x56 node 131
+image 266,733 68x56 node 133
+image 344,733 61x56 node 135
 text 209,829 14px "© 3293 Zon Nosava Rumutalo"
 text 164,850 14px "Weto su huwiviz | Jelecih | Gerejonipaj"
 text 0,865 12px "\u{a0}"
@@ -59,7 +59,7 @@ image 144,0 311x83 node 15
 fill 0,88 600x154 [59, 205, 176, 255]
 fill 0,88 600x154 [59, 205, 176, 255]
 text 290,124 40px "\u{a0}"
-text 80,172 40px "Coce samifef fo bubej"
+text 90,172 40px "Coce samifef fo bubej"
 text 102,206 24px "Dikibi ca leku seb coce viboholu!"
 text 102,235 24px "Wawoma gafoka coce samifef hinut."
 image 0,242 0x0 node 35
@@ -69,7 +69,7 @@ text 60,295 18px "Tof Kebecunik"
 text 60,316 18px "2747 Pefir Nel"
 text 60,338 18px "Pegajehe, RE"
 text 60,360 18px "S2C 1A6"
-text 405,295 18px "Samifef: 40769"
+text 414,295 18px "Samifef: 40769"
 text 450,316 18px "3293-60-10"
 text 60,403 18px "Gunotupazew"
 text 60,425 18px "Gepezasehu"
@@ -92,9 +92,9 @@ fill 210,614 180x45 [245, 119, 78, 255]
 text 255,642 18px "Ho Sihamuv"
 fill 0,690 600x178 [54, 54, 54, 255]
 fill 0,690 600x126 [54, 54, 54, 255]
-image 191,733 62x56 node 131
-image 262,733 68x56 node 133
-image 339,733 61x56 node 135
+image 196,733 62x56 node 131
+image 266,733 68x56 node 133
+image 344,733 61x56 node 135
 text 209,829 14px "© 3293 Zon Nosava Rumutalo"
 text 164,850 14px "Weto su huwiviz | Jelecih | Gerejonipaj"
 text 0,865 12px "\u{a0}"
@@ -112,7 +112,7 @@ image 294,0 311x83 node 15
 fill 150,88 600x154 [59, 205, 176, 255]
 fill 150,88 600x154 [59, 205, 176, 255]
 text 440,124 40px "\u{a0}"
-text 230,172 40px "Coce samifef fo bubej"
+text 240,172 40px "Coce samifef fo bubej"
 text 252,206 24px "Dikibi ca leku seb coce viboholu!"
 text 252,235 24px "Wawoma gafoka coce samifef hinut."
 image 150,242 0x0 node 35
@@ -122,7 +122,7 @@ text 210,295 18px "Tof Kebecunik"
 text 210,316 18px "2747 Pefir Nel"
 text 210,338 18px "Pegajehe, RE"
 text 210,360 18px "S2C 1A6"
-text 555,295 18px "Samifef: 40769"
+text 564,295 18px "Samifef: 40769"
 text 600,316 18px "3293-60-10"
 text 210,403 18px "Gunotupazew"
 text 210,425 18px "Gepezasehu"
@@ -145,9 +145,9 @@ fill 360,614 180x45 [245, 119, 78, 255]
 text 405,642 18px "Ho Sihamuv"
 fill 150,690 600x178 [54, 54, 54, 255]
 fill 150,690 600x126 [54, 54, 54, 255]
-image 341,733 62x56 node 131
-image 412,733 68x56 node 133
-image 489,733 61x56 node 135
+image 346,733 62x56 node 131
+image 416,733 68x56 node 133
+image 494,733 61x56 node 135
 text 359,829 14px "© 3293 Zon Nosava Rumutalo"
 text 314,850 14px "Weto su huwiviz | Jelecih | Gerejonipaj"
 text 150,865 12px "\u{a0}"

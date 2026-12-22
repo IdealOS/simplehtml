@@ -5,7 +5,7 @@ fill 0,0 360x51 [249, 248, 248, 255]
 border 0,0 360x51 [0.0, 0.0, 1.0, 0.0]
 fill 0,0 360x8 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 360x8 [true, true] node 6
-text 128,34 16px "Zipokev Geca"
+text 132,34 16px "Zipokev Geca"
 fill 0,51 505x547 [255, 255, 255, 255]
 text 58,107 30px "Bi luji zefu fumi vajunew!"
 fill 103,148 300x52 [255, 254, 234, 255]
@@ -33,7 +33,7 @@ fill 0,661 360x63 [229, 229, 229, 255]
 border 0,661 360x63 [1.0, 0.0, 0.0, 0.0]
 text 30,696 12px "Tamisor Ni\u{a0}\u{a0}|\u{a0}\u{a0}"
 text 126,696 12px "Puvanoze\u{a0}\u{a0}|\u{a0}\u{a0} Sunozet\u{a0}\u{a0}|\u{a0}\u{a0} Wotitur"
-link 0 128,8 56x42 184,8 8x42 192,8 32x42 224,8 8x42
+link 0 132,8 56x42 188,8 8x42 196,8 32x42
 link 0 202,424 60x38 261,424 8x38 270,424 34x38 146,423 212x40
 link 0 5,615 21x30 26,615 7x30 33,615 14x30 47,615 7x30 54,615 35x30
 link 0 30,678 42x30 72,678 6x30 78,678 12x30
@@ -47,7 +47,7 @@ fill 0,0 600x51 [249, 248, 248, 255]
 border 0,0 600x51 [0.0, 0.0, 1.0, 0.0]
 fill 0,0 600x8 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 600x8 [true, true] node 6
-text 200,34 16px "Zipokev Geca"
+text 204,34 16px "Zipokev Geca"
 fill 48,51 505x547 [255, 255, 255, 255]
 text 105,107 30px "Bi luji zefu fumi vajunew!"
 fill 150,148 300x52 [255, 254, 234, 255]
@@ -75,7 +75,7 @@ fill 0,661 600x63 [229, 229, 229, 255]
 border 0,661 600x63 [1.0, 0.0, 0.0, 0.0]
 text 150,696 12px "Tamisor Ni\u{a0}\u{a0}|\u{a0}\u{a0}"
 text 246,696 12px "Puvanoze\u{a0}\u{a0}|\u{a0}\u{a0} Sunozet\u{a0}\u{a0}|\u{a0}\u{a0} Wotitur"
-link 0 200,8 56x42 256,8 8x42 264,8 32x42 296,8 8x42
+link 0 204,8 56x42 260,8 8x42 268,8 32x42
 link 0 249,424 60x38 308,424 8x38 317,424 34x38 194,423 212x40
 link 0 125,615 21x30 146,615 7x30 153,615 14x30 167,615 7x30 174,615 35x30
 link 0 150,678 42x30 192,678 6x30 198,678 12x30
@@ -89,7 +89,7 @@ fill 0,0 900x51 [249, 248, 248, 255]
 border 0,0 900x51 [0.0, 0.0, 1.0, 0.0]
 fill 0,0 900x8 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 900x8 [true, true] node 6
-text 200,34 16px "Zipokev Geca"
+text 204,34 16px "Zipokev Geca"
 fill 198,51 505x547 [255, 255, 255, 255]
 text 255,107 30px "Bi luji zefu fumi vajunew!"
 fill 300,148 300x52 [255, 254, 234, 255]
@@ -117,7 +117,7 @@ fill 0,661 900x63 [229, 229, 229, 255]
 border 0,661 900x63 [1.0, 0.0, 0.0, 0.0]
 text 300,696 12px "Tamisor Ni\u{a0}\u{a0}|\u{a0}\u{a0}"
 text 396,696 12px "Puvanoze\u{a0}\u{a0}|\u{a0}\u{a0} Sunozet\u{a0}\u{a0}|\u{a0}\u{a0} Wotitur"
-link 0 200,8 56x42 256,8 8x42 264,8 32x42 296,8 8x42
+link 0 204,8 56x42 260,8 8x42 268,8 32x42
 link 0 399,424 60x38 458,424 8x38 467,424 34x38 344,423 212x40
 link 0 275,615 21x30 296,615 7x30 303,615 14x30 317,615 7x30 324,615 35x30
 link 0 300,678 42x30 342,678 6x30 348,678 12x30

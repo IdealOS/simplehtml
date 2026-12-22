@@ -564,9 +564,9 @@ table-layer-transparency-011: pass
 table-layout-initial-001: fail: #div1 is 8,118.4 400x40, Chrome's 8,104 400x40
 table-layout-property-001: pass
 table-layout-property-002: pass
-table-margin-001: fail: #wpt-6 is 163,148.28 0x14.4, Chrome's 19,164 115.2x15
+table-margin-001: pass
 table-margin-002: fail: #wpt-3 is 3,3 320x176.48, Chrome's 3,3 448x177
-table-margin-003: fail: #wpt-2 is 0,0 600x19.2, Chrome's 0,0 600x16
+table-margin-003: pass
 table-margin-004: pass
 table-organization-001: fail: #cg1 has no box, Chrome's is 11,83 70x142
 table-organization-002: fail: #tb1 has no box, Chrome's is 11,83 142x70

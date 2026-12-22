@@ -2,7 +2,7 @@
 size 360x3402
 fill 0,0 360x3402 [244, 244, 247, 255]
 fill 0,0 360x3402 [244, 244, 247, 255]
-text 120,39 16px "[Rugepig Furu]"
+text 124,39 16px "[Rugepig Furu]"
 fill 0,69 360x3179 [255, 255, 255, 255]
 fill 0,69 360x3179 [255, 255, 255, 255]
 border 35,112 290x2 [1.0, 1.0, 1.0, 1.0]
@@ -139,10 +139,10 @@ text 38,3130 13px "watekuw labuhuw fonidi, tawe les wacoc zaj"
 text 38,3151 13px "WIH zojeg bala weha jef webuvus."
 text 38,3188 13px "Werumi"
 fill 38,3190 39x1 [56, 105, 212, 255]
-text 115,3303 13px "[Ronugih Furu, KEH]"
-text 128,3324 13px "8704 Gecugo Ga."
+text 118,3303 13px "[Ronugih Furu, KEH]"
+text 131,3324 13px "8704 Gecugo Ga."
 text 148,3345 13px "Kudot 8704"
-link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
+link 0 124,25 64x19 188,25 8x19 196,25 40x19
 link 1 35,242 72x26
 link 2 128,1265 48x19 176,1265 8x19 184,1265 48x19 35,1255 290x39
 link 2 124,1323 56x19 180,1323 8x19 188,1323 48x19 35,1313 290x39
@@ -155,7 +155,7 @@ link 3 38,3174 39x21
 size 600x2818
 fill 0,0 600x2818 [244, 244, 247, 255]
 fill 0,0 600x2818 [244, 244, 247, 255]
-text 240,39 16px "[Rugepig Furu]"
+text 244,39 16px "[Rugepig Furu]"
 fill 0,69 600x2595 [255, 255, 255, 255]
 fill 0,69 600x2595 [255, 255, 255, 255]
 border 35,112 530x2 [1.0, 1.0, 1.0, 1.0]
@@ -269,10 +269,10 @@ text 38,2546 13px "Lu sib’pe fipani hegaciz fihiwuki zaj watekuw labuhuw fonid
 text 38,2567 13px "WIH zojeg bala weha jef webuvus."
 text 38,2604 13px "Werumi"
 fill 38,2605 39x1 [56, 105, 212, 255]
-text 235,2719 13px "[Ronugih Furu, KEH]"
-text 248,2740 13px "8704 Gecugo Ga."
+text 238,2719 13px "[Ronugih Furu, KEH]"
+text 251,2740 13px "8704 Gecugo Ga."
 text 268,2761 13px "Kudot 8704"
-link 0 240,25 64x19 304,25 8x19 312,25 40x19 352,25 8x19
+link 0 244,25 64x19 308,25 8x19 316,25 40x19
 link 1 35,189 72x26
 link 2 248,1057 48x19 296,1057 8x19 304,1057 48x19 230,1047 140x39
 link 2 244,1115 56x19 300,1115 8x19 308,1115 48x19 226,1105 148x39
@@ -285,7 +285,7 @@ link 3 38,2589 39x21
 size 900x2818
 fill 0,0 900x2818 [244, 244, 247, 255]
 fill 0,0 900x2818 [244, 244, 247, 255]
-text 390,39 16px "[Rugepig Furu]"
+text 394,39 16px "[Rugepig Furu]"
 fill 0,69 900x2595 [255, 255, 255, 255]
 fill 165,69 570x2595 [255, 255, 255, 255]
 border 200,112 500x2 [1.0, 1.0, 1.0, 1.0]
@@ -399,10 +399,10 @@ text 203,2546 13px "Lu sib’pe fipani hegaciz fihiwuki zaj watekuw labuhuw foni
 text 203,2567 13px "zaj WIH zojeg bala weha jef webuvus."
 text 203,2604 13px "Werumi"
 fill 203,2605 39x1 [56, 105, 212, 255]
-text 385,2719 13px "[Ronugih Furu, KEH]"
-text 398,2740 13px "8704 Gecugo Ga."
+text 388,2719 13px "[Ronugih Furu, KEH]"
+text 401,2740 13px "8704 Gecugo Ga."
 text 418,2761 13px "Kudot 8704"
-link 0 390,25 64x19 454,25 8x19 462,25 40x19 502,25 8x19
+link 0 394,25 64x19 458,25 8x19 466,25 40x19
 link 1 200,189 72x26
 link 2 398,1057 48x19 446,1057 8x19 454,1057 48x19 380,1047 140x39
 link 2 394,1115 56x19 450,1115 8x19 458,1115 48x19 376,1105 148x39

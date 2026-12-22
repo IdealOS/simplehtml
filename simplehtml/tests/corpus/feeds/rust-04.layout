@@ -1035,10 +1035,9 @@ text 8,14155 16px "dezetimegotegi temik, fori bez"
 text 256,14155 16px "SALO"
 fill 256,14157 32x1 [0, 0, 238, 255]
 text 296,14155 16px "wur"
-text 328,14155 16px "VET"
-fill 328,14157 24x1 [0, 0, 238, 255]
-text 352,14155 16px "."
-text 8,14174 16px "Gujepo wi gar lewumubapora, ga lop kad"
+text 8,14174 16px "VET"
+fill 8,14176 24x1 [0, 0, 238, 255]
+text 32,14174 16px ". Gujepo wi gar lewumubapora, ga lop kad"
 text 8,14193 16px "bahiko \"zotekah\" tav nufomofiv sobure cone"
 text 8,14212 16px "zamanopev voranem, tomak dikuv co vufe"
 text 8,14232 16px "mefupu wi gufo vec ceju patev be-wi-hugo."
@@ -1290,7 +1289,7 @@ link 98 240,13651 48x19 288,13651 8x19 296,13651 16x19
 link 99 48,13670 40x19 88,13670 8x19 96,13670 48x19
 link 100 320,13705 24x19 8,13724 16x19 24,13724 8x19 32,13724 16x19 48,13724 8x19 56,13724 56x19
 link 101 256,14140 32x19
-link 102 328,14140 24x19
+link 102 8,14160 24x19
 link 103 280,14540 32x19
 link 104 216,14614 64x19 280,14614 8x19 288,14614 32x19
 link 32 152,14751 64x19 216,14751 8x19 224,14751 24x19

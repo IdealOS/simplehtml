@@ -2,7 +2,7 @@
 size 360x1065
 fill 0,0 360x1065 [244, 244, 247, 255]
 fill 0,0 360x1065 [244, 244, 247, 255]
-text 120,39 16px "[Radefiv Doce]"
+text 124,39 16px "[Radefiv Doce]"
 fill 0,69 360x842 [255, 255, 255, 255]
 fill 0,69 360x842 [255, 255, 255, 255]
 text 35,124 22px "Wa, Wikumi!"
@@ -41,10 +41,10 @@ text 38,772 13px "Ku ter’su bidugu zirerad jali wel wocika"
 text 38,793 13px "hogip, tumu zav vizag wel TUT fujop bijo"
 text 38,814 13px "gozo gen tonofik."
 text 38,851 13px "Wikumi"
-text 115,966 13px "[Perepih Doce, NIW]"
-text 128,987 13px "2117 Gufeca Le."
+text 118,966 13px "[Perepih Doce, NIW]"
+text 131,987 13px "2117 Gufeca Le."
 text 148,1008 13px "Pazan 2117"
-link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
+link 0 124,25 64x19 188,25 8x19 196,25 40x19
 link 1 124,289 24x19 148,289 8x19 156,289 16x19 172,289 8x19 180,289 56x19 35,279 290x39
 link 2 259,427 56x26 35,453 24x26 59,453 8x26 67,453 64x26 131,453 8x26 139,453 56x26 195,453 8x26 203,453 32x26
 link 1 147,505 32x26 179,505 8x26 187,505 32x26
@@ -53,7 +53,7 @@ link 1 147,673 32x26 179,673 8x26 187,673 104x26
 size 600x888
 fill 0,0 600x888 [244, 244, 247, 255]
 fill 0,0 600x888 [244, 244, 247, 255]
-text 240,39 16px "[Radefiv Doce]"
+text 244,39 16px "[Radefiv Doce]"
 fill 0,69 600x665 [255, 255, 255, 255]
 fill 0,69 600x665 [255, 255, 255, 255]
 text 35,124 22px "Wa, Wikumi!"
@@ -85,10 +85,10 @@ border 35,568 530x131 [1.0, 0.0, 0.0, 0.0]
 text 38,616 13px "Ku ter’su bidugu zirerad jali wel wocika hogip, tumu zav vizag wel TUT fujop"
 text 38,637 13px "bijo gozo gen tonofik."
 text 38,674 13px "Wikumi"
-text 235,789 13px "[Perepih Doce, NIW]"
-text 248,810 13px "2117 Gufeca Le."
+text 238,789 13px "[Perepih Doce, NIW]"
+text 251,810 13px "2117 Gufeca Le."
 text 268,831 13px "Pazan 2117"
-link 0 240,25 64x19 304,25 8x19 312,25 40x19 352,25 8x19
+link 0 244,25 64x19 308,25 8x19 316,25 40x19
 link 1 244,263 24x19 268,263 8x19 276,263 16x19 292,263 8x19 300,263 56x19 226,253 148x39
 link 2 499,349 56x26 35,375 24x26 59,375 8x26 67,375 64x26 131,375 8x26 139,375 56x26 195,375 8x26 203,375 32x26
 link 1 235,401 32x26 267,401 8x26 275,401 32x26
@@ -97,7 +97,7 @@ link 1 403,517 32x26 435,517 8x26 443,517 104x26
 size 900x940
 fill 0,0 900x940 [244, 244, 247, 255]
 fill 0,0 900x940 [244, 244, 247, 255]
-text 390,39 16px "[Radefiv Doce]"
+text 394,39 16px "[Radefiv Doce]"
 fill 0,69 900x717 [255, 255, 255, 255]
 fill 165,69 570x717 [255, 255, 255, 255]
 text 200,124 22px "Wa, Wikumi!"
@@ -131,10 +131,10 @@ border 200,620 500x131 [1.0, 0.0, 0.0, 0.0]
 text 203,668 13px "Ku ter’su bidugu zirerad jali wel wocika hogip, tumu zav vizag wel TUT fujop"
 text 203,689 13px "bijo gozo gen tonofik."
 text 203,726 13px "Wikumi"
-text 385,841 13px "[Perepih Doce, NIW]"
-text 398,862 13px "2117 Gufeca Le."
+text 388,841 13px "[Perepih Doce, NIW]"
+text 401,862 13px "2117 Gufeca Le."
 text 418,883 13px "Pazan 2117"
-link 0 390,25 64x19 454,25 8x19 462,25 40x19 502,25 8x19
+link 0 394,25 64x19 458,25 8x19 466,25 40x19
 link 1 394,263 24x19 418,263 8x19 426,263 16x19 442,263 8x19 450,263 56x19 376,253 148x39
 link 2 224,375 56x26 280,375 8x26 288,375 24x26 312,375 8x26 320,375 64x26 384,375 8x26 392,375 56x26 448,375 8x26 456,375 32x26
 link 1 472,401 32x26 504,401 8x26 512,401 32x26

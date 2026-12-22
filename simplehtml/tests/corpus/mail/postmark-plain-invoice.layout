@@ -1,7 +1,7 @@
 == 360px
 size 360x1194
 fill 0,0 360x1194 [255, 255, 255, 255]
-text 120,39 16px "[Zenitus Fugi]"
+text 124,39 16px "[Zenitus Fugi]"
 text 35,124 22px "Po Hetuni,"
 text 35,163 16px "Nejiwu nuf cufoc [Zenitus Fugi]."
 text 35,189 16px "Sawe nu si votakid nuf vula rofejo"
@@ -40,16 +40,16 @@ text 38,901 13px "Fa sef’vi goware humiboz sara fih buvehi"
 text 38,922 13px "nurev, teke lal zojum fih CIK dukom jama"
 text 38,944 13px "vula dol cirinuc."
 text 38,980 13px "Hetuni"
-text 115,1095 13px "[Tacomur Fugi, DAR]"
-text 128,1116 13px "6986 Dasopi Te."
+text 118,1095 13px "[Tacomur Fugi, DAR]"
+text 131,1116 13px "6986 Dasopi Te."
 text 148,1137 13px "Heluf 6986"
-link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
+link 0 124,25 64x19 188,25 8x19 196,25 40x19
 link 1 136,353 24x19 160,353 8x19 168,353 56x19 35,343 290x39
 link 1 195,705 56x26 251,705 8x26 259,705 32x26
 == 600px
 size 600x1095
 fill 0,0 600x1095 [255, 255, 255, 255]
-text 240,39 16px "[Zenitus Fugi]"
+text 244,39 16px "[Zenitus Fugi]"
 text 35,124 22px "Po Hetuni,"
 text 35,163 16px "Nejiwu nuf cufoc [Zenitus Fugi]. Sawe nu si votakid nuf vula"
 text 35,189 16px "rofejo copotede."
@@ -84,16 +84,16 @@ border 35,775 530x131 [1.0, 0.0, 0.0, 0.0]
 text 38,823 13px "Fa sef’vi goware humiboz sara fih buvehi nurev, teke lal zojum fih CIK dukom"
 text 38,844 13px "jama vula dol cirinuc."
 text 38,881 13px "Hetuni"
-text 235,996 13px "[Tacomur Fugi, DAR]"
-text 248,1017 13px "6986 Dasopi Te."
+text 238,996 13px "[Tacomur Fugi, DAR]"
+text 251,1017 13px "6986 Dasopi Te."
 text 268,1038 13px "Heluf 6986"
-link 0 240,25 64x19 304,25 8x19 312,25 40x19 352,25 8x19
+link 0 244,25 64x19 308,25 8x19 316,25 40x19
 link 1 256,327 24x19 280,327 8x19 288,327 56x19 238,317 124x39
 link 1 243,653 56x26 299,653 8x26 307,653 32x26
 == 900px
 size 900x1095
 fill 0,0 900x1095 [255, 255, 255, 255]
-text 390,39 16px "[Zenitus Fugi]"
+text 394,39 16px "[Zenitus Fugi]"
 text 200,124 22px "Po Hetuni,"
 text 200,163 16px "Nejiwu nuf cufoc [Zenitus Fugi]. Sawe nu si votakid nuf vula"
 text 200,189 16px "rofejo copotede."
@@ -128,9 +128,9 @@ border 200,775 500x131 [1.0, 0.0, 0.0, 0.0]
 text 203,823 13px "Fa sef’vi goware humiboz sara fih buvehi nurev, teke lal zojum fih CIK dukom"
 text 203,844 13px "jama vula dol cirinuc."
 text 203,881 13px "Hetuni"
-text 385,996 13px "[Tacomur Fugi, DAR]"
-text 398,1017 13px "6986 Dasopi Te."
+text 388,996 13px "[Tacomur Fugi, DAR]"
+text 401,1017 13px "6986 Dasopi Te."
 text 418,1038 13px "Heluf 6986"
-link 0 390,25 64x19 454,25 8x19 462,25 40x19 502,25 8x19
+link 0 394,25 64x19 458,25 8x19 466,25 40x19
 link 1 406,327 24x19 430,327 8x19 438,327 56x19 388,317 124x39
 link 1 448,653 56x26 504,653 8x26 512,653 32x26

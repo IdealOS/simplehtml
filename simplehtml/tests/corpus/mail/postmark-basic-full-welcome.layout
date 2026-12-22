@@ -2,7 +2,7 @@
 size 360x1468
 fill 0,0 360x1468 [244, 244, 247, 255]
 fill 0,0 360x1468 [244, 244, 247, 255]
-text 120,39 16px "[Lametit Venu]"
+text 124,39 16px "[Lametit Venu]"
 fill 0,69 360x1245 [255, 255, 255, 255]
 fill 0,69 360x1245 [255, 255, 255, 255]
 text 35,124 22px "Bovoran, Citado!"
@@ -58,10 +58,10 @@ text 38,1175 13px "Va cuz’ka humahi satabes wala ber hukome"
 text 38,1196 13px "kosuz, cupu bor riguj ber DOF laraj rufu"
 text 38,1217 13px "boco tud vilugow."
 text 38,1254 13px "Citado"
-text 115,1369 13px "[Jocevom Venu, RAJ]"
-text 128,1390 13px "5910 Lugaja Hi."
+text 118,1369 13px "[Jocevom Venu, RAJ]"
+text 131,1390 13px "5910 Lugaja Hi."
 text 148,1411 13px "Kicib 5910"
-link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
+link 0 124,25 64x19 188,25 8x19 196,25 40x19
 link 1 132,289 16x19 148,289 8x19 156,289 32x19 188,289 8x19 196,289 32x19 35,279 290x39
 link 2 59,725 40x26 99,725 8x26 107,725 24x26 131,725 8x26 139,725 64x26 203,725 8x26 211,725 56x26 267,725 8x26 275,725 32x26
 link 1 147,777 32x26 179,777 8x26 187,777 32x26
@@ -70,7 +70,7 @@ link 1 219,971 32x26 35,997 104x26
 size 600x1213
 fill 0,0 600x1213 [244, 244, 247, 255]
 fill 0,0 600x1213 [244, 244, 247, 255]
-text 240,39 16px "[Lametit Venu]"
+text 244,39 16px "[Lametit Venu]"
 fill 0,69 600x990 [255, 255, 255, 255]
 fill 0,69 600x990 [255, 255, 255, 255]
 text 35,124 22px "Bovoran, Citado!"
@@ -116,10 +116,10 @@ border 35,892 530x131 [1.0, 0.0, 0.0, 0.0]
 text 38,941 13px "Va cuz’ka humahi satabes wala ber hukome kosuz, cupu bor riguj ber DOF laraj"
 text 38,962 13px "rufu boco tud vilugow."
 text 38,999 13px "Citado"
-text 235,1113 13px "[Jocevom Venu, RAJ]"
-text 248,1135 13px "5910 Lugaja Hi."
+text 238,1113 13px "[Jocevom Venu, RAJ]"
+text 251,1135 13px "5910 Lugaja Hi."
 text 268,1156 13px "Kicib 5910"
-link 0 240,25 64x19 304,25 8x19 312,25 40x19 352,25 8x19
+link 0 244,25 64x19 308,25 8x19 316,25 40x19
 link 1 252,263 16x19 268,263 8x19 276,263 32x19 308,263 8x19 316,263 32x19 234,253 132x39
 link 2 355,621 40x26 395,621 8x26 403,621 24x26 427,621 8x26 435,621 64x26 499,621 8x26 507,621 56x26 35,647 32x26
 link 1 491,647 32x26 523,647 8x26 531,647 32x26
@@ -128,7 +128,7 @@ link 1 483,789 32x26 35,815 104x26
 size 900x1213
 fill 0,0 900x1213 [244, 244, 247, 255]
 fill 0,0 900x1213 [244, 244, 247, 255]
-text 390,39 16px "[Lametit Venu]"
+text 394,39 16px "[Lametit Venu]"
 fill 0,69 900x990 [255, 255, 255, 255]
 fill 165,69 570x990 [255, 255, 255, 255]
 text 200,124 22px "Bovoran, Citado!"
@@ -175,10 +175,10 @@ border 200,892 500x131 [1.0, 0.0, 0.0, 0.0]
 text 203,941 13px "Va cuz’ka humahi satabes wala ber hukome kosuz, cupu bor riguj ber DOF laraj"
 text 203,962 13px "rufu boco tud vilugow."
 text 203,999 13px "Citado"
-text 385,1113 13px "[Jocevom Venu, RAJ]"
-text 398,1135 13px "5910 Lugaja Hi."
+text 388,1113 13px "[Jocevom Venu, RAJ]"
+text 401,1135 13px "5910 Lugaja Hi."
 text 418,1156 13px "Kicib 5910"
-link 0 390,25 64x19 454,25 8x19 462,25 40x19 502,25 8x19
+link 0 394,25 64x19 458,25 8x19 466,25 40x19
 link 1 402,263 16x19 418,263 8x19 426,263 32x19 458,263 8x19 466,263 32x19 384,253 132x39
 link 2 520,621 40x26 560,621 8x26 568,621 24x26 592,621 8x26 600,621 64x26 200,647 56x26 256,647 8x26 264,647 32x26
 link 1 248,673 32x26 280,673 8x26 288,673 32x26

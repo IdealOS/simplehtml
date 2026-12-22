@@ -157,6 +157,12 @@ impl Rect {
         self.x += dx;
         self.y += dy;
     }
+
+    /// The smallest box around both.
+    fn around(self, r: Rect) -> Rect {
+        let (x, y) = (self.x.min(r.x), self.y.min(r.y));
+        Rect { x, y, w: (self.x + self.w).max(r.x + r.w) - x, h: (self.y + self.h).max(r.y + r.h) - y }
+    }
 }
 
 /// `text` as `text-transform` shows it, if that changes it.
@@ -541,7 +547,9 @@ pub struct Layout {
     pub links: Vec<LinkArea>,
     /// Where each `#fragment` target starts, by its name.
     pub anchors: Vec<(String, f32)>,
-    /// Each laid-out node's border box (the first one, for an inline split over lines).
+    /// Each laid-out node's border box. An inline split over lines has one on
+    /// each, and this is the box around them all, as in a browser's
+    /// `getBoundingClientRect`.
     pub boxes: FxHashMap<NodeId, Rect>,
     /// How many times layout stopped going deeper at [`MAX_DEPTH`], leaving
     /// out what was below. Zero for any tree [`Doc::validate`] passes that
@@ -1287,15 +1295,22 @@ fn group_links(areas: Vec<(NodeId, u32, Rect)>) -> Vec<LinkArea> {
     let mut out: Vec<LinkArea> = Vec::with_capacity(areas.len());
     let mut at: FxHashMap<NodeId, usize> =
         FxHashMap::with_capacity_and_hasher(areas.len(), Default::default());
-    for (node, link, rect) in areas {
-        if rect.w <= 0.0 || rect.h <= 0.0 {
+    // A link's areas (one a word) come one after another, but for a link
+    // laid out in parts: a list made for all of them isn't grown either.
+    for run in areas.chunk_by(|a, b| a.0 == b.0) {
+        let (node, link, _) = run[0];
+        let shown = run.iter().map(|&(.., rect)| rect).filter(|r| !(r.w <= 0.0 || r.h <= 0.0));
+        let n = shown.clone().count();
+        if n == 0 {
             continue;
         }
         match at.get(&node) {
-            Some(&i) => out[i].rects.push(rect),
+            Some(&i) => out[i].rects.extend(shown),
             None => {
                 at.insert(node, out.len());
-                out.push(LinkArea { node, link, rects: vec![rect] });
+                let mut rects = Vec::with_capacity(n);
+                rects.extend(shown);
+                out.push(LinkArea { node, link, rects });
             }
         }
     }
@@ -1418,14 +1433,15 @@ fn lift_positioned(paints: Vec<Paint>) -> Vec<Paint> {
     flow
 }
 
-/// The boxes as a map, each node's first unless a later one replaces it.
+/// The boxes as a map: around all of a node's, unless a later one replaces
+/// those before it.
 fn box_map(boxes: Vec<(NodeId, Rect, bool)>) -> FxHashMap<NodeId, Rect> {
     let mut out = FxHashMap::with_capacity_and_hasher(boxes.len(), Default::default());
     for (n, r, replace) in boxes {
         if replace {
             out.insert(n, r);
         } else {
-            out.entry(n).or_insert(r);
+            out.entry(n).and_modify(|b: &mut Rect| *b = b.around(r)).or_insert(r);
         }
     }
     out
@@ -1640,6 +1656,30 @@ fn wraps_in(s: &Style) -> bool {
     matches!(s.white_space, WhiteSpace::Normal | WhiteSpace::PreWrap | WhiteSpace::PreLine)
 }
 
+/// Inline box `s` as its part on one line is drawn: without the border and
+/// the round corners of its start edge unless it `starts` on that line, nor
+/// of its end edge unless it `ends` there. None if it has none to leave out.
+fn sliced(s: &Style, starts: bool, ends: bool) -> Option<Style> {
+    let (left, right) = if s.rtl { (ends, starts) } else { (starts, ends) };
+    if s.border[1].used_width() == 0.0 && s.border[3].used_width() == 0.0 && s.border_radius == Radii::SQUARE
+    {
+        return None;
+    }
+    let mut part = s.clone();
+    let mut corners = s.border_radius.get();
+    // Corners go clockwise from the top left.
+    if !left {
+        part.border[3].style = BorderStyle::None;
+        (corners[0], corners[3]) = ([Length::Px(0.0); 2], [Length::Px(0.0); 2]);
+    }
+    if !right {
+        part.border[1].style = BorderStyle::None;
+        (corners[1], corners[2]) = ([Length::Px(0.0); 2], [Length::Px(0.0); 2]);
+    }
+    part.border_radius = Radii::new(corners);
+    Some(part)
+}
+
 /// The soft hyphen (`&shy;`): a place a word may break, showing a hyphen
 /// only if it does.
 const SOFT_HYPHEN: char = '\u{ad}';
@@ -1752,6 +1792,29 @@ enum Piece<'a> {
     Break,
 }
 
+/// How wide an inline box's edge is; nothing, for any other piece.
+fn edge_width(p: &Piece) -> f32 {
+    match p {
+        Piece::Open { width, .. } | Piece::Close { width, .. } => *width,
+        _ => 0.0,
+    }
+}
+
+/// The most `Engine::tail` can be of `rest`: how wide all of it is that has
+/// no space before it.
+fn most_tail(rest: &[Piece]) -> f32 {
+    let mut w = 0.0;
+    for p in rest {
+        match p {
+            Piece::Open { width, .. } | Piece::Close { width, .. } | Piece::Word { width, .. } => {
+                w += width.max(0.0);
+            }
+            Piece::Space { .. } | Piece::Atomic { .. } | Piece::Break => break,
+        }
+    }
+    w
+}
+
 /// Lists an inline run needs while it's laid out, kept between runs so a
 /// page's paragraphs and lines reuse them rather than each growing its own.
 #[derive(Default)]
@@ -1764,6 +1827,11 @@ struct Scratch<'a> {
     lines: Vec<Line>,
     /// Paints for one line's text, after its boxes'.
     text_paints: Vec<Paint>,
+    /// The inline boxes with a part on the line being placed, in the order
+    /// they open (an outer one is painted under those inside it), and which
+    /// of them are still open, as indexes: those carry on to the next line.
+    inline_boxes: Vec<InlineBox>,
+    open_boxes: Vec<usize>,
     /// A right-to-left line's pieces in the order they're seen, as indexes
     /// (see [`Engine::visual_order`]), each piece's embedding level, and
     /// where each was placed (x, width), by index.
@@ -1944,6 +2012,50 @@ impl Quick {
             out[from..].iter_mut().filter(|v| **v == PENDING).for_each(|v| *v = base);
         }
     }
+}
+
+/// An inline box's part on one line, from `x0` to `x1`: whether the box
+/// starts on this line, and whether it ends on it. A box over more than one
+/// line has its start edge only on the first and its end edge only on the
+/// last (CSS's `box-decoration-break: slice`).
+#[derive(Clone, Copy)]
+struct InlineBox {
+    node: NodeId,
+    x0: f32,
+    x1: f32,
+    starts: bool,
+    ends: bool,
+}
+
+/// Leaves of `boxes` those still `open`, for the next line: none of them
+/// starts there, and each is `x0` to `x1` so far.
+#[inline(never)]
+fn carry_boxes(boxes: &mut Vec<InlineBox>, open: &mut [usize], x0: f32, x1: f32) {
+    for (to, from) in open.iter_mut().enumerate() {
+        boxes[to] = InlineBox { x0, x1, starts: false, ends: false, ..boxes[*from] };
+        *from = to;
+    }
+    boxes.truncate(open.len());
+}
+
+/// `node`'s box starts, `x0` to `x1` so far.
+#[inline(never)]
+fn open_box(boxes: &mut Vec<InlineBox>, open: &mut Vec<usize>, node: NodeId, x0: f32, x1: f32) {
+    open.push(boxes.len());
+    boxes.push(InlineBox { node, x0, x1, starts: true, ends: false });
+}
+
+/// `node`'s box ends: the innermost that's open.
+#[inline(never)]
+fn close_box<'b>(
+    boxes: &'b mut [InlineBox],
+    open: &mut Vec<usize>,
+    node: NodeId,
+) -> Option<&'b mut InlineBox> {
+    let i = open.iter().rposition(|&i| boxes[i].node == node)?;
+    let b = &mut boxes[open.remove(i)];
+    b.ends = true;
+    Some(b)
 }
 
 /// One line of a run: its pieces, `start..end` in the run's list of placed
@@ -3642,6 +3754,11 @@ impl<'a> Engine<'a> {
         };
         let mut cursor = top;
         let mut out = Laid::default();
+        // The boxes open from line to line; an inline-block's are its own.
+        let mut boxes = std::mem::take(&mut self.scratch.inline_boxes);
+        let mut open = std::mem::take(&mut self.scratch.open_boxes);
+        boxes.clear();
+        open.clear();
         for (n, line) in lines.iter().enumerate() {
             if cursor > self.until {
                 self.cuts += 1;
@@ -3667,16 +3784,21 @@ impl<'a> Engine<'a> {
                     self.levels_of(&cut, rtl, &mut cut_levels);
                 }
                 let at = bidi.then_some(&cut_levels[..]);
-                self.place_line::<true>(container, &cut, width, line_x, cursor, line_w, w, opacity, last, at)
+                self.place_line::<true>(
+                    container, &cut, width, line_x, cursor, line_w, w, opacity, last, at, &mut boxes,
+                    &mut open,
+                )
             } else {
                 if bidi {
                     let at = Some(&levels[line.start..line.end]);
                     self.place_line::<true>(
                         container, on_line, line.width, line_x, cursor, line_w, w, opacity, last, at,
+                        &mut boxes, &mut open,
                     )
                 } else {
                     self.place_line::<false>(
                         container, on_line, line.width, line_x, cursor, line_w, w, opacity, last, None,
+                        &mut boxes, &mut open,
                     )
                 }
             };
@@ -3684,6 +3806,8 @@ impl<'a> Engine<'a> {
             out.last_baseline = Some(baseline.0);
             cursor += baseline.1;
         }
+        self.scratch.inline_boxes = boxes;
+        self.scratch.open_boxes = open;
         placed.clear();
         if bidi {
             self.scratch.block_levels = levels;
@@ -3931,59 +4055,74 @@ impl<'a> Engine<'a> {
             let full = bands.get(n).map_or(w, |b| b.1);
             if n == 0 { full - indent } else { full }
         };
-        // Spaces dropped from line ends since the last piece's sources were
-        // noted: always before the piece being placed adds any of its own.
-        let mut dropped = 0usize;
+        // The piece before this one, edges aside. No line breaks between two
+        // words, and a space after another takes no room.
+        #[derive(Clone, Copy, PartialEq)]
+        enum After {
+            Word,
+            Space,
+            Box,
+        }
+        let mut after = After::Box;
         // Ends the line being filled. A macro, not a closure, so it's always
         // inlined: it's on every line's path.
         macro_rules! finish {
             () => {{
                 // Spaces at the end of a line hang outside it.
-                while placed.len() > start
-                    && let Some(Piece::Space { keep: false, width, .. }) = placed.last()
+                let mut end = placed.len();
+                while end > start
+                    && let Piece::Space { keep: false, .. } = placed[end - 1]
                 {
-                    filled -= width;
-                    placed.pop();
+                    end -= 1;
+                }
+                let mut carried = 0.0;
+                if end > start
+                    && matches!(placed[end - 1], Piece::Open { .. } | Piece::Close { .. } | Piece::Break)
+                {
+                    (end, carried) = Self::end_at_edges(placed, sources, start, &mut filled);
+                } else {
+                    for p in placed.drain(end..) {
+                        if let Piece::Space { width, .. } = p {
+                            filled -= width;
+                        }
+                    }
                     if BIDI {
-                        dropped += 1;
+                        sources.truncate(end);
                     }
                 }
-                lines.push(Line { start, end: placed.len(), width: filled });
-                start = placed.len();
-                filled = 0.0;
+                lines.push(Line { start, end, width: filled - carried });
+                start = end;
+                filled = carried;
                 has_content = false;
+                after = After::Box;
             }};
         }
         // Notes `source` as the piece placed since the last note came from.
         macro_rules! note {
             ($source:expr) => {{
-                sources.truncate(sources.len() - std::mem::take(&mut dropped));
                 sources.resize(placed.len(), $source as u32);
             }};
         }
         let count = pieces.len();
-        for (source, p) in pieces.drain(..).enumerate() {
+        let mut rest = pieces.drain(..);
+        let mut source = 0usize;
+        while let Some(p) = rest.next() {
             if BIDI && source > 0 {
                 note!(source - 1);
             }
+            source += 1;
             match p {
                 Piece::Break => {
                     placed.push(Piece::Break);
                     finish!();
                 }
                 Piece::Space { keep, width, .. } => {
-                    let after_space = matches!(
-                        placed[start..]
-                            .iter()
-                            .rev()
-                            .find(|p| !matches!(p, Piece::Open { .. } | Piece::Close { .. })),
-                        Some(Piece::Space { .. })
-                    );
-                    if !keep && (!has_content || after_space) {
+                    if !keep && (!has_content || after == After::Space) {
                         continue;
                     }
                     filled += width;
                     placed.push(p);
+                    after = After::Space;
                 }
                 Piece::Open { width, .. } | Piece::Close { width, .. } => {
                     filled += width;
@@ -3997,18 +4136,30 @@ impl<'a> Engine<'a> {
                     // `word-break: break-all` fills the line between letters
                     // instead of starting another.
                     let break_all = wraps && s.break_all && text.chars().nth(1).is_some();
+                    // What goes on the same line as the word, whatever its
+                    // width: the edges of boxes that end with it, and words
+                    // with no space before them. Counted once, at the first
+                    // of the words, and seldom anything: a space comes next.
+                    let tail = match rest.as_slice().first() {
+                        None | Some(Piece::Space { .. }) => 0.0,
+                        _ if after == After::Word || !wraps => 0.0,
+                        // All of it fits: how much stays with the word is
+                        // no matter.
+                        _ if filled + width + most_tail(rest.as_slice()) <= room => 0.0,
+                        _ => self.tail(rest.as_slice()),
+                    };
                     // A word that doesn't fit and has places inside it a line
                     // may break (UAX 14: after a hyphen or a soft hyphen,
                     // between CJK characters): as much of it as fits ends
                     // this line, and the rest goes on to the next. Only the
                     // word at the end of a line is looked at, so other words
                     // cost nothing.
-                    if wraps && !break_all && filled + width > room + 0.01 && may_break_inside(&text) {
+                    if wraps && !break_all && filled + width + tail > room + 0.01 && may_break_inside(&text) {
                         let font = Font::of(s);
                         let ls = s.letter_spacing;
                         loop {
                             let left = avail(lines.len()) - filled;
-                            if width <= left + 0.01 {
+                            if width + tail <= left + 0.01 {
                                 break;
                             }
                             let mut breaks = std::mem::take(&mut self.breaks);
@@ -4044,14 +4195,15 @@ impl<'a> Engine<'a> {
                     if has_content
                         && wraps
                         && !break_all
-                        && filled + width > room + 0.01
+                        && filled + width + tail > room + 0.01
                         && self.break_allowed(&placed[start..])
                     {
                         finish!();
                     }
                     let room = avail(lines.len());
-                    let too_long = s.overflow_wrap != OverflowWrap::Normal && width > room && filled < 0.01;
-                    if wraps && (too_long || (break_all && filled + width > room + 0.01)) {
+                    // There's no better place to break on this line, now.
+                    let too_long = s.overflow_wrap != OverflowWrap::Normal || break_all;
+                    if wraps && too_long && filled + width > room + 0.01 {
                         // Broken between letters: longer than a whole line,
                         // or filling one.
                         let font = Font::of(s);
@@ -4065,7 +4217,7 @@ impl<'a> Engine<'a> {
                             if part.chars().count() == 1
                                 && has_content
                                 && pw > avail(lines.len()) - filled + 0.01
-                                && self.break_allowed_in(&placed[start..], break_all)
+                                && self.break_allowed_in(&placed[start..], too_long)
                             {
                                 finish!();
                             }
@@ -4088,17 +4240,26 @@ impl<'a> Engine<'a> {
                         placed.push(Piece::Word { node, text: Cow::Owned(part), width, link });
                         filled += width;
                         has_content = true;
+                        after = After::Word;
                         continue;
                     }
                     filled += width;
                     placed.push(Piece::Word { node, text, width, link });
                     has_content = true;
+                    after = After::Word;
                 }
                 Piece::Atomic { node, width, .. } => {
                     let wraps = self.can_wrap(node) || self.parent_wraps(node);
+                    // With the edges of the boxes that end after it.
+                    let tail: f32 = rest
+                        .as_slice()
+                        .iter()
+                        .take_while(|p| matches!(p, Piece::Close { .. }))
+                        .map(edge_width)
+                        .sum();
                     if has_content
                         && wraps
-                        && filled + width > avail(lines.len()) + 0.01
+                        && filled + width + tail > avail(lines.len()) + 0.01
                         && self.break_allowed(&placed[start..])
                     {
                         finish!();
@@ -4106,6 +4267,7 @@ impl<'a> Engine<'a> {
                     filled += width;
                     placed.push(p);
                     has_content = true;
+                    after = After::Box;
                 }
             }
         }
@@ -4119,6 +4281,89 @@ impl<'a> Engine<'a> {
             note!(count.saturating_sub(1));
         }
         // A trailing <br> ends its line; it doesn't start an empty one.
+    }
+
+    /// How wide what `rest` starts with is, up to the first place a line may
+    /// break: what stays with the word before it.
+    fn tail(&mut self, rest: &[Piece<'a>]) -> f32 {
+        let (mut w, mut opening) = (0.0, 0.0);
+        for p in rest {
+            match p {
+                Piece::Open { width, .. } => opening += width,
+                Piece::Close { width, .. } => w += std::mem::take(&mut opening) + width,
+                Piece::Word { node, text, width, .. } => {
+                    let s = self.style(*node);
+                    if wraps_in(s) && s.break_all {
+                        return w;
+                    }
+                    if wraps_in(s) && may_break_inside(text) {
+                        let mut breaks = std::mem::take(&mut self.breaks);
+                        breaks_inside(text, &mut breaks);
+                        let first = breaks.first().copied();
+                        self.breaks = breaks;
+                        if let Some(first) = first {
+                            let (font, ls) = (Font::of(s), s.letter_spacing);
+                            let measure = |t: &str| self.measure(t, &font) + ls * t.chars().count() as f32;
+                            return w + opening + part_of(text, first, measure).1;
+                        }
+                    }
+                    w += std::mem::take(&mut opening) + width;
+                }
+                // The break is after the space, inside the boxes just opened.
+                Piece::Space { .. } => return w + opening,
+                Piece::Atomic { .. } | Piece::Break => return w,
+            }
+        }
+        w + opening
+    }
+
+    /// Ends the line `placed[start..]`, `filled` wide, where boxes open or
+    /// close: takes out the spaces at its end, and gives where that is and how
+    /// wide what goes on to the next line is, both still in `filled`.
+    #[inline(never)]
+    fn end_at_edges(
+        placed: &mut Vec<Piece>,
+        sources: &mut Vec<u32>,
+        start: usize,
+        filled: &mut f32,
+    ) -> (usize, f32) {
+        // Boxes opened since the last place to break start on the next line,
+        // with what's in them.
+        let mut end = Self::line_end(&placed[start..]) + start;
+        let carried = placed[end..].iter().map(edge_width).sum();
+        // Spaces hang outside the line, whichever boxes end there too.
+        for at in (start..end).rev() {
+            match placed[at] {
+                Piece::Space { keep: false, width, .. } => {
+                    *filled -= width;
+                    placed.remove(at);
+                    // (Of a right-to-left run: any other's has none.)
+                    if at < sources.len() {
+                        sources.remove(at);
+                    }
+                    end -= 1;
+                }
+                Piece::Open { .. } | Piece::Close { .. } | Piece::Break => {}
+                _ => break,
+            }
+        }
+        (end, carried)
+    }
+
+    /// Where `line` ends, broken after its last piece: before the boxes at
+    /// its end that have opened but not closed (each going to the next line
+    /// with what's in it), and after everything else.
+    fn line_end(line: &[Piece]) -> usize {
+        let (mut end, mut closed) = (line.len(), 0usize);
+        for (i, p) in line.iter().enumerate().rev() {
+            match p {
+                Piece::Close { .. } => closed += 1,
+                Piece::Open { .. } if closed > 0 => closed -= 1,
+                Piece::Open { .. } => end = i,
+                _ => break,
+            }
+        }
+        end
     }
 
     /// Where `word`, `left` too wide for the room left on its line, breaks
@@ -4426,7 +4671,8 @@ impl<'a> Engine<'a> {
     /// on the line, less than the block's width `of` on a first line a
     /// `text-indent` pushes in (past the block's right edge, a large one):
     /// boxes' percentage margins and paddings are of the block's width, as
-    /// [`Self::pieces`] took them.
+    /// [`Self::pieces`] took them. `boxes` and `open` carry the inline boxes
+    /// open from one line to the next (see [`Scratch::inline_boxes`]).
     #[allow(clippy::too_many_arguments)]
     #[inline(never)]
     fn place_line<const BIDI: bool>(
@@ -4441,6 +4687,8 @@ impl<'a> Engine<'a> {
         opacity: f32,
         last: bool,
         levels: Option<&[u8]>,
+        boxes: &mut Vec<InlineBox>,
+        open: &mut Vec<usize>,
     ) -> (f32, f32) {
         let cs = self.style(container);
         let strut = Font::of(cs);
@@ -4533,9 +4781,14 @@ impl<'a> Engine<'a> {
             (Vec::new(), Vec::new(), Vec::new())
         };
         let mut pen = x + start;
-        // Inline boxes' extents on this line, painted under the text.
-        let mut open: Vec<(NodeId, f32)> = Vec::new();
-        let mut spans: Vec<(NodeId, f32, f32)> = Vec::new();
+        // Inline boxes' extents on this line, painted under the text: first
+        // those still open from the line before. (Seen out of order, a box's
+        // extent grows from nothing to cover its pieces.) What's done with
+        // boxes is out of line, as most lines have none.
+        if !boxes.is_empty() {
+            let (x0, x1) = if bidi { (f32::INFINITY, f32::NEG_INFINITY) } else { (pen, pen) };
+            carry_boxes(boxes, open, x0, x1);
+        }
         let mut text_paints = std::mem::take(&mut self.scratch.text_paints);
         // Words in one font and colour, a plain space apart, make one run of
         // text: (its paint's index, where the run's next word would start, the
@@ -4561,14 +4814,13 @@ impl<'a> Engine<'a> {
                 // Seen out of order, a box's extent is worked out after.
                 Piece::Open { width, .. } | Piece::Close { width, .. } if bidi => pen += width,
                 Piece::Open { node, width } => {
-                    open.push((*node, pen));
+                    open_box(boxes, open, *node, pen, pen);
                     pen += width;
                 }
                 Piece::Close { node, width } => {
                     pen += width;
-                    if let Some(i) = open.iter().rposition(|(n, _)| n == node) {
-                        let (_, x0) = open.remove(i);
-                        spans.push((*node, x0, pen));
+                    if let Some(b) = close_box(boxes, open, *node) {
+                        b.x1 = pen;
                     }
                 }
                 Piece::Word { node, text, width, link } => {
@@ -4696,27 +4948,23 @@ impl<'a> Engine<'a> {
         if bidi {
             // A box covers its pieces wherever they were put, and boxes
             // still open run to the last of theirs on the line.
-            let mut boxes: Vec<(NodeId, f32, f32)> = Vec::new();
             for (p, &(at, w)) in line.iter().zip(&placed_at) {
                 let (a, b) = (at.min(at + w), at.max(at + w));
-                for e in boxes.iter_mut() {
-                    (e.1, e.2) = (e.1.min(a), e.2.max(b));
+                if let Piece::Open { node, .. } = p {
+                    open_box(boxes, open, *node, a, b);
                 }
-                match p {
-                    Piece::Open { node, .. } => boxes.push((*node, a, b)),
-                    Piece::Close { node, .. } => {
-                        if let Some(j) = boxes.iter().rposition(|(n, ..)| n == node) {
-                            spans.push(boxes.remove(j));
-                        }
-                    }
-                    _ => {}
+                for &i in open.iter() {
+                    let e = &mut boxes[i];
+                    (e.x0, e.x1) = (e.x0.min(a), e.x1.max(b));
+                }
+                if let Piece::Close { node, .. } = p {
+                    close_box(boxes, open, *node);
                 }
             }
-            spans.append(&mut boxes);
         } else {
             // Boxes still open run to the end of the line.
-            for (node, x0) in open {
-                spans.push((node, x0, pen));
+            for &i in open.iter() {
+                boxes[i].x1 = pen;
             }
         }
         if bidi {
@@ -4724,7 +4972,22 @@ impl<'a> Engine<'a> {
             self.scratch.levels = levels;
             self.scratch.placed_at = placed_at;
         }
-        for (node, x0, x1) in spans {
+        if !boxes.is_empty() {
+            self.paint_inline_boxes(boxes, y, baseline, of, opacity);
+        }
+        self.sink.paints.append(&mut text_paints);
+        self.scratch.text_paints = text_paints;
+        (baseline, height)
+    }
+
+    /// Draws the parts of inline `boxes` on the line at `y`.
+    #[inline(never)]
+    fn paint_inline_boxes(&mut self, boxes: &[InlineBox], y: f32, baseline: f32, of: f32, opacity: f32) {
+        for &InlineBox { node, x0, x1, starts, ends } in boxes {
+            // Open, but with nothing on this line.
+            if !starts && !ends && x1 <= x0 {
+                continue;
+            }
             let s = self.style(node);
             let f = Font::of(s);
             let (a, d) = (self.ascent(&f), self.descent(&f));
@@ -4744,13 +5007,15 @@ impl<'a> Engine<'a> {
             {
                 self.sink.anchors.push((name.clone(), y));
             }
+            // Most, links above all, have nothing of their own to draw.
+            if self.box_paint_count(Some(node), s, true) == 0 {
+                continue;
+            }
             let mut paints = std::mem::take(&mut self.sink.paints);
-            self.box_paints(Some(node), s, rect, opacity, true, |p| paints.push(p));
+            let part = if starts && ends { None } else { sliced(s, starts, ends) };
+            self.box_paints(Some(node), part.as_ref().unwrap_or(s), rect, opacity, true, |p| paints.push(p));
             self.sink.paints = paints;
         }
-        self.sink.paints.append(&mut text_paints);
-        self.scratch.text_paints = text_paints;
-        (baseline, height)
     }
 
     /// How far a `sub` or `super` baseline moves down (positive) or up.
@@ -4912,7 +5177,8 @@ impl<'a> Engine<'a> {
                 out.extend(mine.paints);
                 self.sink.links.extend(mine.links);
                 self.sink.anchors.extend(mine.anchors);
-                self.sink.boxes.extend(mine.boxes.into_iter().map(|(k, v, _)| (k, v, false)));
+                // (Its own box is `rect`, above.)
+                self.sink.boxes.extend(mine.boxes.into_iter().filter(|(k, ..)| *k != node));
             }
         }
     }
@@ -5114,7 +5380,20 @@ impl<'a> Engine<'a> {
     fn pieces_intrinsic(&self, pieces: &[Piece]) -> (f32, f32) {
         let (mut min, mut max) = (0.0f32, 0.0f32);
         let (mut word, mut line) = (0.0f32, 0.0f32);
+        // What `word` has of boxes opened since the last place to break,
+        // which go with the box they're around; and whether `word` ends with
+        // that box, which only the ends of boxes stay with.
+        let (mut opening, mut boxed) = (0.0f32, false);
         for p in pieces {
+            if boxed && !matches!(p, Piece::Close { .. }) {
+                min = min.max(word);
+                (word, boxed) = (0.0, false);
+            }
+            match p {
+                Piece::Open { width, .. } => opening += width,
+                Piece::Atomic { .. } => {}
+                _ => opening = 0.0,
+            }
             match p {
                 Piece::Word { node, text, width, .. } => {
                     line += width;
@@ -5151,11 +5430,10 @@ impl<'a> Engine<'a> {
                     line += width;
                 }
                 Piece::Atomic { width, .. } => {
-                    min = min.max(word);
-                    word = *width;
+                    min = min.max(word - opening);
+                    word = std::mem::take(&mut opening) + width;
                     line += width;
-                    min = min.max(word);
-                    word = 0.0;
+                    boxed = true;
                 }
                 Piece::Break => {
                     min = min.max(word);

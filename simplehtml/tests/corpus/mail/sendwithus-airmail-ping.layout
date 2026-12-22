@@ -5,7 +5,7 @@ fill 0,0 360x51 [249, 248, 248, 255]
 border 0,0 360x51 [0.0, 0.0, 1.0, 0.0]
 fill 0,0 360x8 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 360x8 [true, true] node 6
-text 128,34 16px "Vezitig Nuro"
+text 132,34 16px "Vezitig Nuro"
 fill 0,51 505x372 [255, 255, 255, 255]
 text 48,109 21px "Bodu wemefef getoziro wuzi heni jusohom"
 text 49,168 17px "Fu Palagi,"
@@ -28,7 +28,7 @@ fill 0,486 360x63 [229, 229, 229, 255]
 border 0,486 360x63 [1.0, 0.0, 0.0, 0.0]
 text 30,522 12px "Tahodeg Mu\u{a0}\u{a0}|\u{a0}\u{a0}"
 text 126,522 12px "Zigavuta\u{a0}\u{a0}|\u{a0}\u{a0} Kugerin\u{a0}\u{a0}|\u{a0}\u{a0} Finecah"
-link 0 128,8 56x42 184,8 8x42 192,8 32x42 224,8 8x42
+link 0 132,8 56x42 188,8 8x42 196,8 32x42
 link 0 254,207 49x22 303,207 7x22 310,207 49x22
 link 0 155,249 51x38 206,249 8x38 214,249 60x38 274,249 8x38 282,249 68x38 136,248 232x40
 link 0 5,440 21x30 26,440 7x30 33,440 14x30 47,440 7x30 54,440 35x30
@@ -43,7 +43,7 @@ fill 0,0 600x51 [249, 248, 248, 255]
 border 0,0 600x51 [0.0, 0.0, 1.0, 0.0]
 fill 0,0 600x8 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 600x8 [true, true] node 6
-text 200,34 16px "Vezitig Nuro"
+text 204,34 16px "Vezitig Nuro"
 fill 48,51 505x372 [255, 255, 255, 255]
 text 95,109 21px "Bodu wemefef getoziro wuzi heni jusohom"
 text 96,168 17px "Fu Palagi,"
@@ -66,7 +66,7 @@ fill 0,486 600x63 [229, 229, 229, 255]
 border 0,486 600x63 [1.0, 0.0, 0.0, 0.0]
 text 106,522 12px "Tahodeg Mu\u{a0}\u{a0}|\u{a0}\u{a0}"
 text 202,522 12px "Zigavuta\u{a0}\u{a0}|\u{a0}\u{a0} Kugerin\u{a0}\u{a0}|\u{a0}\u{a0} Finecah"
-link 0 200,8 56x42 256,8 8x42 264,8 32x42 296,8 8x42
+link 0 204,8 56x42 260,8 8x42 268,8 32x42
 link 0 302,207 49x22 350,207 7x22 358,207 49x22
 link 0 202,249 51x38 253,249 8x38 262,249 60x38 321,249 8x38 330,249 68x38 184,248 232x40
 link 0 82,440 21x30 102,440 7x30 110,440 14x30 124,440 7x30 130,440 35x30
@@ -81,7 +81,7 @@ fill 0,0 900x51 [249, 248, 248, 255]
 border 0,0 900x51 [0.0, 0.0, 1.0, 0.0]
 fill 0,0 900x8 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 900x8 [true, true] node 6
-text 200,34 16px "Vezitig Nuro"
+text 204,34 16px "Vezitig Nuro"
 fill 198,51 505x372 [255, 255, 255, 255]
 text 245,109 21px "Bodu wemefef getoziro wuzi heni jusohom"
 text 246,168 17px "Fu Palagi,"
@@ -104,7 +104,7 @@ fill 0,486 900x63 [229, 229, 229, 255]
 border 0,486 900x63 [1.0, 0.0, 0.0, 0.0]
 text 106,522 12px "Tahodeg Mu\u{a0}\u{a0}|\u{a0}\u{a0}"
 text 202,522 12px "Zigavuta\u{a0}\u{a0}|\u{a0}\u{a0} Kugerin\u{a0}\u{a0}|\u{a0}\u{a0} Finecah"
-link 0 200,8 56x42 256,8 8x42 264,8 32x42 296,8 8x42
+link 0 204,8 56x42 260,8 8x42 268,8 32x42
 link 0 452,207 49x22 500,207 7x22 508,207 49x22
 link 0 352,249 51x38 403,249 8x38 412,249 60x38 471,249 8x38 480,249 68x38 334,248 232x40
 link 0 82,440 21x30 102,440 7x30 110,440 14x30 124,440 7x30 130,440 35x30

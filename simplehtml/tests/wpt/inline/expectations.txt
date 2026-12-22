@@ -1,10 +1,10 @@
 # Whether each page's layout matches Chrome's (tests/wpt.rs): `NAME: pass`,
 # or `NAME: fail: REASON` (its first difference, when it was recorded).
-anonymous-inline-inherit-001: fail: #wpt-2 is 8,67.2 128x16, Chrome's 8,59 112x16
+anonymous-inline-inherit-001: pass
 baseline-block-with-overflow-001: fail: #wpt-10 is 8,119.59999 30x30, Chrome's 8,110 30x30
-border-padding-bleed-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-padding-bleed-002: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-padding-bleed-003: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-padding-bleed-001: pass
+border-padding-bleed-002: pass
+border-padding-bleed-003: pass
 empty-inline-001: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 inline-box-001: fail: #div1 has no box, Chrome's is 8,142 584x52
 inline-formatting-context-001: fail: #div1 is 8,97.600006 602x21.199997, Chrome's 8,80 602x18
@@ -18,21 +18,21 @@ inline-formatting-context-008: fail: #div1 is 8,59.2 192x192, Chrome's 8,48 200x
 inline-formatting-context-010: fail: #span1 is 200,116.8 150x50, Chrome's 200,96 150x50
 inline-formatting-context-011: pass
 inline-formatting-context-012: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-inline-formatting-context-013: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
+inline-formatting-context-013: pass
 inline-formatting-context-014: pass
 inline-formatting-context-016: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-inline-formatting-context-017: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
+inline-formatting-context-017: pass
 inline-formatting-context-019: pass
-inline-formatting-context-020: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+inline-formatting-context-020: pass
 inline-formatting-context-021: pass
 leading-001: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
 line-breaking-font-size-zero-001: fail: #wpt-10 is 88,92.799995 16x16, Chrome's 88,72 0x0
 line-height-121: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-line-height-125: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+line-height-125: pass
 line-height-applies-to-016: pass
 line-height-bleed-001: fail: #div1 is 8,177.6 584x0, Chrome's 8,160 584x0
-line-height-bleed-003: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-line-height-largest-001: fail: #span1 is 8,102.4 288x48, Chrome's 8,80 288x48
+line-height-bleed-003: pass
+line-height-largest-001: pass
 split-inline-borders: fail: "inline before split": a line at 8,100 304x16, Chrome's 38,100 304x16
 vertical-align-117a: fail: #wpt-2 is 8,24 584x96, Chrome's 8,16 584x80
 vertical-align-118a: fail: #wpt-2 is 8,24 584x96, Chrome's 8,16 584x80
@@ -44,7 +44,7 @@ vertical-align-applies-to-012: pass
 vertical-align-applies-to-015: fail: #caption is 8,97.600006 100x96, Chrome's 8,80 96x96
 vertical-align-baseline-001: fail: #span1 is 8,97.600006 96x96, Chrome's 8,80 100x100
 vertical-align-baseline-002: fail: #span1 is 8,97.600006 96x96, Chrome's 8,80 100x100
-vertical-align-baseline-003: fail: #span1 is 8,444.80005 208x16, Chrome's 8,272 208x16
+vertical-align-baseline-003: pass
 vertical-align-baseline-005: fail: #span1 is 8,158.4 140x20, Chrome's 8,148 140x20
 vertical-align-baseline-006: fail: #test is 88,78.4 160x38.4, Chrome's 88,66 160x32
 vertical-align-baseline-006a: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x34

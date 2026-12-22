@@ -10,7 +10,7 @@ image 464,34 44x47 node 22
 image 515,34 38x47 node 25
 image 560,34 40x47 node 28
 fill 0,101 600x340 [247, 247, 247, 255]
-text 204,185 32px "Cobazuf jok"
+text 212,185 32px "Cobazuf jok"
 text 140,223 32px "red vewebol"
 text 332,223 32px "00%"
 text 396,223 32px "rul!"
@@ -41,8 +41,8 @@ fill 336,907 228x45 [255, 111, 111, 255]
 text 418,934 14px "Wolo Jok!"
 fill 0,1068 600x134 [247, 247, 247, 255]
 text 262,1108 14px "Rinecuz Sit"
-text 244,1129 14px "2037 Rinecuz Ne"
-text 262,1150 14px "Lihudozimi"
+text 248,1129 14px "2037 Rinecuz Ne"
+text 265,1150 14px "Lihudozimi"
 fill 0,441 600x1 [229, 229, 229, 255]
 fill 0,1067 600x1 [229, 229, 229, 255]
 link 0 276,336 49x45 222,336 155x45
@@ -60,7 +60,7 @@ image 464,34 44x47 node 22
 image 515,34 38x47 node 25
 image 560,34 40x47 node 28
 fill 0,101 600x340 [247, 247, 247, 255]
-text 204,185 32px "Cobazuf jok"
+text 212,185 32px "Cobazuf jok"
 text 140,223 32px "red vewebol"
 text 332,223 32px "00%"
 text 396,223 32px "rul!"
@@ -91,8 +91,8 @@ fill 336,907 228x45 [255, 111, 111, 255]
 text 418,934 14px "Wolo Jok!"
 fill 0,1068 600x134 [247, 247, 247, 255]
 text 262,1108 14px "Rinecuz Sit"
-text 244,1129 14px "2037 Rinecuz Ne"
-text 262,1150 14px "Lihudozimi"
+text 248,1129 14px "2037 Rinecuz Ne"
+text 265,1150 14px "Lihudozimi"
 fill 0,441 600x1 [229, 229, 229, 255]
 fill 0,1067 600x1 [229, 229, 229, 255]
 link 0 276,336 49x45 222,336 155x45
@@ -110,7 +110,7 @@ image 614,34 44x47 node 22
 image 665,34 38x47 node 25
 image 710,34 40x47 node 28
 fill 0,101 900x340 [247, 247, 247, 255]
-text 354,185 32px "Cobazuf jok"
+text 362,185 32px "Cobazuf jok"
 text 290,223 32px "red vewebol"
 text 482,223 32px "00%"
 text 546,223 32px "rul!"
@@ -141,8 +141,8 @@ fill 486,907 228x45 [255, 111, 111, 255]
 text 568,934 14px "Wolo Jok!"
 fill 0,1068 900x134 [247, 247, 247, 255]
 text 412,1108 14px "Rinecuz Sit"
-text 394,1129 14px "2037 Rinecuz Ne"
-text 412,1150 14px "Lihudozimi"
+text 398,1129 14px "2037 Rinecuz Ne"
+text 415,1150 14px "Lihudozimi"
 fill 0,441 900x1 [229, 229, 229, 255]
 fill 0,1067 900x1 [229, 229, 229, 255]
 link 0 426,336 49x45 372,336 155x45
