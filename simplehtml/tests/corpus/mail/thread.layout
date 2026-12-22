@@ -15,10 +15,7 @@ text 39,195 16px "> Tickets are in my"
 text 199,195 16px "name"
 text 231,195 16px ", I'll bring"
 text 39,214 16px "them."
-text 39,250 16px "code"
-text 95,250 16px "keeps"
-text 159,250 16px "its"
-text 207,250 16px "spacing"
+text 23,250 16px "  code   keeps   its   spacing"
 link 0 16,104 128x19
 == 600px
 size 600x213
@@ -34,10 +31,7 @@ border 30,142 562x19 [0.0, 0.0, 0.0, 1.0]
 text 39,157 16px "> Tickets are in my"
 text 199,157 16px "name"
 text 231,157 16px ", I'll bring them."
-text 39,192 16px "code"
-text 95,192 16px "keeps"
-text 159,192 16px "its"
-text 207,192 16px "spacing"
+text 23,192 16px "  code   keeps   its   spacing"
 link 0 328,85 128x19
 == 900px
 size 900x213
@@ -53,8 +47,5 @@ border 30,142 862x19 [0.0, 0.0, 0.0, 1.0]
 text 39,157 16px "> Tickets are in my"
 text 199,157 16px "name"
 text 231,157 16px ", I'll bring them."
-text 39,192 16px "code"
-text 95,192 16px "keeps"
-text 159,192 16px "its"
-text 207,192 16px "spacing"
+text 23,192 16px "  code   keeps   its   spacing"
 link 0 328,85 128x19

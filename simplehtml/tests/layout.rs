@@ -109,9 +109,8 @@ fn nowrap_and_pre_keep_their_lines() {
         50.0,
     );
     text_at(&l, "aaaa bbbb cccc");
-    // Each of pre's spaces is kept, moving the pen.
-    assert_eq!(text_at(&l, "y").0 - text_at(&l, "x").0, 24.0);
-    assert!(text_at(&l, "z").1 > text_at(&l, "x").1);
+    // Each of pre's spaces is kept, as part of the text.
+    assert!(text_at(&l, "z").1 > text_at(&l, "x  y").1);
 }
 
 #[test]

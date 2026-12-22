@@ -37,10 +37,8 @@ text 31,383 14px "Plant out after the last frost, around the"
 text 31,404 14px "middle of April, and keep an eye on the"
 text 31,425 14px "forecast."
 fill 16,441 328x62 [246, 248, 250, 255]
-text 28,466 13px "mon"
-text 60,466 13px "water beds 1-2"
-text 28,487 13px "thu"
-text 60,487 13px "water beds 3-4"
+text 28,466 13px "mon  water beds 1-2"
+text 28,487 13px "thu  water beds 3-4"
 border 16,519 328x1 [1.0, 0.0, 0.0, 0.0]
 text 16,551 14px "See"
 text 44,551 14px "the almanac"
@@ -94,10 +92,8 @@ border 16,347 568x42 [0.0, 0.0, 0.0, 3.0]
 text 31,362 14px "Plant out after the last frost, around the middle of April, and keep an eye on"
 text 31,383 14px "the forecast."
 fill 16,399 568x62 [246, 248, 250, 255]
-text 28,424 13px "mon"
-text 60,424 13px "water beds 1-2"
-text 28,445 13px "thu"
-text 60,445 13px "water beds 3-4"
+text 28,424 13px "mon  water beds 1-2"
+text 28,445 13px "thu  water beds 3-4"
 border 16,477 568x1 [1.0, 0.0, 0.0, 0.0]
 text 16,509 14px "See"
 text 44,509 14px "the almanac"
@@ -149,10 +145,8 @@ text 24,310 14px "•"
 border 16,326 868x21 [0.0, 0.0, 0.0, 3.0]
 text 31,341 14px "Plant out after the last frost, around the middle of April, and keep an eye on the forecast."
 fill 16,357 868x62 [246, 248, 250, 255]
-text 28,382 13px "mon"
-text 60,382 13px "water beds 1-2"
-text 28,403 13px "thu"
-text 60,403 13px "water beds 3-4"
+text 28,382 13px "mon  water beds 1-2"
+text 28,403 13px "thu  water beds 3-4"
 border 16,435 868x1 [1.0, 0.0, 0.0, 0.0]
 text 16,467 14px "See"
 text 44,467 14px "the almanac"

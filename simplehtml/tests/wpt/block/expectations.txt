@@ -73,7 +73,7 @@ containing-block-027: pass
 containing-block-030: fail: #containing-block is 8,97.600006 101x192, Chrome's 8,80 101x96
 descendant-display-none-001: pass
 descendant-display-override-001: pass
-display-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+display-001: pass
 display-002: pass
 display-003: pass
 display-005: pass
@@ -88,8 +88,8 @@ display-014: fail: #row is 10,80.4 370x19.2, Chrome's 8,64 368x16
 display-015: fail: #span1 is 8,78.4 180x19.200005, Chrome's 8,64 176x16
 display-016: pass
 display-018: fail: #wpt-10 is 392,80 96x16, Chrome's 392,64 96x16
-display-applies-to-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-display-applies-to-002: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+display-applies-to-001: pass
+display-applies-to-002: pass
 display-initial-001: pass
 height-001: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-002: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
@@ -172,7 +172,7 @@ inline-block-zorder-004: fail: #before is 8,8 584x19.2, Chrome's 8,8 584x16
 inline-text-after-block-in-inline-margin: fail: "Green square, 40px gap, then 'XX' on its": a line at 8,25.600002 576x16, Chrome's 8,9 549.77x16
 inlines-002: pass
 inlines-003: pass
-inlines-004: fail: #wpt-10 is 200,118.4 16x16, Chrome's 200,96 16x16
+inlines-004: pass
 inlines-005: pass
 inlines-006: pass
 inlines-007: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16

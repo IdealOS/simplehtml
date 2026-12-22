@@ -4067,7 +4067,12 @@ impl<'a> Engine<'a> {
         // Ends the line being filled. A macro, not a closure, so it's always
         // inlined: it's on every line's path.
         macro_rules! finish {
-            () => {{
+            // At a `<br>`, a preserved newline or the run's end, or
+            // (`true`) where the text wraps.
+            () => {
+                finish!(false)
+            };
+            ($wrapped:expr) => {{
                 // Spaces at the end of a line hang outside it.
                 let mut end = placed.len();
                 while end > start
@@ -4075,11 +4080,14 @@ impl<'a> Engine<'a> {
                 {
                     end -= 1;
                 }
-                let mut carried = 0.0;
+                let (mut carried, mut hanging) = (0.0, 0.0f32);
                 if end > start
-                    && matches!(placed[end - 1], Piece::Open { .. } | Piece::Close { .. } | Piece::Break)
+                    && matches!(
+                        placed[end - 1],
+                        Piece::Open { .. } | Piece::Close { .. } | Piece::Break | Piece::Space { .. }
+                    )
                 {
-                    (end, carried) = Self::end_at_edges(placed, sources, start, &mut filled);
+                    (end, carried, hanging) = self.end_at_edges(placed, sources, start, &mut filled);
                 } else {
                     for p in placed.drain(end..) {
                         if let Piece::Space { width, .. } = p {
@@ -4090,7 +4098,12 @@ impl<'a> Engine<'a> {
                         sources.truncate(end);
                     }
                 }
-                lines.push(Line { start, end, width: filled - carried });
+                filled -= carried;
+                if hanging > 0.0 {
+                    let over = if $wrapped { hanging } else { filled - avail(lines.len()) };
+                    filled -= over.clamp(0.0, hanging);
+                }
+                lines.push(Line { start, end, width: filled });
                 start = end;
                 filled = carried;
                 has_content = false;
@@ -4179,7 +4192,7 @@ impl<'a> Engine<'a> {
                                 Found::Fits(f) => f,
                                 Found::NoBreak | Found::Letters => break,
                                 Found::EndLine => {
-                                    finish!();
+                                    finish!(true);
                                     continue;
                                 }
                             };
@@ -4187,7 +4200,7 @@ impl<'a> Engine<'a> {
                             placed.push(Piece::Word { node, text: drawn, width: w, link });
                             filled += w;
                             has_content = true;
-                            finish!();
+                            finish!(true);
                             text = slice(&text, end..text.len());
                             width = self.measure(&text, &font) + ls * text.chars().count() as f32;
                         }
@@ -4198,7 +4211,7 @@ impl<'a> Engine<'a> {
                         && filled + width + tail > room + 0.01
                         && self.break_allowed(&placed[start..])
                     {
-                        finish!();
+                        finish!(true);
                     }
                     let room = avail(lines.len());
                     // There's no better place to break on this line, now.
@@ -4219,7 +4232,7 @@ impl<'a> Engine<'a> {
                                 && pw > avail(lines.len()) - filled + 0.01
                                 && self.break_allowed_in(&placed[start..], too_long)
                             {
-                                finish!();
+                                finish!(true);
                             }
                             if pw > avail(lines.len()) - filled && part.chars().count() > 1 {
                                 part.pop();
@@ -4232,7 +4245,7 @@ impl<'a> Engine<'a> {
                                 });
                                 filled += width;
                                 has_content = true;
-                                finish!();
+                                finish!(true);
                                 part.push(c);
                             }
                         }
@@ -4262,7 +4275,7 @@ impl<'a> Engine<'a> {
                         && filled + width + tail > avail(lines.len()) + 0.01
                         && self.break_allowed(&placed[start..])
                     {
-                        finish!();
+                        finish!(true);
                     }
                     filled += width;
                     placed.push(p);
@@ -4318,23 +4331,29 @@ impl<'a> Engine<'a> {
     }
 
     /// Ends the line `placed[start..]`, `filled` wide, where boxes open or
-    /// close: takes out the spaces at its end, and gives where that is and how
-    /// wide what goes on to the next line is, both still in `filled`.
+    /// close or it has spaces `pre-wrap` keeps: takes out the other spaces at
+    /// its end, and gives where that is, how wide what goes on to the next
+    /// line is, and how wide the kept spaces at the end are, both still in
+    /// `filled`.
     #[inline(never)]
     fn end_at_edges(
+        &self,
         placed: &mut Vec<Piece>,
         sources: &mut Vec<u32>,
         start: usize,
         filled: &mut f32,
-    ) -> (usize, f32) {
+    ) -> (usize, f32, f32) {
         // Boxes opened since the last place to break start on the next line,
         // with what's in them.
         let mut end = Self::line_end(&placed[start..]) + start;
         let carried = placed[end..].iter().map(edge_width).sum();
-        // Spaces hang outside the line, whichever boxes end there too.
+        // Spaces hang outside the line, whichever boxes end there too. Those
+        // `pre-wrap` keeps are still there, and count where there's room, but
+        // not where the line wrapped at them.
+        let mut hanging = 0.0f32;
         for at in (start..end).rev() {
             match placed[at] {
-                Piece::Space { keep: false, width, .. } => {
+                Piece::Space { keep: false, width, .. } if hanging == 0.0 => {
                     *filled -= width;
                     placed.remove(at);
                     // (Of a right-to-left run: any other's has none.)
@@ -4343,11 +4362,12 @@ impl<'a> Engine<'a> {
                     }
                     end -= 1;
                 }
+                Piece::Space { keep: true, node, width, .. } if self.can_wrap(node) => hanging += width,
                 Piece::Open { .. } | Piece::Close { .. } | Piece::Break => {}
                 _ => break,
             }
         }
-        (end, carried)
+        (end, carried, hanging)
     }
 
     /// Where `line` ends, broken after its last piece: before the boxes at
@@ -4794,6 +4814,9 @@ impl<'a> Engine<'a> {
         // text: (its paint's index, where the run's next word would start, the
         // space before it, whether it's right-to-left).
         let mut run: Option<(usize, f32, &str, bool)> = None;
+        // The style of the run's last word: another in it is sure to look
+        // the same, without comparing.
+        let mut run_style: Option<&Style> = None;
         // The bytes of text left on the line, so a run's string is made big
         // enough for the rest of it at once rather than grown word by word.
         let mut left: usize = line
@@ -4807,6 +4830,36 @@ impl<'a> Engine<'a> {
         for (k, p) in line.iter().enumerate() {
             let (i, p) = if bidi { (order[k], &line[order[k]]) } else { (k, p) };
             let at = pen;
+            // A space kept as it is (`pre`, `pre-wrap`) is part of the text,
+            // like a word: a line of code has its indent.
+            let kept;
+            let p = match p {
+                Piece::Space { node, width, natural, link, keep: true }
+                    if justify == 0.0 && width == natural =>
+                {
+                    // After text in the same style, it only adds to that: code
+                    // has a lot of these.
+                    if !bidi
+                        && link.is_none()
+                        && let Some((i, end, "", false)) = &mut run
+                        && (*end - pen).abs() < 0.01
+                        && let s = self.style(*node)
+                        && run_style.is_some_and(|r| std::ptr::eq(r, s))
+                        && let Some(Paint::Text { x, w, text, .. }) = text_paints.get_mut(*i)
+                    {
+                        left = left.saturating_sub(1);
+                        text.push(' ');
+                        *w = pen + width - *x;
+                        *end = pen + width;
+                        self.decorate(s, pen, baseline + self.shift(s), *width, opacity, &mut text_paints);
+                        pen += width;
+                        continue;
+                    }
+                    kept = Piece::Word { node: *node, text: Cow::Borrowed(" "), width: *width, link: *link };
+                    &kept
+                }
+                p => p,
+            };
             // Right-to-left words join only each other, in the order
             // they're read: the shaper orders the text it's given itself.
             let rtl_word = bidi && levels[i] % 2 == 1;
@@ -4828,8 +4881,13 @@ impl<'a> Engine<'a> {
                     let by = baseline + self.shift(s);
                     left = left.saturating_sub(text.len());
                     if s.visible {
-                        let font = Font::of(s);
-                        let color = faded(s.color, opacity);
+                        let same = run_style.replace(s).is_some_and(|r| std::ptr::eq(r, s));
+                        let looks = |y: f32, f: &Font, c: Rgba, spacing: f32| {
+                            y == by
+                                && *f == Font::of(s)
+                                && c == faded(s.color, opacity)
+                                && spacing == s.letter_spacing
+                        };
                         let joined = run
                             .take()
                             .filter(|(_, at, _, rtl)| *rtl == rtl_word && (at - pen).abs() < 0.01)
@@ -4843,11 +4901,7 @@ impl<'a> Engine<'a> {
                                     color: c,
                                     letter_spacing,
                                     ..
-                                }) if *y == by
-                                    && *f == font
-                                    && *c == color
-                                    && *letter_spacing == s.letter_spacing =>
-                                {
+                                }) if same || looks(*y, f, *c, *letter_spacing) => {
                                     if rtl_word {
                                         // Seen right to left, the word read
                                         // first comes last: the run's text
@@ -4872,8 +4926,8 @@ impl<'a> Engine<'a> {
                                 y: by,
                                 w: *width,
                                 text: t,
-                                font,
-                                color,
+                                font: Font::of(s),
+                                color: faded(s.color, opacity),
                                 letter_spacing: s.letter_spacing,
                                 node: *node,
                             });
