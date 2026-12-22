@@ -4304,6 +4304,19 @@ impl<'a> Engine<'a> {
                     // One look at the style per word: this is every word's path.
                     let s = self.style(node);
                     let wraps = wraps_in(s);
+                    // Text that doesn't wrap may still start a line, after a
+                    // space that does: all of it that stays together goes.
+                    if !wraps
+                        && has_content
+                        && after == After::Space
+                        && self.ends_at_wrapping_space(&placed[start..])
+                    {
+                        let left = room - filled - width + 0.01;
+                        if left < 0.0 || self.unbroken(rest.as_slice(), left) > left {
+                            finish!(true);
+                        }
+                    }
+                    let room = avail(lines.len());
                     // `word-break: break-all` fills the line between letters
                     // instead of starting another.
                     let break_all = wraps && s.break_all && text.chars().nth(1).is_some();
@@ -4486,6 +4499,41 @@ impl<'a> Engine<'a> {
             }
         }
         w + opening
+    }
+
+    /// Whether `line` ends with a space (and maybe the edges of boxes) that
+    /// a line may break at, by the `white-space` of the text it's in.
+    fn ends_at_wrapping_space(&self, line: &[Piece]) -> bool {
+        line.iter()
+            .rev()
+            .find(|p| !matches!(p, Piece::Open { .. } | Piece::Close { .. }))
+            .is_some_and(|p| matches!(p, Piece::Space { node, .. } if self.can_wrap(*node)))
+    }
+
+    /// How wide what `rest` starts with is, up to the first place a line may
+    /// break, after a word that doesn't wrap: more such words and the spaces
+    /// between them, too. Stops looking once it's more than `most`.
+    #[inline(never)]
+    fn unbroken(&mut self, rest: &[Piece<'a>], most: f32) -> f32 {
+        let (mut w, mut spaces) = (0.0, 0.0);
+        for (i, p) in rest.iter().enumerate() {
+            match p {
+                Piece::Word { node, width, .. } => {
+                    w += std::mem::take(&mut spaces);
+                    if self.can_wrap(*node) {
+                        return w + self.tail(&rest[i..]);
+                    }
+                    w += width;
+                }
+                Piece::Space { node, width, .. } if !self.can_wrap(*node) => spaces += width,
+                Piece::Open { width, .. } | Piece::Close { width, .. } => w += width,
+                Piece::Space { .. } | Piece::Atomic { .. } | Piece::Break => break,
+            }
+            if w > most {
+                break;
+            }
+        }
+        w
     }
 
     /// Ends the line `placed[start..]`, `filled` wide, where boxes open or
