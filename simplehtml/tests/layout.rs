@@ -1752,3 +1752,29 @@ fn a_space_at_the_end_of_a_line_takes_no_room_whatever_ends_the_line() {
     assert_eq!(end("abc <br>de"), end("abc<br>de"));
     assert_eq!(end("<b>abc </b><br>de"), end("<b>abc</b><br>de"));
 }
+
+#[test]
+fn word_spacing_widens_spaces_and_no_break_ones_but_not_letters() {
+    // 8 px a letter; the painter is given each word where it goes.
+    let at = |css: &str, text: &str| -> Vec<(f32, String)> {
+        let (_, l) =
+            lay(&format!("<body style='margin:0'><p style='margin:0;{css}'>{text}</p></body>"), 400.0);
+        texts(&l).into_iter().map(|(x, _, t)| (x, t)).collect()
+    };
+    let own = |v: &[(f32, &str)]| v.iter().map(|(x, t)| (*x, t.to_string())).collect::<Vec<_>>();
+    assert_eq!(at("word-spacing:10px", "ab cd ef"), own(&[(0.0, "ab"), (34.0, "cd"), (68.0, "ef")]));
+    assert_eq!(at("word-spacing:10px", "ab&nbsp;cd"), own(&[(0.0, "ab\u{a0}"), (34.0, "cd")]));
+    assert_eq!(at("word-spacing:-4px", "ab cd"), own(&[(0.0, "ab"), (20.0, "cd")]));
+    assert_eq!(at("word-spacing:0.5em;letter-spacing:1px", "ab c"), own(&[(0.0, "ab"), (35.0, "c")]));
+    assert_eq!(
+        at("word-spacing:10px", "<span style='word-spacing:normal'>ab cd</span>"),
+        own(&[(0.0, "ab cd")])
+    );
+}
+
+#[test]
+fn word_spacing_that_pulls_words_back_makes_no_box_less_than_empty() {
+    let html = "<p style='word-spacing:-60px;text-decoration:underline'><a href='x'>n m&nbsp;o p</a> q</p>";
+    let (doc, l) = lay(html, 300.0);
+    l.check(&doc).unwrap();
+}

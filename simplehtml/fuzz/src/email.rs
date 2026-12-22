@@ -27,7 +27,7 @@ const BLOCKS: [&str; 16] = [
 const INLINES: [&str; 12] = ["span", "a", "b", "i", "font", "sup", "sub", "code", "br", "img", "u", "small"];
 const CLASSES: [&str; 4] = ["a", "b", "c", "d"];
 
-const PROPERTIES: [&str; 46] = [
+const PROPERTIES: [&str; 47] = [
     "display",
     "overflow-wrap",
     "word-wrap",
@@ -56,6 +56,7 @@ const PROPERTIES: [&str; 46] = [
     "font-size",
     "line-height",
     "letter-spacing",
+    "word-spacing",
     "text-align",
     "vertical-align",
     "white-space",

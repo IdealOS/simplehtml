@@ -23,7 +23,7 @@ table-nested: pass
 table-spans: pass
 table-widths: pass
 text-align: pass
-text-spacing: fail: word-spacing isn't supported
+text-spacing: pass
 preserved-spaces: pass
 white-space: pass
 widths: pass
@@ -35,3 +35,4 @@ position: pass
 grid: pass
 table-rtl: pass
 table-collapse-borders: pass
+word-spacing: pass

@@ -1684,6 +1684,9 @@ fn sliced(s: &Style, starts: bool, ends: bool) -> Option<Style> {
 /// only if it does.
 const SOFT_HYPHEN: char = '\u{ad}';
 
+/// The no-break space (`&nbsp;`), part of a word.
+const NO_BREAK_SPACE: char = '\u{a0}';
+
 /// Whether a word might have places inside it a line may break, by a quick
 /// look: letters, digits and the punctuation that never breaks between them
 /// (UAX 14's AL, NU, IS and QU) don't. Most words are these.
@@ -1793,6 +1796,32 @@ enum Piece<'a> {
         link: Option<(NodeId, u32)>,
     },
     Break,
+}
+
+/// What a style adds to text's width: `letter-spacing` after each letter,
+/// `word-spacing` to each space, the no-break ones inside words included.
+#[derive(Clone, Copy)]
+struct Spacing {
+    letter: f32,
+    word: f32,
+}
+
+impl Spacing {
+    fn of(s: &Style) -> Spacing {
+        Spacing { letter: s.letter_spacing, word: s.word_spacing }
+    }
+
+    /// What they add to `word`, which has no plain spaces.
+    fn add(self, word: &str) -> f32 {
+        let mut w = 0.0;
+        if self.letter != 0.0 {
+            w += self.letter * word.chars().count() as f32;
+        }
+        if self.word != 0.0 {
+            w += self.word * word.matches(NO_BREAK_SPACE).count() as f32;
+        }
+        w
+    }
 }
 
 /// How wide an inline box's edge is; nothing, for any other piece.
@@ -3991,9 +4020,9 @@ impl<'a> Engine<'a> {
         let font = Font::of(s);
         let transformed = transformed(text, s.text_transform);
         let t = transformed.as_deref().unwrap_or(text);
-        let ls = s.letter_spacing;
+        let ls = Spacing::of(s);
         let pre = matches!(s.white_space, WhiteSpace::Pre | WhiteSpace::PreWrap);
-        let space_w = self.space(&font) + ls;
+        let space_w = self.space(&font) + ls.letter;
         let mut pieces = std::mem::take(&mut self.runs.pieces);
         if pieces.capacity() == 0 {
             // Room for about a word and a space for every six bytes of text,
@@ -4014,7 +4043,7 @@ impl<'a> Engine<'a> {
         let flush = |e: &mut Self, end: usize, start: usize, pieces: &mut Vec<RunPiece>| {
             if end > start {
                 let word = &t[start..end];
-                let width = e.measure(word, &font) + ls * word.chars().count() as f32;
+                let width = e.measure(word, &font) + ls.add(word);
                 pieces.push(RunPiece::Word { start: start as u32, end: end as u32, width });
             }
         };
@@ -4029,7 +4058,7 @@ impl<'a> Engine<'a> {
                 ' ' | '\t' | '\n' => {
                     flush(self, i, start, &mut pieces);
                     start = i + 1;
-                    let width = if c == '\t' && pre { space_w * 8.0 } else { space_w };
+                    let width = if c == '\t' && pre { space_w * 8.0 } else { space_w + ls.word };
                     pieces.push(RunPiece::Space { width, natural: space_w });
                 }
                 _ => {}
@@ -4194,7 +4223,7 @@ impl<'a> Engine<'a> {
                     // cost nothing.
                     if wraps && !break_all && filled + width + tail > room + 0.01 && may_break_inside(&text) {
                         let font = Font::of(s);
-                        let ls = s.letter_spacing;
+                        let ls = Spacing::of(s);
                         loop {
                             let left = avail(lines.len()) - filled;
                             if width + tail <= left + 0.01 {
@@ -4227,7 +4256,7 @@ impl<'a> Engine<'a> {
                             has_content = true;
                             finish!(true);
                             text = slice(&text, end..text.len());
-                            width = self.measure(&text, &font) + ls * text.chars().count() as f32;
+                            width = self.measure(&text, &font) + ls.add(&text);
                         }
                     }
                     if has_content
@@ -4245,11 +4274,11 @@ impl<'a> Engine<'a> {
                         // Broken between letters: longer than a whole line,
                         // or filling one.
                         let font = Font::of(s);
-                        let ls = s.letter_spacing;
+                        let ls = Spacing::of(s);
                         let mut part = String::new();
                         for c in text.chars() {
                             part.push(c);
-                            let pw = self.measure(&part, &font) + ls * part.chars().count() as f32;
+                            let pw = self.measure(&part, &font) + ls.add(&part);
                             // A letter that doesn't fit after what's on the
                             // line starts the next one.
                             if part.chars().count() == 1
@@ -4261,7 +4290,7 @@ impl<'a> Engine<'a> {
                             }
                             if pw > avail(lines.len()) - filled && part.chars().count() > 1 {
                                 part.pop();
-                                let width = self.measure(&part, &font) + ls * part.chars().count() as f32;
+                                let width = self.measure(&part, &font) + ls.add(&part);
                                 placed.push(Piece::Word {
                                     node,
                                     text: Cow::Owned(std::mem::take(&mut part)),
@@ -4274,7 +4303,7 @@ impl<'a> Engine<'a> {
                                 part.push(c);
                             }
                         }
-                        let width = self.measure(&part, &font) + ls * part.chars().count() as f32;
+                        let width = self.measure(&part, &font) + ls.add(&part);
                         placed.push(Piece::Word { node, text: Cow::Owned(part), width, link });
                         filled += width;
                         has_content = true;
@@ -4340,8 +4369,8 @@ impl<'a> Engine<'a> {
                         let first = breaks.first().copied();
                         self.breaks = breaks;
                         if let Some(first) = first {
-                            let (font, ls) = (Font::of(s), s.letter_spacing);
-                            let measure = |t: &str| self.measure(t, &font) + ls * t.chars().count() as f32;
+                            let (font, ls) = (Font::of(s), Spacing::of(s));
+                            let measure = |t: &str| self.measure(t, &font) + ls.add(t);
                             return w + opening + part_of(text, first, measure).1;
                         }
                     }
@@ -4426,15 +4455,13 @@ impl<'a> Engine<'a> {
         has_content: bool,
         line: &[Piece],
         font: &Font,
-        ls: f32,
+        ls: Spacing,
         s: &Style,
     ) -> Found<'a> {
         if breaks.is_empty() {
             return Found::NoBreak;
         }
-        let part = |e: &mut Self, end: usize| {
-            part_of(word, end, |t| e.measure(t, font) + ls * t.chars().count() as f32)
-        };
+        let part = |e: &mut Self, end: usize| part_of(word, end, |t| e.measure(t, font) + ls.add(t));
         let (mut lo, mut hi, mut fit) = (0, breaks.len(), None);
         while lo < hi {
             let mid = (lo + hi) / 2;
@@ -4490,12 +4517,12 @@ impl<'a> Engine<'a> {
                     // As many letters as fit.
                     let s = self.style(*node);
                     let font = Font::of(s);
-                    let ls = s.letter_spacing;
+                    let ls = Spacing::of(s);
                     let mut end = 0;
                     let mut part_w = 0.0;
                     for (i, c) in text.char_indices() {
                         let e = i + c.len_utf8();
-                        let pw = self.measure(&text[..e], &font) + ls * text[..e].chars().count() as f32;
+                        let pw = self.measure(&text[..e], &font) + ls.add(&text[..e]);
                         if width + pw > fits + 0.01 {
                             break;
                         }
@@ -4905,7 +4932,11 @@ impl<'a> Engine<'a> {
                     let s = self.style(*node);
                     let by = baseline + self.shift(s);
                     left = left.saturating_sub(text.len());
-                    if s.visible {
+                    if s.visible && s.word_spacing != 0.0 && text.contains(NO_BREAK_SPACE) {
+                        run = None;
+                        self.spaced_word(*node, text, (pen, by, *width), rtl_word, opacity, &mut text_paints);
+                        self.decorate(s, pen, by, *width, opacity, &mut text_paints);
+                    } else if s.visible {
                         let same = run_style.replace(s).is_some_and(|r| std::ptr::eq(r, s));
                         let looks = |y: f32, f: &Font, c: Rgba, spacing: f32| {
                             y == by
@@ -5093,6 +5124,40 @@ impl<'a> Engine<'a> {
             let part = if starts && ends { None } else { sliced(s, starts, ends) };
             self.box_paints(Some(node), part.as_ref().unwrap_or(s), rect, opacity, true, |p| paints.push(p));
             self.sink.paints = paints;
+        }
+    }
+
+    /// Draws a word with no-break spaces in it that `word-spacing` widens:
+    /// a run of text for each part, placed after the space before it, as the
+    /// painter isn't told of the spacing. `at` is where it goes, its
+    /// baseline and how wide it all is.
+    #[cold]
+    #[inline(never)]
+    fn spaced_word(
+        &mut self,
+        node: NodeId,
+        word: &str,
+        at: (f32, f32, f32),
+        rtl: bool,
+        opacity: f32,
+        out: &mut Vec<Paint>,
+    ) {
+        let s = self.style(node);
+        let (font, ls) = (Font::of(s), Spacing::of(s));
+        let mut done = 0.0;
+        for part in word.split_inclusive(NO_BREAK_SPACE) {
+            let w = self.measure(part, &font) + ls.add(part);
+            out.push(Paint::Text {
+                x: if rtl { at.0 + at.2 - done - w } else { at.0 + done },
+                y: at.1,
+                w,
+                text: part.to_string(),
+                font,
+                color: faded(s.color, opacity),
+                letter_spacing: s.letter_spacing,
+                node,
+            });
+            done += w;
         }
     }
 
