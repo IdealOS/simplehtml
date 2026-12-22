@@ -1,0 +1,115 @@
+# Web compatibility
+
+How simplehtml's layout compares with Chrome's, and which HTML and CSS it
+supports. simplehtml is a small renderer for email, articles and an app's own
+pages, not a browser: a page that relies on JavaScript or recent CSS won't
+look as it does in one. What's planned is in [the roadmap](roadmap.md).
+
+## Layout compared with Chrome
+
+Tests from [web-platform-tests](https://github.com/web-platform-tests/wpt),
+laid out by simplehtml and compared with Chrome's layout of the same page. A
+page matches when every box is within 1 px of Chrome's, so one small offset
+fails the whole page. The other two columns count the boxes and lines
+themselves.
+
+<!-- wpt: written by UPDATE_WPT=1 cargo test -p simplehtml --test wpt -->
+
+| area | pages matching | boxes and lines the right size | in the right place |
+|---|---:|---:|---:|
+| block | 276 of 434 (63.6%) | 3385 of 3640 (93.0%) | 3210 (88.2%) |
+| inline | 26 of 55 (47.3%) | 491 of 546 (89.9%) | 432 (79.1%) |
+| lists | 17 of 64 (26.6%) | 335 of 666 (50.3%) | 304 (45.6%) |
+| margin-collapse | 19 of 32 (59.4%) | 428 of 503 (85.1%) | 413 (82.1%) |
+| margin-padding | 369 of 492 (75.0%) | 3694 of 3912 (94.4%) | 3695 (94.5%) |
+| tables | 360 of 604 (59.6%) | 10847 of 12212 (88.8%) | 10190 (83.4%) |
+| **all** | **1067 of 1681 (63.5%)** | **19180 of 21479 (89.3%)** | **18244 (84.9%)** |
+
+<!-- /wpt -->
+
+This isn't a score for the whole web. The tests are the CSS 2.1 ones that use
+only what simplehtml supports ([how they're chosen](../simplehtml/tests/wpt/README.md)).
+Newer CSS, such as grid and positioning, is compared with Chrome on small pages
+of our own ([`tests/ahem`](../simplehtml/tests/ahem/README.md)).
+
+## Features
+
+**Untrusted** pages are mail, feeds and anything else from outside.
+**First-party** pages ship with an app (`Profile::FirstParty`). "Partly" is
+explained in the notes.
+
+### HTML
+
+| Feature | Untrusted | First-party | Notes |
+|---|---|---|---|
+| Text, headings, lists, links, quotes | Yes | Yes | |
+| Tables | Yes | Yes | Spans, collapsed borders, fixed and automatic columns |
+| Pictures, `srcset`, `<picture>` | Yes | Yes | The host fetches and decodes them |
+| `<details>` | Yes | Yes | |
+| Forms | No | Partly | The host draws the fields. Password, file and some other fields are left out |
+| `<dialog>`, `popover`, command buttons | No | Yes | Opened by `commandfor` and `command`, with no script |
+| `<video>`, `<audio>`, `<iframe>` | Partly | Partly | A card that links to it |
+| SVG | Partly | Partly | Only its `aria-label` is shown |
+| MathML, image maps | No | No | |
+| JavaScript, `<canvas>` | No | No | By design. A canvas shows its fallback content |
+
+### Layout
+
+| Feature | Untrusted | First-party | Notes |
+|---|---|---|---|
+| Blocks, inline text, `inline-block` | Yes | Yes | |
+| `float`, `clear` | Yes | Yes | |
+| Widths, heights, `min-` and `max-`, `box-sizing` | Yes | Yes | Lengths and percentages. Not `min-content` or `fit-content` |
+| `overflow` | Partly | Partly | Anything but `visible` clips. Nothing scrolls inside a page |
+| Flexbox | No | Partly | Not `order`, `align-content`, baseline alignment, wrapped columns or `wrap-reverse`. `inline-flex` is an inline block |
+| Grid | No | Partly | Not named lines or areas, `order`, `dense`, column flow or subgrids |
+| `position: relative`, `absolute` | No | Yes | `z-index` isn't read |
+| `position: fixed`, `sticky` | No | No | `fixed` is left out by design |
+| `aspect-ratio`, `object-fit` | No | Yes | |
+| Multiple columns | No | No | |
+
+### Text
+
+| Feature | Untrusted | First-party | Notes |
+|---|---|---|---|
+| Font family, size, weight, style | Yes | Yes | A family is matched to a font the host has |
+| Web fonts (`@font-face`) | No | No | By design |
+| `line-height`, `letter-spacing`, `word-spacing`, `text-indent` | Yes | Yes | |
+| `text-align`, `text-transform`, `white-space` | Yes | Yes | |
+| `text-decoration` | Yes | Yes | Line, colour and style. Not thickness or offset |
+| `text-overflow`, `overflow-wrap`, `word-break` | Yes | Yes | |
+| `vertical-align` | Partly | Partly | Keywords, not lengths |
+| Right-to-left and mixed text | Yes | Yes | |
+| Soft hyphens | Yes | Yes | Not `hyphens: auto` |
+| Vertical writing, `font-variant` | No | No | |
+
+### Painting
+
+| Feature | Untrusted | First-party | Notes |
+|---|---|---|---|
+| Colours | Partly | Partly | Names, hex, `rgb()` and `hsl()`. Not `oklch()` or `color-mix()` |
+| Background colours and pictures | Yes | Yes | |
+| Linear and radial gradients | No | Yes | Repeating ones too. Not conic |
+| Borders and rounded corners | Partly | Partly | `double`, `groove` and the like are drawn solid. Not `border-image` |
+| `box-shadow` | No | Yes | |
+| `opacity` | Yes | Yes | |
+| `outline`, `text-shadow` | No | No | |
+| Transforms, filters, `clip-path` | No | No | |
+| Animations and transitions | No | No | By design |
+
+### Selectors, rules and values
+
+| Feature | Untrusted | First-party | Notes |
+|---|---|---|---|
+| Type, class, id, descendant and child selectors | Yes | Yes | |
+| Attribute selectors | Partly | Partly | `[a]` and `[a=b]` only |
+| `:hover`, `:focus`, `:focus-visible` | No | Partly | They change how a box is painted, not its layout |
+| Other pseudo-classes, `+`, `~` | No | No | Such as `:first-child`, `:not()` and `:has()` |
+| `::before`, `::after` | No | No | |
+| `@media` | Partly | Partly | `min-width` and `max-width`. Rules for dark mode aren't used |
+| `@supports`, `@layer`, `@container`, `@import`, nested rules | No | No | |
+| `px`, `pt`, `em`, `rem`, `%` and other fixed units | Yes | Yes | Not `vw` or `vh` |
+| `calc()`, `min()`, `clamp()`, `var()` | No | No | |
+
+To see which of these a set of pages loses, run
+`cargo run -p simplehtml --bin html-census -- --dir DIR`.
