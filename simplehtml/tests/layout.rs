@@ -120,6 +120,11 @@ fn a_page_is_as_narrow_as_its_words_break() {
     assert_eq!(fit("<p>hyph&shy;en</p>"), 40.0, "hyph-");
     // Between CJK characters, but never before closing punctuation.
     assert_eq!(fit("<p>日本語です。</p>"), 16.0, "す。");
+    // The widest that doesn't break counts, whichever comes first.
+    assert_eq!(fit("<p>aaa-aaa-aaa bbbbbb</p>"), 48.0, "bbbbbb");
+    assert_eq!(fit("<p>bbbbbb aaa-aaa-aaa cccc-cc</p>"), 48.0, "bbbbbb");
+    // A space that can't end a line keeps what's around it together.
+    assert_eq!(fit("<p>aa-bbb<span style='white-space:nowrap'> ccc</span></p>"), 56.0, "bbb ccc");
     // Nowhere to break: all of it, as with nowrap.
     assert_eq!(fit("<p>aaaaaaaaaaaa</p>"), 96.0);
     assert_eq!(fit("<p style='white-space:nowrap'>aa-bb-cc</p>"), 64.0);
