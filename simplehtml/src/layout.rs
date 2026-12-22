@@ -251,6 +251,12 @@ pub trait Measure {
     fn x_height(&mut self, font: &Font) -> f32 {
         font.size * 0.5
     }
+    /// The height of a line whose `line-height` is `normal`: what the font
+    /// itself asks for, its ascent, descent and line gap together. Browsers
+    /// round each to a whole pixel first. Layout asks once per font.
+    fn normal_line_height(&mut self, font: &Font) -> f32 {
+        font.size * 1.2
+    }
 }
 
 /// A stand-in for fonts, for tests and tools: every character is half the
@@ -275,6 +281,9 @@ impl Measure for AhemMeasure {
     }
     fn x_height(&mut self, font: &Font) -> f32 {
         font.size * 0.8
+    }
+    fn normal_line_height(&mut self, font: &Font) -> f32 {
+        font.size
     }
 }
 
@@ -984,9 +993,8 @@ pub struct Intrinsics {
     asides: FxHashMap<NodeId, Arc<Fragment>>,
     runs: Runs,
     measured: Measured,
-    /// A space's width in each font measured, found by looking through:
-    /// pages use a few fonts.
-    spaces: Vec<(FontKey, f32)>,
+    /// Each font's own sizes, found by looking through: pages use a few fonts.
+    fonts: Vec<(FontKey, FontSizes)>,
     /// A list for where a line may break inside a word, kept so breaking
     /// lines inside words allocates nothing.
     breaks: Vec<usize>,
@@ -1073,6 +1081,15 @@ type FontKey = (u8, u32, u16, bool);
 
 fn font_key(f: &Font) -> FontKey {
     (f.family as u8, f.size.to_bits(), f.weight, f.italic)
+}
+
+/// A font's own sizes, each asked of the [`Measure`] when first needed.
+#[derive(Debug, Clone, Copy, Default)]
+struct FontSizes {
+    /// A space's width.
+    space: Option<f32>,
+    /// `line-height: normal`.
+    line_height: Option<f32>,
 }
 
 /// Text nodes' words, spaces and breaks, each measured in one of the page's
@@ -1502,7 +1519,7 @@ struct Engine<'a> {
     /// in [`Intrinsics`]).
     runs: Runs,
     measured: Measured,
-    spaces: Vec<(FontKey, f32)>,
+    fonts: Vec<(FontKey, FontSizes)>,
     /// See [`Intrinsics`]'s list of the same name.
     breaks: Vec<usize>,
     parents: Vec<NodeId>,
@@ -1669,14 +1686,6 @@ fn slice<'a>(text: &Cow<'a, str>, range: std::ops::Range<usize>) -> Cow<'a, str>
     match text {
         Cow::Borrowed(t) => Cow::Borrowed(&t[range]),
         Cow::Owned(t) => Cow::Owned(t[range].to_owned()),
-    }
-}
-
-fn line_height(s: &Style) -> f32 {
-    match s.line_height {
-        LineHeight::Normal => s.font_size * 1.2,
-        LineHeight::Px(p) => p,
-        LineHeight::Factor(f) => f * s.font_size,
     }
 }
 
@@ -2035,7 +2044,7 @@ impl<'a> Engine<'a> {
             passes: FxHashMap::default(),
             runs,
             measured: std::mem::take(&mut kept.measured),
-            spaces: std::mem::take(&mut kept.spaces),
+            fonts: std::mem::take(&mut kept.fonts),
             breaks: std::mem::take(&mut kept.breaks),
             parents,
             styles,
@@ -2085,13 +2094,22 @@ impl<'a> Engine<'a> {
 
     /// A space's width in `font`.
     fn space(&mut self, font: &Font) -> f32 {
-        let key = font_key(font);
-        if let Some(&(_, w)) = self.spaces.iter().find(|(k, _)| *k == key) {
+        if let Some(w) = self.sizes(font).space {
             return w;
         }
         let w = self.measure(" ", font);
-        self.spaces.push((key, w));
+        self.sizes(font).space = Some(w);
         w
+    }
+
+    /// What's known of `font`'s own sizes, by a short scan: a page has few fonts.
+    fn sizes(&mut self, font: &Font) -> &mut FontSizes {
+        let key = font_key(font);
+        let i = self.fonts.iter().position(|(k, _)| *k == key).unwrap_or_else(|| {
+            self.fonts.push((key, FontSizes::default()));
+            self.fonts.len() - 1
+        });
+        &mut self.fonts[i].1
     }
 
     /// `text`'s width in `font`, asked of the [`Measure`] and counted.
@@ -2114,6 +2132,29 @@ impl<'a> Engine<'a> {
         if font.size == 0.0 { 0.0 } else { self.m.descent(font) }
     }
 
+    /// How high a line of text in `s` is: its `line-height`, or for `normal`
+    /// what its font asks for.
+    fn line_height(&mut self, s: &Style) -> f32 {
+        match s.line_height {
+            LineHeight::Normal => self.normal_line_height(&Font::of(s)),
+            LineHeight::Px(p) => p,
+            LineHeight::Factor(f) => f * s.font_size,
+        }
+    }
+
+    /// `font`'s own line height, asked of the [`Measure`] once.
+    fn normal_line_height(&mut self, font: &Font) -> f32 {
+        if font.size == 0.0 {
+            return 0.0;
+        }
+        if let Some(h) = self.sizes(font).line_height {
+            return h;
+        }
+        let h = self.m.normal_line_height(font);
+        self.sizes(font).line_height = Some(h);
+        h
+    }
+
     /// Its lower-case letters' height.
     fn x_height(&mut self, font: &Font) -> f32 {
         if font.size == 0.0 { 0.0 } else { self.m.x_height(font) }
@@ -2127,7 +2168,7 @@ impl<'a> Engine<'a> {
         kept.asides = std::mem::take(&mut self.asides);
         kept.runs = std::mem::take(&mut self.runs);
         kept.measured = std::mem::take(&mut self.measured);
-        kept.spaces = std::mem::take(&mut self.spaces);
+        kept.fonts = std::mem::take(&mut self.fonts);
         kept.breaks = std::mem::take(&mut self.breaks);
         kept.parents = std::mem::take(&mut self.parents);
         kept.rtl_nodes = std::mem::take(&mut self.rtl_nodes);
@@ -2696,7 +2737,7 @@ impl<'a> Engine<'a> {
         let shut = clip && cap <= 0.0 && pb <= 0.0 && forced.is_none() && !cell;
         let kids = if shut { Vec::new() } else { self.shown_children(id) };
         let link = self.link_of(id).map(|l| (id, l));
-        let flow = if self.display(id) == Display::Flex {
+        let mut flow = if self.display(id) == Display::Flex {
             let given = match (s.height, ratio_height) {
                 (Length::Px(_), _) => Some(content_size(s, s.height, w, edges)),
                 (_, Some(h)) => Some(h.min(hi).max(lo)),
@@ -2719,6 +2760,18 @@ impl<'a> Engine<'a> {
         } else {
             self.content(id, &kids, link, cx, cy, cwid, opacity)
         };
+        // A list item with no line of its own is a line high, for its marker
+        // to be on, as in browsers.
+        if self.display(id) == Display::ListItem
+            && flow.first_baseline.is_none()
+            && s.list_style != ListStyle::None
+            && !shut
+        {
+            let font = Font::of(s);
+            let (a, d, lh) = (self.ascent(&font), self.descent(&font), self.line_height(s));
+            flow.height = flow.height.max(lh);
+            flow.first_baseline = Some(cy + (lh - a - d) / 2.0 + a);
+        }
         // Children's negative margins can add up to less than nothing, but a
         // box's content is never less than empty.
         let mut height = flow.height.max(0.0) + edges;
@@ -2990,7 +3043,7 @@ impl<'a> Engine<'a> {
             // No picture yet and no height: a line for its alt text, as a
             // browser shows a picture it couldn't load.
             _ if img.alt.is_empty() => 0.0,
-            _ => line_height(s),
+            _ => self.line_height(s),
         };
         let (lo, hi) = height_limits(s, edges);
         let height = h.min(hi).max(lo).clamp(0.0, crate::style::MAX_LENGTH) + edges;
@@ -3476,8 +3529,8 @@ impl<'a> Engine<'a> {
     /// Each line's room (left, from `x`, and width) beside the floats, for
     /// a run at `y` made of `pieces`: moved down (`y`) past floats its
     /// widest word doesn't fit beside. Lines past the floats are `w` wide.
-    fn bands(&self, pieces: &[Piece], container: NodeId, x: f32, w: f32, y: &mut f32) -> Vec<(f32, f32)> {
-        let lh = line_height(self.style(container)).max(1.0);
+    fn bands(&mut self, pieces: &[Piece], container: NodeId, x: f32, w: f32, y: &mut f32) -> Vec<(f32, f32)> {
+        let lh = self.line_height(self.style(container)).max(1.0);
         let need = pieces
             .iter()
             .map(|p| match p {
@@ -3671,7 +3724,7 @@ impl<'a> Engine<'a> {
             Kind::Placeholder(label) => {
                 let font = Font::of(s);
                 let w = self.width(label, &font) + 16.0;
-                let h = line_height(s) + 8.0;
+                let h = self.line_height(s) + 8.0;
                 // Its margins too, as an image's: placing it takes them off.
                 let margins = px(s.margin[3], avail).max(0.0) + px(s.margin[1], avail).max(0.0);
                 out.push(Piece::Atomic {
@@ -4386,7 +4439,7 @@ impl<'a> Engine<'a> {
         let cs = self.style(container);
         let strut = Font::of(cs);
         let (sa, sd) = (self.ascent(&strut), self.descent(&strut));
-        let slh = line_height(cs);
+        let slh = self.line_height(cs);
         let mut above = sa + (slh - sa - sd) / 2.0;
         let mut below = slh - above;
         // `vertical-align: middle` puts a box's middle half an x-height above
@@ -4402,7 +4455,7 @@ impl<'a> Engine<'a> {
                     let s = self.style(*node);
                     let f = Font::of(s);
                     let (a, d) = (self.ascent(&f), self.descent(&f));
-                    let lh = line_height(s);
+                    let lh = self.line_height(s);
                     let shift = self.shift(s);
                     let top = a + (lh - a - d) / 2.0 - shift;
                     above = above.max(top);
@@ -4566,7 +4619,7 @@ impl<'a> Engine<'a> {
                         self.decorate(s, pen, by, *width, opacity, &mut text_paints);
                     }
                     if let Some((ln, l)) = link {
-                        let lh = line_height(s);
+                        let lh = self.line_height(s);
                         self.sink.links.push((
                             *ln,
                             *l,
@@ -4596,7 +4649,7 @@ impl<'a> Engine<'a> {
                         self.decorate(s, pen, baseline + self.shift(s), wid, opacity, &mut text_paints);
                     }
                     if let Some((ln, l)) = link {
-                        let lh = line_height(s);
+                        let lh = self.line_height(s);
                         self.sink.links.push((
                             *ln,
                             *l,
@@ -4826,7 +4879,7 @@ impl<'a> Engine<'a> {
                     if font.size > 0.0 {
                         out.push(Paint::Text {
                             x: rect.x + 8.0,
-                            y: rect.y + 4.0 + (line_height(s) - a - self.descent(&font)) / 2.0 + a,
+                            y: rect.y + 4.0 + (self.line_height(s) - a - self.descent(&font)) / 2.0 + a,
                             w: self.width(label, &font),
                             text: label.clone(),
                             font,
@@ -4933,7 +4986,7 @@ impl<'a> Engine<'a> {
                     if img.alt.is_empty() {
                         (0.0, 0.0)
                     } else {
-                        (self.width(&img.alt, &font) + 4.0, line_height(s))
+                        (self.width(&img.alt, &font) + 4.0, self.line_height(s))
                     }
                 }
             },

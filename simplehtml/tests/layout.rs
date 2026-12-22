@@ -1540,3 +1540,56 @@ fn pictures_are_cut_to_their_content_box_corners() {
     assert_eq!(backgrounds, [[[0.0; 2], [20.0; 2], [0.0; 2], [20.0; 2]]]);
     l.check(&doc).unwrap();
 }
+
+/// `line-height: normal` is the font's own line height, which layout asks
+/// the `Measure` for, once a font; other values are the page's.
+#[test]
+fn a_normal_line_is_as_high_as_its_font_asks() {
+    struct Tall(Vec<f32>);
+    impl simplehtml::layout::Measure for Tall {
+        fn width(&mut self, text: &str, font: &simplehtml::layout::Font) -> f32 {
+            text.chars().count() as f32 * font.size * 0.5
+        }
+        fn normal_line_height(&mut self, font: &simplehtml::layout::Font) -> f32 {
+            assert!(font.size > 0.0, "never asked of text with no size");
+            self.0.push(font.size);
+            font.size * 1.5
+        }
+    }
+    let doc = normalize(
+        "<body style='margin:0'><p id=a style='margin:0'>one two<br>three</p>\
+         <p id=b style='margin:0;font-size:20px'>four <span style='font-size:10px'>five</span></p>\
+         <p id=c style='margin:0;line-height:2'>six</p><p id=d style='margin:0;line-height:17px'>seven</p>\
+         <p id=e style='margin:0;font-size:0'>none</p></body>",
+    );
+    let mut m = Tall(Vec::new());
+    let l = layout(&doc, 400.0, &mut m, &|_| None);
+    let h = |id: &str| {
+        let node = doc.nodes.iter().position(|n| n.anchor.as_deref() == Some(id)).unwrap();
+        l.boxes[&(node as NodeId)].h
+    };
+    assert_eq!(["a", "b", "c", "d", "e"].map(h), [48.0, 30.0, 32.0, 17.0, 0.0]);
+    m.0.sort_by(f32::total_cmp);
+    assert_eq!(m.0, [10.0, 16.0, 20.0], "asked once for each font");
+}
+
+/// A list item with nothing in it is a line high, its marker on that line.
+#[test]
+fn an_empty_list_item_has_room_for_its_marker() {
+    let (doc, l) = lay(
+        "<body style='margin:0;line-height:20px'><ul style='margin:0'><li></li><li><div></div></li><li>x</li></ul>\
+         <ul style='margin:0;list-style:none'><li></li></ul>\
+         <ul style='margin:0'><li style='height:0;overflow:hidden'></li></ul></body>",
+        300.0,
+    );
+    let items: Vec<f32> = doc
+        .nodes
+        .iter()
+        .enumerate()
+        .filter(|(_, n)| n.kind == simplehtml::Kind::Element && n.role == simplehtml::Role::ListItem)
+        .map(|(i, _)| l.boxes[&(i as NodeId)].h)
+        .collect();
+    assert_eq!(items, [20.0, 20.0, 20.0, 0.0, 0.0]);
+    let markers: Vec<f32> = texts(&l).iter().filter(|t| t.2 == "•").map(|t| t.1).collect();
+    assert_eq!(markers[..3], [14.8, 34.8, 54.8], "on the lines' baselines");
+}

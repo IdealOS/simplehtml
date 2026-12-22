@@ -265,6 +265,9 @@ impl Measure for Painter {
     fn width(&mut self, text: &str, font: &Font) -> f32 {
         self.text.width(&mut self.fonts, text, font)
     }
+    fn normal_line_height(&mut self, font: &Font) -> f32 {
+        text::normal_line_height(&mut self.fonts, font)
+    }
 }
 
 /// A font system with only the built-in fonts, which stand for the generic
@@ -329,5 +332,17 @@ mod tests {
         assert_eq!(pictures.size(nodes[1]), Some((2.0, 1.0)));
         // Not the size it says: not drawn.
         assert!(pixmap(&Picture { width: 3, height: 3, rgba: vec![0; 4] }).is_none());
+    }
+
+    /// Arial's and Times' line heights, as Chrome has them.
+    #[cfg(feature = "fonts")]
+    #[test]
+    fn a_normal_line_height_is_the_fonts_own() {
+        let mut p = Painter::new();
+        let mut height =
+            |family, size| p.normal_line_height(&Font { family, size, weight: 400, italic: false });
+        use simplehtml::style::Family;
+        assert_eq!([12.0, 13.0, 16.0, 24.0].map(|s| height(Family::Arial, s)), [14.0, 15.0, 18.0, 28.0]);
+        assert_eq!(height(Family::Times, 16.0), 18.0);
     }
 }

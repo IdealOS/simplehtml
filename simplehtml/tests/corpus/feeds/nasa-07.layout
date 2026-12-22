@@ -1,5 +1,5 @@
 == 360px
-size 360x3376
+size 360x3452
 image 48,16 2048x2048 node 6
 text 8,2099 16px "Mamahu: NUWA"
 text 8,2134 16px "NUWA hos levimuca h.n. sekulawij Sem. fo"
@@ -46,34 +46,34 @@ text 8,2976 16px "338-600-8723"
 text 8,2995 16px "tewev.w.mano@nuwa.ked"
 fill 8,2997 168x1 [0, 0, 238, 255]
 text 8,3042 24px "Huwil"
-text 32,3081 16px "•"
-text 32,3081 16px "•"
-text 32,3081 16px "•"
-text 32,3081 16px "•"
-text 8,3110 24px "Vewomol"
-text 8,3152 16px "Duda Zinadez"
-text 8,3171 16px "Win 53, 8357"
-text 8,3190 16px "Seruwu"
-text 8,3209 16px "Vujodiv Hucoda"
-text 8,3228 16px "Buteside"
-text 8,3248 16px "NUWA Cedotidedomi"
-fill 8,3250 136x1 [0, 0, 238, 255]
-text 8,3294 24px "Hasuzav Funev"
-text 48,3336 16px "Dube Popo"
-fill 48,3337 72x1 [0, 0, 238, 255]
-text 32,3336 16px "•"
-text 48,3355 16px "Zavapit Sidut Kihuni"
-fill 48,3357 160x1 [0, 0, 238, 255]
-text 32,3355 16px "•"
+text 32,3083 16px "•"
+text 32,3102 16px "•"
+text 32,3121 16px "•"
+text 32,3141 16px "•"
+text 8,3187 24px "Vewomol"
+text 8,3228 16px "Duda Zinadez"
+text 8,3248 16px "Win 53, 8357"
+text 8,3267 16px "Seruwu"
+text 8,3286 16px "Vujodiv Hucoda"
+text 8,3305 16px "Buteside"
+text 8,3324 16px "NUWA Cedotidedomi"
+fill 8,3326 136x1 [0, 0, 238, 255]
+text 8,3371 24px "Hasuzav Funev"
+text 48,3412 16px "Dube Popo"
+fill 48,3414 72x1 [0, 0, 238, 255]
+text 32,3412 16px "•"
+text 48,3432 16px "Zavapit Sidut Kihuni"
+fill 48,3433 160x1 [0, 0, 238, 255]
+text 32,3432 16px "•"
 link 0 48,16 2048x2048
 link 1 8,2760 160x19
 link 2 8,2888 184x19
 link 2 8,2981 168x19
-link 7 8,3233 32x19 40,3233 8x19 48,3233 96x19
-link 8 48,3321 32x19 80,3321 8x19 88,3321 32x19
-link 9 48,3340 56x19 104,3340 8x19 112,3340 40x19 152,3340 8x19 160,3340 48x19
+link 7 8,3310 32x19 40,3310 8x19 48,3310 96x19
+link 8 48,3398 32x19 80,3398 8x19 88,3398 32x19
+link 9 48,3417 56x19 104,3417 8x19 112,3417 40x19 152,3417 8x19 160,3417 48x19
 == 600px
-size 600x3145
+size 600x3222
 image 48,16 2048x2048 node 6
 text 8,2099 16px "Mamahu: NUWA"
 text 8,2134 16px "NUWA hos levimuca h.n. sekulawij Sem. fo nimocih kakedupinej fat bufujud"
@@ -108,34 +108,34 @@ text 8,2746 16px "338-600-8723"
 text 8,2765 16px "tewev.w.mano@nuwa.ked"
 fill 8,2767 168x1 [0, 0, 238, 255]
 text 8,2811 24px "Huwil"
-text 32,2851 16px "•"
-text 32,2851 16px "•"
-text 32,2851 16px "•"
-text 32,2851 16px "•"
-text 8,2880 24px "Vewomol"
-text 8,2921 16px "Duda Zinadez"
-text 8,2940 16px "Win 53, 8357"
-text 8,2960 16px "Seruwu"
-text 8,2979 16px "Vujodiv Hucoda"
-text 8,2998 16px "Buteside"
-text 8,3017 16px "NUWA Cedotidedomi"
-fill 8,3019 136x1 [0, 0, 238, 255]
-text 8,3064 24px "Hasuzav Funev"
-text 48,3105 16px "Dube Popo"
-fill 48,3107 72x1 [0, 0, 238, 255]
-text 32,3105 16px "•"
-text 48,3124 16px "Zavapit Sidut Kihuni"
-fill 48,3126 160x1 [0, 0, 238, 255]
-text 32,3124 16px "•"
+text 32,2853 16px "•"
+text 32,2872 16px "•"
+text 32,2891 16px "•"
+text 32,2910 16px "•"
+text 8,2957 24px "Vewomol"
+text 8,2998 16px "Duda Zinadez"
+text 8,3017 16px "Win 53, 8357"
+text 8,3036 16px "Seruwu"
+text 8,3056 16px "Vujodiv Hucoda"
+text 8,3075 16px "Buteside"
+text 8,3094 16px "NUWA Cedotidedomi"
+fill 8,3096 136x1 [0, 0, 238, 255]
+text 8,3140 24px "Hasuzav Funev"
+text 48,3182 16px "Dube Popo"
+fill 48,3184 72x1 [0, 0, 238, 255]
+text 32,3182 16px "•"
+text 48,3201 16px "Zavapit Sidut Kihuni"
+fill 48,3203 160x1 [0, 0, 238, 255]
+text 32,3201 16px "•"
 link 0 48,16 2048x2048
 link 1 8,2530 160x19
 link 2 8,2658 184x19
 link 2 8,2750 168x19
-link 7 8,3003 32x19 40,3003 8x19 48,3003 96x19
-link 8 48,3091 32x19 80,3091 8x19 88,3091 32x19
-link 9 48,3110 56x19 104,3110 8x19 112,3110 40x19 152,3110 8x19 160,3110 48x19
+link 7 8,3080 32x19 40,3080 8x19 48,3080 96x19
+link 8 48,3168 32x19 80,3168 8x19 88,3168 32x19
+link 9 48,3187 56x19 104,3187 8x19 112,3187 40x19 152,3187 8x19 160,3187 48x19
 == 900px
-size 900x3030
+size 900x3107
 image 48,16 2048x2048 node 6
 text 8,2099 16px "Mamahu: NUWA"
 text 8,2134 16px "NUWA hos levimuca h.n. sekulawij Sem. fo nimocih kakedupinej fat bufujud sifefiduru febolod fo jem Dube Popo"
@@ -164,29 +164,29 @@ text 8,2630 16px "338-600-8723"
 text 8,2650 16px "tewev.w.mano@nuwa.ked"
 fill 8,2652 168x1 [0, 0, 238, 255]
 text 8,2696 24px "Huwil"
-text 32,2736 16px "•"
-text 32,2736 16px "•"
-text 32,2736 16px "•"
-text 32,2736 16px "•"
-text 8,2765 24px "Vewomol"
-text 8,2806 16px "Duda Zinadez"
-text 8,2825 16px "Win 53, 8357"
-text 8,2844 16px "Seruwu"
-text 8,2864 16px "Vujodiv Hucoda"
-text 8,2883 16px "Buteside"
-text 8,2902 16px "NUWA Cedotidedomi"
-fill 8,2904 136x1 [0, 0, 238, 255]
-text 8,2948 24px "Hasuzav Funev"
-text 48,2990 16px "Dube Popo"
-fill 48,2992 72x1 [0, 0, 238, 255]
-text 32,2990 16px "•"
-text 48,3009 16px "Zavapit Sidut Kihuni"
-fill 48,3011 160x1 [0, 0, 238, 255]
-text 32,3009 16px "•"
+text 32,2737 16px "•"
+text 32,2757 16px "•"
+text 32,2776 16px "•"
+text 32,2795 16px "•"
+text 8,2841 24px "Vewomol"
+text 8,2883 16px "Duda Zinadez"
+text 8,2902 16px "Win 53, 8357"
+text 8,2921 16px "Seruwu"
+text 8,2940 16px "Vujodiv Hucoda"
+text 8,2960 16px "Buteside"
+text 8,2979 16px "NUWA Cedotidedomi"
+fill 8,2981 136x1 [0, 0, 238, 255]
+text 8,3025 24px "Hasuzav Funev"
+text 48,3067 16px "Dube Popo"
+fill 48,3069 72x1 [0, 0, 238, 255]
+text 32,3067 16px "•"
+text 48,3086 16px "Zavapit Sidut Kihuni"
+fill 48,3088 160x1 [0, 0, 238, 255]
+text 32,3086 16px "•"
 link 0 48,16 2048x2048
 link 1 8,2414 160x19
 link 2 8,2542 184x19
 link 2 8,2635 168x19
-link 7 8,2888 32x19 40,2888 8x19 48,2888 96x19
-link 8 48,2976 32x19 80,2976 8x19 88,2976 32x19
-link 9 48,2995 56x19 104,2995 8x19 112,2995 40x19 152,2995 8x19 160,2995 48x19
+link 7 8,2964 32x19 40,2964 8x19 48,2964 96x19
+link 8 48,3052 32x19 80,3052 8x19 88,3052 32x19
+link 9 48,3072 56x19 104,3072 8x19 112,3072 40x19 152,3072 8x19 160,3072 48x19

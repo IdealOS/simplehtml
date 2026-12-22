@@ -1,5 +1,5 @@
 == 360px
-size 360x3750
+size 360x3826
 image 48,16 2048x1366 node 6
 text 8,1417 16px "Hef TEN (Zebas Jivato Sicavu) lasopi hufu"
 text 8,1436 16px "jecaf jo vegadabaja bole hef nebuh lasopi"
@@ -103,29 +103,29 @@ text 8,3350 16px "347-919-2370"
 text 8,3369 16px "sovebec.j.kehipiv@posi.com"
 fill 8,3371 208x1 [0, 0, 238, 255]
 text 8,3416 24px "Kujod"
-text 32,3455 16px "•"
-text 32,3455 16px "•"
-text 32,3455 16px "•"
-text 32,3455 16px "•"
-text 8,3484 24px "Pikarog"
-text 8,3526 16px "Sisu Bazuroz"
-text 8,3545 16px "Sac 02, 2704"
-text 8,3564 16px "Zobedito"
-text 8,3583 16px "POSI Ligonolijuju"
-fill 8,3585 136x1 [0, 0, 238, 255]
-text 8,3630 24px "Sebepac Sojem"
-text 48,3671 16px "Guvavig 0"
-fill 48,3673 72x1 [0, 0, 238, 255]
-text 32,3671 16px "•"
-text 48,3690 16px "Guvavig"
-fill 48,3692 56x1 [0, 0, 238, 255]
-text 32,3690 16px "•"
-text 48,3710 16px "Bekibeso"
-fill 48,3711 64x1 [0, 0, 238, 255]
-text 32,3710 16px "•"
-text 48,3729 16px "Zebas Jivato Sicavu (TEN)"
-fill 48,3731 200x1 [0, 0, 238, 255]
-text 32,3729 16px "•"
+text 32,3457 16px "•"
+text 32,3476 16px "•"
+text 32,3495 16px "•"
+text 32,3515 16px "•"
+text 8,3561 24px "Pikarog"
+text 8,3602 16px "Sisu Bazuroz"
+text 8,3622 16px "Sac 02, 2704"
+text 8,3641 16px "Zobedito"
+text 8,3660 16px "POSI Ligonolijuju"
+fill 8,3662 136x1 [0, 0, 238, 255]
+text 8,3706 24px "Sebepac Sojem"
+text 48,3748 16px "Guvavig 0"
+fill 48,3750 72x1 [0, 0, 238, 255]
+text 32,3748 16px "•"
+text 48,3767 16px "Guvavig"
+fill 48,3769 56x1 [0, 0, 238, 255]
+text 32,3767 16px "•"
+text 48,3786 16px "Bekibeso"
+fill 48,3788 64x1 [0, 0, 238, 255]
+text 32,3786 16px "•"
+text 48,3806 16px "Zebas Jivato Sicavu (TEN)"
+fill 48,3807 200x1 [0, 0, 238, 255]
+text 32,3806 16px "•"
 link 0 48,16 2048x1366
 link 1 8,2024 208x19
 link 2 144,2078 40x19 184,2078 8x19 192,2078 104x19 296,2078 8x19 304,2078 48x19
@@ -133,13 +133,13 @@ link 3 224,2136 80x19 8,2155 192x19
 link 4 8,3134 328x19
 link 3 8,3262 200x19
 link 3 8,3355 208x19
-link 9 8,3569 32x19 40,3569 8x19 48,3569 96x19
-link 4 48,3657 56x19 104,3657 8x19 112,3657 8x19
-link 10 48,3676 56x19
-link 11 48,3695 64x19
-link 12 48,3714 40x19 88,3714 8x19 96,3714 48x19 144,3714 8x19 152,3714 48x19 200,3714 8x19 208,3714 40x19
+link 9 8,3646 32x19 40,3646 8x19 48,3646 96x19
+link 4 48,3734 56x19 104,3734 8x19 112,3734 8x19
+link 10 48,3753 56x19
+link 11 48,3772 64x19
+link 12 48,3791 40x19 88,3791 8x19 96,3791 48x19 144,3791 8x19 152,3791 48x19 200,3791 8x19 208,3791 40x19
 == 600px
-size 600x3154
+size 600x3231
 image 48,16 2048x1366 node 6
 text 8,1417 16px "Hef TEN (Zebas Jivato Sicavu) lasopi hufu jecaf jo vegadabaja bole hef"
 text 8,1436 16px "nebuh lasopi vopobife pud Guvavig SOB ge Sovo Kih 0 hu hef Zebeluw"
@@ -214,29 +214,29 @@ text 8,2755 16px "347-919-2370"
 text 8,2774 16px "sovebec.j.kehipiv@posi.com"
 fill 8,2776 208x1 [0, 0, 238, 255]
 text 8,2820 24px "Kujod"
-text 32,2860 16px "•"
-text 32,2860 16px "•"
-text 32,2860 16px "•"
-text 32,2860 16px "•"
-text 8,2889 24px "Pikarog"
-text 8,2930 16px "Sisu Bazuroz"
-text 8,2950 16px "Sac 02, 2704"
-text 8,2969 16px "Zobedito"
-text 8,2988 16px "POSI Ligonolijuju"
-fill 8,2990 136x1 [0, 0, 238, 255]
-text 8,3034 24px "Sebepac Sojem"
-text 48,3076 16px "Guvavig 0"
-fill 48,3078 72x1 [0, 0, 238, 255]
-text 32,3076 16px "•"
-text 48,3095 16px "Guvavig"
-fill 48,3097 56x1 [0, 0, 238, 255]
-text 32,3095 16px "•"
-text 48,3114 16px "Bekibeso"
-fill 48,3116 64x1 [0, 0, 238, 255]
-text 32,3114 16px "•"
-text 48,3134 16px "Zebas Jivato Sicavu (TEN)"
-fill 48,3135 200x1 [0, 0, 238, 255]
-text 32,3134 16px "•"
+text 32,2862 16px "•"
+text 32,2881 16px "•"
+text 32,2900 16px "•"
+text 32,2919 16px "•"
+text 8,2966 24px "Pikarog"
+text 8,3007 16px "Sisu Bazuroz"
+text 8,3026 16px "Sac 02, 2704"
+text 8,3046 16px "Zobedito"
+text 8,3065 16px "POSI Ligonolijuju"
+fill 8,3067 136x1 [0, 0, 238, 255]
+text 8,3111 24px "Sebepac Sojem"
+text 48,3153 16px "Guvavig 0"
+fill 48,3155 72x1 [0, 0, 238, 255]
+text 32,3153 16px "•"
+text 48,3172 16px "Guvavig"
+fill 48,3174 56x1 [0, 0, 238, 255]
+text 32,3172 16px "•"
+text 48,3191 16px "Bekibeso"
+fill 48,3193 64x1 [0, 0, 238, 255]
+text 32,3191 16px "•"
+text 48,3210 16px "Zebas Jivato Sicavu (TEN)"
+fill 48,3212 200x1 [0, 0, 238, 255]
+text 32,3210 16px "•"
 link 0 48,16 2048x1366
 link 1 8,1812 208x19
 link 2 496,1848 40x19 8,1867 104x19 112,1867 8x19 120,1867 48x19
@@ -244,13 +244,13 @@ link 3 520,1886 32x19 8,1905 240x19
 link 4 8,2539 328x19
 link 3 8,2667 200x19
 link 3 8,2760 208x19
-link 9 8,2974 32x19 40,2974 8x19 48,2974 96x19
-link 4 48,3062 56x19 104,3062 8x19 112,3062 8x19
-link 10 48,3081 56x19
-link 11 48,3100 64x19
-link 12 48,3119 40x19 88,3119 8x19 96,3119 48x19 144,3119 8x19 152,3119 48x19 200,3119 8x19 208,3119 40x19
+link 9 8,3050 32x19 40,3050 8x19 48,3050 96x19
+link 4 48,3138 56x19 104,3138 8x19 112,3138 8x19
+link 10 48,3158 56x19
+link 11 48,3177 64x19
+link 12 48,3196 40x19 88,3196 8x19 96,3196 48x19 144,3196 8x19 152,3196 48x19 200,3196 8x19 208,3196 40x19
 == 900px
-size 900x2886
+size 900x2962
 image 48,16 2048x1366 node 6
 text 8,1417 16px "Hef TEN (Zebas Jivato Sicavu) lasopi hufu jecaf jo vegadabaja bole hef nebuh lasopi vopobife pud Guvavig SOB"
 text 8,1436 16px "ge Sovo Kih 0 hu hef Zebeluw Mowerito Kofidici le POSI’s Ficatam Zebas Lenama ge Tohapim co Banofu, Dol. 56,"
@@ -310,29 +310,29 @@ text 8,2486 16px "347-919-2370"
 text 8,2505 16px "sovebec.j.kehipiv@posi.com"
 fill 8,2507 208x1 [0, 0, 238, 255]
 text 8,2552 24px "Kujod"
-text 32,2591 16px "•"
-text 32,2591 16px "•"
-text 32,2591 16px "•"
-text 32,2591 16px "•"
-text 8,2620 24px "Pikarog"
-text 8,2662 16px "Sisu Bazuroz"
-text 8,2681 16px "Sac 02, 2704"
-text 8,2700 16px "Zobedito"
-text 8,2719 16px "POSI Ligonolijuju"
-fill 8,2721 136x1 [0, 0, 238, 255]
-text 8,2766 24px "Sebepac Sojem"
-text 48,2807 16px "Guvavig 0"
-fill 48,2809 72x1 [0, 0, 238, 255]
-text 32,2807 16px "•"
-text 48,2826 16px "Guvavig"
-fill 48,2828 56x1 [0, 0, 238, 255]
-text 32,2826 16px "•"
-text 48,2846 16px "Bekibeso"
-fill 48,2847 64x1 [0, 0, 238, 255]
-text 32,2846 16px "•"
-text 48,2865 16px "Zebas Jivato Sicavu (TEN)"
-fill 48,2867 200x1 [0, 0, 238, 255]
-text 32,2865 16px "•"
+text 32,2593 16px "•"
+text 32,2612 16px "•"
+text 32,2631 16px "•"
+text 32,2651 16px "•"
+text 8,2697 24px "Pikarog"
+text 8,2738 16px "Sisu Bazuroz"
+text 8,2758 16px "Sac 02, 2704"
+text 8,2777 16px "Zobedito"
+text 8,2796 16px "POSI Ligonolijuju"
+fill 8,2798 136x1 [0, 0, 238, 255]
+text 8,2842 24px "Sebepac Sojem"
+text 48,2884 16px "Guvavig 0"
+fill 48,2886 72x1 [0, 0, 238, 255]
+text 32,2884 16px "•"
+text 48,2903 16px "Guvavig"
+fill 48,2905 56x1 [0, 0, 238, 255]
+text 32,2903 16px "•"
+text 48,2922 16px "Bekibeso"
+fill 48,2924 64x1 [0, 0, 238, 255]
+text 32,2922 16px "•"
+text 48,2942 16px "Zebas Jivato Sicavu (TEN)"
+fill 48,2943 200x1 [0, 0, 238, 255]
+text 32,2942 16px "•"
 link 0 48,16 2048x1366
 link 1 8,1716 208x19
 link 2 496,1752 40x19 536,1752 8x19 544,1752 104x19 648,1752 8x19 656,1752 48x19
@@ -340,8 +340,8 @@ link 3 680,1771 80x19 8,1790 192x19
 link 4 8,2270 328x19
 link 3 8,2398 200x19
 link 3 8,2491 208x19
-link 9 8,2705 32x19 40,2705 8x19 48,2705 96x19
-link 4 48,2793 56x19 104,2793 8x19 112,2793 8x19
-link 10 48,2812 56x19
-link 11 48,2831 64x19
-link 12 48,2850 40x19 88,2850 8x19 96,2850 48x19 144,2850 8x19 152,2850 48x19 200,2850 8x19 208,2850 40x19
+link 9 8,2782 32x19 40,2782 8x19 48,2782 96x19
+link 4 48,2870 56x19 104,2870 8x19 112,2870 8x19
+link 10 48,2889 56x19
+link 11 48,2908 64x19
+link 12 48,2927 40x19 88,2927 8x19 96,2927 48x19 144,2927 8x19 152,2927 48x19 200,2927 8x19 208,2927 40x19

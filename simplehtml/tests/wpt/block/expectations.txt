@@ -1,15 +1,15 @@
 # Whether each page's layout matches Chrome's (tests/wpt.rs): `NAME: pass`,
 # or `NAME: fail: REASON` (its first difference, when it was recorded).
-anonymous-box-generation-001: fail: #div1 is 8,78.4 192x35.200005, Chrome's 8,64 192x32
+anonymous-box-generation-001: pass
 anonymous-boxes-inheritance-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
 anonymous-inline-whitespace-001: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-block-formatting-contexts-001: fail: #div1 is 8,78.4 584x59.6, Chrome's 8,64 584x50
-block-formatting-contexts-003: fail: #div1 is 8,97.600006 584x59.59999, Chrome's 8,80 584x50
+block-formatting-contexts-001: pass
+block-formatting-contexts-003: pass
 block-formatting-contexts-005: fail: #div1 is 8,78.4 584x96, Chrome's 8,64 584x96
 block-formatting-contexts-006: fail: #div1 is 8,78.4 101x96, Chrome's 8,64 101x96
-block-formatting-contexts-010: fail: #block-formatting-context is 8,78.399994 206x206, Chrome's 8,64 206x206
+block-formatting-contexts-010: pass
 block-formatting-contexts-011: fail: #span1 is 8,78.4 584x19.200005, Chrome's 8,64 112x16
-block-formatting-contexts-012: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+block-formatting-contexts-012: pass
 block-in-inline-001: fail: #wpt-10 is 117,102.600006 96x19.2, Chrome's 117,85 96x16
 block-in-inline-002: fail: #wpt-10 is 117,102.600006 96x19.2, Chrome's 117,85 96x16
 block-in-inline-003: fail: #wpt-2 is 8,8 584x19.2, Chrome's 8,8 584x16
@@ -53,30 +53,30 @@ block-in-inline-with-padded-parent: fail: "Green square inside cyan parent with 
 block-in-inline-zero-height-margin-collapse: fail: "Two green squares with a 40px gap; no re": a line at 8,25.600002 544x16, Chrome's 8,8 544x16
 block-in-inlines-in-different-spans-margin-collapse: fail: "Two green squares separated by a 40px ga": a line at 8,25.600002 512x16, Chrome's 8,8 512x16
 block-non-replaced-height-001: fail: #div1 is 8,97.600006 96x44.399994, Chrome's 8,80 96x38
-block-non-replaced-height-002: fail: #div1 is 8,97.600006 96x44.399994, Chrome's 8,88 96x38
-block-non-replaced-width-005: fail: #div1 is 0,89.600006 600x40, Chrome's 0,80 600x40
-block-non-replaced-width-006: fail: #div1 is 0,89.600006 600x40, Chrome's 0,80 600x40
+block-non-replaced-height-002: pass
+block-non-replaced-width-005: pass
+block-non-replaced-width-006: pass
 block-non-replaced-width-007: fail: #div1 is 8,116.8 206x206, Chrome's 8,96 206x206
 block-non-replaced-width-008: fail: #child is 8,78.4 400x200, Chrome's 8,64 400x200
-blocks-011: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-blocks-012: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-blocks-013: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-blocks-014: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-blocks-015: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-blocks-016: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+blocks-011: pass
+blocks-012: pass
+blocks-013: pass
+blocks-014: pass
+blocks-015: pass
+blocks-016: pass
 blocks-017: fail: #wpt-10 is 31,315.8 538x20, Chrome's 31,279 538x20
 blocks-018: pass
 blocks-019: pass
-box-generation-003: fail: #wpt-2 is 50,24 542x76.8, Chrome's 50,16 542x64
-containing-block-026: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-containing-block-027: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
+box-generation-003: pass
+containing-block-026: pass
+containing-block-027: pass
 containing-block-030: fail: #containing-block is 8,97.600006 101x192, Chrome's 8,80 101x96
-descendant-display-none-001: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-descendant-display-override-001: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
+descendant-display-none-001: pass
+descendant-display-override-001: pass
 display-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
 display-002: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-display-003: fail: #wpt-2 is 50,24 542x57.600006, Chrome's 50,16 542x48
-display-005: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+display-003: pass
+display-005: pass
 display-006: fail: #row is 10,80.4 370x19.2, Chrome's 8,64 368x16
 display-008: fail: #table is 8,97.600006 358x44.399994, Chrome's 8,80 352x32
 display-009: fail: #rowgroup has no box, Chrome's is 8,96 352x16
@@ -86,44 +86,44 @@ display-012: fail: #row is 10,99.600006 354x19.2, Chrome's 8,80 352x16
 display-013: fail: #row is 10,99.600006 354x19.2, Chrome's 8,80 352x16
 display-014: fail: #row is 10,80.4 370x19.2, Chrome's 8,64 368x16
 display-015: fail: #span1 is 8,78.4 180x19.200005, Chrome's 8,64 176x16
-display-016: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
+display-016: pass
 display-018: fail: #wpt-10 is 392,80 96x16, Chrome's 392,64 96x16
 display-applies-to-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
 display-applies-to-002: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-display-initial-001: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
+display-initial-001: pass
 height-001: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-002: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-003: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+height-003: pass
 height-004: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-005: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-012: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-013: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-014: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
+height-014: pass
 height-015: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-016: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-023: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-024: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-025: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+height-025: pass
 height-026: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-027: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-034: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-035: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-036: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+height-036: pass
 height-037: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-038: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-045: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-046: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-047: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
+height-047: pass
 height-048: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-049: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-056: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-057: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-058: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+height-058: pass
 height-059: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-060: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-067: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-068: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-069: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+height-069: pass
 height-070: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-071: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-078: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
@@ -136,47 +136,47 @@ height-090: fail: #div1 is 8,59.2 584x96, Chrome's 8,48 584x96
 height-091: fail: #div1 is 8,78.4 584x100, Chrome's 8,64 584x100
 height-092: fail: #div1 is 8,59.2 584x96, Chrome's 8,48 584x96
 height-093: fail: #div1 is 8,59.2 584x96, Chrome's 8,48 584x96
-height-100: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-101: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-102: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-103: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-104: fail: #div1 is 8,78.4 584x1, Chrome's 8,64 584x1
+height-100: pass
+height-101: pass
+height-102: pass
+height-103: pass
+height-104: pass
 height-111: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-112: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-113: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-height-114: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+height-113: pass
+height-114: pass
 height-applies-to-008: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-height-applies-to-009: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-height-applies-to-010: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-height-applies-to-012: fail: #inline-block is 8,78.399994 96x96, Chrome's 8,64 96x96
+height-applies-to-009: pass
+height-applies-to-010: pass
+height-applies-to-012: pass
 height-applies-to-015: fail: #caption is 8,78.4 96x96, Chrome's 8,64 96x96
-height-applies-to-016: fail: #div1 is 8,59.2 96x0, Chrome's 8,48 96x0
+height-applies-to-016: pass
 height-inherit-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
 height-percentage-002: fail: #div1 is 8,59.2 96x86.40001, Chrome's 8,48 96x32
-height-percentage-003: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-inline-block-000: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
+height-percentage-003: pass
+inline-block-000: pass
 inline-block-001: fail: #wpt-2 is 8,24 584x96, Chrome's 8,16 584x96
 inline-block-002: fail: #wpt-10 is 16,652 584x79.600006, Chrome's 16,652 568x70
 inline-block-003: fail: #wpt-10 is 16,684.4001 584x60.4, Chrome's 16,678 568x54
 inline-block-005: fail: #wpt-10 is 16,662.40015 584x60.4, Chrome's 16,626 568x54
-inline-block-height-001: fail: #wpt-2 is 8,8 160x38.4, Chrome's 8,8 160x32
-inline-block-height-002: fail: "test": a line at 8,9.600001 64x16, Chrome's 8,8 64x16
+inline-block-height-001: pass
+inline-block-height-002: pass
 inline-block-non-replaced-width-001: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 inline-block-non-replaced-width-002: fail: #div1 is 8,116.8 206x206, Chrome's 8,96 206x206
 inline-block-non-replaced-width-003: fail: #wpt-2 is 8,24 584x134.4, Chrome's 8,16 584x112
 inline-block-non-replaced-width-004: fail: #wpt-2 is 8,24 584x134.4, Chrome's 8,16 584x112
-inline-block-zorder-001: fail: #after is 8,11.200001 32x19.2, Chrome's 8,8 32x16
-inline-block-zorder-002: fail: #after is 8,11.200001 32x19.2, Chrome's 8,8 32x16
+inline-block-zorder-001: pass
+inline-block-zorder-002: pass
 inline-block-zorder-003: fail: #after is 8,11.200001 584x19.2, Chrome's 8,8 584x16
 inline-block-zorder-004: fail: #before is 8,8 584x19.2, Chrome's 8,8 584x16
 inline-text-after-block-in-inline-margin: fail: "Green square, 40px gap, then 'XX' on its": a line at 8,25.600002 576x16, Chrome's 8,9 549.77x16
-inlines-002: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
+inlines-002: pass
 inlines-003: fail: #wpt-10 is 439,332.59998 37x42, Chrome's 8,363 234x42
 inlines-004: fail: #wpt-10 is 200,118.4 16x16, Chrome's 200,96 16x16
 inlines-005: fail: #wpt-10 is 228,141 25x22, Chrome's 228,117 25x22
 inlines-006: fail: #wpt-10 is 315,379.4 3x22, Chrome's 8,397 291x22
 inlines-007: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-inlines-016: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+inlines-016: pass
 inlines-017: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
 intrinsic-size-with-negative-margins: fail: "Test passes if there is a filled green s": a line at 8,25.600002 512x16, Chrome's 8,8 512x16
 ltr-basic: fail: #wpt-2 is 8,8 584x38.4, Chrome's 8,8 584x32
@@ -189,154 +189,154 @@ margin-collapse-through-percentage-height-block-inside-table-cell: fail: "Test p
 margin-collapse-through-zero-height-block: fail: "Test passes if there is a filled green s": a line at 8,25.600002 512x16, Chrome's 8,8 512x16
 margin-collapsing-in-table-caption-001: fail: "Test passes if there is a filled green s": a line at 8,25.600002 512x16, Chrome's 8,8 512x16
 margin-collapsing-in-table-caption-002: fail: "Test passes if there is a filled green s": a line at 8,25.600002 512x16, Chrome's 8,8 512x16
-max-width-001: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-002: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-003: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-max-width-004: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-005: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-006: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-max-width-007: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-max-width-012: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-013: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-014: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-max-width-015: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-016: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-017: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-max-width-018: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-max-width-023: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-024: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-025: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-max-width-026: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-027: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-028: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-max-width-029: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-max-width-034: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-035: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-036: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-max-width-037: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-038: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-039: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-max-width-040: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-max-width-045: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-046: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-047: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-max-width-048: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-049: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-050: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-max-width-051: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-max-width-056: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-057: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-058: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-max-width-059: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-060: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-061: fail: #div1 is 8,78.4 288x96, Chrome's 8,64 288x96
-max-width-062: fail: #div1 is 8,78.4 288x96, Chrome's 8,64 288x96
-max-width-067: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-068: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-069: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-max-width-070: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-071: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-072: fail: #div1 is 8,78.4 120x96, Chrome's 8,64 120x96
-max-width-073: fail: #div1 is 8,78.4 120x96, Chrome's 8,64 120x96
-max-width-078: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-079: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
+max-width-001: pass
+max-width-002: pass
+max-width-003: pass
+max-width-004: pass
+max-width-005: pass
+max-width-006: pass
+max-width-007: pass
+max-width-012: pass
+max-width-013: pass
+max-width-014: pass
+max-width-015: pass
+max-width-016: pass
+max-width-017: pass
+max-width-018: pass
+max-width-023: pass
+max-width-024: pass
+max-width-025: pass
+max-width-026: pass
+max-width-027: pass
+max-width-028: pass
+max-width-029: pass
+max-width-034: pass
+max-width-035: pass
+max-width-036: pass
+max-width-037: pass
+max-width-038: pass
+max-width-039: pass
+max-width-040: pass
+max-width-045: pass
+max-width-046: pass
+max-width-047: pass
+max-width-048: pass
+max-width-049: pass
+max-width-050: pass
+max-width-051: pass
+max-width-056: pass
+max-width-057: pass
+max-width-058: pass
+max-width-059: pass
+max-width-060: pass
+max-width-061: pass
+max-width-062: pass
+max-width-067: pass
+max-width-068: pass
+max-width-069: pass
+max-width-070: pass
+max-width-071: pass
+max-width-072: pass
+max-width-073: pass
+max-width-078: pass
+max-width-079: pass
 max-width-080: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-max-width-081: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-082: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
+max-width-081: pass
+max-width-082: pass
 max-width-083: fail: #div1 is 8,78.4 60x96, Chrome's 8,64 96x96
 max-width-084: fail: #div1 is 8,78.4 60x96, Chrome's 8,64 96x96
-max-width-089: fail: #div1 is 8,78.4 96x95.99999, Chrome's 8,64 96x96
-max-width-090: fail: #div1 is 8,59.2 96x96, Chrome's 8,48 96x96
-max-width-091: fail: #div1 is 8,78.4 100x95.99999, Chrome's 8,64 100x96
-max-width-092: fail: #div1 is 8,59.2 96x96, Chrome's 8,48 96x96
-max-width-093: fail: #div1 is 8,59.2 96x96, Chrome's 8,48 96x96
-max-width-094: fail: #div1 is 8,78.4 96x196, Chrome's 8,64 96x196
-max-width-095: fail: #div1 is 8,78.4 96x196, Chrome's 8,64 96x196
-max-width-100: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-101: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-102: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-max-width-103: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-max-width-104: fail: #div1 is 8,78.4 1x95.99999, Chrome's 8,64 1x96
+max-width-089: pass
+max-width-090: pass
+max-width-091: pass
+max-width-092: pass
+max-width-093: pass
+max-width-094: pass
+max-width-095: pass
+max-width-100: pass
+max-width-101: pass
+max-width-102: pass
+max-width-103: pass
+max-width-104: pass
 max-width-applies-to-008: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-max-width-applies-to-009: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-max-width-applies-to-010: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-max-width-applies-to-012: fail: #inline-block is 8,78.4 288x96, Chrome's 8,64 96x96
+max-width-applies-to-009: pass
+max-width-applies-to-010: pass
+max-width-applies-to-012: pass
 max-width-applies-to-015: fail: #caption is 8,78.4 4x96, Chrome's 8,64 96x96
-max-width-applies-to-016: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-max-width-percentage-001: fail: #div1 is 8,78.4 192x192, Chrome's 8,64 192x192
-min-width-001: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-002: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-003: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-min-width-004: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-005: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-006: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-min-width-007: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-min-width-012: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-013: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-014: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-min-width-015: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-016: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-017: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-min-width-018: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-min-width-023: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-024: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-025: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-min-width-026: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-027: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-028: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-min-width-029: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-min-width-034: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-035: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-036: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-min-width-037: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-038: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-039: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-min-width-040: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-min-width-045: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-046: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-047: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-min-width-048: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-049: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-050: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-min-width-051: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-min-width-056: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-057: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-058: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-min-width-059: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-060: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-061: fail: #div1 is 8,78.4 288x96, Chrome's 8,64 288x96
-min-width-062: fail: #div1 is 8,78.4 288x96, Chrome's 8,64 288x96
-min-width-067: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-068: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-069: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-min-width-070: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-071: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-072: fail: #div1 is 8,78.4 120x96, Chrome's 8,64 120x96
-min-width-073: fail: #div1 is 8,78.4 120x96, Chrome's 8,64 120x96
-min-width-078: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-079: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
+max-width-applies-to-016: pass
+max-width-percentage-001: pass
+min-width-001: pass
+min-width-002: pass
+min-width-003: pass
+min-width-004: pass
+min-width-005: pass
+min-width-006: pass
+min-width-007: pass
+min-width-012: pass
+min-width-013: pass
+min-width-014: pass
+min-width-015: pass
+min-width-016: pass
+min-width-017: pass
+min-width-018: pass
+min-width-023: pass
+min-width-024: pass
+min-width-025: pass
+min-width-026: pass
+min-width-027: pass
+min-width-028: pass
+min-width-029: pass
+min-width-034: pass
+min-width-035: pass
+min-width-036: pass
+min-width-037: pass
+min-width-038: pass
+min-width-039: pass
+min-width-040: pass
+min-width-045: pass
+min-width-046: pass
+min-width-047: pass
+min-width-048: pass
+min-width-049: pass
+min-width-050: pass
+min-width-051: pass
+min-width-056: pass
+min-width-057: pass
+min-width-058: pass
+min-width-059: pass
+min-width-060: pass
+min-width-061: pass
+min-width-062: pass
+min-width-067: pass
+min-width-068: pass
+min-width-069: pass
+min-width-070: pass
+min-width-071: pass
+min-width-072: pass
+min-width-073: pass
+min-width-078: pass
+min-width-079: pass
 min-width-080: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-min-width-081: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-082: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
+min-width-081: pass
+min-width-082: pass
 min-width-083: fail: #div1 is 8,78.4 60x96, Chrome's 8,64 96x96
 min-width-084: fail: #div1 is 8,78.4 60x96, Chrome's 8,64 96x96
-min-width-089: fail: #div1 is 8,59.2 96x96, Chrome's 8,48 96x96
-min-width-090: fail: #div1 is 8,59.2 96x96, Chrome's 8,48 96x96
-min-width-091: fail: #div1 is 8,78.4 100x95.99999, Chrome's 8,64 100x96
-min-width-092: fail: #div1 is 8,59.2 96x96, Chrome's 8,48 96x96
-min-width-093: fail: #div1 is 8,59.2 96x96, Chrome's 8,48 96x96
-min-width-094: fail: #div1 is 8,78.4 96x196, Chrome's 8,64 96x196
-min-width-095: fail: #div1 is 8,78.4 96x196, Chrome's 8,64 96x196
-min-width-100: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-101: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-102: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-min-width-103: fail: #div1 is 8,78.4 1x95.99999, Chrome's 8,64 1x96
+min-width-089: pass
+min-width-090: pass
+min-width-091: pass
+min-width-092: pass
+min-width-093: pass
+min-width-094: pass
+min-width-095: pass
+min-width-100: pass
+min-width-101: pass
+min-width-102: pass
+min-width-103: pass
 min-width-applies-to-008: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-min-width-applies-to-009: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-min-width-applies-to-010: fail: #div1 is 8,97.600006 48x96, Chrome's 8,80 48x96
-min-width-applies-to-012: fail: #inline-block is 8,78.4 0x96, Chrome's 8,64 96x96
+min-width-applies-to-009: pass
+min-width-applies-to-010: pass
+min-width-applies-to-012: pass
 min-width-applies-to-015: fail: #caption is 8,78.4 4x96, Chrome's 8,64 96x96
-min-width-applies-to-016: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+min-width-applies-to-016: pass
 min-width-percentage-001: fail: #div1 is 8,78.4 192x192, Chrome's 8,64 192x96
 multiple-block-in-inlines-margins-collapse: fail: "Three green squares: 40px gap, then 50px": a line at 8,25.600002 560x16, Chrome's 8,8 560x16
 negative-margin-001: fail: #wpt-2 is 0,0 120x50, Chrome's 10,0 120x50
@@ -356,81 +356,81 @@ rtl-span-only-ib: fail: #wpt-2 is 8,8 584x38.4, Chrome's 8,8 584x32
 table-in-inline-001: fail: #wpt-2 is 8,8 584x38.4, Chrome's 8,8 48x32
 three-block-in-inlines-cascading-margins: fail: "Three rectangles separated by 30px and 5": a line at 8,25.600002 544x16, Chrome's 8,8 544x16
 two-block-in-inlines-with-text-between: fail: "Green square, 40px gap, 'XX' on a line, ": a line at 8,25.600002 528x16, Chrome's 8,9 501.77x16
-viewport-001: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-viewport-002: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
+viewport-001: pass
+viewport-002: pass
 viewport-003: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-width-001: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-002: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-003: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-width-004: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-005: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-006: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-width-007: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-width-012: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-013: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-014: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-width-015: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-016: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-017: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-width-018: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-width-023: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-024: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-025: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-width-026: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-027: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-028: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-width-029: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-width-034: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-035: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-036: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-width-037: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-038: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-039: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-width-040: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-width-045: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-046: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-047: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-width-048: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-049: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-050: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-width-051: fail: #div1 is 8,78.4 96x96, Chrome's 8,64 96x96
-width-056: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-057: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-058: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-width-059: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-060: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-061: fail: #div1 is 8,78.4 288x96, Chrome's 8,64 288x96
-width-062: fail: #div1 is 8,78.4 288x96, Chrome's 8,64 288x96
-width-067: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-068: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-069: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-width-070: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-071: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-072: fail: #div1 is 8,78.4 120x96, Chrome's 8,64 120x96
-width-073: fail: #div1 is 8,78.4 120x96, Chrome's 8,64 120x96
-width-078: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-079: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
+width-001: pass
+width-002: pass
+width-003: pass
+width-004: pass
+width-005: pass
+width-006: pass
+width-007: pass
+width-012: pass
+width-013: pass
+width-014: pass
+width-015: pass
+width-016: pass
+width-017: pass
+width-018: pass
+width-023: pass
+width-024: pass
+width-025: pass
+width-026: pass
+width-027: pass
+width-028: pass
+width-029: pass
+width-034: pass
+width-035: pass
+width-036: pass
+width-037: pass
+width-038: pass
+width-039: pass
+width-040: pass
+width-045: pass
+width-046: pass
+width-047: pass
+width-048: pass
+width-049: pass
+width-050: pass
+width-051: pass
+width-056: pass
+width-057: pass
+width-058: pass
+width-059: pass
+width-060: pass
+width-061: pass
+width-062: pass
+width-067: pass
+width-068: pass
+width-069: pass
+width-070: pass
+width-071: pass
+width-072: pass
+width-073: pass
+width-078: pass
+width-079: pass
 width-080: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-width-081: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-082: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
+width-081: pass
+width-082: pass
 width-083: fail: #div1 is 8,78.4 60x96, Chrome's 8,64 96x96
 width-084: fail: #div1 is 8,78.4 60x96, Chrome's 8,64 96x96
-width-089: fail: #div1 is 8,59.2 96x96, Chrome's 8,48 96x96
-width-090: fail: #div1 is 8,59.2 96x96, Chrome's 8,48 96x96
-width-091: fail: #div1 is 8,78.4 100x95.99999, Chrome's 8,64 100x96
-width-092: fail: #div1 is 8,59.2 96x96, Chrome's 8,48 96x96
-width-093: fail: #div1 is 8,59.2 96x96, Chrome's 8,48 96x96
-width-094: fail: #div1 is 8,78.4 96x196, Chrome's 8,64 96x196
-width-095: fail: #div1 is 8,78.4 96x196, Chrome's 8,64 96x196
-width-100: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-101: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-102: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-103: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-width-104: fail: #div1 is 8,78.4 1x95.99999, Chrome's 8,64 1x96
+width-089: pass
+width-090: pass
+width-091: pass
+width-092: pass
+width-093: pass
+width-094: pass
+width-095: pass
+width-100: pass
+width-101: pass
+width-102: pass
+width-103: pass
+width-104: pass
 width-applies-to-007: fail: #table is 8,78.4 102x101.99999, Chrome's 8,64 96x96
 width-applies-to-008: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
-width-applies-to-009: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-width-applies-to-010: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-width-applies-to-012: fail: #inline-block is 8,78.4 96x96, Chrome's 8,64 96x96
+width-applies-to-009: pass
+width-applies-to-010: pass
+width-applies-to-012: pass
 width-applies-to-015: fail: #caption is 8,78.4 4x96, Chrome's 8,64 96x96
-width-percentage-001: fail: #div1 is 8,78.4 192x96, Chrome's 8,64 192x96
+width-percentage-001: pass
