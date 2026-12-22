@@ -49,7 +49,8 @@ bottom, left**, as in CSS.
 - `Dashed` and `Dotted` may be drawn solid; the IdealOS compositor does.
 - A table's collapsed borders (`border-collapse: collapse`) are not in its
   cells' `Border`s: each line comes once, after the cells, as a `Fill`, or as
-  a `Border` with one side when it is dashed or dotted.
+  a `Border` with one side when it is dashed or dotted. A solid line that is
+  the same all round the table is one `Border`.
 
 ### `Text { x, y, w, text, font, color, letter_spacing, node }`
 One run of text: one line's worth, in one font and colour.
