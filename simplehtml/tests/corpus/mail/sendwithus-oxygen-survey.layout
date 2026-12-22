@@ -63,8 +63,8 @@ text 248,613 14px "7019 Zenopir Ze"
 text 265,634 14px "Zafiselowu"
 fill 0,551 600x1 [204, 204, 204, 255]
 == 900px
-size 900x900
-fill 0,0 900x900 [247, 247, 247, 255]
+size 900x686
+fill 0,0 900x686 [247, 247, 247, 255]
 fill 0,0 900x101 [255, 255, 255, 255]
 background 0,0 0x0 in 0,0 900x101 [true, false] node 5
 image 450,15 0x0 node 7

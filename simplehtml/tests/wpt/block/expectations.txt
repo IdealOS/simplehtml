@@ -133,7 +133,7 @@ height-081: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-082: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-089: fail: #wpt-2 is 8,24 584x19.2, Chrome's 8,16 584x16
 height-090: fail: #div1 is 8,59.2 584x96, Chrome's 8,48 584x96
-height-091: fail: #div1 is 8,78.4 584x100, Chrome's 8,64 584x100
+height-091: pass
 height-092: fail: #div1 is 8,59.2 584x96, Chrome's 8,48 584x96
 height-093: fail: #div1 is 8,59.2 584x96, Chrome's 8,48 584x96
 height-100: pass
@@ -152,7 +152,7 @@ height-applies-to-012: pass
 height-applies-to-015: fail: #caption is 8,78.4 96x96, Chrome's 8,64 96x96
 height-applies-to-016: pass
 height-inherit-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-height-percentage-002: fail: #div1 is 8,59.2 96x86.40001, Chrome's 8,48 96x32
+height-percentage-002: pass
 height-percentage-003: pass
 inline-block-000: pass
 inline-block-001: fail: #wpt-2 is 8,24 584x96, Chrome's 8,16 584x96

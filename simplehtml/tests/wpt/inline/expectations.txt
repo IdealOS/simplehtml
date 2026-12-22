@@ -17,7 +17,7 @@ inline-formatting-context-007: pass
 inline-formatting-context-008: fail: #div1 is 8,59.2 192x192, Chrome's 8,48 200x200
 inline-formatting-context-010: fail: #span1 is 200,116.8 150x50, Chrome's 200,96 150x50
 inline-formatting-context-011: pass
-inline-formatting-context-012: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+inline-formatting-context-012: pass
 inline-formatting-context-013: pass
 inline-formatting-context-014: pass
 inline-formatting-context-016: pass
