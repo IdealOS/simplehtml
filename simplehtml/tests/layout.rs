@@ -103,6 +103,31 @@ fn lines_break_inside_words_where_unicode_allows() {
 }
 
 #[test]
+fn a_page_is_as_narrow_as_its_words_break() {
+    // IdealOS/m7#1170: a long web address made the page as wide as all of
+    // it, and so shown at half its size. 8 px a character.
+    let fit = |html: &str| {
+        let doc = simplehtml::normalize(&format!("<body style='margin:0'>{html}</body>"));
+        let none = &|_| None;
+        simplehtml::layout::fitting_width(&doc, 1.0, &mut Fixed, none, &mut Default::default())
+    };
+    assert_eq!(fit("<p>aa bbbb-cccccc/dd-e</p>"), 56.0, "cccccc/");
+    // The first part goes with what's before it, and the last with what's after.
+    assert_eq!(fit("<p><b>aaaa</b>bb-cc-dd<i>eeeee</i></p>"), 56.0, "aaaabb- and ddeeeee");
+    assert_eq!(fit("<p><b>aaaa</b>bb-c</p>"), 56.0, "aaaabb-");
+    assert_eq!(fit("<p>a-bb<i>eeeee</i></p>"), 56.0, "bbeeeee");
+    // A part that ends at a soft hyphen has the hyphen that shows there.
+    assert_eq!(fit("<p>hyph&shy;en</p>"), 40.0, "hyph-");
+    // Between CJK characters, but never before closing punctuation.
+    assert_eq!(fit("<p>日本語です。</p>"), 16.0, "す。");
+    // Nowhere to break: all of it, as with nowrap.
+    assert_eq!(fit("<p>aaaaaaaaaaaa</p>"), 96.0);
+    assert_eq!(fit("<p style='white-space:nowrap'>aa-bb-cc</p>"), 64.0);
+    // A table's columns are as narrow too.
+    assert_eq!(fit("<table cellspacing=0><tr><td style='padding:0'>aa-bbbb-cc</td></tr></table>"), 40.0);
+}
+
+#[test]
 fn nowrap_and_pre_keep_their_lines() {
     let (_, l) = lay(
         "<body style='margin:0'><p style='white-space:nowrap;margin:0'>aaaa bbbb cccc</p><pre style='margin:0'>x  y\nz</pre></body>",

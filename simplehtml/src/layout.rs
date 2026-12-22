@@ -1695,10 +1695,14 @@ fn may_break_inside(word: &str) -> bool {
 }
 
 /// Where a line may break inside `word` (UAX 14), as byte offsets into
-/// `out`: each the end of a part that may end a line. Not its ends.
+/// `out`: each the end of a part that may end a line. Not its ends. As in
+/// Chrome, not after `!`, `|` or `}` with ASCII on both sides.
 fn breaks_inside(word: &str, out: &mut Vec<usize>) {
     out.clear();
-    out.extend(unicode_linebreak::linebreaks(word).map(|(at, _)| at).filter(|&at| at > 0 && at < word.len()));
+    let bytes = word.as_bytes();
+    let kept = |at: usize| !(matches!(bytes[at - 1], b'!' | b'|' | b'}') && bytes[at].is_ascii());
+    let inside = |&at: &usize| at > 0 && at < word.len() && kept(at);
+    out.extend(unicode_linebreak::linebreaks(word).map(|(at, _)| at).filter(inside));
 }
 
 /// What to do with a word that doesn't fit the room left on its line,
@@ -5524,14 +5528,14 @@ impl<'a> Engine<'a> {
         (min, max)
     }
 
-    fn pieces_intrinsic(&self, pieces: &[Piece]) -> (f32, f32) {
+    fn pieces_intrinsic(&mut self, pieces: &[Piece]) -> (f32, f32) {
         let (mut min, mut max) = (0.0f32, 0.0f32);
         let (mut word, mut line) = (0.0f32, 0.0f32);
         // What `word` has of boxes opened since the last place to break,
         // which go with the box they're around; and whether `word` ends with
         // that box, which only the ends of boxes stay with.
         let (mut opening, mut boxed) = (0.0f32, false);
-        for p in pieces {
+        for (i, p) in pieces.iter().enumerate() {
             if boxed && !matches!(p, Piece::Close { .. }) {
                 min = min.max(word);
                 (word, boxed) = (0.0, false);
@@ -5559,6 +5563,22 @@ impl<'a> Engine<'a> {
                         let n = if text.is_ascii() { text.len() } else { text.chars().count() }.max(1) as f32;
                         min = min.max(word + width / n);
                         word = 0.0;
+                        continue;
+                    }
+                    // A line may break inside it too, where `break_lines`
+                    // would: a long web address is as narrow as its widest
+                    // part. (Not looked at where it can't matter: a word no
+                    // wider than the widest so far, with a space after it.)
+                    let ends = match pieces.get(i + 1) {
+                        None => true,
+                        Some(Piece::Space { node, .. }) => self.can_wrap(*node),
+                        _ => false,
+                    };
+                    if !(ends && word + width <= min)
+                        && let Some((first, widest, last)) = self.parts_of(*node, text)
+                    {
+                        min = min.max(word + first).max(widest);
+                        word = last;
                         continue;
                     }
                     word += width;
@@ -5591,6 +5611,34 @@ impl<'a> Engine<'a> {
             }
         }
         (min.max(word), max.max(line))
+    }
+
+    /// How wide the parts of `word`, in text node `node`, are between the
+    /// places a line may break inside it: the first, the widest of those in
+    /// the middle, and the last. None if it has no such place.
+    fn parts_of(&mut self, node: NodeId, word: &str) -> Option<(f32, f32, f32)> {
+        if !may_break_inside(word) {
+            return None;
+        }
+        let mut breaks = std::mem::take(&mut self.breaks);
+        breaks_inside(word, &mut breaks);
+        let s = self.style(node);
+        let (font, ls) = (Font::of(s), Spacing::of(s));
+        let word = Cow::Borrowed(word);
+        let mut parts = None;
+        let mut from = 0;
+        for &at in &breaks {
+            let part = slice(&word, from..at);
+            let w = part_of(&part, part.len(), |t| self.measure(t, &font) + ls.add(t)).1;
+            parts = Some(match parts {
+                None => (w, 0.0),
+                Some((first, widest)) => (first, w.max(widest)),
+            });
+            from = at;
+        }
+        self.breaks = breaks;
+        let last = &word[from..];
+        parts.map(|(first, widest)| (first, widest, self.measure(last, &font) + ls.add(last)))
     }
 
     /// What a block child adds to its parent's intrinsic widths: its own,

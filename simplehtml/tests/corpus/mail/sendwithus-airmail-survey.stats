@@ -2,10 +2,10 @@ normalize: 5284 allocations
 
 == 360px
 fuel 215
-allocations 520
+allocations 521
 boxes 55
 text_runs 40
-words 62
+words 66
 intrinsic_hits 14
 intrinsic_misses 46
 aside_hits 0
@@ -18,10 +18,10 @@ paints 34
 
 == 600px
 fuel 215
-allocations 522
+allocations 523
 boxes 55
 text_runs 40
-words 62
+words 66
 intrinsic_hits 14
 intrinsic_misses 46
 aside_hits 0
@@ -34,10 +34,10 @@ paints 34
 
 == 900px
 fuel 215
-allocations 523
+allocations 524
 boxes 55
 text_runs 40
-words 65
+words 69
 intrinsic_hits 14
 intrinsic_misses 46
 aside_hits 0

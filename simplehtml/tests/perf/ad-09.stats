@@ -1,10 +1,10 @@
 
 == 360px
 fuel 708
-allocations 2155
+allocations 2156
 boxes 216
 text_runs 98
-words 206
+words 215
 intrinsic_hits 83
 intrinsic_misses 193
 aside_hits 0
@@ -20,7 +20,7 @@ fuel 703
 allocations 2128
 boxes 215
 text_runs 98
-words 211
+words 220
 intrinsic_hits 86
 intrinsic_misses 193
 aside_hits 0
@@ -36,7 +36,7 @@ fuel 703
 allocations 2129
 boxes 215
 text_runs 98
-words 211
+words 220
 intrinsic_hits 86
 intrinsic_misses 193
 aside_hits 0

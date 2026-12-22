@@ -1,0 +1,15 @@
+title: None
+lang: None
+bands: [0]
+
+== from 0px
+Document Block {Arial, padding [Px(16.0), Px(16.0), Px(16.0), Px(16.0)]}
+  Heading(2) Block {size 24, weight 700, margin [Px(0.0), Px(0.0), Px(12.0), Px(0.0)]}
+    "Reset your password"
+  Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    "Hello Sam, someone asked to reset the password for your account. If it was you, open the link below. It works for one hour."
+  Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    Link Inline {color #0000ee, underline true} -> https://accounts.example.com/reset
+      "https://accounts.example.com/reset-password/users/sam-example/confirm/4f9a1c/7be2d0/93ac5e/18f7b4/continue-to/settings/security/passwords"
+  Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
+    "If it wasn't you, you can ignore this email. Your password stays as it is."

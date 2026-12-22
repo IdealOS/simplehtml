@@ -1,0 +1,10 @@
+Document
+  Heading(2) "Reset your password"
+    Text "Reset your password"
+  Paragraph
+    Text "Hello Sam, someone asked to reset the password for your account. If it was you, open the link below. It works for one hour."
+  Paragraph
+    Link "https://accounts.example.com/reset-password/users/sam-example/confirm/4f9a1c/7be2d0/93ac5e/18f7b4/continue-to/settings/security/passwords" -> https://accounts.example.com/reset
+      Text "https://accounts.example.com/reset-password/users/sam-example/confirm/4f9a1c/7be2d0/93ac5e/18f7b4/continue-to/settings/security/passwords"
+  Paragraph
+    Text "If it wasn't you, you can ignore this email. Your password stays as it is."
