@@ -2,7 +2,6 @@
 size 360x634
 fill 0,0 360x634 [255, 255, 255, 255]
 fill 0,0 600x634 [255, 255, 255, 255]
-border 0,50 181x534 [0.0, 1.0, 0.0, 0.0]
 image 0,80 40x31 node 14
 text 0,145 16px "Sevuduh Cu"
 text 0,169 16px "5059 Lojam Kuna"
@@ -22,12 +21,12 @@ fill 324,327 150x45 [72, 190, 25, 255]
 text 346,354 16px "Sibuveju Kel!"
 text 494,354 16px "\u{a0}"
 image 360,413 76x16 node 75
+fill 180,50 1x534 [217, 218, 218, 255]
 link 0 324,327 150x45
 == 600px
 size 600x634
 fill 0,0 600x634 [255, 255, 255, 255]
 fill 0,0 600x634 [255, 255, 255, 255]
-border 0,50 181x534 [0.0, 1.0, 0.0, 0.0]
 image 0,80 40x31 node 14
 text 0,145 16px "Sevuduh Cu"
 text 0,169 16px "5059 Lojam Kuna"
@@ -47,12 +46,12 @@ fill 324,327 150x45 [72, 190, 25, 255]
 text 346,354 16px "Sibuveju Kel!"
 text 494,354 16px "\u{a0}"
 image 360,413 76x16 node 75
+fill 180,50 1x534 [217, 218, 218, 255]
 link 0 324,327 150x45
 == 900px
 size 900x634
 fill 0,0 900x634 [255, 255, 255, 255]
 fill 0,0 900x634 [255, 255, 255, 255]
-border 150,50 181x534 [0.0, 1.0, 0.0, 0.0]
 image 150,80 40x31 node 14
 text 150,145 16px "Sevuduh Cu"
 text 150,169 16px "5059 Lojam Kuna"
@@ -72,4 +71,5 @@ fill 474,327 150x45 [72, 190, 25, 255]
 text 496,354 16px "Sibuveju Kel!"
 text 644,354 16px "\u{a0}"
 image 510,413 76x16 node 75
+fill 330,50 1x534 [217, 218, 218, 255]
 link 0 474,327 150x45

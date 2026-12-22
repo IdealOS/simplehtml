@@ -8,6 +8,7 @@ help/sample
 mail/cerberus-fluid
 mail/cerberus-hybrid
 mail/cerberus-responsive
+mail/collapsed-borders
 mail/email-boilerplate
 mail/hybrid
 mail/konsav-promotional

@@ -4,11 +4,11 @@ bands: [0]
 
 == from 0px
 Document Block {width Percent(100.0)}
-  LayoutTable Table {width Percent(100.0), border [5.0, 5.0, 5.0, 5.0]} #xjnljnnnzpkmc
+  LayoutTable Table {width Percent(100.0), border-box, border [5.0, 5.0, 5.0, 5.0]} #xjnljnnnzpkmc
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {border [1.0, 1.0, 1.0, 1.0], valign Middle}
-          LayoutTable Table {margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {width Px(200.0), valign Top}

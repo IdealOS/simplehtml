@@ -10,6 +10,7 @@
 //! Floats, right-to-left text, and flexbox in first-party pages. Not
 //! supported, by design: positioning and grid (laid out as blocks).
 
+mod collapse;
 mod flex;
 mod grid;
 
@@ -1023,7 +1024,8 @@ pub struct Intrinsics {
     /// room for as many, so its list needn't grow by doubling.
     paints: usize,
     /// Which inlines hold blocks (laid out as blocks among the text), as
-    /// found so far in this band: 0 not known yet, 1 no, 2 yes.
+    /// found so far in this band: 0 not known yet, 1 no, 2 yes. Tables with
+    /// collapsed borders have whether there are any (`Engine::any_borders`).
     holds: Vec<Cell<u8>>,
     /// The style sets of the nodes a first-party page's states change
     /// ([`Doc::states`]), as last laid out: when they differ, what's kept
@@ -2384,7 +2386,7 @@ impl<'a> Engine<'a> {
             }
             let s = self.style(id);
             let w = if s.width == Length::Auto {
-                let pb = self.h_padding_border(s, room);
+                let pb = self.h_edges(id, room);
                 let (min, max) = self.intrinsic_of(id);
                 (max + pb).min(room).max(min + pb)
             } else {
@@ -2577,7 +2579,7 @@ impl<'a> Engine<'a> {
     /// margin rather than its right one (CSS 2.1 10.3.3).
     fn block_width(&mut self, id: NodeId, cw: f32, parent_align: TextAlign, rtl: bool) -> (f32, f32) {
         let s = self.style(id);
-        let pb = self.h_padding_border(s, cw);
+        let pb = self.h_edges(id, cw);
         let (ml, mr) = (s.margin[3], s.margin[1]);
         let is_table = self.display(id) == Display::Table;
         let mut w = match (&self.node(id).kind, s.width) {
@@ -2698,7 +2700,7 @@ impl<'a> Engine<'a> {
         // The box's own paints (and its clip) go under its content; they're
         // held here and filled in once the height is known, so the content
         // needn't move to make room.
-        let under_n = self.reserve_box_paints(Some(id), s);
+        let under_n = self.reserve_box_paints(Some(id), s, true);
         if clip {
             self.sink.paints.push(Paint::EndClip);
         }
@@ -2792,7 +2794,7 @@ impl<'a> Engine<'a> {
         }
         let rect = Rect { x, y, w, h: height };
         self.sink.boxes.push((id, rect, true));
-        self.fill_box_paints(paint_start, under_n, Some(id), s, rect, opacity);
+        self.fill_box_paints(paint_start, under_n, Some(id), s, rect, opacity, true);
         self.containing_width = outer_width;
         // Over its content, and cut to it if it clips.
         if !self.absolutes.is_empty() {
@@ -2941,7 +2943,7 @@ impl<'a> Engine<'a> {
         let (top, right, bottom, left) = (offset(t, cb.h), offset(r, cb.w), offset(b, cb.h), offset(l, cb.w));
         let margin = s.margin.map(|m| px(m, cb.w));
         let (mt, mr, mb, ml) = (margin[0], margin[1], margin[2], margin[3]);
-        let pb = self.h_padding_border(s, cb.w);
+        let pb = self.h_edges(a, cb.w);
         let w = if s.width == Length::Auto && !matches!(self.node(a).kind, Kind::Image(_)) {
             let room = cb.w - left.unwrap_or(0.0) - right.unwrap_or(0.0) - ml - mr;
             let mut w = if left.is_some() && right.is_some() {
@@ -3059,14 +3061,15 @@ impl<'a> Engine<'a> {
     /// A box's background and border.
     /// Holds places for a box's paints, whose rect isn't known yet: as many
     /// as [`Self::box_paints`] makes for this style, whatever the rect.
-    fn reserve_box_paints(&mut self, id: Option<NodeId>, s: &Style) -> usize {
-        let n = self.box_paint_count(id, s);
+    fn reserve_box_paints(&mut self, id: Option<NodeId>, s: &Style, border: bool) -> usize {
+        let n = self.box_paint_count(id, s, border);
         // Made, not cloned: cloning a paint is a match on its kind.
         self.sink.paints.extend((0..n).map(|_| Paint::EndClip));
         n
     }
 
     /// Fills the places [`Self::reserve_box_paints`] held, from `at`.
+    #[allow(clippy::too_many_arguments)]
     fn fill_box_paints(
         &mut self,
         at: usize,
@@ -3075,13 +3078,14 @@ impl<'a> Engine<'a> {
         s: &Style,
         rect: Rect,
         opacity: f32,
+        border: bool,
     ) {
-        debug_assert_eq!(self.box_paint_count(id, s), n);
+        debug_assert_eq!(self.box_paint_count(id, s, border), n);
         // Out of the sink while they're made: making them reads the
         // engine, and they go straight into their places.
         let mut paints = std::mem::take(&mut self.sink.paints);
         let mut i = at;
-        self.box_paints(id, s, rect, opacity, |p| {
+        self.box_paints(id, s, rect, opacity, border, |p| {
             paints[i] = p;
             i += 1;
         });
@@ -3091,19 +3095,20 @@ impl<'a> Engine<'a> {
 
     /// How many paints [`Self::box_paints`] makes for a box, without making
     /// them: what [`Self::reserve_box_paints`] holds room for.
-    fn box_paint_count(&self, id: Option<NodeId>, s: &Style) -> usize {
+    fn box_paint_count(&self, id: Option<NodeId>, s: &Style, border: bool) -> usize {
         if !s.visible {
             return 0;
         }
         usize::from(!s.background.is_transparent() && !s.gradient_alone())
             + usize::from(s.background_image && id.and_then(|id| self.background_of(id)).is_some())
-            + usize::from(s.border.iter().any(|b| b.used_width() > 0.0))
+            + usize::from(border && s.border.iter().any(|b| b.used_width() > 0.0))
             + s.extras.as_ref().map_or(0, |x| x.shadows.len() + usize::from(x.gradient.is_some()))
     }
 
     /// A box's outer shadows, fill, background picture or gradient, inset
     /// shadows and border, in that order (CSS's painting order, the first shadow on
-    /// top), each handed to `put` as it's made: this runs for every box,
+    /// top; the border only if `border`, as collapsed ones are drawn
+    /// together), each handed to `put` as it's made: this runs for every box,
     /// every layout, so there's nothing in between to allocate or copy.
     fn box_paints(
         &self,
@@ -3111,6 +3116,7 @@ impl<'a> Engine<'a> {
         s: &Style,
         rect: Rect,
         opacity: f32,
+        border: bool,
         mut put: impl FnMut(Paint),
     ) {
         if !s.visible {
@@ -3135,7 +3141,7 @@ impl<'a> Engine<'a> {
         if !shadows.is_empty() {
             shadow_paints(s, rect, opacity, true, &mut put);
         }
-        if s.border.iter().any(|b| b.used_width() > 0.0) {
+        if border && s.border.iter().any(|b| b.used_width() > 0.0) {
             put(Paint::Border {
                 rect,
                 widths: s.border.map(|b| b.used_width()),
@@ -3328,7 +3334,7 @@ impl<'a> Engine<'a> {
                         })
                         .collect();
                     cursor += pending.take().map_or(0.0, |p| self.collapsed_bottom(p, w));
-                    let laid = self.table_from(container, &parts, x, cursor, w, opacity);
+                    let laid = self.table_from(container, Some(&parts), x, cursor, w, opacity);
                     out.first_baseline = out.first_baseline.or(laid.first_baseline);
                     cursor += laid.height;
                     first = false;
@@ -3477,7 +3483,7 @@ impl<'a> Engine<'a> {
         let need = match (&self.node(c).kind, self.display(c)) {
             (Kind::Image(_), _) => self.block_width(c, w, TextAlign::Start, false).0,
             (_, Display::Table) => {
-                let pb = self.h_padding_border(s, w);
+                let pb = self.h_edges(c, w);
                 let min = self.intrinsic_of(c).0 + pb;
                 if let Length::Px(_) = s.width { min.max(sized(s, s.width, w, pb)) } else { min }
             }
@@ -4739,7 +4745,7 @@ impl<'a> Engine<'a> {
                 self.sink.anchors.push((name.clone(), y));
             }
             let mut paints = std::mem::take(&mut self.sink.paints);
-            self.box_paints(Some(node), s, rect, opacity, |p| paints.push(p));
+            self.box_paints(Some(node), s, rect, opacity, true, |p| paints.push(p));
             self.sink.paints = paints;
         }
         self.sink.paints.append(&mut text_paints);
@@ -4834,7 +4840,7 @@ impl<'a> Engine<'a> {
         self.sink.boxes.push((node, rect, true));
         match &self.node(node).kind {
             Kind::Image(_) => {
-                self.box_paints(Some(node), s, rect, opacity, |p| out.push(p));
+                self.box_paints(Some(node), s, rect, opacity, true, |p| out.push(p));
                 let b = s.border.map(|b| b.used_width());
                 let (pt, pl) = (px(s.padding[0], rect.w), px(s.padding[3], rect.w));
                 let inner = Rect {
@@ -5031,7 +5037,7 @@ impl<'a> Engine<'a> {
             if outermost { tracing::info_span!("layout.intrinsic_widths") } else { tracing::Span::none() };
         let _in = span.enter();
         let v = if self.display(id) == Display::Table {
-            let shape = self.table_shape(id, &self.shown_children(id));
+            let shape = self.table_shape(id, None);
             let Columns { min, max, .. } = &shape.columns;
             let spacing = self.spacing(id) * (shape.grid.ncols as f32 + 1.0);
             let (min, max) = (min.iter().sum::<f32>() + spacing, max.iter().sum::<f32>() + spacing);
@@ -5166,7 +5172,7 @@ impl<'a> Engine<'a> {
     /// with its padding, border and fixed margins, or its fixed width.
     fn contribution(&mut self, id: NodeId) -> (f32, f32) {
         let s = self.style(id);
-        let pb = self.h_padding_border(s, 0.0);
+        let pb = self.h_edges(id, 0.0);
         let edges = pb + px(s.margin[1], 0.0).max(0.0) + px(s.margin[3], 0.0).max(0.0);
         if let Length::Px(_) = s.width {
             let w = content_size(s, s.width, 0.0, pb);
@@ -5199,59 +5205,80 @@ impl<'a> Engine<'a> {
     /// The width an auto-width table takes: its content's preferred width,
     /// within what's available, never less than its content's minimum.
     fn table_auto_width(&mut self, id: NodeId, avail: f32) -> f32 {
-        let s = self.style(id);
-        let pb = self.h_padding_border(s, avail);
+        let pb = self.h_edges(id, avail);
         let (min, max) = self.intrinsic_of(id);
         (max + pb).min(avail).max(min + pb)
     }
 
     fn table(&mut self, id: NodeId, x: f32, y: f32, w: f32, opacity: f32) -> Laid {
-        let kids = self.shown_children(id);
-        self.table_from(id, &kids, x, y, w, opacity)
+        self.table_from(id, None, x, y, w, opacity)
     }
 
-    /// Lays out a table whose rows come from `parts` (its children, or the
-    /// orphan table parts of an anonymous table) with its border box at
+    /// Lays out a table whose rows come from `parts` (the orphan table parts
+    /// of an anonymous table; None for its children) with its border box at
     /// (`x`, `y`), `w` wide.
-    fn table_from(&mut self, id: NodeId, parts: &[NodeId], x: f32, y: f32, w: f32, opacity: f32) -> Laid {
+    fn table_from(
+        &mut self,
+        id: NodeId,
+        parts: Option<&[NodeId]>,
+        x: f32,
+        y: f32,
+        w: f32,
+        opacity: f32,
+    ) -> Laid {
         if !self.spend() {
             return Laid::default();
         }
-        self.pass((id, parts.first().copied().unwrap_or(NodeId::MAX)));
+        let key = self.table_key(id, parts);
+        self.pass(key);
         let outermost = !std::mem::replace(&mut self.in_table, true);
         let span = if outermost { tracing::info_span!("layout.tables") } else { tracing::Span::none() };
-        let laid = span.in_scope(|| self.table_within(id, parts, x, y, w, opacity));
+        let laid = span.in_scope(|| self.table_within(key, parts, x, y, w, opacity));
         self.in_table = !outermost;
         laid
     }
 
-    fn table_within(&mut self, id: NodeId, parts: &[NodeId], x: f32, y: f32, w: f32, opacity: f32) -> Laid {
+    fn table_within(
+        &mut self,
+        key: TableKey,
+        parts: Option<&[NodeId]>,
+        x: f32,
+        y: f32,
+        w: f32,
+        opacity: f32,
+    ) -> Laid {
+        let id = key.0;
         let anonymous = self.display(id) != Display::Table;
         let s = self.style(id);
-        let (b, pad) = if anonymous {
-            ([0.0; 4], [0.0; 4])
-        } else {
-            (s.border.map(|b| b.used_width()), s.padding.map(|p| px(p, w)))
+        let shape = self.table_shape_at(key, parts);
+        let grid = &shape.grid;
+        let collapsed = grid.collapsed.as_ref();
+        let (b, pad) = match collapsed {
+            _ if anonymous => ([0.0; 4], [0.0; 4]),
+            // Half of the cells' outer borders, and no padding.
+            Some(c) => (c.edges, [0.0; 4]),
+            None => (s.border.map(|b| b.used_width()), s.padding.map(|p| px(p, w))),
         };
         let spacing = if anonymous { 0.0 } else { self.spacing(id) };
         let rtl = s.rtl;
         if !anonymous && let Some(a) = &self.node(id).anchor {
             self.sink.anchors.push((a.clone(), y));
         }
-        let key = (id, parts.first().copied().unwrap_or(NodeId::MAX));
-        let shape = self.table_shape(id, parts);
-        let grid = &shape.grid;
         // The table's own paints go first, filled in once its height is known.
         let paint_start = self.sink.paints.len();
-        let table_n = if anonymous { 0 } else { self.reserve_box_paints(Some(id), s) };
+        let table_n = if anonymous { 0 } else { self.reserve_box_paints(Some(id), s, collapsed.is_none()) };
         let inner_x = x + b[3] + pad[3];
         let inner_w = (w - b[1] - b[3] - pad[1] - pad[3]).max(0.0);
-        let mut cursor = y + b[0] + pad[0];
-        // Captions go above, as wide as the table.
+        // Captions go above, as wide as the table. Collapsed borders are
+        // round the cells, so they're below those.
+        let (caption_x, caption_w, above) =
+            if collapsed.is_some() { (x, w, 0.0) } else { (inner_x, inner_w, b[0] + pad[0]) };
+        let mut cursor = y + above;
         for &c in &grid.captions {
-            let laid = self.block_box(c, inner_x, cursor, inner_w, opacity);
+            let laid = self.block_box(c, caption_x, cursor, caption_w, opacity);
             cursor += laid.height;
         }
+        cursor += b[0] + pad[0] - above;
         let widths = self.column_widths(key, &shape, inner_w - spacing * (grid.ncols as f32 + 1.0));
         let col_x: Vec<f32> = {
             let mut xs = Vec::with_capacity(grid.ncols + 1);
@@ -5298,7 +5325,9 @@ impl<'a> Engine<'a> {
                 let cw = widths[slot.col..slot.col + slot.colspan].iter().sum::<f32>()
                     + spacing * (slot.colspan as f32 - 1.0);
                 let under_at = self.sink.paints.len();
-                let under_n = slot.node.map_or(0, |n| self.reserve_box_paints(Some(n), self.style(n)));
+                let under_n = slot
+                    .node
+                    .map_or(0, |n| self.reserve_box_paints(Some(n), self.style(n), slot.edges.is_none()));
                 let from = self.sink.mark();
                 let laid = self.cell(slot, cw, opacity);
                 let to = self.sink.mark();
@@ -5373,19 +5402,28 @@ impl<'a> Engine<'a> {
             .max(0.0);
             if let Some(n) = slot.node {
                 self.sink.boxes.push((n, rect, true));
-                self.fill_box_paints(under_at, under_n, Some(n), self.style(n), rect, opacity);
+                let bordered = slot.edges.is_none();
+                self.fill_box_paints(under_at, under_n, Some(n), self.style(n), rect, opacity, bordered);
             }
             if ri == 0 {
                 first_baseline = first_baseline.or(laid.first_baseline.map(|b| b + rect.y + dy));
             }
             self.sink.offset_between(from, to, rect.x, rect.y + dy);
         }
+        if let Some(c) = collapsed {
+            if rtl {
+                let mirrored: Vec<f32> = col_x.iter().map(|c| inner_x + col_x[grid.ncols] - c).collect();
+                self.paint_collapsed(c, &mirrored, &row_y, opacity);
+            } else {
+                self.paint_collapsed(c, &col_x, &row_y, opacity);
+            }
+        }
         let height = grid_bottom - y + pad[2] + b[2];
         let height = if anonymous { height } else { height.max(px(s.height, 0.0)) };
         if !anonymous {
             let rect = Rect { x, y, w, h: height };
             self.sink.boxes.push((id, rect, true));
-            self.fill_box_paints(paint_start, table_n, Some(id), s, rect, opacity);
+            self.fill_box_paints(paint_start, table_n, Some(id), s, rect, opacity, collapsed.is_none());
         }
         Laid { height, first_baseline, last_baseline: None }
     }
@@ -5395,7 +5433,11 @@ impl<'a> Engine<'a> {
     fn cell(&mut self, slot: &Slot, w: f32, opacity: f32) -> Laid {
         let Some(n) = slot.node else {
             self.stats.boxes += 1;
-            return self.content(slot.style_from, &slot.anon, None, 0.0, 0.0, w, opacity);
+            let b = self.cell_borders(slot);
+            let cw = (w - b[1] - b[3]).max(0.0);
+            let mut laid = self.content(slot.style_from, &slot.anon, None, b[3], b[0], cw, opacity);
+            laid.height += b[0] + b[2];
+            return laid;
         };
         if self.cells.len() < self.doc.nodes.len() {
             self.cells.resize(self.doc.nodes.len(), None);
@@ -5419,9 +5461,9 @@ impl<'a> Engine<'a> {
         };
         if !seen {
             self.cells[n as usize] = Some(KeptCell::Seen { w: w.to_bits(), opacity: opacity.to_bits() });
-            return self.cell_box(n, w, opacity);
+            return self.cell_box(n, slot, w, opacity);
         }
-        let (laid, fragment) = self.fragment(w, opacity, true, |e| e.cell_box(n, w, opacity));
+        let (laid, fragment) = self.fragment(w, opacity, true, |e| e.cell_box(n, slot, w, opacity));
         match fragment {
             Some(f) => {
                 self.cells[n as usize] = Some(KeptCell::Laid(Arc::new(f)));
@@ -5434,12 +5476,12 @@ impl<'a> Engine<'a> {
     }
 
     /// Lays out cell `n`'s content at (0, 0), `w` wide.
-    fn cell_box(&mut self, n: NodeId, w: f32, opacity: f32) -> Laid {
+    fn cell_box(&mut self, n: NodeId, slot: &Slot, w: f32, opacity: f32) -> Laid {
         self.stats.boxes += 1;
         {
             {
                 let s = self.style(n);
-                let b = s.border.map(|b| b.used_width());
+                let b = self.cell_borders(slot);
                 let pad = s.padding.map(|p| px(p, w));
                 let link = self.link_of(n).map(|l| (n, l));
                 let kids = self.shown_children(n);
@@ -5459,6 +5501,15 @@ impl<'a> Engine<'a> {
         }
     }
 
+    /// A cell's borders' widths: its own, or its share of collapsed ones.
+    fn cell_borders(&self, slot: &Slot) -> [f32; 4] {
+        match (slot.edges, slot.node) {
+            (Some(edges), _) => edges,
+            (None, Some(n)) => self.style(n).border.map(|b| b.used_width()),
+            (None, None) => [0.0; 4],
+        }
+    }
+
     /// The height a cell asks of its row: its content's, or its `height`
     /// (of its content box, as in a browser) with its padding and border.
     fn cell_height(&self, slot: &Slot, w: f32, laid: &Laid) -> f32 {
@@ -5466,27 +5517,109 @@ impl<'a> Engine<'a> {
         let s = self.style(n);
         match s.height {
             Length::Px(_) => {
-                // Collapsed borders are shared with the next cell's: half each.
-                let share = if s.border_collapse { 0.5 } else { 1.0 };
-                let edges = px(s.padding[0], w)
-                    + px(s.padding[2], w)
-                    + (s.border[0].used_width() + s.border[2].used_width()) * share;
+                let b = self.cell_borders(slot);
+                let edges = px(s.padding[0], w) + px(s.padding[2], w) + b[0] + b[2];
                 laid.height.max(sized(s, s.height, w, edges))
             }
             _ => laid.height,
         }
     }
 
+    /// A row of the cells there are `loose`, if any, taking them.
+    fn loose_row(
+        &self,
+        g: &mut Grid,
+        taken: &mut Vec<usize>,
+        table: NodeId,
+        group: Option<NodeId>,
+        loose: &mut Vec<NodeId>,
+    ) {
+        if !loose.is_empty() {
+            let most = loose.len();
+            self.grid_row(g, taken, table, (None, group), loose.drain(..), most);
+        }
+    }
+
+    /// Puts a row of `kids`, `most` at most, on the grid, the row and its group
+    /// `node` and `group`. Anonymous cells' content flows in `style_from`'s
+    /// style.
+    fn grid_row(
+        &self,
+        g: &mut Grid,
+        taken: &mut Vec<usize>,
+        style_from: NodeId,
+        (node, group): (Option<NodeId>, Option<NodeId>),
+        kids: impl Iterator<Item = NodeId>,
+        most: usize,
+    ) {
+        const MAX_COLS: usize = 1000;
+        let mut cells = Vec::with_capacity(most);
+        let mut col = 0;
+        let mut anon: Vec<NodeId> = Vec::new();
+        let mut place = |slot_node: Option<NodeId>,
+                         anon_kids: Vec<NodeId>,
+                         colspan: usize,
+                         rowspan: usize,
+                         taken: &mut Vec<usize>,
+                         col: &mut usize| {
+            while *col < taken.len() && taken[*col] > 0 {
+                *col += 1;
+            }
+            if *col >= MAX_COLS {
+                return;
+            }
+            let colspan = colspan.min(MAX_COLS - *col);
+            if taken.len() < *col + colspan {
+                taken.resize(*col + colspan, 0);
+            }
+            for t in &mut taken[*col..*col + colspan] {
+                *t = rowspan;
+            }
+            cells.push(Slot {
+                node: slot_node,
+                anon: anon_kids,
+                style_from,
+                col: *col,
+                colspan,
+                rowspan,
+                edges: None,
+            });
+            *col += colspan;
+        };
+        for k in kids {
+            // Anything shown as a cell gets a cell of its own, a `<td>` or
+            // not (`<span style="display: table-cell">`). Wrapped in an
+            // anonymous cell instead, its content would be itself, which
+            // makes the same anonymous table again, without end.
+            if self.display(k) == Display::TableCell {
+                let (colspan, rowspan) = match self.node(k).kind {
+                    Kind::Cell { colspan, rowspan } => (colspan as usize, rowspan as usize),
+                    _ => (1, 1),
+                };
+                if !anon.is_empty() {
+                    place(None, std::mem::take(&mut anon), 1, 1, taken, &mut col);
+                }
+                place(Some(k), Vec::new(), colspan, rowspan, taken, &mut col);
+            } else {
+                anon.push(k);
+            }
+        }
+        if !anon.is_empty() {
+            place(None, anon, 1, 1, taken, &mut col);
+        }
+        g.ncols = g.ncols.max(col).max(taken.len());
+        for t in taken.iter_mut() {
+            *t = t.saturating_sub(1);
+        }
+        g.rows.push(Row { node, group, cells });
+    }
+
     /// A table's rows and cells placed on a grid of columns.
     fn grid(&self, table: NodeId, parts: &[NodeId]) -> Grid {
-        let mut g = Grid { rows: Vec::new(), ncols: 0, captions: Vec::new(), cols: Vec::new() };
-        let mut rows: Vec<(Option<NodeId>, Vec<NodeId>)> = Vec::new();
+        let mut g =
+            Grid { rows: Vec::new(), ncols: 0, captions: Vec::new(), cols: Vec::new(), collapsed: None };
+        let mut taken: Vec<usize> = Vec::new(); // rows left for each column, from rowspans above
         let mut loose: Vec<NodeId> = Vec::new();
-        let flush_loose = |loose: &mut Vec<NodeId>, rows: &mut Vec<(Option<NodeId>, Vec<NodeId>)>| {
-            if !loose.is_empty() {
-                rows.push((None, std::mem::take(loose)));
-            }
-        };
         for &p in parts {
             match self.display(p) {
                 Display::TableCaption => g.captions.push(p),
@@ -5499,95 +5632,37 @@ impl<'a> Engine<'a> {
                     }
                 }
                 Display::TableRowGroup => {
-                    flush_loose(&mut loose, &mut rows);
+                    self.loose_row(&mut g, &mut taken, table, None, &mut loose);
                     // Loose cells between rows share one anonymous row, as in CSS.
-                    let mut loose_cells: Vec<NodeId> = Vec::new();
-                    for r in self.shown_children(p) {
+                    for r in self.shown(p) {
                         if self.display(r) == Display::TableRow {
-                            flush_loose(&mut loose_cells, &mut rows);
-                            rows.push((Some(r), self.shown_children(r)));
+                            self.loose_row(&mut g, &mut taken, table, Some(p), &mut loose);
+                            let most = self.node(r).children.len();
+                            self.grid_row(&mut g, &mut taken, r, (Some(r), Some(p)), self.shown(r), most);
                         } else {
-                            loose_cells.push(r);
+                            loose.push(r);
                         }
                     }
-                    flush_loose(&mut loose_cells, &mut rows);
+                    self.loose_row(&mut g, &mut taken, table, Some(p), &mut loose);
                 }
                 Display::TableRow => {
-                    flush_loose(&mut loose, &mut rows);
-                    rows.push((Some(p), self.shown_children(p)));
+                    self.loose_row(&mut g, &mut taken, table, None, &mut loose);
+                    let most = self.node(p).children.len();
+                    self.grid_row(&mut g, &mut taken, p, (Some(p), None), self.shown(p), most);
                 }
                 _ => loose.push(p),
             }
         }
-        flush_loose(&mut loose, &mut rows);
-        const MAX_COLS: usize = 1000;
-        let mut taken: Vec<usize> = Vec::new(); // rows left for each column, from rowspans above
-        for (node, kids) in rows {
-            let mut cells = Vec::new();
-            let mut col = 0;
-            let mut anon: Vec<NodeId> = Vec::new();
-            let mut place = |slot_node: Option<NodeId>,
-                             anon_kids: Vec<NodeId>,
-                             colspan: usize,
-                             rowspan: usize,
-                             taken: &mut Vec<usize>,
-                             col: &mut usize| {
-                while *col < taken.len() && taken[*col] > 0 {
-                    *col += 1;
-                }
-                if *col >= MAX_COLS {
-                    return;
-                }
-                let colspan = colspan.min(MAX_COLS - *col);
-                if taken.len() < *col + colspan {
-                    taken.resize(*col + colspan, 0);
-                }
-                for t in &mut taken[*col..*col + colspan] {
-                    *t = rowspan;
-                }
-                cells.push(Slot {
-                    node: slot_node,
-                    anon: anon_kids,
-                    style_from: node.unwrap_or(table),
-                    col: *col,
-                    colspan,
-                    rowspan,
-                });
-                *col += colspan;
-            };
-            for k in kids {
-                // Anything shown as a cell gets a cell of its own, a `<td>` or
-                // not (`<span style="display: table-cell">`). Wrapped in an
-                // anonymous cell instead, its content would be itself, which
-                // makes the same anonymous table again, without end.
-                if self.display(k) == Display::TableCell {
-                    let (colspan, rowspan) = match self.node(k).kind {
-                        Kind::Cell { colspan, rowspan } => (colspan as usize, rowspan as usize),
-                        _ => (1, 1),
-                    };
-                    if !anon.is_empty() {
-                        place(None, std::mem::take(&mut anon), 1, 1, &mut taken, &mut col);
-                    }
-                    place(Some(k), Vec::new(), colspan, rowspan, &mut taken, &mut col);
-                } else {
-                    anon.push(k);
-                }
-            }
-            if !anon.is_empty() {
-                place(None, anon, 1, 1, &mut taken, &mut col);
-            }
-            g.ncols = g.ncols.max(col).max(taken.len());
-            for t in &mut taken {
-                *t = t.saturating_sub(1);
-            }
-            g.rows.push(Row { node, cells });
-        }
+        self.loose_row(&mut g, &mut taken, table, None, &mut loose);
         let n = g.rows.len();
         // Rowspans can't reach past the last row.
         for (ri, row) in g.rows.iter_mut().enumerate() {
             for c in &mut row.cells {
                 c.rowspan = c.rowspan.min(n - ri).max(1);
             }
+        }
+        if self.display(table) == Display::Table && self.style(table).border_collapse {
+            g.collapsed = self.collapse_borders(table, &mut g);
         }
         g
     }
@@ -5706,7 +5781,8 @@ impl<'a> Engine<'a> {
             let span = range.len().max(1) as f32;
             match s.width {
                 Length::Px(p) => {
-                    let w = (p + self.h_padding_border(s, 0.0)) / span;
+                    let b = self.cell_borders(slot);
+                    let w = (p + px(s.padding[1], 0.0) + px(s.padding[3], 0.0) + b[1] + b[3]) / span;
                     range.for_each(|i| fixed[i] = Some(w));
                 }
                 Length::Percent(p) => range.for_each(|i| pct[i] = Some(p / span)),
@@ -5719,13 +5795,11 @@ impl<'a> Engine<'a> {
 
     /// A cell's (min, max) border-box widths and its `width`.
     fn cell_intrinsic(&mut self, slot: &Slot) -> (f32, f32, Length) {
+        let b = self.cell_borders(slot);
         match slot.node {
             Some(n) => {
                 let s = self.style(n);
-                let edges = px(s.padding[1], 0.0)
-                    + px(s.padding[3], 0.0)
-                    + s.border[1].used_width()
-                    + s.border[3].used_width();
+                let edges = px(s.padding[1], 0.0) + px(s.padding[3], 0.0) + b[1] + b[3];
                 let (min, max) = self.intrinsic_of(n);
                 let w = match s.width {
                     Length::Px(_) => Length::Px(sized(s, s.width, 0.0, edges)),
@@ -5735,7 +5809,7 @@ impl<'a> Engine<'a> {
             }
             None => {
                 let (min, max) = self.content_intrinsic(&slot.anon);
-                (min, max, Length::Auto)
+                (min + b[1] + b[3], max + b[1] + b[3], Length::Auto)
             }
         }
     }
@@ -5764,13 +5838,27 @@ impl<'a> Engine<'a> {
 
     /// Table `id`'s grid of `parts` and its columns, worked out once a band
     /// (that's a pass over it, counted).
-    fn table_shape(&mut self, id: NodeId, parts: &[NodeId]) -> Arc<TableShape> {
-        let key = (id, parts.first().copied().unwrap_or(NodeId::MAX));
+    fn table_shape(&mut self, id: NodeId, parts: Option<&[NodeId]>) -> Arc<TableShape> {
+        self.table_shape_at(self.table_key(id, parts), parts)
+    }
+
+    /// What's kept of table `id` made of `parts`, or of its children, is under
+    /// this: found without listing them.
+    fn table_key(&self, id: NodeId, parts: Option<&[NodeId]>) -> TableKey {
+        let first = parts.map_or_else(|| self.shown(id).next(), |p| p.first().copied());
+        (id, first.unwrap_or(NodeId::MAX))
+    }
+
+    fn table_shape_at(&mut self, key: TableKey, parts: Option<&[NodeId]>) -> Arc<TableShape> {
+        let id = key.0;
         if let Some(t) = self.tables.shapes.get(&key) {
             return t.clone();
         }
         self.pass(key);
-        let grid = self.grid(id, parts);
+        let grid = match parts {
+            Some(parts) => self.grid(id, parts),
+            None => self.grid(id, &self.shown_children(id)),
+        };
         let columns = self.columns(&grid, id);
         let shape = Arc::new(TableShape { grid, columns });
         self.tables.shapes.insert(key, shape.clone());
@@ -5838,21 +5926,25 @@ struct Columns {
     pct: Vec<Option<f32>>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 struct Grid {
     rows: Vec<Row>,
     ncols: usize,
     captions: Vec<NodeId>,
     cols: Vec<NodeId>,
+    /// Its borders, when they're collapsed.
+    collapsed: Option<collapse::Collapsed>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 struct Row {
     node: Option<NodeId>,
+    /// The `<tbody>` or the like it's in.
+    group: Option<NodeId>,
     cells: Vec<Slot>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 struct Slot {
     /// The cell, or `None` for an anonymous cell around `anon`.
     node: Option<NodeId>,
@@ -5862,6 +5954,8 @@ struct Slot {
     col: usize,
     colspan: usize,
     rowspan: usize,
+    /// Its share of the table's collapsed borders: top, right, bottom, left.
+    edges: Option<[f32; 4]>,
 }
 
 /// Box `s`'s outer shadows (or, `inset`, its inset ones) for its border box

@@ -4,17 +4,17 @@ bands: [0]
 
 == from 0px
 Document Block {Cambria, width Percent(100.0)}
-  LayoutTable Table {width Percent(100.0)} #xdmsvvcffkjnd
+  LayoutTable Table {width Percent(100.0), border-box} #xdmsvvcffkjnd
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {valign Middle}
-          LayoutTable Table {width Percent(100.0), padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)]}
+          LayoutTable Table {width Percent(100.0), border-box, padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
                 Presentation cell 1x1 Block {bg #ffffff, clear Both, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)], valign Top}
                   Generic Block {margin [Px(0.0), Auto, Px(0.0), Auto]}
-                    LayoutTable Table {width Percent(100.0)}
+                    LayoutTable Table {width Percent(100.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {valign Middle}
@@ -55,13 +55,13 @@ Document Block {Cambria, width Percent(100.0)}
                             Paragraph Block {margin [Px(16.0), Px(0.0), Px(10.0), Px(0.0)]}
                               "Ru fida ze fowu hovakome puhe bamivek. Cav-nak hasov jafaza giwi jaca, cusa cobu wihebet levafem ceja hikaheha zobuvuge puhe jeguwam ni bujiposisa jowovah. Cusa runobibifo wejimozobe golewo po. Wadiga jowovah joj zu. Lusa tan ni cusa cobu hasov cobiwatij. Larucakebi binobu hegenet lafer, wav wonab li. Pumawoh fowu tenim ze bujiposisa ru doro, hu zu hijiwamilin vadehelo fohe fezojecoh pevuj buseweja."
                 Presentation cell 1x1 TableCell {valign Middle}
-          LayoutTable Table {clear Both, width Percent(100.0)}
+          LayoutTable Table {clear Both, width Percent(100.0), border-box}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
                 Presentation cell 1x1 Block {clear Both, margin [Px(0.0), Auto, Px(0.0), Auto], valign Middle}
                   Generic Block {margin [Px(0.0), Auto, Px(0.0), Auto]}
-                    LayoutTable Table {width Percent(100.0)}
+                    LayoutTable Table {width Percent(100.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {align Center, valign Top}

@@ -31,9 +31,9 @@ fill 408,753 132x39 [172, 77, 47, 255]
 text 450,778 16px "Hifuma"
 fill 408,792 132x39 [247, 160, 132, 255]
 text 450,817 16px "$17.78"
-border 60,832 480x97 [0.0, 0.0, 1.0, 0.0]
 text 60,884 16px "Lun hifuma ho $17.78 LEC cit viva mulanab do lun voduwu fage"
 text 60,904 16px "zejaku tepu 8719."
+fill 60,928 480x1 [147, 63, 36, 255]
 text 60,962 16px "Mowag rum boz nige lonadofo. Niwaho"
 text 348,962 16px "zowukiw he"
 text 436,962 16px "tepu hij"
@@ -84,9 +84,9 @@ fill 408,753 132x39 [172, 77, 47, 255]
 text 450,778 16px "Hifuma"
 fill 408,792 132x39 [247, 160, 132, 255]
 text 450,817 16px "$17.78"
-border 60,832 480x97 [0.0, 0.0, 1.0, 0.0]
 text 60,884 16px "Lun hifuma ho $17.78 LEC cit viva mulanab do lun voduwu fage"
 text 60,904 16px "zejaku tepu 8719."
+fill 60,928 480x1 [147, 63, 36, 255]
 text 60,962 16px "Mowag rum boz nige lonadofo. Niwaho"
 text 348,962 16px "zowukiw he"
 text 436,962 16px "tepu hij"
@@ -137,9 +137,9 @@ fill 558,753 132x39 [172, 77, 47, 255]
 text 600,778 16px "Hifuma"
 fill 558,792 132x39 [247, 160, 132, 255]
 text 600,817 16px "$17.78"
-border 210,832 480x97 [0.0, 0.0, 1.0, 0.0]
 text 210,884 16px "Lun hifuma ho $17.78 LEC cit viva mulanab do lun voduwu fage"
 text 210,904 16px "zejaku tepu 8719."
+fill 210,928 480x1 [147, 63, 36, 255]
 text 210,962 16px "Mowag rum boz nige lonadofo. Niwaho"
 text 498,962 16px "zowukiw he"
 text 586,962 16px "tepu hij"

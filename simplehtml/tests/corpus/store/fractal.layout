@@ -73,17 +73,15 @@ text 44,1804 16px "tocesezahod hu tumi gezus gep 46"
 text 44,1828 16px "lehepos!"
 fill 24,1888 312x177 [255, 255, 255, 255]
 text 44,1928 20px "Bunavud"
-border 44,1946 80x37 [1.0, 0.0, 0.0, 0.0]
 text 44,1969 16px "Fegesad"
-border 124,1946 192x37 [1.0, 0.0, 0.0, 0.0]
 text 124,1969 16px "HUD-8.3+"
-border 44,1982 80x62 [1.0, 0.0, 0.0, 0.0]
 text 44,2019 16px "Sazipitise"
-border 124,1982 192x62 [1.0, 0.0, 0.0, 0.0]
 fill 126,1991 66x24 [232, 232, 237, 255]
 text 136,2006 13px "Terasiv"
 fill 126,2015 124x24 [232, 232, 237, 255]
 text 136,2031 13px "RikasogOmunegavi"
+fill 44,1946 272x1 [232, 232, 237, 255]
+fill 44,1982 272x1 [232, 232, 237, 255]
 link 0 152,237 56x19 132,229 96x35
 == 600px
 size 600x1459
@@ -139,17 +137,15 @@ text 44,1200 16px "lehepos niwukadek cefi sujit. Sopoke si Mobo T. puk tocesezah
 text 44,1224 16px "hu tumi gezus gep 46 lehepos!"
 fill 24,1283 552x153 [255, 255, 255, 255]
 text 44,1324 20px "Bunavud"
-border 44,1341 143x37 [1.0, 0.0, 0.0, 0.0]
 text 44,1364 16px "Fegesad"
-border 187,1341 369x37 [1.0, 0.0, 0.0, 0.0]
 text 187,1364 16px "HUD-8.3+"
-border 44,1378 143x38 [1.0, 0.0, 0.0, 0.0]
 text 44,1402 16px "Sazipitise"
-border 187,1378 369x38 [1.0, 0.0, 0.0, 0.0]
 fill 189,1386 66x24 [232, 232, 237, 255]
 text 199,1402 13px "Terasiv"
 fill 267,1386 124x24 [232, 232, 237, 255]
 text 277,1402 13px "RikasogOmunegavi"
+fill 44,1341 512x1 [232, 232, 237, 255]
+fill 44,1378 512x1 [232, 232, 237, 255]
 link 0 176,136 56x19 156,128 96x35
 == 900px
 size 900x1267
@@ -197,15 +193,13 @@ text 90,1008 16px "dovuwihu bufitaj puk bovu wamovoc. Cefi bubub lehepos niwukad
 text 90,1032 16px "T. puk tocesezahod hu tumi gezus gep 46 lehepos!"
 fill 70,1091 760x153 [255, 255, 255, 255]
 text 90,1132 20px "Bunavud"
-border 90,1149 202x37 [1.0, 0.0, 0.0, 0.0]
 text 90,1172 16px "Fegesad"
-border 292,1149 518x37 [1.0, 0.0, 0.0, 0.0]
 text 292,1172 16px "HUD-8.3+"
-border 90,1186 202x38 [1.0, 0.0, 0.0, 0.0]
 text 90,1210 16px "Sazipitise"
-border 292,1186 518x38 [1.0, 0.0, 0.0, 0.0]
 fill 294,1194 66x24 [232, 232, 237, 255]
 text 304,1210 13px "Terasiv"
 fill 371,1194 124x24 [232, 232, 237, 255]
 text 381,1210 13px "RikasogOmunegavi"
+fill 90,1149 720x1 [232, 232, 237, 255]
+fill 90,1186 720x1 [232, 232, 237, 255]
 link 0 222,136 56x19 202,128 96x35

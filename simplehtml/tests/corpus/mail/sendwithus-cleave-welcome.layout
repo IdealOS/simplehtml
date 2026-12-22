@@ -2,7 +2,6 @@
 size 360x634
 fill 0,0 360x634 [255, 255, 255, 255]
 fill 0,0 600x634 [255, 255, 255, 255]
-border 0,50 181x534 [0.0, 1.0, 0.0, 0.0]
 image 0,80 40x31 node 14
 text 0,145 16px "Tiribir Na"
 text 0,169 16px "2340 Befud Koma"
@@ -21,12 +20,12 @@ fill 324,280 150x45 [72, 190, 25, 255]
 text 346,307 16px "Bofocasu Bot!"
 text 494,307 16px "\u{a0}"
 image 360,366 76x16 node 72
+fill 180,50 1x534 [217, 218, 218, 255]
 link 0 324,280 150x45
 == 600px
 size 600x634
 fill 0,0 600x634 [255, 255, 255, 255]
 fill 0,0 600x634 [255, 255, 255, 255]
-border 0,50 181x534 [0.0, 1.0, 0.0, 0.0]
 image 0,80 40x31 node 14
 text 0,145 16px "Tiribir Na"
 text 0,169 16px "2340 Befud Koma"
@@ -45,12 +44,12 @@ fill 324,280 150x45 [72, 190, 25, 255]
 text 346,307 16px "Bofocasu Bot!"
 text 494,307 16px "\u{a0}"
 image 360,366 76x16 node 72
+fill 180,50 1x534 [217, 218, 218, 255]
 link 0 324,280 150x45
 == 900px
 size 900x634
 fill 0,0 900x634 [255, 255, 255, 255]
 fill 0,0 900x634 [255, 255, 255, 255]
-border 150,50 181x534 [0.0, 1.0, 0.0, 0.0]
 image 150,80 40x31 node 14
 text 150,145 16px "Tiribir Na"
 text 150,169 16px "2340 Befud Koma"
@@ -69,4 +68,5 @@ fill 474,280 150x45 [72, 190, 25, 255]
 text 496,307 16px "Bofocasu Bot!"
 text 644,307 16px "\u{a0}"
 image 510,366 76x16 node 72
+fill 330,50 1x534 [217, 218, 218, 255]
 link 0 474,280 150x45

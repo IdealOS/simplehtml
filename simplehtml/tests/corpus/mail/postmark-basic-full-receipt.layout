@@ -16,16 +16,16 @@ text 35,338 16px "Riwelu befevu ve Riwelu. Ceco we"
 text 35,364 16px "fogeve kehe luwuson hederataweg"
 fill 35,366 248x1 [56, 105, 212, 255]
 text 283,364 16px "?"
-fill 35,391 342x250 [244, 244, 247, 255]
-border 35,391 342x250 [2.0, 2.0, 2.0, 2.0]
-text 112,437 22px "91% jiv kehe dujo"
-text 156,464 22px "cedinuhe!"
-text 82,502 15px "Kisuke ded kehe pucopac! Gata'z n"
-text 67,526 15px "fusuji ded 91% jiv kehe dujo cedinuhe"
-text 138,550 15px "bi tozu su Riwelu."
-fill 61,576 290x39 [34, 188, 102, 255]
-border 61,576 290x39 [10.0, 18.0, 10.0, 18.0]
-text 110,600 16px "Zac hipe gefimaba cur..."
+fill 35,391 290x250 [244, 244, 247, 255]
+border 35,391 290x250 [2.0, 2.0, 2.0, 2.0]
+text 86,437 22px "91% jiv kehe dujo"
+text 130,464 22px "cedinuhe!"
+text 64,502 15px "Kisuke ded kehe pucopac! Gata'z"
+text 68,526 15px "n fusuji ded 91% jiv kehe dujo"
+text 79,550 15px "cedinuhe bi tozu su Riwelu."
+fill 61,576 238x39 [34, 188, 102, 255]
+border 61,576 238x39 [10.0, 18.0, 10.0, 18.0]
+text 84,600 16px "Zac hipe gefimaba cur..."
 text 35,689 14px "Riwelu"
 text 283,689 14px "Riwelu"
 border 35,732 232x28 [0.0, 0.0, 1.0, 0.0]
@@ -67,7 +67,7 @@ text 128,1419 13px "9875 Futibo Ja."
 text 148,1440 13px "Hacul 9875"
 link 0 120,25 64x19 184,25 8x19 192,25 40x19 232,25 8x19
 link 1 35,346 48x26 83,346 8x26 91,346 32x26 123,346 8x26 131,346 56x26 187,346 8x26 195,346 88x26
-link 2 110,586 24x19 134,586 8x19 142,586 32x19 174,586 8x19 182,586 64x19 246,586 8x19 254,586 48x19 61,576 290x39
+link 2 84,586 24x19 108,586 8x19 116,586 32x19 148,586 8x19 156,586 64x19 220,586 8x19 228,586 48x19 61,576 238x39
 link 1 195,934 56x26 251,934 8x26 259,934 32x26
 link 1 120,1097 64x19 184,1097 8x19 192,1097 16x19 208,1097 8x19 216,1097 24x19 35,1087 290x39
 link 1 64,1211 52x21 116,1211 6x21 122,1211 6x21 129,1211 6x21 136,1211 20x21 155,1211 6x21 162,1211 46x21
@@ -88,14 +88,14 @@ text 35,286 16px "we"
 text 59,286 16px "fogeve kehe luwuson hederataweg"
 fill 59,288 248x1 [56, 105, 212, 255]
 text 307,286 16px "?"
-fill 35,313 582x199 [244, 244, 247, 255]
-border 35,313 582x199 [2.0, 2.0, 2.0, 2.0]
-text 178,359 22px "91% jiv kehe dujo cedinuhe!"
-text 94,397 15px "Kisuke ded kehe pucopac! Gata'z n fusuji ded 91% jiv kehe dujo"
-text 225,422 15px "cedinuhe bi tozu su Riwelu."
-fill 212,447 228x39 [34, 188, 102, 255]
-border 212,447 228x39 [10.0, 18.0, 10.0, 18.0]
-text 230,471 16px "Zac hipe gefimaba cur..."
+fill 35,313 530x199 [244, 244, 247, 255]
+border 35,313 530x199 [2.0, 2.0, 2.0, 2.0]
+text 152,359 22px "91% jiv kehe dujo cedinuhe!"
+text 68,397 15px "Kisuke ded kehe pucopac! Gata'z n fusuji ded 91% jiv kehe dujo"
+text 199,422 15px "cedinuhe bi tozu su Riwelu."
+fill 186,447 228x39 [34, 188, 102, 255]
+border 186,447 228x39 [10.0, 18.0, 10.0, 18.0]
+text 204,471 16px "Zac hipe gefimaba cur..."
 text 35,560 14px "Riwelu"
 text 523,560 14px "Riwelu"
 border 35,603 424x28 [0.0, 0.0, 1.0, 0.0]
@@ -135,7 +135,7 @@ text 248,1217 13px "9875 Futibo Ja."
 text 268,1239 13px "Hacul 9875"
 link 0 240,25 64x19 304,25 8x19 312,25 40x19 352,25 8x19
 link 1 59,268 48x26 107,268 8x26 115,268 32x26 147,268 8x26 155,268 56x26 211,268 8x26 219,268 88x26
-link 2 230,457 24x19 254,457 8x19 262,457 32x19 294,457 8x19 302,457 64x19 366,457 8x19 374,457 48x19 212,447 228x39
+link 2 204,457 24x19 228,457 8x19 236,457 32x19 268,457 8x19 276,457 64x19 340,457 8x19 348,457 48x19 186,447 228x39
 link 1 243,779 56x26 299,779 8x26 307,779 32x26
 link 1 240,916 64x19 304,916 8x19 312,916 16x19 328,916 8x19 336,916 24x19 222,906 156x39
 link 1 350,1009 52x21 402,1009 6x21 408,1009 6x21 415,1009 6x21 422,1009 20x21 441,1009 6x21 448,1009 46x21
@@ -156,14 +156,14 @@ text 200,286 16px "Ceco we"
 text 264,286 16px "fogeve kehe luwuson hederataweg"
 fill 264,288 248x1 [56, 105, 212, 255]
 text 512,286 16px "?"
-fill 200,313 552x199 [244, 244, 247, 255]
-border 200,313 552x199 [2.0, 2.0, 2.0, 2.0]
-text 328,359 22px "91% jiv kehe dujo cedinuhe!"
-text 244,397 15px "Kisuke ded kehe pucopac! Gata'z n fusuji ded 91% jiv kehe dujo"
-text 375,422 15px "cedinuhe bi tozu su Riwelu."
-fill 362,447 228x39 [34, 188, 102, 255]
-border 362,447 228x39 [10.0, 18.0, 10.0, 18.0]
-text 380,471 16px "Zac hipe gefimaba cur..."
+fill 200,313 500x199 [244, 244, 247, 255]
+border 200,313 500x199 [2.0, 2.0, 2.0, 2.0]
+text 302,359 22px "91% jiv kehe dujo cedinuhe!"
+text 236,397 15px "Kisuke ded kehe pucopac! Gata'z n fusuji ded 91% jiv kehe"
+text 330,422 15px "dujo cedinuhe bi tozu su Riwelu."
+fill 336,447 228x39 [34, 188, 102, 255]
+border 336,447 228x39 [10.0, 18.0, 10.0, 18.0]
+text 354,471 16px "Zac hipe gefimaba cur..."
 text 200,560 14px "Riwelu"
 text 658,560 14px "Riwelu"
 border 200,603 400x28 [0.0, 0.0, 1.0, 0.0]
@@ -203,7 +203,7 @@ text 398,1217 13px "9875 Futibo Ja."
 text 418,1239 13px "Hacul 9875"
 link 0 390,25 64x19 454,25 8x19 462,25 40x19 502,25 8x19
 link 1 264,268 48x26 312,268 8x26 320,268 32x26 352,268 8x26 360,268 56x26 416,268 8x26 424,268 88x26
-link 2 380,457 24x19 404,457 8x19 412,457 32x19 444,457 8x19 452,457 64x19 516,457 8x19 524,457 48x19 362,447 228x39
+link 2 354,457 24x19 378,457 8x19 386,457 32x19 418,457 8x19 426,457 64x19 490,457 8x19 498,457 48x19 336,447 228x39
 link 1 448,779 56x26 504,779 8x26 512,779 32x26
 link 1 390,916 64x19 454,916 8x19 462,916 16x19 478,916 8x19 486,916 24x19 372,906 156x39
 link 1 515,1009 52x21 567,1009 6x21 574,1009 6x21 580,1009 6x21 586,1009 20x21 606,1009 6x21 612,1009 46x21

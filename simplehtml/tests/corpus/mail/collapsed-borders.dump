@@ -1,0 +1,74 @@
+title: Some("Your timetable")
+lang: None
+bands: [0]
+
+== from 0px
+Document Block {size 14, Arial, margin [Px(16.0), Px(16.0), Px(16.0), Px(16.0)]}
+  Table Table {width Percent(100.0), border-box, margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)]}
+    Generic TableRowGroup {valign Middle}
+      Row TableRow {border [0.0, 0.0, 3.0, 0.0]}
+        ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
+          "Train"
+        ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
+          "Leaves"
+        ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
+          "Platform"
+    Generic TableRowGroup {valign Middle}
+      Row TableRow {border [0.0, 0.0, 1.0, 0.0]}
+        Cell cell 1x1 TableCell {align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
+          "Coast line"
+        Cell cell 1x1 TableCell {align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
+          "08:15"
+        Cell cell 1x1 TableCell {align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
+          "2"
+      Row TableRow {border [0.0, 0.0, 1.0, 0.0]}
+        Cell cell 1x1 TableCell {align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
+          "Hill line"
+        Cell cell 1x1 TableCell {align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
+          "08:40"
+        Cell cell 1x1 TableCell {align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
+          "5"
+      Row TableRow {border [0.0, 0.0, 1.0, 0.0]}
+        Cell cell 1x1 TableCell {align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
+          "Night mail"
+        Cell cell 1x1 TableCell {align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
+          "23:55"
+        Cell cell 1x1 TableCell {align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
+          "1"
+  LayoutTable Table {border-box, margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)], border [4.0, 4.0, 4.0, 4.0]}
+    Generic TableRowGroup {valign Middle}
+      Presentation TableRow
+        Presentation cell 1x2 TableCell {padding [Px(6.0), Px(10.0), Px(6.0), Px(10.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle}
+          "Morning"
+        Presentation cell 1x1 TableCell {padding [Px(6.0), Px(10.0), Px(6.0), Px(10.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle}
+          "Monday"
+        Presentation cell 1x1 TableCell {padding [Px(6.0), Px(10.0), Px(6.0), Px(10.0)], border [3.0, 3.0, 3.0, 3.0], valign Middle}
+          "Tuesday"
+        Presentation cell 1x1 TableCell {padding [Px(6.0), Px(10.0), Px(6.0), Px(10.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle}
+          "Wednesday"
+      Presentation TableRow
+        Presentation cell 2x1 TableCell {padding [Px(6.0), Px(10.0), Px(6.0), Px(10.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle}
+          "Two days, one ticket"
+        Presentation cell 1x1 TableCell {padding [Px(6.0), Px(10.0), Px(6.0), Px(10.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle}
+          "Maybe"
+      Presentation TableRow
+        Presentation cell 1x1 TableCell {padding [Px(6.0), Px(10.0), Px(6.0), Px(10.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle}
+          "Evening"
+        Presentation cell 1x1 TableCell {padding [Px(6.0), Px(10.0), Px(6.0), Px(10.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle}
+          "Closed"
+        Presentation cell 1x1 TableCell {padding [Px(6.0), Px(10.0), Px(6.0), Px(10.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle}
+          "Open"
+        Presentation cell 1x1 TableCell {padding [Px(6.0), Px(10.0), Px(6.0), Px(10.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle}
+          "Open"
+  LayoutTable Table {width Px(320.0), border-box, margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)], padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)], border [2.0, 2.0, 2.0, 2.0]}
+    Generic TableRowGroup {valign Middle}
+      Presentation TableRow
+        Presentation cell 1x1 TableCell {padding [Px(1.0), Px(1.0), Px(1.0), Px(1.0)], valign Middle}
+          "A box round one cell, its padding ignored."
+  LayoutTable Table {border-box, margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)], border [4.0, 4.0, 4.0, 4.0]}
+    Generic TableRowGroup {valign Middle}
+      Presentation TableRow
+        Presentation cell 1x1 TableCell {padding [Px(6.0), Px(10.0), Px(6.0), Px(10.0)], border [3.0, 3.0, 3.0, 3.0], valign Middle}
+          "First, on the right"
+        Presentation cell 1x1 TableCell {padding [Px(6.0), Px(10.0), Px(6.0), Px(10.0)], border [1.0, 1.0, 1.0, 1.0], valign Middle}
+          "Second"

@@ -34,13 +34,9 @@ text 44,980 16px "sabonokezeb kac sabonokezeb kubud"
 text 44,1004 16px "nur kuco wugobusi."
 fill 24,1064 312x177 [255, 255, 255, 255]
 text 44,1104 20px "Fewetut"
-border 44,1122 80x37 [1.0, 0.0, 0.0, 0.0]
 text 44,1145 16px "Torejis"
-border 124,1122 192x37 [1.0, 0.0, 0.0, 0.0]
 text 124,1145 16px "NET-9.5-gi-zamil"
-border 44,1158 80x62 [1.0, 0.0, 0.0, 0.0]
 text 44,1195 16px "Pegunaheme"
-border 124,1158 192x62 [1.0, 0.0, 0.0, 0.0]
 fill 126,1167 72x24 [232, 232, 237, 255]
 text 136,1182 13px "Zozetiki"
 fill 210,1167 59x24 [232, 232, 237, 255]
@@ -49,6 +45,8 @@ fill 126,1191 40x24 [232, 232, 237, 255]
 text 136,1207 13px "PAR"
 fill 178,1191 52x24 [232, 232, 237, 255]
 text 188,1207 13px "LUSAM"
+fill 44,1122 272x1 [232, 232, 237, 255]
+fill 44,1158 272x1 [232, 232, 237, 255]
 link 0 152,237 56x19 132,229 96x35
 == 600px
 size 600x947
@@ -78,13 +76,9 @@ text 44,688 16px "sabonokezeb, nur nagave curer muwezun, lo kuwi lo ketoba taru"
 text 44,712 16px "sabonokezeb kac sabonokezeb kubud nur kuco wugobusi."
 fill 24,771 552x153 [255, 255, 255, 255]
 text 44,812 20px "Fewetut"
-border 44,829 119x37 [1.0, 0.0, 0.0, 0.0]
 text 44,852 16px "Torejis"
-border 163,829 393x37 [1.0, 0.0, 0.0, 0.0]
 text 163,852 16px "NET-9.5-gi-zamil"
-border 44,866 119x38 [1.0, 0.0, 0.0, 0.0]
 text 44,890 16px "Pegunaheme"
-border 163,866 393x38 [1.0, 0.0, 0.0, 0.0]
 fill 165,874 72x24 [232, 232, 237, 255]
 text 175,890 13px "Zozetiki"
 fill 249,874 59x24 [232, 232, 237, 255]
@@ -93,6 +87,8 @@ fill 320,874 40x24 [232, 232, 237, 255]
 text 330,890 13px "PAR"
 fill 372,874 52x24 [232, 232, 237, 255]
 text 382,890 13px "LUSAM"
+fill 44,829 512x1 [232, 232, 237, 255]
+fill 44,866 512x1 [232, 232, 237, 255]
 link 0 176,136 56x19 156,128 96x35
 == 900px
 size 900x923
@@ -121,13 +117,9 @@ text 90,664 16px "Fevah guk vademidi mimi zivuguba, guva nur kajabug kac tigedak
 text 90,688 16px "curer muwezun, lo kuwi lo ketoba taru sabonokezeb kac sabonokezeb kubud nur kuco wugobusi."
 fill 70,747 760x153 [255, 255, 255, 255]
 text 90,788 20px "Fewetut"
-border 90,805 168x37 [1.0, 0.0, 0.0, 0.0]
 text 90,828 16px "Torejis"
-border 258,805 552x37 [1.0, 0.0, 0.0, 0.0]
 text 258,828 16px "NET-9.5-gi-zamil"
-border 90,842 168x38 [1.0, 0.0, 0.0, 0.0]
 text 90,866 16px "Pegunaheme"
-border 258,842 552x38 [1.0, 0.0, 0.0, 0.0]
 fill 260,850 72x24 [232, 232, 237, 255]
 text 270,866 13px "Zozetiki"
 fill 344,850 59x24 [232, 232, 237, 255]
@@ -136,4 +128,6 @@ fill 415,850 40x24 [232, 232, 237, 255]
 text 425,866 13px "PAR"
 fill 466,850 52x24 [232, 232, 237, 255]
 text 476,866 13px "LUSAM"
+fill 90,805 720x1 [232, 232, 237, 255]
+fill 90,842 720x1 [232, 232, 237, 255]
 link 0 222,136 56x19 202,128 96x35

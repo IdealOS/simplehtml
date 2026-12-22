@@ -4,16 +4,16 @@ bands: [0]
 
 == from 0px
 Document Block {color #5e5e5e, bg #ffffff, Arial, width Percent(100.0)}
-  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #ffffff, align Left, width Percent(100.0), valign Top}
           Generic Block {align Center}
-            LayoutTable Table {align Start, width Px(600.0)}
+            LayoutTable Table {align Start, width Px(600.0), border-box}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 TableCell {align Left, valign Top}
-                    LayoutTable Table {bg #232925, width Percent(100.0)}
+                    LayoutTable Table {bg #232925, width Percent(100.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {bg #232925, padding [Px(0.0), Px(0.0), Px(0.0), Px(30.0)], valign Middle}
@@ -35,7 +35,7 @@ Document Block {color #5e5e5e, bg #ffffff, Arial, width Percent(100.0)}
                             " "
                             Link Inline {color #2b934f} -> #
                               img Remote("https://example.com/7y16mjb9fmtpk8xaijfw2oo9hxzb8ll6b0djji119go0z0agdpb.gif") alt="zetekupet" NonexNone
-                    LayoutTable Table {bg #232925, width Percent(100.0)}
+                    LayoutTable Table {bg #232925, width Percent(100.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {padding [Px(0.0), Px(0.0), Px(0.0), Px(30.0)], valign Middle}
@@ -59,11 +59,11 @@ Document Block {color #5e5e5e, bg #ffffff, Arial, width Percent(100.0)}
                             Generic Block
                               Link InlineBlock {bg #2b934f, align Center, width Px(150.0)} -> https://example.com/04vx
                                 "Curosako Tatuwab"
-                    LayoutTable Table {bg #ebebeb, width Percent(100.0)}
+                    LayoutTable Table {bg #ebebeb, width Percent(100.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)], valign Middle}
-                            LayoutTable Table {width Percent(100.0)}
+                            LayoutTable Table {width Percent(100.0), border-box}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {valign Middle}
@@ -94,7 +94,7 @@ Document Block {color #5e5e5e, bg #ffffff, Arial, width Percent(100.0)}
                                     " Cetorudat,"
                                     br
                                     " Zujo Bepabep Tutu "
-                    LayoutTable Table {bg #2b934f, width Percent(100.0)}
+                    LayoutTable Table {bg #2b934f, width Percent(100.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {color #ffffff, bg #2b934f, size 14, align Center, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Middle}

@@ -9,7 +9,7 @@ image 10,34 137x47 node 19
 image 464,34 44x47 node 22
 image 515,34 38x47 node 25
 image 560,34 40x47 node 28
-fill 0,101 600x435 [247, 247, 247, 255]
+fill 0,101 600x436 [247, 247, 247, 255]
 text 100,185 32px "Pejaw hus caz weci tihok!"
 text 66,219 14px "Jo'fo sos hus wofu po wuka po weci cucal case karenoj. Ra cogaha fa"
 text 76,240 14px "jige weci tihok, nuwebu jige weci vipolew ci tetulase dah subihe"
@@ -29,13 +29,9 @@ text 324,412 18px "Depo Rubehoj"
 text 324,434 14px "Peberuz 88, 1501"
 text 324,478 18px "Tihok"
 text 324,499 14px "#82989"
-fill 0,536 600x527 [255, 255, 255, 255]
-border 0,536 600x527 [1.0, 0.0, 1.0, 0.0]
-border 20,587 300x27 [0.0, 0.0, 1.0, 0.0]
+fill 0,537 600x526 [255, 255, 255, 255]
 text 20,602 14px "Genu"
-border 320,587 163x27 [0.0, 0.0, 1.0, 0.0]
 text 320,602 14px "Wik"
-border 483,587 97x27 [0.0, 0.0, 1.0, 0.0]
 text 483,602 14px "Saval"
 border 20,634 112x94 [1.0, 1.0, 1.0, 1.0]
 image 21,635 110x92 node 114
@@ -49,20 +45,22 @@ text 145,769 14px "Miga Fizam"
 text 145,790 14px "Vijemi zetavu"
 text 320,769 14px "2"
 text 483,769 14px "$22.28"
-border 320,875 163x137 [1.0, 0.0, 0.0, 0.0]
 text 410,910 14px "Fiwemubu"
 text 445,940 14px "Noj"
 text 410,968 14px "Zibomusu"
 text 438,998 14px "Saval"
-border 483,875 97x137 [1.0, 0.0, 0.0, 0.0]
 text 483,910 14px "$68.84"
 text 483,940 14px "$4.28"
 text 483,968 14px "$2.65"
 text 483,998 14px "$84.22"
-fill 0,1063 600x134 [247, 247, 247, 255]
+fill 20,613 560x1 [204, 204, 204, 255]
+fill 320,875 260x1 [204, 204, 204, 255]
+fill 0,1062 600x134 [247, 247, 247, 255]
 text 262,1102 14px "Valuwor Hul"
 text 244,1124 14px "7940 Valuwor Wa"
 text 262,1144 14px "Balajokewe"
+fill 0,536 600x1 [229, 229, 229, 255]
+fill 0,1062 600x1 [229, 229, 229, 255]
 link 0 265,297 14x45 279,297 7x45 286,297 49x45 222,297 155x45
 == 600px
 size 600x1197
@@ -75,7 +73,7 @@ image 10,34 137x47 node 19
 image 464,34 44x47 node 22
 image 515,34 38x47 node 25
 image 560,34 40x47 node 28
-fill 0,101 600x435 [247, 247, 247, 255]
+fill 0,101 600x436 [247, 247, 247, 255]
 text 100,185 32px "Pejaw hus caz weci tihok!"
 text 66,219 14px "Jo'fo sos hus wofu po wuka po weci cucal case karenoj. Ra cogaha fa"
 text 76,240 14px "jige weci tihok, nuwebu jige weci vipolew ci tetulase dah subihe"
@@ -95,13 +93,9 @@ text 324,412 18px "Depo Rubehoj"
 text 324,434 14px "Peberuz 88, 1501"
 text 324,478 18px "Tihok"
 text 324,499 14px "#82989"
-fill 0,536 600x527 [255, 255, 255, 255]
-border 0,536 600x527 [1.0, 0.0, 1.0, 0.0]
-border 20,587 300x27 [0.0, 0.0, 1.0, 0.0]
+fill 0,537 600x526 [255, 255, 255, 255]
 text 20,602 14px "Genu"
-border 320,587 163x27 [0.0, 0.0, 1.0, 0.0]
 text 320,602 14px "Wik"
-border 483,587 97x27 [0.0, 0.0, 1.0, 0.0]
 text 483,602 14px "Saval"
 border 20,634 112x94 [1.0, 1.0, 1.0, 1.0]
 image 21,635 110x92 node 114
@@ -115,20 +109,22 @@ text 145,769 14px "Miga Fizam"
 text 145,790 14px "Vijemi zetavu"
 text 320,769 14px "2"
 text 483,769 14px "$22.28"
-border 320,875 163x137 [1.0, 0.0, 0.0, 0.0]
 text 410,910 14px "Fiwemubu"
 text 445,940 14px "Noj"
 text 410,968 14px "Zibomusu"
 text 438,998 14px "Saval"
-border 483,875 97x137 [1.0, 0.0, 0.0, 0.0]
 text 483,910 14px "$68.84"
 text 483,940 14px "$4.28"
 text 483,968 14px "$2.65"
 text 483,998 14px "$84.22"
-fill 0,1063 600x134 [247, 247, 247, 255]
+fill 20,613 560x1 [204, 204, 204, 255]
+fill 320,875 260x1 [204, 204, 204, 255]
+fill 0,1062 600x134 [247, 247, 247, 255]
 text 262,1102 14px "Valuwor Hul"
 text 244,1124 14px "7940 Valuwor Wa"
 text 262,1144 14px "Balajokewe"
+fill 0,536 600x1 [229, 229, 229, 255]
+fill 0,1062 600x1 [229, 229, 229, 255]
 link 0 265,297 14x45 279,297 7x45 286,297 49x45 222,297 155x45
 == 900px
 size 900x1197
@@ -141,7 +137,7 @@ image 160,34 137x47 node 19
 image 614,34 44x47 node 22
 image 665,34 38x47 node 25
 image 710,34 40x47 node 28
-fill 0,101 900x435 [247, 247, 247, 255]
+fill 0,101 900x436 [247, 247, 247, 255]
 text 250,185 32px "Pejaw hus caz weci tihok!"
 text 216,219 14px "Jo'fo sos hus wofu po wuka po weci cucal case karenoj. Ra cogaha fa"
 text 226,240 14px "jige weci tihok, nuwebu jige weci vipolew ci tetulase dah subihe"
@@ -161,13 +157,9 @@ text 474,412 18px "Depo Rubehoj"
 text 474,434 14px "Peberuz 88, 1501"
 text 474,478 18px "Tihok"
 text 474,499 14px "#82989"
-fill 0,536 900x527 [255, 255, 255, 255]
-border 0,536 900x527 [1.0, 0.0, 1.0, 0.0]
-border 170,587 300x27 [0.0, 0.0, 1.0, 0.0]
+fill 0,537 900x526 [255, 255, 255, 255]
 text 170,602 14px "Genu"
-border 470,587 163x27 [0.0, 0.0, 1.0, 0.0]
 text 470,602 14px "Wik"
-border 633,587 97x27 [0.0, 0.0, 1.0, 0.0]
 text 633,602 14px "Saval"
 border 170,634 112x94 [1.0, 1.0, 1.0, 1.0]
 image 171,635 110x92 node 114
@@ -181,18 +173,20 @@ text 295,769 14px "Miga Fizam"
 text 295,790 14px "Vijemi zetavu"
 text 470,769 14px "2"
 text 633,769 14px "$22.28"
-border 470,875 163x137 [1.0, 0.0, 0.0, 0.0]
 text 560,910 14px "Fiwemubu"
 text 595,940 14px "Noj"
 text 560,968 14px "Zibomusu"
 text 588,998 14px "Saval"
-border 633,875 97x137 [1.0, 0.0, 0.0, 0.0]
 text 633,910 14px "$68.84"
 text 633,940 14px "$4.28"
 text 633,968 14px "$2.65"
 text 633,998 14px "$84.22"
-fill 0,1063 900x134 [247, 247, 247, 255]
+fill 170,613 560x1 [204, 204, 204, 255]
+fill 470,875 260x1 [204, 204, 204, 255]
+fill 0,1062 900x134 [247, 247, 247, 255]
 text 412,1102 14px "Valuwor Hul"
 text 394,1124 14px "7940 Valuwor Wa"
 text 412,1144 14px "Balajokewe"
+fill 0,536 900x1 [229, 229, 229, 255]
+fill 0,1062 900x1 [229, 229, 229, 255]
 link 0 415,297 14x45 429,297 7x45 436,297 49x45 372,297 155x45

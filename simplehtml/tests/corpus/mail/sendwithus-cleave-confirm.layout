@@ -2,7 +2,6 @@
 size 360x862
 fill 0,0 360x862 [255, 255, 255, 255]
 fill 0,0 600x862 [255, 255, 255, 255]
-border 0,50 181x762 [0.0, 1.0, 0.0, 0.0]
 image 0,194 40x31 node 14
 text 0,259 16px "Fogizow Ne"
 text 0,283 16px "2603 Resog Gubi"
@@ -30,12 +29,12 @@ fill 211,629 355x34 [249, 249, 249, 255]
 text 216,651 16px "Davobelo Neru"
 text 221,690 16px "Fucipe, 55pu Mehe 2359"
 image 292,757 213x48 node 99
+fill 180,50 1x762 [217, 218, 218, 255]
 link 0 324,399 150x35
 == 600px
 size 600x862
 fill 0,0 600x862 [255, 255, 255, 255]
 fill 0,0 600x862 [255, 255, 255, 255]
-border 0,50 181x762 [0.0, 1.0, 0.0, 0.0]
 image 0,194 40x31 node 14
 text 0,259 16px "Fogizow Ne"
 text 0,283 16px "2603 Resog Gubi"
@@ -63,12 +62,12 @@ fill 211,629 355x34 [249, 249, 249, 255]
 text 216,651 16px "Davobelo Neru"
 text 221,690 16px "Fucipe, 55pu Mehe 2359"
 image 292,757 213x48 node 99
+fill 180,50 1x762 [217, 218, 218, 255]
 link 0 324,399 150x35
 == 900px
 size 900x862
 fill 0,0 900x862 [255, 255, 255, 255]
 fill 0,0 900x862 [255, 255, 255, 255]
-border 150,50 181x762 [0.0, 1.0, 0.0, 0.0]
 image 150,194 40x31 node 14
 text 150,259 16px "Fogizow Ne"
 text 150,283 16px "2603 Resog Gubi"
@@ -96,4 +95,5 @@ fill 361,629 355x34 [249, 249, 249, 255]
 text 366,651 16px "Davobelo Neru"
 text 371,690 16px "Fucipe, 55pu Mehe 2359"
 image 442,757 213x48 node 99
+fill 330,50 1x762 [217, 218, 218, 255]
 link 0 474,399 150x35

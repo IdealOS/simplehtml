@@ -15,10 +15,9 @@ text 274,231 14px "£12.99"
 text 44,264 14px "Field Notes (3-pack)"
 text 226,264 14px "2"
 text 274,264 14px "£19.00"
-border 36,276 223x35 [2.0, 0.0, 0.0, 0.0]
 text 44,299 14px "Total"
-border 259,276 65x35 [2.0, 0.0, 0.0, 0.0]
 text 274,299 14px "£31.99"
+fill 36,276 288x2 [34, 34, 34, 255]
 text 36,347 13px "Questions? Reply to this email or visit"
 text 296,347 13px "our"
 fill 296,348 20x1 [26, 115, 232, 255]
@@ -43,10 +42,9 @@ text 514,231 14px "£12.99"
 text 44,264 14px "Field Notes (3-pack)"
 text 378,264 14px "2"
 text 514,264 14px "£19.00"
-border 36,276 409x35 [2.0, 0.0, 0.0, 0.0]
 text 44,299 14px "Total"
-border 445,276 119x35 [2.0, 0.0, 0.0, 0.0]
 text 514,299 14px "£31.99"
+fill 36,276 528x2 [34, 34, 34, 255]
 text 36,347 13px "Questions? Reply to this email or visit"
 text 296,347 13px "our help pages"
 fill 296,348 91x1 [26, 115, 232, 255]
@@ -69,10 +67,9 @@ text 676,231 14px "£12.99"
 text 182,264 14px "Field Notes (3-pack)"
 text 531,264 14px "2"
 text 676,264 14px "£19.00"
-border 174,276 428x35 [2.0, 0.0, 0.0, 0.0]
 text 182,299 14px "Total"
-border 602,276 124x35 [2.0, 0.0, 0.0, 0.0]
 text 676,299 14px "£31.99"
+fill 174,276 552x2 [34, 34, 34, 255]
 text 174,347 13px "Questions? Reply to this email or visit"
 text 434,347 13px "our help pages"
 fill 434,348 91x1 [26, 115, 232, 255]

@@ -30,7 +30,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
         "What happens to archived mail?"
       Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
         "It stays in All Mail."
-    Table Table
+    Table Table {border-box}
       Caption TableCaption {align Center}
         "Shortcuts"
       Generic TableRowGroup {valign Middle}

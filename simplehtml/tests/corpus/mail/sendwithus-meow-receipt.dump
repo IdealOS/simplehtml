@@ -4,34 +4,34 @@ bands: [0, 597]
 
 == from 0px
 Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Percent(100.0), border-box}
-  LayoutTable Table {bg #f0f0f0, width Percent(100.0), valign Top}
+  LayoutTable Table {bg #f0f0f0, width Percent(100.0), border-box, valign Top}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow {valign Top}
         Presentation cell 1x1 TableCell {valign Top}
           Generic Block {align Center, width Percent(100.0)}
-            LayoutTable Table {bg #fefefe, width Percent(95.0), margin [Px(0.0), Auto, Px(0.0), Auto], valign Top}
+            LayoutTable Table {bg #fefefe, width Percent(95.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], valign Top}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow {align Left, valign Top}
                   Presentation cell 1x1 TableCell {valign Top}
-                    Table Table {bg #f0f0f0, width Percent(100.0), valign Top}
+                    Table Table {bg #f0f0f0, width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-            LayoutTable Table {bg #fefefe, width Percent(95.0), margin [Px(0.0), Auto, Px(0.0), Auto], valign Top}
+            LayoutTable Table {bg #fefefe, width Percent(95.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], valign Top}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow {align Left, valign Top}
                   Presentation cell 1x1 TableCell {valign Top}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
@@ -39,11 +39,11 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                       Link Inline {color #f7931d, align Left} -> https://example.com/mbncu
                                         img Remote("https://example.com/pmbh8npowx17jznauz2njd3s8sunyacd2ug7hgaqlhey2upgcs9t5u8fabtruu15bo2lle.png") alt="Mala" NonexNone {clear Both, padding [Px(15.0), Px(0.0), Px(0.0), Px(0.0)]}
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {bg #212121, width Percent(100.0), valign Top}
+                    Table Table {bg #212121, width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
@@ -52,21 +52,21 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     Generic Block {align Center, width Percent(100.0)}
                                       img Remote("https://example.com/chxy88fzghvgih26krfuplsxm51bdqkmyhuyd93hte2tw0q03k8qwodwrxsq76qeisy2k.png") alt="Vetumijo Ripuf" NonexNone {clear Both, margin [Px(0.0), Auto, Px(0.0), Auto], valign Middle}
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
@@ -77,177 +77,177 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     Separator Block {clear Both, margin [Px(20.0), Auto, Px(20.0), Auto], border [0.0, 0.0, 1.0, 0.0]}
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table None {width Px(0.0), valign Top}
+                    Table None {width Px(0.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     Generic Inline {weight 700}
                                       "Lubi"
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     Generic Inline {weight 700}
                                       "Zawoh"
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     Generic Inline {weight 700}
                                       "Faluvubi"
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     Generic Inline {weight 700}
                                       "Vet"
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     Generic Inline {weight 700}
                                       "Zumab"
-                    LayoutTable Table {width Percent(100.0), valign Top}
+                    LayoutTable Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow {valign Top}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " Motuma 1 "
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " $9.30 "
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " 1 "
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " $9.72 "
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " $9.30 "
-                    LayoutTable Table {width Percent(100.0), valign Top}
+                    LayoutTable Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow {valign Top}
-                    Table Table {size 0, width Percent(100.0), valign Top}
+                    Table Table {size 0, width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {size 15, width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                                     Separator Block {clear Both, margin [Px(20.0), Auto, Px(20.0), Auto], border [0.0, 0.0, 1.0, 0.0]}
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " Motuma 9 "
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " $8.30 "
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " 1 "
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " $9.72 "
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " $8.30 "
-                    Table None {width Px(0.0), valign Top}
+                    Table None {width Px(0.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                                     Separator Block {clear Both, margin [Px(20.0), Auto, Px(20.0), Auto], border [0.0, 0.0, 1.0, 0.0]}
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " Zumab "
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     Generic Inline {weight 700}
                                       "$8.54"
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
@@ -258,25 +258,25 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                         Link InlineBlock {color #ffffff, bg #f7931d, size 16, weight 700, Sans, width Px(160.0)} -> #
                                           "Hotu Jeno Tacejid"
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-  LayoutTable Table {bg #fefefe, align Center, width Px(580.0), margin [Px(0.0), Auto, Px(0.0), Auto], valign Top}
+  LayoutTable Table {bg #fefefe, align Center, width Px(580.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], valign Top}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow {align Left, valign Top}
         Presentation cell 1x1 TableCell {valign Top}
-          Table Table {bg #f0f0f0, width Percent(100.0), valign Top}
+          Table Table {bg #f0f0f0, width Percent(100.0), border-box, valign Top}
             Generic TableRowGroup {valign Middle}
               Row TableRow {valign Top}
                 ColumnHeader cell 1x1 InlineBlock {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                  Table Table {width Percent(100.0), valign Top}
+                  Table Table {width Percent(100.0), border-box, valign Top}
                     Generic TableRowGroup {valign Middle}
                       Row TableRow {valign Top}
                         ColumnHeader cell 1x1 TableCell {valign Middle}
@@ -286,34 +286,34 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
 
 == from 597px
 Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Percent(100.0), border-box}
-  LayoutTable Table {bg #f0f0f0, width Percent(100.0), valign Top}
+  LayoutTable Table {bg #f0f0f0, width Percent(100.0), border-box, valign Top}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow {valign Top}
         Presentation cell 1x1 TableCell {valign Top}
           Generic Block {align Center, width Percent(100.0)}
-            LayoutTable Table {bg #fefefe, width Px(580.0), margin [Px(0.0), Auto, Px(0.0), Auto], valign Top}
+            LayoutTable Table {bg #fefefe, width Px(580.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], valign Top}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow {align Left, valign Top}
                   Presentation cell 1x1 TableCell {valign Top}
-                    Table Table {bg #f0f0f0, width Percent(100.0), valign Top}
+                    Table Table {bg #f0f0f0, width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {width Px(564.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-            LayoutTable Table {bg #fefefe, width Px(580.0), margin [Px(0.0), Auto, Px(0.0), Auto], valign Top}
+            LayoutTable Table {bg #fefefe, width Px(580.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], valign Top}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow {align Left, valign Top}
                   Presentation cell 1x1 TableCell {valign Top}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {width Px(564.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
@@ -321,11 +321,11 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                       Link Inline {color #f7931d, align Left} -> https://example.com/mbncu
                                         img Remote("https://example.com/pmbh8npowx17jznauz2njd3s8sunyacd2ug7hgaqlhey2upgcs9t5u8fabtruu15bo2lle.png") alt="Mala" NonexNone {clear Both, width Px(170.0), padding [Px(15.0), Px(0.0), Px(0.0), Px(0.0)]}
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {bg #212121, width Percent(100.0), valign Top}
+                    Table Table {bg #212121, width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {width Px(564.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
@@ -334,21 +334,21 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     Generic Block {align Center, width Percent(100.0)}
                                       img Remote("https://example.com/chxy88fzghvgih26krfuplsxm51bdqkmyhuyd93hte2tw0q03k8qwodwrxsq76qeisy2k.png") alt="Vetumijo Ripuf" NonexNone {clear Both, margin [Px(0.0), Auto, Px(0.0), Auto], valign Middle}
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {width Px(564.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {width Px(564.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
@@ -359,177 +359,177 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                     br
                                     Separator Block {clear Both, margin [Px(20.0), Auto, Px(20.0), Auto], border [0.0, 0.0, 1.0, 0.0]}
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {width Px(177.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     Generic Inline {weight 700}
                                       "Lubi"
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     Generic Inline {weight 700}
                                       "Zawoh"
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     Generic Inline {weight 700}
                                       "Faluvubi"
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     Generic Inline {weight 700}
                                       "Vet"
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     Generic Inline {weight 700}
                                       "Zumab"
-                    LayoutTable Table {width Percent(100.0), valign Top}
+                    LayoutTable Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow {valign Top}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {width Px(177.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " Motuma 1 "
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " $9.30 "
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " 1 "
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " $9.72 "
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " $9.30 "
-                    LayoutTable Table {width Percent(100.0), valign Top}
+                    LayoutTable Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow {valign Top}
-                    Table None {size 0, width Px(0.0), valign Top}
+                    Table None {size 0, width Px(0.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {size 15, width Px(564.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                                     Separator Block {clear Both, margin [Px(20.0), Auto, Px(20.0), Auto], border [0.0, 0.0, 1.0, 0.0]}
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {width Px(177.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " Motuma 9 "
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " $8.30 "
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " 1 "
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " $9.72 "
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " $8.30 "
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {width Px(564.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                                     Separator Block {clear Both, margin [Px(20.0), Auto, Px(20.0), Auto], border [0.0, 0.0, 1.0, 0.0]}
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {width Px(177.33333), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(8.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " Zumab "
                           ColumnHeader cell 1x1 TableCell {width Px(80.66667), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(8.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     Generic Inline {weight 700}
                                       "$8.54"
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {width Px(564.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
@@ -540,25 +540,25 @@ Document Block {color #0a0a0a, bg #f0f0f0, size 15, Arial, align Left, width Per
                                         Link InlineBlock {color #ffffff, bg #f7931d, size 16, weight 700, Sans, width Px(160.0)} -> #
                                           "Hotu Jeno Tacejid"
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-                    Table Table {width Percent(100.0), valign Top}
+                    Table Table {width Percent(100.0), border-box, valign Top}
                       Generic TableRowGroup {valign Middle}
                         Row TableRow {valign Top}
                           ColumnHeader cell 1x1 TableCell {width Px(564.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                            Table Table {width Percent(100.0), valign Top}
+                            Table Table {width Percent(100.0), border-box, valign Top}
                               Generic TableRowGroup {valign Middle}
                                 Row TableRow {valign Top}
                                   ColumnHeader cell 1x1 TableCell {valign Middle}
                                     " \u{a0} "
                                   ColumnHeader cell 1x1 TableCell {width Px(0.0), valign Middle}
-  LayoutTable Table {bg #fefefe, align Center, width Px(580.0), margin [Px(0.0), Auto, Px(0.0), Auto], valign Top}
+  LayoutTable Table {bg #fefefe, align Center, width Px(580.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto], valign Top}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow {align Left, valign Top}
         Presentation cell 1x1 TableCell {valign Top}
-          Table Table {bg #f0f0f0, width Percent(100.0), valign Top}
+          Table Table {bg #f0f0f0, width Percent(100.0), border-box, valign Top}
             Generic TableRowGroup {valign Middle}
               Row TableRow {valign Top}
                 ColumnHeader cell 1x1 TableCell {width Px(564.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(16.0), Px(16.0), Px(16.0)], valign Middle}
-                  Table Table {width Percent(100.0), valign Top}
+                  Table Table {width Percent(100.0), border-box, valign Top}
                     Generic TableRowGroup {valign Middle}
                       Row TableRow {valign Top}
                         ColumnHeader cell 1x1 TableCell {valign Middle}

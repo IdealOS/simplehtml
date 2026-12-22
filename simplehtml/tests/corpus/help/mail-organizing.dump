@@ -9,7 +9,7 @@ Document Block {color #222222, Sans, margin [Px(16.0), Px(16.0), Px(16.0), Px(16
     "Organizing"
   Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
     "The buttons above an open conversation act on all of its messages."
-  Table Table
+  Table Table {border-box}
     Generic TableRowGroup {valign Middle}
       Row TableRow {bg #f1f1f1}
         ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(6.0), Px(6.0), Px(6.0), Px(6.0)], valign Middle}

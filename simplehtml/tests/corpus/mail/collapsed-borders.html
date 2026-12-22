@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><title>Your timetable</title><style>
+body { font-family: Arial, sans-serif; font-size: 14px; margin: 16px }
+table { border-collapse: collapse; margin: 0 0 16px }
+.rules { width: 100% }
+.rules td, .rules th { padding: 8px; text-align: left }
+.rules thead tr { border-bottom: 3px solid #1a5fb4 }
+.rules tbody tr { border-bottom: 1px solid #c0bfbc }
+.rules tbody tr:nth-child(even) { background: #f6f5f4 }
+.grid { border: 4px solid #241f31 }
+.grid td { border: 1px solid #9a9996; padding: 6px 10px }
+.grid .now { border: 3px solid #e01b24 }
+.grid .maybe { border: 1px dashed #9a9996 }
+.box { border: 2px dashed #2ec27e; padding: 30px; width: 320px }
+</style></head><body>
+<table class="rules"><thead><tr><th>Train</th><th>Leaves</th><th>Platform</th></tr></thead>
+<tbody><tr><td>Coast line</td><td>08:15</td><td>2</td></tr><tr><td>Hill line</td><td>08:40</td><td>5</td></tr>
+<tr><td>Night mail</td><td>23:55</td><td>1</td></tr></tbody></table>
+<table class="grid"><tr><td rowspan="2">Morning</td><td>Monday</td><td class="now">Tuesday</td><td>Wednesday</td></tr>
+<tr><td colspan="2">Two days, one ticket</td><td class="maybe">Maybe</td></tr>
+<tr><td>Evening</td><td>Closed</td><td>Open</td><td>Open</td></tr></table>
+<table class="box"><tr><td>A box round one cell, its padding ignored.</td></tr></table>
+<table class="grid" dir="rtl"><tr><td class="now">First, on the right</td><td>Second</td></tr></table>
+</body></html>

@@ -4,14 +4,14 @@ bands: [0, 641]
 
 == from 0px
 Document Block {bg #f4f5f6, Arial}
-  Presentation Table {bg #f4f5f6, width Percent(100.0)}
+  Presentation Table {bg #f4f5f6, width Percent(100.0), border-box}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {valign Top}
           "\u{a0}"
         Presentation cell 1x1 TableCell {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(8.0), Px(0.0), Px(0.0), Px(0.0)], valign Top}
           Generic Block {border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
-            Presentation Table {bg #ffffff, width Percent(100.0), border [1.0, 0.0, 1.0, 0.0]}
+            Presentation Table {bg #ffffff, width Percent(100.0), border-box, border [1.0, 0.0, 1.0, 0.0]}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 TableCell {border-box, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Top}
@@ -23,7 +23,7 @@ Document Block {bg #f4f5f6, Arial}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {align Left, padding [Px(0.0), Px(0.0), Px(16.0), Px(0.0)], valign Top}
-                            Presentation Table {align Start, width Percent(100.0)}
+                            Presentation Table {align Start, width Percent(100.0), border-box}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {bg #0867ec, align Center, valign Top}
@@ -34,7 +34,7 @@ Document Block {bg #f4f5f6, Arial}
                     Paragraph Block {margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)]}
                       "Zeve dica! Pusi ti havep."
             Generic Block {align Center, clear Both, width Percent(100.0), padding [Px(24.0), Px(0.0), Px(0.0), Px(0.0)]}
-              Presentation Table {width Percent(100.0)}
+              Presentation Table {width Percent(100.0), border-box}
                 Generic TableRowGroup {valign Middle}
                   Presentation TableRow
                     Presentation cell 1x1 TableCell {color #9a9ea6, valign Top}
@@ -56,14 +56,14 @@ Document Block {bg #f4f5f6, Arial}
 
 == from 641px
 Document Block {bg #f4f5f6, Arial}
-  Presentation Table {bg #f4f5f6, width Percent(100.0)}
+  Presentation Table {bg #f4f5f6, width Percent(100.0), border-box}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {valign Top}
           "\u{a0}"
         Presentation cell 1x1 TableCell {width Px(600.0), margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(24.0), Px(0.0), Px(0.0), Px(0.0)], valign Top}
           Generic Block {border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
-            Presentation Table {bg #ffffff, width Percent(100.0), border [1.0, 1.0, 1.0, 1.0]}
+            Presentation Table {bg #ffffff, width Percent(100.0), border-box, border [1.0, 1.0, 1.0, 1.0]}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 TableCell {border-box, padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)], valign Top}
@@ -75,7 +75,7 @@ Document Block {bg #f4f5f6, Arial}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {align Left, padding [Px(0.0), Px(0.0), Px(16.0), Px(0.0)], valign Top}
-                            Presentation Table {align Start}
+                            Presentation Table {align Start, border-box}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {bg #0867ec, align Center, valign Top}
@@ -86,7 +86,7 @@ Document Block {bg #f4f5f6, Arial}
                     Paragraph Block {margin [Px(0.0), Px(0.0), Px(16.0), Px(0.0)]}
                       "Zeve dica! Pusi ti havep."
             Generic Block {align Center, clear Both, width Percent(100.0), padding [Px(24.0), Px(0.0), Px(0.0), Px(0.0)]}
-              Presentation Table {width Percent(100.0)}
+              Presentation Table {width Percent(100.0), border-box}
                 Generic TableRowGroup {valign Middle}
                   Presentation TableRow
                     Presentation cell 1x1 TableCell {color #9a9ea6, valign Top}

@@ -114,16 +114,16 @@ text 35,2441 16px "Zaj [Rugepig Furu] cagural fitu ti"
 text 35,2467 16px "jikuso zetijez su guvi sib."
 border 35,2494 290x2 [1.0, 1.0, 1.0, 1.0]
 text 35,2524 22px "Rozopego Bufe"
-fill 35,2546 342x250 [244, 244, 247, 255]
-border 35,2546 342x250 [2.0, 2.0, 2.0, 2.0]
-text 112,2591 22px "50% fad weha siza"
-text 156,2618 22px "jefeboke!"
-text 82,2656 15px "Godufi lul weha cagural! Nuda'h f"
-text 67,2680 15px "sebuje lul 50% fad weha siza jefeboke"
-text 138,2705 15px "lu tege ga Werumi."
-fill 61,2730 290x39 [34, 188, 102, 255]
-border 61,2730 290x39 [10.0, 18.0, 10.0, 18.0]
-text 110,2754 16px "Jid cije rozopego vav..."
+fill 35,2546 290x250 [244, 244, 247, 255]
+border 35,2546 290x250 [2.0, 2.0, 2.0, 2.0]
+text 86,2591 22px "50% fad weha siza"
+text 130,2618 22px "jefeboke!"
+text 64,2656 15px "Godufi lul weha cagural! Nuda'h"
+text 68,2680 15px "f sebuje lul 50% fad weha siza"
+text 79,2705 15px "jefeboke lu tege ga Werumi."
+fill 61,2730 238x39 [34, 188, 102, 255]
+border 61,2730 238x39 [10.0, 18.0, 10.0, 18.0]
+text 84,2754 16px "Jid cije rozopego vav..."
 border 35,2803 290x2 [1.0, 1.0, 1.0, 1.0]
 text 35,2833 22px "Viserah Rawaw"
 border 35,2854 290x2 [1.0, 1.0, 1.0, 1.0]
@@ -149,7 +149,7 @@ link 2 124,1323 56x19 180,1323 8x19 188,1323 48x19 35,1313 290x39
 link 2 124,1382 56x19 180,1382 8x19 188,1382 48x19 35,1372 290x39
 link 3 35,1901 56x19 91,1901 8x19 99,1901 32x19 131,1901 8x19 139,1901 40x19
 link 3 35,2035 40x19 75,2035 8x19 83,2035 64x19
-link 2 110,2740 24x19 134,2740 8x19 142,2740 32x19 174,2740 8x19 182,2740 64x19 246,2740 8x19 254,2740 48x19 61,2730 290x39
+link 2 84,2740 24x19 108,2740 8x19 116,2740 32x19 148,2740 8x19 156,2740 64x19 220,2740 8x19 228,2740 48x19 61,2730 238x39
 link 3 38,3174 39x21
 == 600px
 size 600x2818
@@ -249,14 +249,14 @@ text 35,1981 16px "kola. Zaj [Rugepig Furu] cagural fitu ti jikuso zetijez su gu
 text 35,2007 16px "sib."
 border 35,2034 530x2 [1.0, 1.0, 1.0, 1.0]
 text 35,2064 22px "Rozopego Bufe"
-fill 35,2085 582x199 [244, 244, 247, 255]
-border 35,2085 582x199 [2.0, 2.0, 2.0, 2.0]
-text 178,2131 22px "50% fad weha siza jefeboke!"
-text 94,2169 15px "Godufi lul weha cagural! Nuda'h f sebuje lul 50% fad weha siza"
-text 225,2193 15px "jefeboke lu tege ga Werumi."
-fill 212,2219 228x39 [34, 188, 102, 255]
-border 212,2219 228x39 [10.0, 18.0, 10.0, 18.0]
-text 230,2243 16px "Jid cije rozopego vav..."
+fill 35,2085 530x199 [244, 244, 247, 255]
+border 35,2085 530x199 [2.0, 2.0, 2.0, 2.0]
+text 152,2131 22px "50% fad weha siza jefeboke!"
+text 68,2169 15px "Godufi lul weha cagural! Nuda'h f sebuje lul 50% fad weha siza"
+text 199,2193 15px "jefeboke lu tege ga Werumi."
+fill 186,2219 228x39 [34, 188, 102, 255]
+border 186,2219 228x39 [10.0, 18.0, 10.0, 18.0]
+text 204,2243 16px "Jid cije rozopego vav..."
 border 35,2292 530x2 [1.0, 1.0, 1.0, 1.0]
 text 35,2322 22px "Viserah Rawaw"
 border 35,2343 530x2 [1.0, 1.0, 1.0, 1.0]
@@ -279,7 +279,7 @@ link 2 244,1115 56x19 300,1115 8x19 308,1115 48x19 226,1105 148x39
 link 2 244,1173 56x19 300,1173 8x19 308,1173 48x19 226,1163 148x39
 link 3 35,1614 56x19 91,1614 8x19 99,1614 32x19 131,1614 8x19 139,1614 40x19
 link 3 35,1710 40x19 75,1710 8x19 83,1710 64x19
-link 2 230,2229 24x19 254,2229 8x19 262,2229 32x19 294,2229 8x19 302,2229 64x19 366,2229 8x19 374,2229 48x19 212,2219 228x39
+link 2 204,2229 24x19 228,2229 8x19 236,2229 32x19 268,2229 8x19 276,2229 64x19 340,2229 8x19 348,2229 48x19 186,2219 228x39
 link 3 38,2589 39x21
 == 900px
 size 900x2818
@@ -379,14 +379,14 @@ text 200,1981 16px "ha fakopa sib kola. Zaj [Rugepig Furu] cagural fitu ti jikus
 text 200,2007 16px "zetijez su guvi sib."
 border 200,2034 500x2 [1.0, 1.0, 1.0, 1.0]
 text 200,2064 22px "Rozopego Bufe"
-fill 200,2085 552x199 [244, 244, 247, 255]
-border 200,2085 552x199 [2.0, 2.0, 2.0, 2.0]
-text 328,2131 22px "50% fad weha siza jefeboke!"
-text 244,2169 15px "Godufi lul weha cagural! Nuda'h f sebuje lul 50% fad weha siza"
-text 375,2193 15px "jefeboke lu tege ga Werumi."
-fill 362,2219 228x39 [34, 188, 102, 255]
-border 362,2219 228x39 [10.0, 18.0, 10.0, 18.0]
-text 380,2243 16px "Jid cije rozopego vav..."
+fill 200,2085 500x199 [244, 244, 247, 255]
+border 200,2085 500x199 [2.0, 2.0, 2.0, 2.0]
+text 302,2131 22px "50% fad weha siza jefeboke!"
+text 236,2169 15px "Godufi lul weha cagural! Nuda'h f sebuje lul 50% fad weha"
+text 330,2193 15px "siza jefeboke lu tege ga Werumi."
+fill 336,2219 228x39 [34, 188, 102, 255]
+border 336,2219 228x39 [10.0, 18.0, 10.0, 18.0]
+text 354,2243 16px "Jid cije rozopego vav..."
 border 200,2292 500x2 [1.0, 1.0, 1.0, 1.0]
 text 200,2322 22px "Viserah Rawaw"
 border 200,2343 500x2 [1.0, 1.0, 1.0, 1.0]
@@ -409,5 +409,5 @@ link 2 394,1115 56x19 450,1115 8x19 458,1115 48x19 376,1105 148x39
 link 2 394,1173 56x19 450,1173 8x19 458,1173 48x19 376,1163 148x39
 link 3 200,1614 56x19 256,1614 8x19 264,1614 32x19 296,1614 8x19 304,1614 40x19
 link 3 200,1710 40x19 240,1710 8x19 248,1710 64x19
-link 2 380,2229 24x19 404,2229 8x19 412,2229 32x19 444,2229 8x19 452,2229 64x19 516,2229 8x19 524,2229 48x19 362,2219 228x39
+link 2 354,2229 24x19 378,2229 8x19 386,2229 32x19 418,2229 8x19 426,2229 64x19 490,2229 8x19 498,2229 48x19 336,2219 228x39
 link 3 203,2589 39x21
