@@ -11,4 +11,7 @@ fuzz_target!(|data: &[u8]| {
     simplehtml_fuzz::save_html("normalize", &html, &WIDTHS);
     let doc = simplehtml::normalize(&html);
     simplehtml_fuzz::check(&doc, &WIDTHS, &|_| None);
+    // And as a web page, which reads more CSS.
+    let doc = simplehtml::normalize_web(&html, None, &simplehtml::Limits::default());
+    simplehtml_fuzz::check(&doc, &WIDTHS, &|_| None);
 });

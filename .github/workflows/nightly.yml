@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [normalize, css, layout_doc, email, resize]
+        target: [normalize, css, layout_doc, email, web, resize]
     defaults:
       run:
         working-directory: simplehtml/fuzz

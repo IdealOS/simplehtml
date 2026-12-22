@@ -1172,6 +1172,9 @@ pub fn fitting_width(
     let _span = tracing::info_span!("layout.fitting_width").entered();
     let view = view.clamp(1.0, crate::style::MAX_LENGTH);
     let mut e = Engine::new(doc, view, measure, image_size, kept);
+    // Absolute boxes aren't in the flow, so the page isn't as wide as they
+    // are, nor are the widths kept for the layout that comes next.
+    e.find_positioned();
     let (min, _) = e.contribution(0);
     e.keep(kept);
     view.max(min.ceil()).min(crate::style::MAX_LENGTH)
@@ -3066,12 +3069,12 @@ impl<'a> Engine<'a> {
 
     // ---- Positioned boxes ----
 
-    /// Finds whether a first-party page has positioned boxes, and its
+    /// Finds whether a first-party or web page has positioned boxes, and its
     /// absolutely positioned ones and the containing block of each: quickly
     /// nothing, in a page without any.
     fn find_positioned(&mut self) {
         let doc = self.doc;
-        if doc.profile != crate::Profile::FirstParty {
+        if !doc.profile.page_styles() {
             return;
         }
         self.layered = doc.styles.iter().any(|s| s.position().is_some());

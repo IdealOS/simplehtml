@@ -13,6 +13,7 @@ resized does, gives what a fresh layout gives.
 | `css` | a style sheet, then (after a NUL) an inline style, on a page of email elements |
 | `layout_doc` | a tree built straight from the bytes, as a misbehaving normalizer worker could send; trees `validate` refuses are skipped |
 | `email` | HTML from a grammar of nested layout tables, inline styles, media queries and any `display` on anything (`src/email.rs`) |
+| `web` | the same grammar with flexbox, grid and positioning on anything, as a web page (`Profile::Web`) |
 | `resize` | a page of the test and perf corpus, a run of widths as a window being resized goes through, and its pictures' sizes: guards every cache layout keeps between widths (the cache oracle) on real pages |
 
 ## Running

@@ -136,7 +136,7 @@ fn page(url: &str, start: &str) -> Result<(String, Doc), String> {
             Some(base) => with_stylesheets(&html, &base),
             None => html,
         };
-        return Ok((at.clone(), simplehtml::normalize_at(&html, Some(&at), &Limits::default())));
+        return Ok((at.clone(), simplehtml::normalize_web(&html, Some(&at), &Limits::default())));
     }
     let path = url.strip_prefix("file://").unwrap_or(url);
     let size = std::fs::metadata(path).map_err(|e| e.to_string())?.len();
@@ -144,7 +144,10 @@ fn page(url: &str, start: &str) -> Result<(String, Doc), String> {
         return Err(format!("{size} bytes is more than {MOST_PAGE}"));
     }
     let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
-    Ok((format!("file://{path}"), simplehtml::normalize(&String::from_utf8_lossy(&bytes))))
+    Ok((
+        format!("file://{path}"),
+        simplehtml::normalize_web(&String::from_utf8_lossy(&bytes), None, &Limits::default()),
+    ))
 }
 
 /// `html` with each of its `<link rel="stylesheet">`s for the screen

@@ -38,6 +38,10 @@ of our own ([`tests/ahem`](../simplehtml/tests/ahem/README.md)).
 **First-party** pages ship with an app (`Profile::FirstParty`). "Partly" is
 explained in the notes.
 
+**Web pages** (`Profile::Web`, as in the browser example) are as the
+first-party column says under Layout and Painting, and as the untrusted one
+says everywhere else.
+
 ### HTML
 
 | Feature | Untrusted | First-party | Notes |

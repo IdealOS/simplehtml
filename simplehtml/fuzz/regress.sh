@@ -12,7 +12,7 @@ artifact=$(cd "$(dirname "$2")" && pwd)/$(basename "$2")
 here=$(cd "$(dirname "$0")" && pwd)
 case $target in
     layout_doc | resize) out="$here/../tests/regressions/$name.tree.json" ;;
-    normalize | css | email) out="$here/../tests/regressions/$name.html" ;;
+    normalize | css | email | web) out="$here/../tests/regressions/$name.html" ;;
     *) echo "no target $target" >&2; exit 2 ;;
 esac
 # The input still crashes until it's fixed: the run's own result doesn't matter.

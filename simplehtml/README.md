@@ -63,6 +63,11 @@ for a GPU, a CPU rasterizer, a PDF or a terminal.
   Its submit buttons send `--name`, for the host to send the values to its
   app. Password, file and other fields are left out, as they are in mail.
 - Untrusted pages get no positioning, grid or forms.
+- Web pages (`Profile::Web`, made by `normalize_web`, for a page from the web
+  shown as a page of its own) get all the CSS first-party pages do but
+  `:hover` and `:focus`, and nothing else of theirs: no commands, dialogs,
+  popovers, forms, host elements or link schemes, and the limits of untrusted
+  ones. `position: fixed` and `sticky` aren't laid out in any.
 
 ## Example
 

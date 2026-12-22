@@ -1525,7 +1525,7 @@ impl Style {
         }
     }
 
-    /// Whether this style has what only first-party pages get (flexbox and
+    /// Whether this style has what only first-party and web pages get (flexbox and
     /// [`Extras`]).
     pub fn first_party_only(&self) -> bool {
         self.display == Display::Flex || self.flex.is_some() || self.extras.is_some()
@@ -1991,7 +1991,7 @@ impl Style {
         }
     }
 
-    /// [`Style::apply`], with what first-party documents get besides:
+    /// [`Style::apply`], with what first-party and web documents get besides:
     /// flexbox. Anything else goes to `apply`.
     pub fn apply_first_party(&mut self, name: &str, value: &str, parent_size: f32) {
         let lower = value.trim().to_ascii_lowercase();

@@ -31,6 +31,7 @@ cargo run --release -p browser -- https://example.com/
 - **Dark mode:** Cmd-D turns pages dark too, with `simplehtml::theme`.
 - **`--png FILE`:** loads the page, draws the window to a PNG and quits.
 
-Pages from the web are untrusted (`Profile::Untrusted`); the start page and
-error pages are the browser's own. The window code is shared with the other
+Pages from the web are `Profile::Web`: laid out with flexbox, grid and
+positioning, and otherwise as limited as mail is. The start page and error
+pages are the browser's own. The window code is shared with the other
 examples, in [`../viewer`](../viewer).

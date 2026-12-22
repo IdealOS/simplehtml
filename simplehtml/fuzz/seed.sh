@@ -1,12 +1,12 @@
 #!/bin/sh
 # Seeds the fuzz targets' corpora from the test corpus, so fuzzing starts from
 # real email rather than from nothing: whole pages for `normalize`, their
-# style sheets for `css`; and from the regressions, the pages that once broke. `layout_doc` and `email` read bytes as choices, not
+# style sheets for `css`; and from the regressions, the pages that once broke. `layout_doc`, `email` and `web` read bytes as choices, not
 # text, so they start empty and grow their own. Run from anywhere.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 pages="$here/../tests/corpus"
-mkdir -p "$here/corpus/normalize" "$here/corpus/css" "$here/corpus/layout_doc" "$here/corpus/email" "$here/corpus/resize"
+mkdir -p "$here/corpus/normalize" "$here/corpus/css" "$here/corpus/layout_doc" "$here/corpus/email" "$here/corpus/web" "$here/corpus/resize"
 find "$pages" -name '*.html' | while read -r page; do
     name=$(basename "$(dirname "$page")")-$(basename "$page" .html)
     cp "$page" "$here/corpus/normalize/$name"
