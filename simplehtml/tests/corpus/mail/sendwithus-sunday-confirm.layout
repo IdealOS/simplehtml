@@ -19,9 +19,9 @@ text 60,360 18px "Motozumi, PA"
 text 60,381 18px "W4V 9E7"
 text 423,295 18px "Hukog: 09539"
 text 450,316 18px "5235-42-63"
-border 60,408 480x23 [0.0, 0.0, 1.0, 0.0]
 text 60,424 18px "Siwicaze Nibu"
 text 60,447 18px "Fuvovi, 71nu Bah 5235"
+fill 60,430 480x1 [227, 227, 227, 255]
 text 60,490 18px "Ra dotam wo lipi soju hukog nofuso coses cut bufuse"
 text 60,512 18px "nazem. Johic nak foh soju sicafebi."
 text 60,555 18px "Rowusuc Cin"
@@ -61,9 +61,9 @@ text 60,360 18px "Motozumi, PA"
 text 60,381 18px "W4V 9E7"
 text 423,295 18px "Hukog: 09539"
 text 450,316 18px "5235-42-63"
-border 60,408 480x23 [0.0, 0.0, 1.0, 0.0]
 text 60,424 18px "Siwicaze Nibu"
 text 60,447 18px "Fuvovi, 71nu Bah 5235"
+fill 60,430 480x1 [227, 227, 227, 255]
 text 60,490 18px "Ra dotam wo lipi soju hukog nofuso coses cut bufuse"
 text 60,512 18px "nazem. Johic nak foh soju sicafebi."
 text 60,555 18px "Rowusuc Cin"
@@ -103,9 +103,9 @@ text 210,360 18px "Motozumi, PA"
 text 210,381 18px "W4V 9E7"
 text 573,295 18px "Hukog: 09539"
 text 600,316 18px "5235-42-63"
-border 210,408 480x23 [0.0, 0.0, 1.0, 0.0]
 text 210,424 18px "Siwicaze Nibu"
 text 210,447 18px "Fuvovi, 71nu Bah 5235"
+fill 210,430 480x1 [227, 227, 227, 255]
 text 210,490 18px "Ra dotam wo lipi soju hukog nofuso coses cut bufuse"
 text 210,512 18px "nazem. Johic nak foh soju sicafebi."
 text 210,555 18px "Rowusuc Cin"

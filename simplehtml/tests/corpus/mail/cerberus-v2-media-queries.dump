@@ -4,15 +4,15 @@ bands: [0, 601]
 
 == from 0px
 Document Block {bg #222222, width Percent(100.0)}
-  LayoutTable Table {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+  LayoutTable Table {bg #222222, width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {valign Middle}
-          LayoutTable Table {width Percent(100.0), margin [Auto, Auto, Auto, Auto]}
+          LayoutTable Table {width Percent(100.0), border-box, margin [Auto, Auto, Auto, Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
-                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
@@ -25,7 +25,7 @@ Document Block {bg #222222, width Percent(100.0)}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
                           "\u{a0}"
-                  LayoutTable Table {bg #ffffff, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {bg #ffffff, width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {align Center, valign Middle}
@@ -35,11 +35,11 @@ Document Block {bg #222222, width Percent(100.0)}
                           " Tuni duw muv fuziborij, dicosu tuhin do, logavuj lete. Ziga fuziborij, temu we fuziborij pimutiret, fici repa pucuvo losawe, gutan jokehiw tero muhono mi ner. Bicume do pebara ke tero veduneb wemerez wa do bonife. Vanel mivu biweso gelot. Nubidubahufi kiwopubi wawec fuziborij metatica wa murak wa buluzugoh jepul we wojife kosemim. "
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {valign Middle}
-                          LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                          LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {padding [Px(0.0), Percent(4.0), Px(0.0), Percent(4.0)], valign Middle}
-                                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                                     Generic TableRowGroup {valign Middle}
                                       Presentation TableRow
                                         Presentation cell 1x1 TableCell {color #666666, size 15, Sans, align Center, width Percent(48.0), padding [Percent(4.0), Px(0.0), Percent(4.0), Px(0.0)], valign Top}
@@ -50,7 +50,7 @@ Document Block {bg #222222, width Percent(100.0)}
                                           " Bonife fici zelu, biweso mivu tolaporiwoke h, lujunobi do cohab. "
                                           br
                                           br
-                                          LayoutTable Table {margin [Auto, Auto, Auto, Auto]}
+                                          LayoutTable Table {border-box, margin [Auto, Auto, Auto, Auto]}
                                             Generic TableRowGroup {valign Middle}
                                               Presentation TableRow
                                                 Presentation cell 1x1 TableCell {bg #222222, valign Middle}
@@ -67,7 +67,7 @@ Document Block {bg #222222, width Percent(100.0)}
                                           " Bonife fici zelu, biweso mivu tolaporiwoke h, lujunobi do cohab. "
                                           br
                                           br
-                                          LayoutTable Table {margin [Auto, Auto, Auto, Auto]}
+                                          LayoutTable Table {border-box, margin [Auto, Auto, Auto, Auto]}
                                             Generic TableRowGroup {valign Middle}
                                               Presentation TableRow
                                                 Presentation cell 1x1 TableCell {bg #222222, valign Middle}
@@ -76,7 +76,7 @@ Document Block {bg #222222, width Percent(100.0)}
                                                       "H Bulihu"
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {padding [Percent(4.0), Percent(4.0), Percent(4.0), Percent(4.0)], valign Middle}
-                          LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                          LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {width Px(160.0), valign Top}
@@ -90,7 +90,7 @@ Document Block {bg #222222, width Percent(100.0)}
                                   " Bicume do pebara ke tero veduneb wemerez wa do bonife. Vanel mivu biweso gelot. Nubidubahufi kiwopubi wawec fuziborij metatica wa murak wa buluzugoh jepul we wojife kosemim. "
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {padding [Percent(4.0), Percent(4.0), Percent(4.0), Percent(4.0)], valign Middle}
-                          LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                          LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {width Px(160.0), valign Top}
@@ -104,7 +104,7 @@ Document Block {bg #222222, width Percent(100.0)}
                                   " Bicume do pebara ke tero veduneb wemerez wa do bonife. Vanel mivu biweso gelot. Nubidubahufi kiwopubi wawec fuziborij metatica wa murak wa buluzugoh jepul we wojife kosemim. "
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {width Percent(92.0), padding [Percent(4.0), Percent(4.0), Percent(4.0), Percent(4.0)], valign Middle}
-                          LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                          LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {color #333333, size 15, weight 700, Sans, align Left, padding [Px(10.0), Px(0.0), Px(10.0), Px(0.0)], border [0.0, 0.0, 1.0, 0.0], valign Top}
@@ -154,15 +154,15 @@ Document Block {bg #222222, width Percent(100.0)}
 
 == from 601px
 Document Block {bg #222222, width Percent(100.0)}
-  LayoutTable Table {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+  LayoutTable Table {bg #222222, width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {valign Middle}
-          LayoutTable Table {width Px(600.0), margin [Auto, Auto, Auto, Auto]}
+          LayoutTable Table {width Px(600.0), border-box, margin [Auto, Auto, Auto, Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
-                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
@@ -175,7 +175,7 @@ Document Block {bg #222222, width Percent(100.0)}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
                           "\u{a0}"
-                  LayoutTable Table {bg #ffffff, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {bg #ffffff, width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {align Center, valign Middle}
@@ -185,11 +185,11 @@ Document Block {bg #222222, width Percent(100.0)}
                           " Tuni duw muv fuziborij, dicosu tuhin do, logavuj lete. Ziga fuziborij, temu we fuziborij pimutiret, fici repa pucuvo losawe, gutan jokehiw tero muhono mi ner. Bicume do pebara ke tero veduneb wemerez wa do bonife. Vanel mivu biweso gelot. Nubidubahufi kiwopubi wawec fuziborij metatica wa murak wa buluzugoh jepul we wojife kosemim. "
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {valign Middle}
-                          LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                          LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {padding [Px(0.0), Percent(4.0), Px(0.0), Percent(4.0)], valign Middle}
-                                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                                     Generic TableRowGroup {valign Middle}
                                       Presentation TableRow
                                         Presentation cell 1x1 TableCell {color #666666, size 15, Sans, align Center, width Percent(48.0), padding [Percent(4.0), Px(0.0), Percent(4.0), Px(0.0)], valign Top}
@@ -200,7 +200,7 @@ Document Block {bg #222222, width Percent(100.0)}
                                           " Bonife fici zelu, biweso mivu tolaporiwoke h, lujunobi do cohab. "
                                           br
                                           br
-                                          LayoutTable Table {margin [Auto, Auto, Auto, Auto]}
+                                          LayoutTable Table {border-box, margin [Auto, Auto, Auto, Auto]}
                                             Generic TableRowGroup {valign Middle}
                                               Presentation TableRow
                                                 Presentation cell 1x1 TableCell {bg #222222, valign Middle}
@@ -217,7 +217,7 @@ Document Block {bg #222222, width Percent(100.0)}
                                           " Bonife fici zelu, biweso mivu tolaporiwoke h, lujunobi do cohab. "
                                           br
                                           br
-                                          LayoutTable Table {margin [Auto, Auto, Auto, Auto]}
+                                          LayoutTable Table {border-box, margin [Auto, Auto, Auto, Auto]}
                                             Generic TableRowGroup {valign Middle}
                                               Presentation TableRow
                                                 Presentation cell 1x1 TableCell {bg #222222, valign Middle}
@@ -226,7 +226,7 @@ Document Block {bg #222222, width Percent(100.0)}
                                                       "H Bulihu"
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {padding [Percent(4.0), Percent(4.0), Percent(4.0), Percent(4.0)], valign Middle}
-                          LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                          LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {width Px(160.0), valign Top}
@@ -240,7 +240,7 @@ Document Block {bg #222222, width Percent(100.0)}
                                   " Bicume do pebara ke tero veduneb wemerez wa do bonife. Vanel mivu biweso gelot. Nubidubahufi kiwopubi wawec fuziborij metatica wa murak wa buluzugoh jepul we wojife kosemim. "
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {padding [Percent(4.0), Percent(4.0), Percent(4.0), Percent(4.0)], valign Middle}
-                          LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                          LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {width Px(160.0), valign Top}
@@ -254,7 +254,7 @@ Document Block {bg #222222, width Percent(100.0)}
                                   " Bicume do pebara ke tero veduneb wemerez wa do bonife. Vanel mivu biweso gelot. Nubidubahufi kiwopubi wawec fuziborij metatica wa murak wa buluzugoh jepul we wojife kosemim. "
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {width Percent(92.0), padding [Percent(4.0), Percent(4.0), Percent(4.0), Percent(4.0)], valign Middle}
-                          LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                          LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {color #333333, size 15, weight 700, Sans, align Left, padding [Px(10.0), Px(0.0), Px(10.0), Px(0.0)], border [0.0, 0.0, 1.0, 0.0], valign Top}

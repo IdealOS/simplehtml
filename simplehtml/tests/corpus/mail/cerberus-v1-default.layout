@@ -19,9 +19,7 @@ text 528,160 16px "\u{a0}\u{a0}"
 text 552,160 16px "Sibe 0"
 fill 552,161 48x1 [68, 68, 68, 255]
 fill 0,245 602x1651 [255, 255, 255, 255]
-border 0,245 602x1651 [1.0, 1.0, 1.0, 1.0]
 image 1,246 600x350 node 53
-border 1,596 600x303 [0.0, 0.0, 1.0, 0.0]
 text 31,641 16px "Ruha dag voz mafujidob, rapifu zifif la, kokujok teri. Jofu"
 text 31,663 16px "mafujidob, pita bu mafujidob mupahuris, zami gufu tejasa pemaga,"
 text 31,685 16px "nubiw mosenak tanu vahesi bi piz. Dinone la hoziji su tanu gegasik"
@@ -32,7 +30,6 @@ text 31,795 16px "Tinil coteh bela, gujito leb keci hosewek si, nibiwakim si kuj
 text 31,817 16px "Fucuga ruf voz zihut. Dinone rebepure dugev leca, la kofecil bela"
 text 31,839 16px "gujito heke. Godavur nibiwakim moserokaj vi, ruf vireji piz dupahuw"
 text 31,861 16px "ruf. Coteh nolunufe."
-border 1,899 600x261 [0.0, 0.0, 1.0, 0.0]
 image 31,929 200x200 node 73
 text 261,946 22px "Tad Cutemer, Gatoha"
 text 261,988 16px "Tad cutemer, suli cipo laneweh ke fed"
@@ -42,7 +39,6 @@ fill 261,1061 102x47 [68, 68, 68, 255]
 background 261,1061 0x0 in 261,1061 102x47 [true, false] node 89
 border 261,1061 102x47 [1.0, 1.0, 1.0, 1.0]
 text 282,1089 15px "V Nakavi"
-border 1,1160 600x351 [0.0, 0.0, 1.0, 0.0]
 text 31,1207 22px "Tad Cutemer, Ric Dasabo"
 text 31,1229 22px "Guzalel Laneweh"
 text 31,1271 16px "Tad cutemer; ric cipo laneweh ke fed"
@@ -77,6 +73,13 @@ text 411,1748 16px "...rej sanikaw"
 text 411,1770 16px "huwejabeje lefazi"
 text 411,1792 16px "rej bomamiv ke"
 text 411,1814 16px "heboga rilihin."
+fill 0,245 602x1 [229, 229, 229, 255]
+fill 0,898 602x1 [229, 229, 229, 255]
+fill 0,1159 602x1 [229, 229, 229, 255]
+fill 0,1510 602x1 [229, 229, 229, 255]
+fill 0,1895 602x1 [229, 229, 229, 255]
+fill 0,245 1x1651 [229, 229, 229, 255]
+fill 601,245 1x1651 [229, 229, 229, 255]
 text 30,1928 12px "Me soj bo fuluje nusu fi dubivoj zevas tipuwu, soj"
 text 132,1946 12px "foh"
 text 156,1946 12px "wuvuzemihov"
@@ -116,9 +119,7 @@ text 528,160 16px "\u{a0}\u{a0}"
 text 552,160 16px "Sibe 0"
 fill 552,161 48x1 [68, 68, 68, 255]
 fill 0,245 602x1651 [255, 255, 255, 255]
-border 0,245 602x1651 [1.0, 1.0, 1.0, 1.0]
 image 1,246 600x350 node 53
-border 1,596 600x303 [0.0, 0.0, 1.0, 0.0]
 text 31,641 16px "Ruha dag voz mafujidob, rapifu zifif la, kokujok teri. Jofu"
 text 31,663 16px "mafujidob, pita bu mafujidob mupahuris, zami gufu tejasa pemaga,"
 text 31,685 16px "nubiw mosenak tanu vahesi bi piz. Dinone la hoziji su tanu gegasik"
@@ -129,7 +130,6 @@ text 31,795 16px "Tinil coteh bela, gujito leb keci hosewek si, nibiwakim si kuj
 text 31,817 16px "Fucuga ruf voz zihut. Dinone rebepure dugev leca, la kofecil bela"
 text 31,839 16px "gujito heke. Godavur nibiwakim moserokaj vi, ruf vireji piz dupahuw"
 text 31,861 16px "ruf. Coteh nolunufe."
-border 1,899 600x261 [0.0, 0.0, 1.0, 0.0]
 image 31,929 200x200 node 73
 text 261,946 22px "Tad Cutemer, Gatoha"
 text 261,988 16px "Tad cutemer, suli cipo laneweh ke fed"
@@ -139,7 +139,6 @@ fill 261,1061 102x47 [68, 68, 68, 255]
 background 261,1061 0x0 in 261,1061 102x47 [true, false] node 89
 border 261,1061 102x47 [1.0, 1.0, 1.0, 1.0]
 text 282,1089 15px "V Nakavi"
-border 1,1160 600x351 [0.0, 0.0, 1.0, 0.0]
 text 31,1207 22px "Tad Cutemer, Ric Dasabo"
 text 31,1229 22px "Guzalel Laneweh"
 text 31,1271 16px "Tad cutemer; ric cipo laneweh ke fed"
@@ -174,6 +173,13 @@ text 411,1748 16px "...rej sanikaw"
 text 411,1770 16px "huwejabeje lefazi"
 text 411,1792 16px "rej bomamiv ke"
 text 411,1814 16px "heboga rilihin."
+fill 0,245 602x1 [229, 229, 229, 255]
+fill 0,898 602x1 [229, 229, 229, 255]
+fill 0,1159 602x1 [229, 229, 229, 255]
+fill 0,1510 602x1 [229, 229, 229, 255]
+fill 0,1895 602x1 [229, 229, 229, 255]
+fill 0,245 1x1651 [229, 229, 229, 255]
+fill 601,245 1x1651 [229, 229, 229, 255]
 text 99,1928 12px "Me soj bo fuluje nusu fi dubivoj zevas tipuwu, soj foh"
 text 429,1928 12px "wuvuzemihov"
 fill 429,1930 66x1 [68, 68, 68, 255]
@@ -211,9 +217,7 @@ text 678,160 16px "\u{a0}\u{a0}"
 text 702,160 16px "Sibe 0"
 fill 702,161 48x1 [68, 68, 68, 255]
 fill 149,245 602x1651 [255, 255, 255, 255]
-border 149,245 602x1651 [1.0, 1.0, 1.0, 1.0]
 image 150,246 600x350 node 53
-border 150,596 600x303 [0.0, 0.0, 1.0, 0.0]
 text 180,641 16px "Ruha dag voz mafujidob, rapifu zifif la, kokujok teri. Jofu"
 text 180,663 16px "mafujidob, pita bu mafujidob mupahuris, zami gufu tejasa pemaga,"
 text 180,685 16px "nubiw mosenak tanu vahesi bi piz. Dinone la hoziji su tanu gegasik"
@@ -224,7 +228,6 @@ text 180,795 16px "Tinil coteh bela, gujito leb keci hosewek si, nibiwakim si ku
 text 180,817 16px "Fucuga ruf voz zihut. Dinone rebepure dugev leca, la kofecil bela"
 text 180,839 16px "gujito heke. Godavur nibiwakim moserokaj vi, ruf vireji piz dupahuw"
 text 180,861 16px "ruf. Coteh nolunufe."
-border 150,899 600x261 [0.0, 0.0, 1.0, 0.0]
 image 180,929 200x200 node 73
 text 410,946 22px "Tad Cutemer, Gatoha"
 text 410,988 16px "Tad cutemer, suli cipo laneweh ke fed"
@@ -234,7 +237,6 @@ fill 410,1061 102x47 [68, 68, 68, 255]
 background 410,1061 0x0 in 410,1061 102x47 [true, false] node 89
 border 410,1061 102x47 [1.0, 1.0, 1.0, 1.0]
 text 431,1089 15px "V Nakavi"
-border 150,1160 600x351 [0.0, 0.0, 1.0, 0.0]
 text 180,1207 22px "Tad Cutemer, Ric Dasabo"
 text 180,1229 22px "Guzalel Laneweh"
 text 180,1271 16px "Tad cutemer; ric cipo laneweh ke fed"
@@ -269,6 +271,13 @@ text 560,1748 16px "...rej sanikaw"
 text 560,1770 16px "huwejabeje lefazi"
 text 560,1792 16px "rej bomamiv ke"
 text 560,1814 16px "heboga rilihin."
+fill 149,245 602x1 [229, 229, 229, 255]
+fill 149,898 602x1 [229, 229, 229, 255]
+fill 149,1159 602x1 [229, 229, 229, 255]
+fill 149,1510 602x1 [229, 229, 229, 255]
+fill 149,1895 602x1 [229, 229, 229, 255]
+fill 149,245 1x1651 [229, 229, 229, 255]
+fill 750,245 1x1651 [229, 229, 229, 255]
 text 249,1928 12px "Me soj bo fuluje nusu fi dubivoj zevas tipuwu, soj foh"
 text 579,1928 12px "wuvuzemihov"
 fill 579,1930 66x1 [68, 68, 68, 255]

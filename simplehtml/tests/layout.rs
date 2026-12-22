@@ -1593,3 +1593,73 @@ fn an_empty_list_item_has_room_for_its_marker() {
     let markers: Vec<f32> = texts(&l).iter().filter(|t| t.2 == "•").map(|t| t.1).collect();
     assert_eq!(markers[..3], [14.8, 34.8, 54.8], "on the lines' baselines");
 }
+
+/// The solid bars drawn, as (rectangle, red): the borders in the tests below.
+fn bars(l: &Layout) -> Vec<([f32; 4], u8)> {
+    l.paints
+        .iter()
+        .filter_map(|p| match p {
+            Paint::Fill { rect, color, .. } => Some(([rect.x, rect.y, rect.w, rect.h], color.0[0])),
+            _ => None,
+        })
+        .collect()
+}
+
+/// Collapsed borders are each drawn once, a row's as one line; the widest
+/// wins, and is drawn last, over the ends of the others.
+#[test]
+fn collapsed_borders_are_drawn_once_the_strongest_on_top() {
+    let (doc, l) = lay(
+        "<body style='margin:0;line-height:20px'><table style='border-collapse:collapse;border:1px solid #100000'>\
+         <tr style='border-bottom:2px solid #200000'><td style='padding:0;width:50px'>a<td style='padding:0;width:50px'>b\
+         <tr><td style='padding:0;border-right:4px solid #300000'>c<td style='padding:0'>d</table></body>",
+        400.0,
+    );
+    // Half the outer lines is in the cells and half outside them, so the
+    // first column is 0.5 to 51. (`c` is narrower, for all its 4 px line.)
+    let w = 0.5 + 50.5 + 50.5 + 0.5;
+    let y = 0.5 + 0.5 + 20.0 + 1.0;
+    let bottom = y + 1.0 + 20.0 + 0.5;
+    assert_eq!(
+        bars(&l),
+        [
+            ([0.0, 0.0, w, 1.0], 0x10),
+            ([0.0, bottom - 0.5, w, 1.0], 0x10),
+            ([0.0, 0.0, 1.0, bottom + 0.5], 0x10),
+            ([w - 1.0, 0.0, 1.0, bottom + 0.5], 0x10),
+            ([0.0, y - 1.0, w, 2.0], 0x20),
+            ([51.0 - 2.0, y - 1.0, 4.0, bottom + 0.5 - y + 1.0], 0x30),
+        ]
+    );
+    assert!(!l.paints.iter().any(|p| matches!(p, Paint::Border { .. })), "no cell draws its own");
+    l.check(&doc).unwrap();
+}
+
+/// No border crosses a cell that spans the line it's on, whoever asks for it.
+#[test]
+fn collapsed_borders_go_round_cells_that_span() {
+    let (_, l) = lay(
+        "<body style='margin:0;line-height:20px'><style>td{padding:0;width:40px}tr{border:2px solid #400000}</style>\
+         <table style='border-collapse:collapse'><tr><td rowspan=2>a<td>b<tr><td>c<tr><td colspan=2>d</table></body>",
+        400.0,
+    );
+    let across: Vec<_> = bars(&l).into_iter().filter(|b| b.0[3] == 2.0).map(|b| (b.0[1], b.0[2])).collect();
+    // Under `b`, only half way: `a` goes on past it.
+    let half = across.iter().filter(|b| b.1 < 60.0).count();
+    assert_eq!((across.len(), half), (4, 1), "{across:?}");
+}
+
+/// A few cells spanning a huge grid don't have its every line worked out:
+/// their borders are left as they are.
+#[test]
+fn a_huge_grid_of_few_cells_keeps_its_borders_apart() {
+    let rows = "<tr><td colspan=1000>x".repeat(200);
+    let (doc, l) = lay(
+        &format!(
+            "<style>td{{border:1px solid}}table{{border-collapse:collapse}}</style><table>{rows}</table>"
+        ),
+        400.0,
+    );
+    assert_eq!(l.paints.iter().filter(|p| matches!(p, Paint::Border { .. })).count(), 200);
+    l.check(&doc).unwrap();
+}

@@ -21,8 +21,7 @@ text 514,278 14px "bu"
 text 111,300 14px "vom devo tekuvusur. Gani gop daza nis're wala mesagiz!"
 fill 222,336 155x45 [255, 111, 111, 255]
 text 276,362 14px "Cobazuf"
-fill 0,441 600x628 [255, 255, 255, 255]
-border 0,441 600x628 [1.0, 0.0, 1.0, 0.0]
+fill 0,441 600x626 [255, 255, 255, 255]
 text 78,518 24px "Kolub gop tase lu nit mowidono duhid!"
 border 20,556 260x437 [1.0, 1.0, 1.0, 1.0]
 image 21,557 258x258 node 80
@@ -44,6 +43,8 @@ fill 0,1068 600x134 [247, 247, 247, 255]
 text 262,1108 14px "Rinecuz Sit"
 text 244,1129 14px "2037 Rinecuz Ne"
 text 262,1150 14px "Lihudozimi"
+fill 0,441 600x1 [229, 229, 229, 255]
+fill 0,1067 600x1 [229, 229, 229, 255]
 link 0 276,336 49x45 222,336 155x45
 link 0 118,931 28x45 146,931 7x45 154,931 28x45 36,931 228x45
 link 0 418,907 28x45 446,907 7x45 454,907 28x45 336,907 228x45
@@ -70,8 +71,7 @@ text 514,278 14px "bu"
 text 111,300 14px "vom devo tekuvusur. Gani gop daza nis're wala mesagiz!"
 fill 222,336 155x45 [255, 111, 111, 255]
 text 276,362 14px "Cobazuf"
-fill 0,441 600x628 [255, 255, 255, 255]
-border 0,441 600x628 [1.0, 0.0, 1.0, 0.0]
+fill 0,441 600x626 [255, 255, 255, 255]
 text 78,518 24px "Kolub gop tase lu nit mowidono duhid!"
 border 20,556 260x437 [1.0, 1.0, 1.0, 1.0]
 image 21,557 258x258 node 80
@@ -93,6 +93,8 @@ fill 0,1068 600x134 [247, 247, 247, 255]
 text 262,1108 14px "Rinecuz Sit"
 text 244,1129 14px "2037 Rinecuz Ne"
 text 262,1150 14px "Lihudozimi"
+fill 0,441 600x1 [229, 229, 229, 255]
+fill 0,1067 600x1 [229, 229, 229, 255]
 link 0 276,336 49x45 222,336 155x45
 link 0 118,931 28x45 146,931 7x45 154,931 28x45 36,931 228x45
 link 0 418,907 28x45 446,907 7x45 454,907 28x45 336,907 228x45
@@ -119,8 +121,7 @@ text 664,278 14px "bu"
 text 261,300 14px "vom devo tekuvusur. Gani gop daza nis're wala mesagiz!"
 fill 372,336 155x45 [255, 111, 111, 255]
 text 426,362 14px "Cobazuf"
-fill 0,441 900x628 [255, 255, 255, 255]
-border 0,441 900x628 [1.0, 0.0, 1.0, 0.0]
+fill 0,441 900x626 [255, 255, 255, 255]
 text 228,518 24px "Kolub gop tase lu nit mowidono duhid!"
 border 170,556 260x437 [1.0, 1.0, 1.0, 1.0]
 image 171,557 258x258 node 80
@@ -142,6 +143,8 @@ fill 0,1068 900x134 [247, 247, 247, 255]
 text 412,1108 14px "Rinecuz Sit"
 text 394,1129 14px "2037 Rinecuz Ne"
 text 412,1150 14px "Lihudozimi"
+fill 0,441 900x1 [229, 229, 229, 255]
+fill 0,1067 900x1 [229, 229, 229, 255]
 link 0 426,336 49x45 372,336 155x45
 link 0 268,931 28x45 296,931 7x45 304,931 28x45 186,931 228x45
 link 0 568,907 28x45 596,907 7x45 604,907 28x45 486,907 228x45

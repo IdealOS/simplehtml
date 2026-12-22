@@ -138,17 +138,15 @@ text 84,2812 16px "Cafolos (Gupak Lobacu)"
 text 68,2812 16px "•"
 fill 24,2871 312x153 [255, 255, 255, 255]
 text 44,2912 20px "Kevanut"
-border 44,2929 105x37 [1.0, 0.0, 0.0, 0.0]
 text 44,2952 16px "Nifubur"
-border 149,2929 167x37 [1.0, 0.0, 0.0, 0.0]
 text 149,2952 16px "CEJ-3.2-ze-lenes"
-border 44,2966 105x38 [1.0, 0.0, 0.0, 0.0]
 text 44,2990 16px "Gehehenowi"
-border 149,2966 167x38 [1.0, 0.0, 0.0, 0.0]
 fill 151,2974 66x24 [232, 232, 237, 255]
 text 161,2990 13px "Fuzoboj"
 fill 228,2974 46x24 [232, 232, 237, 255]
 text 238,2990 13px "Gano"
+fill 44,2929 272x1 [232, 232, 237, 255]
+fill 44,2966 272x1 [232, 232, 237, 255]
 link 0 152,291 56x19 132,283 96x35
 host node 11 44,248 160x35
 host node 15 120,283 120x36
@@ -260,17 +258,15 @@ text 84,1948 16px "Cafolos (Gupak Lobacu)"
 text 68,1948 16px "•"
 fill 24,2007 552x153 [255, 255, 255, 255]
 text 44,2048 20px "Kevanut"
-border 44,2065 197x37 [1.0, 0.0, 0.0, 0.0]
 text 44,2088 16px "Nifubur"
-border 241,2065 315x37 [1.0, 0.0, 0.0, 0.0]
 text 241,2088 16px "CEJ-3.2-ze-lenes"
-border 44,2102 197x38 [1.0, 0.0, 0.0, 0.0]
 text 44,2126 16px "Gehehenowi"
-border 241,2102 315x38 [1.0, 0.0, 0.0, 0.0]
 fill 243,2110 66x24 [232, 232, 237, 255]
 text 253,2126 13px "Fuzoboj"
 fill 320,2110 46x24 [232, 232, 237, 255]
 text 330,2126 13px "Gano"
+fill 44,2065 512x1 [232, 232, 237, 255]
+fill 44,2102 512x1 [232, 232, 237, 255]
 link 0 176,171 56x19 156,163 96x35
 host node 11 156,128 160x35
 host node 15 156,163 120x36
@@ -375,17 +371,15 @@ text 130,1780 16px "Cafolos (Gupak Lobacu)"
 text 114,1780 16px "•"
 fill 70,1839 760x153 [255, 255, 255, 255]
 text 90,1880 20px "Kevanut"
-border 90,1897 277x37 [1.0, 0.0, 0.0, 0.0]
 text 90,1920 16px "Nifubur"
-border 367,1897 443x37 [1.0, 0.0, 0.0, 0.0]
 text 367,1920 16px "CEJ-3.2-ze-lenes"
-border 90,1934 277x38 [1.0, 0.0, 0.0, 0.0]
 text 90,1958 16px "Gehehenowi"
-border 367,1934 443x38 [1.0, 0.0, 0.0, 0.0]
 fill 369,1942 66x24 [232, 232, 237, 255]
 text 379,1958 13px "Fuzoboj"
 fill 446,1942 46x24 [232, 232, 237, 255]
 text 456,1958 13px "Gano"
+fill 90,1897 720x1 [232, 232, 237, 255]
+fill 90,1934 720x1 [232, 232, 237, 255]
 link 0 222,171 56x19 202,163 96x35
 host node 11 202,128 160x35
 host node 15 202,163 120x36

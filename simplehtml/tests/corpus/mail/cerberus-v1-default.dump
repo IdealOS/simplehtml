@@ -4,15 +4,15 @@ bands: [0, 426, 601]
 
 == from 0px
 Document Block {bg #f4f4f4, width Percent(100.0)}
-  LayoutTable Table {bg #f4f4f4, width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]} #xvvrdhbrvl
+  LayoutTable Table {bg #f4f4f4, width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]} #xvvrdhbrvl
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {valign Middle}
-          LayoutTable Table {bg #555555, align Center, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {bg #555555, align Center, width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
-                  LayoutTable Table {width Px(600.0), margin [Auto, Auto, Auto, Auto]}
+                  LayoutTable Table {width Px(600.0), border-box, margin [Auto, Auto, Auto, Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
@@ -32,7 +32,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
                           "\u{a0}"
-          LayoutTable Table {width Px(600.0), margin [Auto, Auto, Auto, Auto]}
+          LayoutTable Table {width Px(600.0), border-box, margin [Auto, Auto, Auto, Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 0, valign Middle}
@@ -52,14 +52,14 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 0, valign Middle}
                   "\u{a0}"
-          LayoutTable Table {bg #ffffff, width Px(600.0), margin [Auto, Auto, Auto, Auto], border [1.0, 1.0, 1.0, 1.0]}
+          LayoutTable Table {bg #ffffff, width Px(600.0), border-box, margin [Auto, Auto, Auto, Auto], border [1.0, 1.0, 1.0, 1.0]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
                   img Remote("https://example.com/10p5xfw76rea708tfxuizk") alt="tid jidu" Some(600)xSome(350) {width Px(600.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {border [0.0, 0.0, 1.0, 0.0], valign Middle}
-                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {color #444444, Sans, padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)], valign Middle}
@@ -69,7 +69,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                           " Tinil coteh bela, gujito leb keci hosewek si, nibiwakim si kujav. Fucuga ruf voz zihut. Dinone rebepure dugev leca, la kofecil bela gujito heke. Godavur nibiwakim moserokaj vi, ruf vireji piz dupahuw ruf. Coteh nolunufe. "
               Presentation TableRow
                 Presentation cell 1x1 TableCell {padding [Px(0.0), Px(30.0), Px(0.0), Px(30.0)], border [0.0, 0.0, 1.0, 0.0], valign Middle}
-                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
@@ -78,7 +78,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                         Presentation cell 1x1 TableCell {padding [Px(0.0), Px(30.0), Px(0.0), Px(0.0)], valign Top}
                           img Remote("https://example.com/6jevdq53rlgwuwa1hk") alt="tid jidu" Some(200)xSome(200) {width Px(200.0), margin [Auto, Auto, Auto, Auto]}
                         Presentation cell 1x1 TableCell {width Percent(100.0), valign Top}
-                          LayoutTable Table {width Percent(100.0)}
+                          LayoutTable Table {width Percent(100.0), border-box}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {color #444444, Sans, align Left, width Percent(100.0), valign Middle}
@@ -88,7 +88,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                                   " Tad cutemer, suli cipo laneweh ke fed neheb. Cutemer mutip ke heboga rilihin, dametobiviv japo laneweh."
                                   br
                                   br
-                                  LayoutTable Table
+                                  LayoutTable Table {border-box}
                                     Generic TableRowGroup {valign Middle}
                                       Presentation TableRow
                                         Presentation cell 1x1 TableCell {bg #444444, align Center, valign Middle}
@@ -101,11 +101,11 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                           "\u{a0}"
               Presentation TableRow
                 Presentation cell 1x1 TableCell {border [0.0, 0.0, 1.0, 0.0], valign Middle}
-                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {valign Top}
-                          LayoutTable Table
+                          LayoutTable Table {border-box}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {color #444444, Sans, padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)], valign Middle}
@@ -115,7 +115,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                                   " Tad cutemer; ric cipo laneweh ke fed neheb rej ric guzalel laneweh (polu set jobep dulonu ni cutemer cipo v decuvasiji). Cutemer mutip ke heboga rilihin, dametobiviv japo laneweh."
                                   br
                                   br
-                                  LayoutTable Table
+                                  LayoutTable Table {border-box}
                                     Generic TableRowGroup {valign Middle}
                                       Presentation TableRow
                                         Presentation cell 1x1 TableCell {bg #444444, align Center, valign Middle}
@@ -127,7 +127,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                           img Remote("https://example.com/d5msbmn9nyd95l7yr4ta69") alt="tid jidu" Some(250)xSome(350) {width Px(250.0), margin [Auto, Auto, Auto, Auto]}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)], valign Middle}
-                  LayoutTable Table
+                  LayoutTable Table {border-box}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {color #444444, Sans, width Px(160.0), padding [Px(0.0), Px(30.0), Px(0.0), Px(0.0)], valign Top}
@@ -148,7 +148,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                             "0 ju 0 Pemavi"
                           br
                           " ...rej sanikaw huwejabeje lefazi rej bomamiv ke heboga rilihin. "
-          LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {color #888888, size 12, Sans, align Center, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Middle}
@@ -165,15 +165,15 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
 
 == from 426px
 Document Block {bg #f4f4f4, width Percent(100.0)}
-  LayoutTable Table {bg #f4f4f4, width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]} #xvvrdhbrvl
+  LayoutTable Table {bg #f4f4f4, width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]} #xvvrdhbrvl
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {valign Middle}
-          LayoutTable Table {bg #555555, align Center, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {bg #555555, align Center, width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
-                  LayoutTable Table {width Px(600.0), margin [Auto, Auto, Auto, Auto]}
+                  LayoutTable Table {width Px(600.0), border-box, margin [Auto, Auto, Auto, Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
@@ -193,7 +193,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
                           "\u{a0}"
-          LayoutTable Table {width Px(600.0), margin [Auto, Auto, Auto, Auto]}
+          LayoutTable Table {width Px(600.0), border-box, margin [Auto, Auto, Auto, Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 0, valign Middle}
@@ -213,14 +213,14 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 0, valign Middle}
                   "\u{a0}"
-          LayoutTable Table {bg #ffffff, width Px(600.0), margin [Auto, Auto, Auto, Auto], border [1.0, 1.0, 1.0, 1.0]}
+          LayoutTable Table {bg #ffffff, width Px(600.0), border-box, margin [Auto, Auto, Auto, Auto], border [1.0, 1.0, 1.0, 1.0]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
                   img Remote("https://example.com/10p5xfw76rea708tfxuizk") alt="tid jidu" Some(600)xSome(350) {width Px(600.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {border [0.0, 0.0, 1.0, 0.0], valign Middle}
-                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {color #444444, Sans, padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)], valign Middle}
@@ -230,7 +230,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                           " Tinil coteh bela, gujito leb keci hosewek si, nibiwakim si kujav. Fucuga ruf voz zihut. Dinone rebepure dugev leca, la kofecil bela gujito heke. Godavur nibiwakim moserokaj vi, ruf vireji piz dupahuw ruf. Coteh nolunufe. "
               Presentation TableRow
                 Presentation cell 1x1 TableCell {padding [Px(0.0), Px(30.0), Px(0.0), Px(30.0)], border [0.0, 0.0, 1.0, 0.0], valign Middle}
-                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
@@ -239,7 +239,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                         Presentation cell 1x1 TableCell {padding [Px(0.0), Px(30.0), Px(0.0), Px(0.0)], valign Top}
                           img Remote("https://example.com/6jevdq53rlgwuwa1hk") alt="tid jidu" Some(200)xSome(200) {width Px(200.0), margin [Auto, Auto, Auto, Auto]}
                         Presentation cell 1x1 TableCell {width Percent(100.0), valign Top}
-                          LayoutTable Table {width Percent(100.0)}
+                          LayoutTable Table {width Percent(100.0), border-box}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {color #444444, Sans, align Left, width Percent(100.0), valign Middle}
@@ -249,7 +249,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                                   " Tad cutemer, suli cipo laneweh ke fed neheb. Cutemer mutip ke heboga rilihin, dametobiviv japo laneweh."
                                   br
                                   br
-                                  LayoutTable Table
+                                  LayoutTable Table {border-box}
                                     Generic TableRowGroup {valign Middle}
                                       Presentation TableRow
                                         Presentation cell 1x1 TableCell {bg #444444, align Center, valign Middle}
@@ -262,11 +262,11 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                           "\u{a0}"
               Presentation TableRow
                 Presentation cell 1x1 TableCell {border [0.0, 0.0, 1.0, 0.0], valign Middle}
-                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {valign Top}
-                          LayoutTable Table
+                          LayoutTable Table {border-box}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {color #444444, Sans, padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)], valign Middle}
@@ -276,7 +276,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                                   " Tad cutemer; ric cipo laneweh ke fed neheb rej ric guzalel laneweh (polu set jobep dulonu ni cutemer cipo v decuvasiji). Cutemer mutip ke heboga rilihin, dametobiviv japo laneweh."
                                   br
                                   br
-                                  LayoutTable Table
+                                  LayoutTable Table {border-box}
                                     Generic TableRowGroup {valign Middle}
                                       Presentation TableRow
                                         Presentation cell 1x1 TableCell {bg #444444, align Center, valign Middle}
@@ -288,7 +288,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                           img Remote("https://example.com/d5msbmn9nyd95l7yr4ta69") alt="tid jidu" Some(250)xSome(350) {width Px(250.0), margin [Auto, Auto, Auto, Auto]}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)], valign Middle}
-                  LayoutTable Table
+                  LayoutTable Table {border-box}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {color #444444, Sans, width Px(160.0), padding [Px(0.0), Px(30.0), Px(0.0), Px(0.0)], valign Top}
@@ -309,7 +309,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                             "0 ju 0 Pemavi"
                           br
                           " ...rej sanikaw huwejabeje lefazi rej bomamiv ke heboga rilihin. "
-          LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {color #888888, size 12, Sans, align Center, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Middle}
@@ -326,15 +326,15 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
 
 == from 601px
 Document Block {bg #f4f4f4, width Percent(100.0)}
-  LayoutTable Table {bg #f4f4f4, width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]} #xvvrdhbrvl
+  LayoutTable Table {bg #f4f4f4, width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]} #xvvrdhbrvl
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {valign Middle}
-          LayoutTable Table {bg #555555, align Center, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {bg #555555, align Center, width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
-                  LayoutTable Table {width Px(600.0), margin [Auto, Auto, Auto, Auto]}
+                  LayoutTable Table {width Px(600.0), border-box, margin [Auto, Auto, Auto, Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
@@ -354,7 +354,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
                           "\u{a0}"
-          LayoutTable Table {width Px(600.0), margin [Auto, Auto, Auto, Auto]}
+          LayoutTable Table {width Px(600.0), border-box, margin [Auto, Auto, Auto, Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 0, valign Middle}
@@ -374,14 +374,14 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 0, valign Middle}
                   "\u{a0}"
-          LayoutTable Table {bg #ffffff, width Px(600.0), margin [Auto, Auto, Auto, Auto], border [1.0, 1.0, 1.0, 1.0]}
+          LayoutTable Table {bg #ffffff, width Px(600.0), border-box, margin [Auto, Auto, Auto, Auto], border [1.0, 1.0, 1.0, 1.0]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
                   img Remote("https://example.com/10p5xfw76rea708tfxuizk") alt="tid jidu" Some(600)xSome(350) {width Px(600.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {border [0.0, 0.0, 1.0, 0.0], valign Middle}
-                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {color #444444, Sans, padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)], valign Middle}
@@ -391,7 +391,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                           " Tinil coteh bela, gujito leb keci hosewek si, nibiwakim si kujav. Fucuga ruf voz zihut. Dinone rebepure dugev leca, la kofecil bela gujito heke. Godavur nibiwakim moserokaj vi, ruf vireji piz dupahuw ruf. Coteh nolunufe. "
               Presentation TableRow
                 Presentation cell 1x1 TableCell {padding [Px(0.0), Px(30.0), Px(0.0), Px(30.0)], border [0.0, 0.0, 1.0, 0.0], valign Middle}
-                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {size 0, valign Middle}
@@ -400,7 +400,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                         Presentation cell 1x1 TableCell {padding [Px(0.0), Px(30.0), Px(0.0), Px(0.0)], valign Top}
                           img Remote("https://example.com/6jevdq53rlgwuwa1hk") alt="tid jidu" Some(200)xSome(200) {width Px(200.0), margin [Auto, Auto, Auto, Auto]}
                         Presentation cell 1x1 TableCell {width Percent(100.0), valign Top}
-                          LayoutTable Table {width Percent(100.0)}
+                          LayoutTable Table {width Percent(100.0), border-box}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {color #444444, Sans, align Left, width Percent(100.0), valign Middle}
@@ -410,7 +410,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                                   " Tad cutemer, suli cipo laneweh ke fed neheb. Cutemer mutip ke heboga rilihin, dametobiviv japo laneweh."
                                   br
                                   br
-                                  LayoutTable Table
+                                  LayoutTable Table {border-box}
                                     Generic TableRowGroup {valign Middle}
                                       Presentation TableRow
                                         Presentation cell 1x1 TableCell {bg #444444, align Center, valign Middle}
@@ -423,11 +423,11 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                           "\u{a0}"
               Presentation TableRow
                 Presentation cell 1x1 TableCell {border [0.0, 0.0, 1.0, 0.0], valign Middle}
-                  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {valign Top}
-                          LayoutTable Table
+                          LayoutTable Table {border-box}
                             Generic TableRowGroup {valign Middle}
                               Presentation TableRow
                                 Presentation cell 1x1 TableCell {color #444444, Sans, padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)], valign Middle}
@@ -437,7 +437,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                                   " Tad cutemer; ric cipo laneweh ke fed neheb rej ric guzalel laneweh (polu set jobep dulonu ni cutemer cipo v decuvasiji). Cutemer mutip ke heboga rilihin, dametobiviv japo laneweh."
                                   br
                                   br
-                                  LayoutTable Table
+                                  LayoutTable Table {border-box}
                                     Generic TableRowGroup {valign Middle}
                                       Presentation TableRow
                                         Presentation cell 1x1 TableCell {bg #444444, align Center, valign Middle}
@@ -449,7 +449,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                           img Remote("https://example.com/d5msbmn9nyd95l7yr4ta69") alt="tid jidu" Some(250)xSome(350) {width Px(250.0), margin [Auto, Auto, Auto, Auto]}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {padding [Px(30.0), Px(30.0), Px(30.0), Px(30.0)], valign Middle}
-                  LayoutTable Table
+                  LayoutTable Table {border-box}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {color #444444, Sans, width Px(160.0), padding [Px(0.0), Px(30.0), Px(0.0), Px(0.0)], valign Top}
@@ -470,7 +470,7 @@ Document Block {bg #f4f4f4, width Percent(100.0)}
                             "0 ju 0 Pemavi"
                           br
                           " ...rej sanikaw huwejabeje lefazi rej bomamiv ke heboga rilihin. "
-          LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {color #888888, size 12, Sans, align Center, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Middle}

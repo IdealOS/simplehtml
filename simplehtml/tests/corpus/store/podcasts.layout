@@ -96,17 +96,15 @@ text 84,2268 16px "dezefad nule feg wef cutukoca"
 text 68,2220 16px "•"
 fill 24,2328 312x153 [255, 255, 255, 255]
 text 44,2368 20px "Gokisal"
-border 44,2386 93x37 [1.0, 0.0, 0.0, 0.0]
 text 44,2409 16px "Tihadop"
-border 137,2386 179x37 [1.0, 0.0, 0.0, 0.0]
 text 137,2409 16px "GUH-5.9"
-border 44,2422 93x38 [1.0, 0.0, 0.0, 0.0]
 text 44,2447 16px "Cupizecega"
-border 137,2422 179x38 [1.0, 0.0, 0.0, 0.0]
 fill 139,2431 85x24 [232, 232, 237, 255]
 text 149,2446 13px "JonemOdele"
 fill 236,2431 52x24 [232, 232, 237, 255]
 text 246,2446 13px "Rikod"
+fill 44,2386 272x1 [232, 232, 237, 255]
+fill 44,2422 272x1 [232, 232, 237, 255]
 link 0 152,237 56x19 132,229 96x35
 == 600px
 size 600x1731
@@ -178,17 +176,15 @@ text 84,1496 16px "dezefad nule feg wef cutukoca"
 text 68,1472 16px "•"
 fill 24,1555 552x153 [255, 255, 255, 255]
 text 44,1596 20px "Gokisal"
-border 44,1613 175x37 [1.0, 0.0, 0.0, 0.0]
 text 44,1636 16px "Tihadop"
-border 219,1613 337x37 [1.0, 0.0, 0.0, 0.0]
 text 219,1636 16px "GUH-5.9"
-border 44,1650 175x38 [1.0, 0.0, 0.0, 0.0]
 text 44,1674 16px "Cupizecega"
-border 219,1650 337x38 [1.0, 0.0, 0.0, 0.0]
 fill 221,1658 85x24 [232, 232, 237, 255]
 text 231,1674 13px "JonemOdele"
 fill 318,1658 52x24 [232, 232, 237, 255]
 text 328,1674 13px "Rikod"
+fill 44,1613 512x1 [232, 232, 237, 255]
+fill 44,1650 512x1 [232, 232, 237, 255]
 link 0 176,136 56x19 156,128 96x35
 == 900px
 size 900x1515
@@ -251,15 +247,13 @@ text 130,1280 16px "Kehulivir matigujim feg cucanef fejedima rega za fip dezefad
 text 114,1280 16px "•"
 fill 70,1339 760x153 [255, 255, 255, 255]
 text 90,1380 20px "Gokisal"
-border 90,1397 247x37 [1.0, 0.0, 0.0, 0.0]
 text 90,1420 16px "Tihadop"
-border 337,1397 473x37 [1.0, 0.0, 0.0, 0.0]
 text 337,1420 16px "GUH-5.9"
-border 90,1434 247x38 [1.0, 0.0, 0.0, 0.0]
 text 90,1458 16px "Cupizecega"
-border 337,1434 473x38 [1.0, 0.0, 0.0, 0.0]
 fill 339,1442 85x24 [232, 232, 237, 255]
 text 349,1458 13px "JonemOdele"
 fill 436,1442 52x24 [232, 232, 237, 255]
 text 446,1458 13px "Rikod"
+fill 90,1397 720x1 [232, 232, 237, 255]
+fill 90,1434 720x1 [232, 232, 237, 255]
 link 0 222,136 56x19 202,128 96x35

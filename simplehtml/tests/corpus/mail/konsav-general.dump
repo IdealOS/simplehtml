@@ -4,17 +4,17 @@ bands: [0, 560]
 
 == from 0px
 Document Block {bg #f0f0f0, width Percent(100.0)}
-  LayoutTable Table {width Percent(100.0)}
+  LayoutTable Table {width Percent(100.0), border-box}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #f0f0f0, align Center, valign Top}
-          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(20.0), Percent(6.25), Px(20.0), Percent(6.25)], valign Top}
                   Link Inline {color #127db3} -> https://example.com/sn4syubkf0cvpvim8erml9
                     img Remote("https://example.com/jaic19kdtyb3381eeq1j0c8l2ok84otosb5q93sblucvta4383p8ljsgrigl0zzut.png") alt="Seso" Some(100)xSome(30) {color #000000, size 10, width Px(100.0)}
-          LayoutTable Table {bg #ffffff, align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {bg #ffffff, align Start, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 24, weight 700, Sans, align Center, width Percent(87.5), padding [Px(25.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}
@@ -32,7 +32,7 @@ Document Block {bg #f0f0f0, width Percent(100.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(25.0), Percent(6.25), Px(5.0), Percent(6.25)], valign Top}
                   Link Inline {color #127db3, underline true} -> https://example.com/sn4syubkf0cvpvim8erml9
-                    LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {align Start, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {bg #e9703e, align Center, padding [Px(12.0), Px(24.0), Px(12.0), Px(24.0)], valign Middle}
@@ -43,7 +43,7 @@ Document Block {bg #f0f0f0, width Percent(100.0)}
                   Separator Block {width Percent(100.0), border [1.0, 1.0, 1.0, 1.0]}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, padding [Px(0.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}
-                  LayoutTable Table {align Start}
+                  LayoutTable Table {align Start, border-box}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {align Left, padding [Px(30.0), Px(20.0), Px(0.0), Px(0.0)], valign Top}
@@ -69,11 +69,11 @@ Document Block {bg #f0f0f0, width Percent(100.0)}
                   " Cami l\u{a0}fuginime? "
                   Link Inline {color #127db3, underline true} -> mailto:someone@example.com
                     "nezutez@jibikil.ted"
-          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(25.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}
-                  LayoutTable Table {align Start, width Px(256.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {align Start, width Px(256.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {align Center, padding [Px(0.0), Px(10.0), Px(0.0), Px(10.0)], valign Middle}
@@ -97,17 +97,17 @@ Document Block {bg #f0f0f0, width Percent(100.0)}
 
 == from 560px
 Document Block {bg #f0f0f0, width Percent(100.0)}
-  LayoutTable Table {width Percent(100.0)}
+  LayoutTable Table {width Percent(100.0), border-box}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #f0f0f0, align Center, valign Top}
-          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(20.0), Percent(6.25), Px(20.0), Percent(6.25)], valign Top}
                   Link Inline {color #127db3} -> https://example.com/sn4syubkf0cvpvim8erml9
                     img Remote("https://example.com/jaic19kdtyb3381eeq1j0c8l2ok84otosb5q93sblucvta4383p8ljsgrigl0zzut.png") alt="Seso" Some(100)xSome(30) {color #000000, size 10, width Px(100.0)}
-          LayoutTable Table {bg #ffffff, align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {bg #ffffff, align Start, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 24, weight 700, Sans, align Center, width Percent(87.5), padding [Px(25.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}
@@ -125,7 +125,7 @@ Document Block {bg #f0f0f0, width Percent(100.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(25.0), Percent(6.25), Px(5.0), Percent(6.25)], valign Top}
                   Link Inline {color #127db3, underline true} -> https://example.com/sn4syubkf0cvpvim8erml9
-                    LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {align Start, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {bg #e9703e, align Center, padding [Px(12.0), Px(24.0), Px(12.0), Px(24.0)], valign Middle}
@@ -136,7 +136,7 @@ Document Block {bg #f0f0f0, width Percent(100.0)}
                   Separator Block {width Percent(100.0), border [1.0, 1.0, 1.0, 1.0]}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, padding [Px(0.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}
-                  LayoutTable Table {align Start}
+                  LayoutTable Table {align Start, border-box}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {align Left, padding [Px(30.0), Px(20.0), Px(0.0), Px(0.0)], valign Top}
@@ -162,11 +162,11 @@ Document Block {bg #f0f0f0, width Percent(100.0)}
                   " Cami l\u{a0}fuginime? "
                   Link Inline {color #127db3, underline true} -> mailto:someone@example.com
                     "nezutez@jibikil.ted"
-          LayoutTable Table {align Start, margin [Px(0.0), Auto, Px(0.0), Auto]}
+          LayoutTable Table {align Start, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, width Percent(87.5), padding [Px(25.0), Percent(6.25), Px(0.0), Percent(6.25)], valign Top}
-                  LayoutTable Table {align Start, width Px(256.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  LayoutTable Table {align Start, width Px(256.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {align Center, padding [Px(0.0), Px(10.0), Px(0.0), Px(10.0)], valign Middle}

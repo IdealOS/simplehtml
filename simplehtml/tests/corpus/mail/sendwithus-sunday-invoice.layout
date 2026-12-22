@@ -18,15 +18,15 @@ text 60,338 18px "Pegajehe, RE"
 text 60,360 18px "S2C 1A6"
 text 405,295 18px "Samifef: 40769"
 text 450,316 18px "3293-60-10"
-border 60,387 215x23 [0.0, 0.0, 1.0, 0.0]
 text 60,403 18px "Gunotupazew"
 text 60,425 18px "Gepezasehu"
-border 275,387 132x23 [0.0, 0.0, 1.0, 0.0]
+fill 60,408 215x1 [227, 227, 227, 255]
 text 275,403 18px "Novobo"
 text 275,425 18px "Javemo"
-border 408,387 132x23 [0.0, 0.0, 1.0, 0.0]
+fill 275,408 132x1 [227, 227, 227, 255]
 text 486,403 18px "Josita"
 text 486,425 18px "$75.19"
+fill 408,408 132x1 [227, 227, 227, 255]
 text 60,469 18px "Huh josita ba"
 text 186,469 18px "$75.19 VIF"
 text 285,469 18px "gog dumu vilocis be huh"
@@ -71,15 +71,15 @@ text 60,338 18px "Pegajehe, RE"
 text 60,360 18px "S2C 1A6"
 text 405,295 18px "Samifef: 40769"
 text 450,316 18px "3293-60-10"
-border 60,387 215x23 [0.0, 0.0, 1.0, 0.0]
 text 60,403 18px "Gunotupazew"
 text 60,425 18px "Gepezasehu"
-border 275,387 132x23 [0.0, 0.0, 1.0, 0.0]
+fill 60,408 215x1 [227, 227, 227, 255]
 text 275,403 18px "Novobo"
 text 275,425 18px "Javemo"
-border 408,387 132x23 [0.0, 0.0, 1.0, 0.0]
+fill 275,408 132x1 [227, 227, 227, 255]
 text 486,403 18px "Josita"
 text 486,425 18px "$75.19"
+fill 408,408 132x1 [227, 227, 227, 255]
 text 60,469 18px "Huh josita ba"
 text 186,469 18px "$75.19 VIF"
 text 285,469 18px "gog dumu vilocis be huh"
@@ -124,15 +124,15 @@ text 210,338 18px "Pegajehe, RE"
 text 210,360 18px "S2C 1A6"
 text 555,295 18px "Samifef: 40769"
 text 600,316 18px "3293-60-10"
-border 210,387 215x23 [0.0, 0.0, 1.0, 0.0]
 text 210,403 18px "Gunotupazew"
 text 210,425 18px "Gepezasehu"
-border 425,387 132x23 [0.0, 0.0, 1.0, 0.0]
+fill 210,408 215x1 [227, 227, 227, 255]
 text 425,403 18px "Novobo"
 text 425,425 18px "Javemo"
-border 558,387 132x23 [0.0, 0.0, 1.0, 0.0]
+fill 425,408 132x1 [227, 227, 227, 255]
 text 636,403 18px "Josita"
 text 636,425 18px "$75.19"
+fill 558,408 132x1 [227, 227, 227, 255]
 text 210,469 18px "Huh josita ba"
 text 336,469 18px "$75.19 VIF"
 text 435,469 18px "gog dumu vilocis be huh"

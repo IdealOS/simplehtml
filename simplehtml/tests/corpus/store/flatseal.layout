@@ -20,15 +20,13 @@ text 44,568 15px "Mazohin 5.9.4"
 text 44,607 16px "Wih pukaw."
 fill 24,666 312x153 [255, 255, 255, 255]
 text 44,708 20px "Gusitaf"
-border 44,724 105x37 [1.0, 0.0, 0.0, 0.0]
 text 44,748 16px "Satipis"
-border 149,724 167x37 [1.0, 0.0, 0.0, 0.0]
 text 149,748 16px "HUD-2.3-ce-zimec"
-border 44,762 105x38 [1.0, 0.0, 0.0, 0.0]
 text 44,786 16px "Jovojujima"
-border 149,762 167x38 [1.0, 0.0, 0.0, 0.0]
 fill 151,770 66x24 [232, 232, 237, 255]
 text 161,785 13px "Laracup"
+fill 44,724 272x1 [232, 232, 237, 255]
+fill 44,762 272x1 [232, 232, 237, 255]
 link 0 152,237 56x19 132,229 96x35
 == 600px
 size 600x718
@@ -51,15 +49,13 @@ text 44,443 15px "Mazohin 5.9.4"
 text 44,482 16px "Wih pukaw."
 fill 24,542 552x153 [255, 255, 255, 255]
 text 44,583 20px "Gusitaf"
-border 44,600 197x37 [1.0, 0.0, 0.0, 0.0]
 text 44,624 16px "Satipis"
-border 241,600 315x37 [1.0, 0.0, 0.0, 0.0]
 text 241,624 16px "HUD-2.3-ce-zimec"
-border 44,637 197x38 [1.0, 0.0, 0.0, 0.0]
 text 44,661 16px "Jovojujima"
-border 241,637 315x38 [1.0, 0.0, 0.0, 0.0]
 fill 243,645 66x24 [232, 232, 237, 255]
 text 253,660 13px "Laracup"
+fill 44,600 512x1 [232, 232, 237, 255]
+fill 44,637 512x1 [232, 232, 237, 255]
 link 0 176,136 56x19 156,128 96x35
 == 900px
 size 900x718
@@ -82,13 +78,11 @@ text 90,443 15px "Mazohin 5.9.4"
 text 90,482 16px "Wih pukaw."
 fill 70,542 760x153 [255, 255, 255, 255]
 text 90,583 20px "Gusitaf"
-border 90,600 277x37 [1.0, 0.0, 0.0, 0.0]
 text 90,624 16px "Satipis"
-border 367,600 443x37 [1.0, 0.0, 0.0, 0.0]
 text 367,624 16px "HUD-2.3-ce-zimec"
-border 90,637 277x38 [1.0, 0.0, 0.0, 0.0]
 text 90,661 16px "Jovojujima"
-border 367,637 443x38 [1.0, 0.0, 0.0, 0.0]
 fill 369,645 66x24 [232, 232, 237, 255]
 text 379,660 13px "Laracup"
+fill 90,600 720x1 [232, 232, 237, 255]
+fill 90,637 720x1 [232, 232, 237, 255]
 link 0 222,136 56x19 202,128 96x35

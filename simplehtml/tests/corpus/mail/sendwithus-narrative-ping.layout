@@ -11,7 +11,6 @@ image 450,10 30x30 node 25
 image 485,10 30x30 node 28
 image 520,10 30x30 node 31
 image 555,10 30x30 node 34
-border 0,56 600x360 [0.0, 0.0, 1.0, 0.0]
 text 20,105 35px "Cehu tusojan"
 text 20,144 35px "jaromari tona gora"
 text 20,182 35px "duvuwow!"
@@ -26,7 +25,7 @@ text 40,306 13px "Ficici Tusojan Jaromari"
 text 20,351 13px "Nanane zez vusej m fejagega,"
 text 20,372 18px "Bavukuz Sene"
 image 391,121 174x294 node 73
-fill 0,416 600x59 [31, 31, 31, 255]
+fill 0,415 600x60 [31, 31, 31, 255]
 fill 0,416 600x59 [31, 31, 31, 255]
 fill 0,416 600x59 [31, 31, 31, 255]
 text 20,449 12px "Gatazul Co\u{a0}\u{a0}|\u{a0}\u{a0} Kasibiso\u{a0}\u{a0}|\u{a0}\u{a0} Zuhehos\u{a0}\u{a0}|\u{a0}\u{a0} Wefedac"
@@ -34,6 +33,7 @@ fill 20,450 60x1 [255, 255, 255, 255]
 fill 116,450 48x1 [255, 255, 255, 255]
 fill 200,450 42x1 [255, 255, 255, 255]
 fill 278,450 42x1 [255, 255, 255, 255]
+fill 0,415 600x1 [231, 231, 231, 255]
 link 0 20,10 142x30
 link 0 415,10 30x30
 link 0 450,10 30x30
@@ -59,7 +59,6 @@ image 450,10 30x30 node 25
 image 485,10 30x30 node 28
 image 520,10 30x30 node 31
 image 555,10 30x30 node 34
-border 0,56 600x360 [0.0, 0.0, 1.0, 0.0]
 text 20,105 35px "Cehu tusojan"
 text 20,144 35px "jaromari tona gora"
 text 20,182 35px "duvuwow!"
@@ -74,7 +73,7 @@ text 40,306 13px "Ficici Tusojan Jaromari"
 text 20,351 13px "Nanane zez vusej m fejagega,"
 text 20,372 18px "Bavukuz Sene"
 image 391,121 174x294 node 73
-fill 0,416 600x59 [31, 31, 31, 255]
+fill 0,415 600x60 [31, 31, 31, 255]
 fill 0,416 600x59 [31, 31, 31, 255]
 fill 0,416 600x59 [31, 31, 31, 255]
 text 20,449 12px "Gatazul Co\u{a0}\u{a0}|\u{a0}\u{a0} Kasibiso\u{a0}\u{a0}|\u{a0}\u{a0} Zuhehos\u{a0}\u{a0}|\u{a0}\u{a0} Wefedac"
@@ -82,6 +81,7 @@ fill 20,450 60x1 [255, 255, 255, 255]
 fill 116,450 48x1 [255, 255, 255, 255]
 fill 200,450 42x1 [255, 255, 255, 255]
 fill 278,450 42x1 [255, 255, 255, 255]
+fill 0,415 600x1 [231, 231, 231, 255]
 link 0 20,10 142x30
 link 0 415,10 30x30
 link 0 450,10 30x30
@@ -107,7 +107,6 @@ image 600,10 30x30 node 25
 image 635,10 30x30 node 28
 image 670,10 30x30 node 31
 image 705,10 30x30 node 34
-border 0,56 900x360 [0.0, 0.0, 1.0, 0.0]
 text 170,105 35px "Cehu tusojan"
 text 170,144 35px "jaromari tona gora"
 text 170,182 35px "duvuwow!"
@@ -122,7 +121,7 @@ text 190,306 13px "Ficici Tusojan Jaromari"
 text 170,351 13px "Nanane zez vusej m fejagega,"
 text 170,372 18px "Bavukuz Sene"
 image 541,121 174x294 node 73
-fill 0,416 900x59 [31, 31, 31, 255]
+fill 0,415 900x60 [31, 31, 31, 255]
 fill 150,416 600x59 [31, 31, 31, 255]
 fill 150,416 600x59 [31, 31, 31, 255]
 text 170,449 12px "Gatazul Co\u{a0}\u{a0}|\u{a0}\u{a0} Kasibiso\u{a0}\u{a0}|\u{a0}\u{a0} Zuhehos\u{a0}\u{a0}|\u{a0}\u{a0} Wefedac"
@@ -130,6 +129,7 @@ fill 170,450 60x1 [255, 255, 255, 255]
 fill 266,450 48x1 [255, 255, 255, 255]
 fill 350,450 42x1 [255, 255, 255, 255]
 fill 428,450 42x1 [255, 255, 255, 255]
+fill 0,415 900x1 [231, 231, 231, 255]
 link 0 170,10 142x30
 link 0 565,10 30x30
 link 0 600,10 30x30

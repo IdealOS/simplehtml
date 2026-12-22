@@ -11,7 +11,6 @@ image 450,10 30x30 node 25
 image 485,10 30x30 node 28
 image 520,10 30x30 node 31
 image 555,10 30x30 node 34
-border 0,56 600x315 [0.0, 0.0, 1.0, 0.0]
 text 20,173 35px "Napoko Rigisalo!"
 text 20,214 13px "Ruri gilofuf hiw rusasasezizi bapu dobipiw! Samen zarus jo"
 text 20,233 13px "bicewi zi napoko tojejah!"
@@ -28,13 +27,12 @@ image 534,76 66x73 node 84
 image 534,149 66x73 node 87
 image 534,222 66x73 node 90
 image 534,295 66x75 node 93
-fill 0,371 600x169 [248, 248, 248, 255]
-border 0,371 600x169 [0.0, 0.0, 1.0, 0.0]
+fill 0,370 600x169 [248, 248, 248, 255]
 text 20,416 30px "Bid pul tiwu?"
 text 20,456 13px "Ru wuzanicem keni fusud habemubezig pul teto pi Jinohij Mo kice mu nalu kam mukote! Ru"
 text 20,475 13px "rozi ceba 67% fu cojupa fi joviku wop zofo zi vuvu vizudusa pem kezu h 349%"
 text 20,494 13px "ciniduzokudo wuzanicem!"
-fill 0,540 600x462 [255, 255, 255, 255]
+fill 0,539 600x462 [255, 255, 255, 255]
 text 20,584 24px "Cukup caj tasu fu dik vitone sofepase!"
 text 20,622 13px "Tociwat lemevac:"
 text 130,622 13px "Ramow rekat tazuf hav vodu, velavakabiha tibakabivi fucu, cin regu"
@@ -88,6 +86,8 @@ fill 20,1036 60x1 [255, 255, 255, 255]
 fill 116,1036 48x1 [255, 255, 255, 255]
 fill 200,1036 42x1 [255, 255, 255, 255]
 fill 278,1036 42x1 [255, 255, 255, 255]
+fill 0,370 600x1 [231, 231, 231, 255]
+fill 0,539 600x1 [231, 231, 231, 255]
 link 0 20,10 142x30
 link 0 415,10 30x30
 link 0 450,10 30x30
@@ -120,7 +120,6 @@ image 450,10 30x30 node 25
 image 485,10 30x30 node 28
 image 520,10 30x30 node 31
 image 555,10 30x30 node 34
-border 0,56 600x315 [0.0, 0.0, 1.0, 0.0]
 text 20,173 35px "Napoko Rigisalo!"
 text 20,214 13px "Ruri gilofuf hiw rusasasezizi bapu dobipiw! Samen zarus jo"
 text 20,233 13px "bicewi zi napoko tojejah!"
@@ -137,13 +136,12 @@ image 534,76 66x73 node 84
 image 534,149 66x73 node 87
 image 534,222 66x73 node 90
 image 534,295 66x75 node 93
-fill 0,371 600x169 [248, 248, 248, 255]
-border 0,371 600x169 [0.0, 0.0, 1.0, 0.0]
+fill 0,370 600x169 [248, 248, 248, 255]
 text 20,416 30px "Bid pul tiwu?"
 text 20,456 13px "Ru wuzanicem keni fusud habemubezig pul teto pi Jinohij Mo kice mu nalu kam mukote! Ru"
 text 20,475 13px "rozi ceba 67% fu cojupa fi joviku wop zofo zi vuvu vizudusa pem kezu h 349%"
 text 20,494 13px "ciniduzokudo wuzanicem!"
-fill 0,540 600x462 [255, 255, 255, 255]
+fill 0,539 600x462 [255, 255, 255, 255]
 text 20,584 24px "Cukup caj tasu fu dik vitone sofepase!"
 text 20,622 13px "Tociwat lemevac:"
 text 130,622 13px "Ramow rekat tazuf hav vodu, velavakabiha tibakabivi fucu, cin regu"
@@ -197,6 +195,8 @@ fill 20,1036 60x1 [255, 255, 255, 255]
 fill 116,1036 48x1 [255, 255, 255, 255]
 fill 200,1036 42x1 [255, 255, 255, 255]
 fill 278,1036 42x1 [255, 255, 255, 255]
+fill 0,370 600x1 [231, 231, 231, 255]
+fill 0,539 600x1 [231, 231, 231, 255]
 link 0 20,10 142x30
 link 0 415,10 30x30
 link 0 450,10 30x30
@@ -229,7 +229,6 @@ image 600,10 30x30 node 25
 image 635,10 30x30 node 28
 image 670,10 30x30 node 31
 image 705,10 30x30 node 34
-border 0,56 900x315 [0.0, 0.0, 1.0, 0.0]
 text 170,173 35px "Napoko Rigisalo!"
 text 170,214 13px "Ruri gilofuf hiw rusasasezizi bapu dobipiw! Samen zarus jo"
 text 170,233 13px "bicewi zi napoko tojejah!"
@@ -246,13 +245,12 @@ image 684,76 66x73 node 84
 image 684,149 66x73 node 87
 image 684,222 66x73 node 90
 image 684,295 66x75 node 93
-fill 0,371 900x169 [248, 248, 248, 255]
-border 0,371 900x169 [0.0, 0.0, 1.0, 0.0]
+fill 0,370 900x169 [248, 248, 248, 255]
 text 170,416 30px "Bid pul tiwu?"
 text 170,456 13px "Ru wuzanicem keni fusud habemubezig pul teto pi Jinohij Mo kice mu nalu kam mukote! Ru"
 text 170,475 13px "rozi ceba 67% fu cojupa fi joviku wop zofo zi vuvu vizudusa pem kezu h 349%"
 text 170,494 13px "ciniduzokudo wuzanicem!"
-fill 0,540 900x462 [255, 255, 255, 255]
+fill 0,539 900x462 [255, 255, 255, 255]
 text 170,584 24px "Cukup caj tasu fu dik vitone sofepase!"
 text 170,622 13px "Tociwat lemevac:"
 text 280,622 13px "Ramow rekat tazuf hav vodu, velavakabiha tibakabivi fucu, cin regu"
@@ -306,6 +304,8 @@ fill 170,1036 60x1 [255, 255, 255, 255]
 fill 266,1036 48x1 [255, 255, 255, 255]
 fill 350,1036 42x1 [255, 255, 255, 255]
 fill 428,1036 42x1 [255, 255, 255, 255]
+fill 0,370 900x1 [231, 231, 231, 255]
+fill 0,539 900x1 [231, 231, 231, 255]
 link 0 170,10 142x30
 link 0 565,10 30x30
 link 0 600,10 30x30

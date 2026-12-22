@@ -1,0 +1,159 @@
+== 360px
+size 360x375
+text 24,37 14px "Train"
+text 155,37 14px "Leaves"
+text 243,37 14px "Platform"
+text 24,72 14px "Coast line"
+text 155,72 14px "08:15"
+text 243,72 14px "2"
+text 24,106 14px "Hill line"
+text 155,106 14px "08:40"
+text 243,106 14px "5"
+text 24,140 14px "Night mail"
+text 155,140 14px "23:55"
+text 243,140 14px "1"
+fill 16,85 328x1 [192, 191, 188, 255]
+fill 16,118 328x1 [192, 191, 188, 255]
+fill 16,152 328x1 [192, 191, 188, 255]
+fill 16,49 328x3 [26, 95, 180, 255]
+text 30,208 14px "Morning"
+text 100,192 14px "Monday"
+text 177,192 14px "Tuesday"
+text 262,192 14px "Wednesday"
+text 100,224 14px "Two days, one ticket"
+text 261,223 14px "Maybe"
+text 30,253 14px "Evening"
+text 100,253 14px "Closed"
+text 176,253 14px "Open"
+text 261,253 14px "Open"
+fill 89,203 78x1 [154, 153, 150, 255]
+fill 249,203 90x1 [154, 153, 150, 255]
+fill 16,234 323x1 [154, 153, 150, 255]
+fill 89,169 1x98 [154, 153, 150, 255]
+fill 165,234 1x34 [154, 153, 150, 255]
+fill 250,202 1x66 [154, 153, 150, 255]
+fill 164,202 88x3 [224, 27, 36, 255]
+fill 164,169 3x36 [224, 27, 36, 255]
+fill 249,169 3x36 [224, 27, 36, 255]
+fill 16,169 323x4 [36, 31, 49, 255]
+fill 16,264 323x4 [36, 31, 49, 255]
+fill 16,169 4x98 [36, 31, 49, 255]
+fill 335,169 4x98 [36, 31, 49, 255]
+text 19,299 14px "A box round one cell, its padding ignored."
+border 16,284 320x2 [2.0, 0.0, 0.0, 0.0]
+border 16,304 320x2 [2.0, 0.0, 0.0, 0.0]
+border 16,284 2x23 [0.0, 0.0, 0.0, 2.0]
+border 334,284 2x23 [0.0, 0.0, 0.0, 2.0]
+text 95,345 14px "First, on the right"
+text 30,345 14px "Second"
+fill 82,322 3x37 [224, 27, 36, 255]
+fill 16,322 226x4 [36, 31, 49, 255]
+fill 16,355 226x4 [36, 31, 49, 255]
+fill 238,322 4x37 [36, 31, 49, 255]
+fill 16,322 4x37 [36, 31, 49, 255]
+== 600px
+size 600x375
+text 24,37 14px "Train"
+text 250,37 14px "Leaves"
+text 403,37 14px "Platform"
+text 24,72 14px "Coast line"
+text 250,72 14px "08:15"
+text 403,72 14px "2"
+text 24,106 14px "Hill line"
+text 250,106 14px "08:40"
+text 403,106 14px "5"
+text 24,140 14px "Night mail"
+text 250,140 14px "23:55"
+text 403,140 14px "1"
+fill 16,85 568x1 [192, 191, 188, 255]
+fill 16,118 568x1 [192, 191, 188, 255]
+fill 16,152 568x1 [192, 191, 188, 255]
+fill 16,49 568x3 [26, 95, 180, 255]
+text 30,208 14px "Morning"
+text 100,192 14px "Monday"
+text 177,192 14px "Tuesday"
+text 262,192 14px "Wednesday"
+text 100,224 14px "Two days, one ticket"
+text 261,223 14px "Maybe"
+text 30,253 14px "Evening"
+text 100,253 14px "Closed"
+text 176,253 14px "Open"
+text 261,253 14px "Open"
+fill 89,203 78x1 [154, 153, 150, 255]
+fill 249,203 90x1 [154, 153, 150, 255]
+fill 16,234 323x1 [154, 153, 150, 255]
+fill 89,169 1x98 [154, 153, 150, 255]
+fill 165,234 1x34 [154, 153, 150, 255]
+fill 250,202 1x66 [154, 153, 150, 255]
+fill 164,202 88x3 [224, 27, 36, 255]
+fill 164,169 3x36 [224, 27, 36, 255]
+fill 249,169 3x36 [224, 27, 36, 255]
+fill 16,169 323x4 [36, 31, 49, 255]
+fill 16,264 323x4 [36, 31, 49, 255]
+fill 16,169 4x98 [36, 31, 49, 255]
+fill 335,169 4x98 [36, 31, 49, 255]
+text 19,299 14px "A box round one cell, its padding ignored."
+border 16,284 320x2 [2.0, 0.0, 0.0, 0.0]
+border 16,304 320x2 [2.0, 0.0, 0.0, 0.0]
+border 16,284 2x23 [0.0, 0.0, 0.0, 2.0]
+border 334,284 2x23 [0.0, 0.0, 0.0, 2.0]
+text 95,345 14px "First, on the right"
+text 30,345 14px "Second"
+fill 82,322 3x37 [224, 27, 36, 255]
+fill 16,322 226x4 [36, 31, 49, 255]
+fill 16,355 226x4 [36, 31, 49, 255]
+fill 238,322 4x37 [36, 31, 49, 255]
+fill 16,322 4x37 [36, 31, 49, 255]
+== 900px
+size 900x375
+text 24,37 14px "Train"
+text 370,37 14px "Leaves"
+text 603,37 14px "Platform"
+text 24,72 14px "Coast line"
+text 370,72 14px "08:15"
+text 603,72 14px "2"
+text 24,106 14px "Hill line"
+text 370,106 14px "08:40"
+text 603,106 14px "5"
+text 24,140 14px "Night mail"
+text 370,140 14px "23:55"
+text 603,140 14px "1"
+fill 16,85 868x1 [192, 191, 188, 255]
+fill 16,118 868x1 [192, 191, 188, 255]
+fill 16,152 868x1 [192, 191, 188, 255]
+fill 16,49 868x3 [26, 95, 180, 255]
+text 30,208 14px "Morning"
+text 100,192 14px "Monday"
+text 177,192 14px "Tuesday"
+text 262,192 14px "Wednesday"
+text 100,224 14px "Two days, one ticket"
+text 261,223 14px "Maybe"
+text 30,253 14px "Evening"
+text 100,253 14px "Closed"
+text 176,253 14px "Open"
+text 261,253 14px "Open"
+fill 89,203 78x1 [154, 153, 150, 255]
+fill 249,203 90x1 [154, 153, 150, 255]
+fill 16,234 323x1 [154, 153, 150, 255]
+fill 89,169 1x98 [154, 153, 150, 255]
+fill 165,234 1x34 [154, 153, 150, 255]
+fill 250,202 1x66 [154, 153, 150, 255]
+fill 164,202 88x3 [224, 27, 36, 255]
+fill 164,169 3x36 [224, 27, 36, 255]
+fill 249,169 3x36 [224, 27, 36, 255]
+fill 16,169 323x4 [36, 31, 49, 255]
+fill 16,264 323x4 [36, 31, 49, 255]
+fill 16,169 4x98 [36, 31, 49, 255]
+fill 335,169 4x98 [36, 31, 49, 255]
+text 19,299 14px "A box round one cell, its padding ignored."
+border 16,284 320x2 [2.0, 0.0, 0.0, 0.0]
+border 16,304 320x2 [2.0, 0.0, 0.0, 0.0]
+border 16,284 2x23 [0.0, 0.0, 0.0, 2.0]
+border 334,284 2x23 [0.0, 0.0, 0.0, 2.0]
+text 95,345 14px "First, on the right"
+text 30,345 14px "Second"
+fill 82,322 3x37 [224, 27, 36, 255]
+fill 16,322 226x4 [36, 31, 49, 255]
+fill 16,355 226x4 [36, 31, 49, 255]
+fill 238,322 4x37 [36, 31, 49, 255]
+fill 16,322 4x37 [36, 31, 49, 255]

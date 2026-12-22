@@ -2224,7 +2224,7 @@ fn browser_defaults(tag: &str) -> &'static [(&'static str, &'static str)] {
         "sub" => &[("vertical-align", "sub"), ("font-size", "smaller")],
         "sup" => &[("vertical-align", "super"), ("font-size", "smaller")],
         "mark" => &[("background-color", "yellow"), ("color", "black")],
-        "table" => &[("display", "table"), ("border-spacing", "2px")],
+        "table" => &[("display", "table"), ("border-spacing", "2px"), ("box-sizing", "border-box")],
         "thead" | "tbody" | "tfoot" => &[("display", "table-row-group"), ("vertical-align", "middle")],
         "tr" => &[("display", "table-row")],
         "td" => &[("display", "table-cell"), ("padding", "1px"), ("vertical-align", "middle")],

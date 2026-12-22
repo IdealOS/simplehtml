@@ -2,7 +2,6 @@
 size 360x823
 fill 0,0 360x823 [255, 255, 255, 255]
 fill 0,0 600x823 [255, 255, 255, 255]
-border 0,50 181x721 [0.0, 1.0, 0.0, 0.0]
 image 0,173 40x31 node 14
 text 0,238 16px "Gikezub Sa"
 text 0,262 16px "6468 Lavob Poni"
@@ -25,11 +24,11 @@ text 216,526 16px "Jafavi Weh"
 text 221,569 20px "$17.16"
 image 306,548 59x22 node 81
 image 282,638 213x48 node 85
+fill 180,50 1x721 [217, 218, 218, 255]
 == 600px
 size 600x823
 fill 0,0 600x823 [255, 255, 255, 255]
 fill 0,0 600x823 [255, 255, 255, 255]
-border 0,50 181x721 [0.0, 1.0, 0.0, 0.0]
 image 0,173 40x31 node 14
 text 0,238 16px "Gikezub Sa"
 text 0,262 16px "6468 Lavob Poni"
@@ -52,11 +51,11 @@ text 216,526 16px "Jafavi Weh"
 text 221,569 20px "$17.16"
 image 306,548 59x22 node 81
 image 282,638 213x48 node 85
+fill 180,50 1x721 [217, 218, 218, 255]
 == 900px
 size 900x823
 fill 0,0 900x823 [255, 255, 255, 255]
 fill 0,0 900x823 [255, 255, 255, 255]
-border 150,50 181x721 [0.0, 1.0, 0.0, 0.0]
 image 150,173 40x31 node 14
 text 150,238 16px "Gikezub Sa"
 text 150,262 16px "6468 Lavob Poni"
@@ -79,3 +78,4 @@ text 366,526 16px "Jafavi Weh"
 text 371,569 20px "$17.16"
 image 456,548 59x22 node 81
 image 432,638 213x48 node 85
+fill 330,50 1x721 [217, 218, 218, 255]

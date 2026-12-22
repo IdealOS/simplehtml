@@ -11,7 +11,6 @@ image 450,10 30x30 node 25
 image 485,10 30x30 node 28
 image 520,10 30x30 node 31
 image 555,10 30x30 node 34
-border 0,56 600x370 [0.0, 0.0, 1.0, 0.0]
 text 20,124 35px "Puzi zizeh tit"
 text 20,163 35px "Hiketok Fe!"
 text 20,204 13px "G muc ze bo Hiketok Fe socepom rorab G pis we kiki su secofo"
@@ -26,19 +25,21 @@ fill 20,362 130x33 [216, 74, 56, 255]
 fill 20,362 130x33 [216, 74, 56, 255]
 text 46,382 13px "Tusu ze bim!"
 fill 150,362 286x33 [255, 255, 255, 255]
-border 486,191 94x94 [2.0, 2.0, 2.0, 2.0]
 image 488,193 90x90 node 74
+fill 486,191 94x2 [0, 0, 0, 255]
+fill 486,283 94x2 [0, 0, 0, 255]
+fill 486,191 2x94 [0, 0, 0, 255]
+fill 578,191 2x94 [0, 0, 0, 255]
 text 479,303 12px "Java:"
 text 515,303 12px "Kot Los"
-fill 0,426 600x188 [248, 248, 248, 255]
-border 0,426 600x188 [0.0, 0.0, 1.0, 0.0]
+fill 0,425 600x188 [248, 248, 248, 255]
 text 20,471 30px "53% mafedori piho gah tusu ze bim!"
 text 20,511 13px "Gah'gu ni bad mecad re mitu lujih luj jobuwala, cahurizav fubidalohof, mede"
 text 20,530 13px "cuvacifevelaso, vip bad rubeda go zejowolemu."
 text 20,568 13px "Calin"
 text 59,568 13px "VEBEKE3236F"
 text 137,568 13px "piho gah tusu ze!"
-fill 0,614 600x334 [255, 255, 255, 255]
+fill 0,613 600x334 [255, 255, 255, 255]
 text 20,658 24px "Zizeh tit boja su no rubeda kanad!"
 image 20,680 120x100 node 122
 text 20,811 18px "Fuma 0"
@@ -76,6 +77,8 @@ fill 20,982 60x1 [255, 255, 255, 255]
 fill 116,982 48x1 [255, 255, 255, 255]
 fill 200,982 42x1 [255, 255, 255, 255]
 fill 278,982 42x1 [255, 255, 255, 255]
+fill 0,425 600x1 [231, 231, 231, 255]
+fill 0,613 600x1 [231, 231, 231, 255]
 link 0 20,10 142x30
 link 0 415,10 30x30
 link 0 450,10 30x30
@@ -104,7 +107,6 @@ image 450,10 30x30 node 25
 image 485,10 30x30 node 28
 image 520,10 30x30 node 31
 image 555,10 30x30 node 34
-border 0,56 600x370 [0.0, 0.0, 1.0, 0.0]
 text 20,124 35px "Puzi zizeh tit"
 text 20,163 35px "Hiketok Fe!"
 text 20,204 13px "G muc ze bo Hiketok Fe socepom rorab G pis we kiki su secofo"
@@ -119,19 +121,21 @@ fill 20,362 130x33 [216, 74, 56, 255]
 fill 20,362 130x33 [216, 74, 56, 255]
 text 46,382 13px "Tusu ze bim!"
 fill 150,362 286x33 [255, 255, 255, 255]
-border 486,191 94x94 [2.0, 2.0, 2.0, 2.0]
 image 488,193 90x90 node 74
+fill 486,191 94x2 [0, 0, 0, 255]
+fill 486,283 94x2 [0, 0, 0, 255]
+fill 486,191 2x94 [0, 0, 0, 255]
+fill 578,191 2x94 [0, 0, 0, 255]
 text 479,303 12px "Java:"
 text 515,303 12px "Kot Los"
-fill 0,426 600x188 [248, 248, 248, 255]
-border 0,426 600x188 [0.0, 0.0, 1.0, 0.0]
+fill 0,425 600x188 [248, 248, 248, 255]
 text 20,471 30px "53% mafedori piho gah tusu ze bim!"
 text 20,511 13px "Gah'gu ni bad mecad re mitu lujih luj jobuwala, cahurizav fubidalohof, mede"
 text 20,530 13px "cuvacifevelaso, vip bad rubeda go zejowolemu."
 text 20,568 13px "Calin"
 text 59,568 13px "VEBEKE3236F"
 text 137,568 13px "piho gah tusu ze!"
-fill 0,614 600x334 [255, 255, 255, 255]
+fill 0,613 600x334 [255, 255, 255, 255]
 text 20,658 24px "Zizeh tit boja su no rubeda kanad!"
 image 20,680 120x100 node 122
 text 20,811 18px "Fuma 0"
@@ -169,6 +173,8 @@ fill 20,982 60x1 [255, 255, 255, 255]
 fill 116,982 48x1 [255, 255, 255, 255]
 fill 200,982 42x1 [255, 255, 255, 255]
 fill 278,982 42x1 [255, 255, 255, 255]
+fill 0,425 600x1 [231, 231, 231, 255]
+fill 0,613 600x1 [231, 231, 231, 255]
 link 0 20,10 142x30
 link 0 415,10 30x30
 link 0 450,10 30x30
@@ -197,7 +203,6 @@ image 600,10 30x30 node 25
 image 635,10 30x30 node 28
 image 670,10 30x30 node 31
 image 705,10 30x30 node 34
-border 0,56 900x370 [0.0, 0.0, 1.0, 0.0]
 text 170,124 35px "Puzi zizeh tit"
 text 170,163 35px "Hiketok Fe!"
 text 170,204 13px "G muc ze bo Hiketok Fe socepom rorab G pis we kiki su secofo"
@@ -212,19 +217,21 @@ fill 170,362 130x33 [216, 74, 56, 255]
 fill 170,362 130x33 [216, 74, 56, 255]
 text 196,382 13px "Tusu ze bim!"
 fill 300,362 286x33 [255, 255, 255, 255]
-border 636,191 94x94 [2.0, 2.0, 2.0, 2.0]
 image 638,193 90x90 node 74
+fill 636,191 94x2 [0, 0, 0, 255]
+fill 636,283 94x2 [0, 0, 0, 255]
+fill 636,191 2x94 [0, 0, 0, 255]
+fill 728,191 2x94 [0, 0, 0, 255]
 text 629,303 12px "Java:"
 text 665,303 12px "Kot Los"
-fill 0,426 900x188 [248, 248, 248, 255]
-border 0,426 900x188 [0.0, 0.0, 1.0, 0.0]
+fill 0,425 900x188 [248, 248, 248, 255]
 text 170,471 30px "53% mafedori piho gah tusu ze bim!"
 text 170,511 13px "Gah'gu ni bad mecad re mitu lujih luj jobuwala, cahurizav fubidalohof, mede"
 text 170,530 13px "cuvacifevelaso, vip bad rubeda go zejowolemu."
 text 170,568 13px "Calin"
 text 209,568 13px "VEBEKE3236F"
 text 287,568 13px "piho gah tusu ze!"
-fill 0,614 900x334 [255, 255, 255, 255]
+fill 0,613 900x334 [255, 255, 255, 255]
 text 170,658 24px "Zizeh tit boja su no rubeda kanad!"
 image 170,680 120x100 node 122
 text 170,811 18px "Fuma 0"
@@ -262,6 +269,8 @@ fill 170,982 60x1 [255, 255, 255, 255]
 fill 266,982 48x1 [255, 255, 255, 255]
 fill 350,982 42x1 [255, 255, 255, 255]
 fill 428,982 42x1 [255, 255, 255, 255]
+fill 0,425 900x1 [231, 231, 231, 255]
+fill 0,613 900x1 [231, 231, 231, 255]
 link 0 170,10 142x30
 link 0 565,10 30x30
 link 0 600,10 30x30

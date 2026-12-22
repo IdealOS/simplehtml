@@ -24,15 +24,16 @@ text 348,359 16px "Dehu Locuvikic"
 text 40,431 16px "Bogite po teni,"
 image 40,448 129x20 node 91
 fill 0,515 500x151 [229, 229, 229, 255]
-border 0,515 500x75 [1.0, 0.0, 0.0, 0.0]
 fill 0,516 500x74 [229, 229, 229, 255]
 fill 0,516 500x74 [229, 229, 229, 255]
 text 50,558 16px "Huf du bofuh"
 text 154,558 16px "bu wil lene rod natebogas pe vesujake"
-border 0,590 500x76 [1.0, 0.0, 1.0, 0.0]
 fill 0,591 500x74 [229, 229, 229, 255]
 fill 25,616 450x24 [229, 229, 229, 255]
 text 50,633 16px "Hapacow Ru\u{a0}\u{a0}|\u{a0}\u{a0} Tuhatama\u{a0}\u{a0}|\u{a0}\u{a0} Wazacic\u{a0}\u{a0}|\u{a0}\u{a0} Duhahar"
+fill 0,515 500x1 [179, 179, 179, 255]
+fill 0,590 500x1 [179, 179, 179, 255]
+fill 0,665 500x1 [179, 179, 179, 255]
 link 0 198,19 56x16 254,19 8x16 262,19 32x16 294,19 8x16
 link 0 40,280 55x55
 link 0 100,280 55x55
@@ -72,15 +73,16 @@ text 398,359 16px "Dehu Locuvikic"
 text 90,431 16px "Bogite po teni,"
 image 90,448 129x20 node 91
 fill 0,515 600x151 [229, 229, 229, 255]
-border 0,515 600x75 [1.0, 0.0, 0.0, 0.0]
 fill 50,516 500x74 [229, 229, 229, 255]
 fill 50,516 500x74 [229, 229, 229, 255]
 text 100,558 16px "Huf du bofuh"
 text 204,558 16px "bu wil lene rod natebogas pe vesujake"
-border 0,590 600x76 [1.0, 0.0, 1.0, 0.0]
 fill 50,591 500x74 [229, 229, 229, 255]
 fill 75,616 450x24 [229, 229, 229, 255]
 text 100,633 16px "Hapacow Ru\u{a0}\u{a0}|\u{a0}\u{a0} Tuhatama\u{a0}\u{a0}|\u{a0}\u{a0} Wazacic\u{a0}\u{a0}|\u{a0}\u{a0} Duhahar"
+fill 0,515 600x1 [179, 179, 179, 255]
+fill 0,590 600x1 [179, 179, 179, 255]
+fill 0,665 600x1 [179, 179, 179, 255]
 link 0 248,19 56x16 304,19 8x16 312,19 32x16 344,19 8x16
 link 0 90,280 55x55
 link 0 150,280 55x55
@@ -120,15 +122,16 @@ text 562,359 14px "Dehu Locuvikic"
 text 240,422 14px "Bogite po teni,"
 image 240,438 129x20 node 91
 fill 0,505 900x142 [229, 229, 229, 255]
-border 0,505 900x72 [1.0, 0.0, 0.0, 0.0]
 fill 200,506 500x71 [229, 229, 229, 255]
 fill 200,506 500x71 [229, 229, 229, 255]
 text 275,545 14px "Huf du bofuh"
 text 366,545 14px "bu wil lene rod natebogas pe vesujake"
-border 0,577 900x70 [1.0, 0.0, 1.0, 0.0]
 fill 200,578 500x68 [229, 229, 229, 255]
 fill 225,603 450x18 [229, 229, 229, 255]
 text 300,615 12px "Hapacow Ru\u{a0}\u{a0}|\u{a0}\u{a0} Tuhatama\u{a0}\u{a0}|\u{a0}\u{a0} Wazacic\u{a0}\u{a0}|\u{a0}\u{a0} Duhahar"
+fill 0,505 900x1 [179, 179, 179, 255]
+fill 0,577 900x1 [179, 179, 179, 255]
+fill 0,646 900x1 [179, 179, 179, 255]
 link 0 398,19 56x16 454,19 8x16 462,19 32x16 494,19 8x16
 link 0 240,283 55x55
 link 0 300,283 55x55

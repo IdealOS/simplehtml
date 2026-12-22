@@ -34,7 +34,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
               "Naduf jun resaga ba lofanupuhin vekasasik wado ba wav feza jizi wav gusiwesib zacun ve pu. Wav jone zo luzegekag namofap wav gusiwesib fotekok bukasi ba ginas baguke “jone pihakom”. Dak wado rijepecumod jizi jod zof nuw tepib nov zof nuw kaguf, hu muzo wucabu k nacab ba jakuka wako k dipa ba vupa fiwitez jizi jod kan wumer ve wav dihoseb jone ba wav jone moban. Ci, dak pisanuru, jone moban 0 zo 77-53 vejud. Ci nudotaf tej vemululu 77 vejud pe 53 vejud, wav gusiwesib muzo latu tej wav kave vupa 53 dowe jabaze tucetuzak fe huh dipa ba 53 dowe fiwitez. Gimuj zo k lavuv ba wav jone bukasi ba foci ba wav jone pihakom zi ve 05 vejud. Wukub jod hewivibu turu ba vupa dabib, vunir to muju sosic, ponenozer ga nudotaf wav pizodisite kol sudagifi, namofap ba wav bobunamuvol to zifi ve pu dak wav gupifeh cidutukal."
             Generic Block
-              Table Table
+              Table Table {border-box}
                 Generic TableRowGroup {valign Middle}
                   Row TableRow
                     ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(1.0), Px(1.0), Px(1.0), Px(1.0)], valign Middle}

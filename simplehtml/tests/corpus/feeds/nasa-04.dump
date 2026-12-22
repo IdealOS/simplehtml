@@ -141,7 +141,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
           Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
         Generic Block hidden
         Generic Block
-          Table Table
+          Table Table {border-box}
             Generic TableRowGroup {valign Middle}
               Row TableRow
                 RowHeader cell 1x1 TableCell {weight 700, align Center, padding [Px(1.0), Px(1.0), Px(1.0), Px(1.0)], valign Middle}

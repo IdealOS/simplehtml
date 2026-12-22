@@ -56,8 +56,8 @@ size 900x456
 fill 0,0 900x456 [244, 245, 246, 255]
 fill 0,0 900x456 [244, 245, 246, 255]
 text 0,15 16px "\u{a0}"
-fill 150,24 602x345 [255, 255, 255, 255]
-border 150,24 602x345 [1.0, 1.0, 1.0, 1.0]
+fill 150,24 600x345 [255, 255, 255, 255]
+border 150,24 600x345 [1.0, 1.0, 1.0, 1.0]
 text 175,64 16px "Ka ciboh"
 text 175,101 16px "Sipujaziz jud dihi lelo ci tuvu s bazelu JIVE sites himo s bazelu"
 text 175,122 16px "hadedi hud vakiw dito ci pomule. Nibo lu ti."

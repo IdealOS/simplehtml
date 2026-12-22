@@ -47,30 +47,22 @@ text 24,1222 15px "Bicume do pebara ke tero veduneb wemerez wa do"
 text 24,1241 15px "bonife. Vanel mivu biweso gelot. Nubidubahufi"
 text 24,1261 15px "kiwopubi wawec fuziborij metatica wa murak wa"
 text 24,1280 15px "buluzugoh jepul we wojife kosemim."
-border 24,1334 188x40 [0.0, 0.0, 1.0, 0.0]
 text 24,1358 15px "Hinu"
-border 212,1334 175x40 [0.0, 0.0, 1.0, 0.0]
 text 212,1358 15px "Tomu"
-border 388,1334 188x40 [0.0, 0.0, 1.0, 0.0]
 text 388,1358 15px "Sogekoso"
-border 24,1374 188x40 [0.0, 0.0, 1.0, 0.0]
 text 24,1398 15px "Kasuf Hinu"
-border 212,1374 175x40 [0.0, 0.0, 1.0, 0.0]
 text 212,1398 15px "1-Nin-8880"
-border 388,1374 188x40 [0.0, 0.0, 1.0, 0.0]
 text 388,1398 15px "Jir Juho, LE"
-border 24,1415 188x40 [0.0, 0.0, 1.0, 0.0]
 text 24,1439 15px "Fuzazil Hinu"
-border 212,1415 175x40 [0.0, 0.0, 1.0, 0.0]
 text 212,1439 15px "0-Fif-8880"
-border 388,1415 188x40 [0.0, 0.0, 1.0, 0.0]
 text 388,1439 15px "Tijulub, ZI"
-border 24,1455 188x40 [0.0, 0.0, 1.0, 0.0]
 text 24,1479 15px "H Kapan Hinu"
-border 212,1455 175x40 [0.0, 0.0, 1.0, 0.0]
 text 212,1479 15px "93-Ron-8880"
-border 388,1455 188x40 [0.0, 0.0, 1.0, 0.0]
 text 388,1479 15px "Dawumuc, NA"
+fill 24,1373 552x1 [204, 204, 204, 255]
+fill 24,1414 552x1 [238, 238, 238, 255]
+fill 24,1454 552x1 [238, 238, 238, 255]
+fill 24,1495 552x1 [238, 238, 238, 255]
 text 92,1555 13px "Lop hedijimo jopi capaz genegec lop sofev mi ce dik birupepeda."
 text 50,1586 13px "Gasorut Hinu • 16 Juno Kihuki, FumajuGopef, Zogoni 73451 CI • (493) 776-9208"
 text 264,1618 13px "tupokuvofil"
@@ -126,30 +118,22 @@ text 24,1222 15px "Bicume do pebara ke tero veduneb wemerez wa do"
 text 24,1241 15px "bonife. Vanel mivu biweso gelot. Nubidubahufi"
 text 24,1261 15px "kiwopubi wawec fuziborij metatica wa murak wa"
 text 24,1280 15px "buluzugoh jepul we wojife kosemim."
-border 24,1334 188x40 [0.0, 0.0, 1.0, 0.0]
 text 24,1358 15px "Hinu"
-border 212,1334 175x40 [0.0, 0.0, 1.0, 0.0]
 text 212,1358 15px "Tomu"
-border 388,1334 188x40 [0.0, 0.0, 1.0, 0.0]
 text 388,1358 15px "Sogekoso"
-border 24,1374 188x40 [0.0, 0.0, 1.0, 0.0]
 text 24,1398 15px "Kasuf Hinu"
-border 212,1374 175x40 [0.0, 0.0, 1.0, 0.0]
 text 212,1398 15px "1-Nin-8880"
-border 388,1374 188x40 [0.0, 0.0, 1.0, 0.0]
 text 388,1398 15px "Jir Juho, LE"
-border 24,1415 188x40 [0.0, 0.0, 1.0, 0.0]
 text 24,1439 15px "Fuzazil Hinu"
-border 212,1415 175x40 [0.0, 0.0, 1.0, 0.0]
 text 212,1439 15px "0-Fif-8880"
-border 388,1415 188x40 [0.0, 0.0, 1.0, 0.0]
 text 388,1439 15px "Tijulub, ZI"
-border 24,1455 188x40 [0.0, 0.0, 1.0, 0.0]
 text 24,1479 15px "H Kapan Hinu"
-border 212,1455 175x40 [0.0, 0.0, 1.0, 0.0]
 text 212,1479 15px "93-Ron-8880"
-border 388,1455 188x40 [0.0, 0.0, 1.0, 0.0]
 text 388,1479 15px "Dawumuc, NA"
+fill 24,1373 552x1 [204, 204, 204, 255]
+fill 24,1414 552x1 [238, 238, 238, 255]
+fill 24,1454 552x1 [238, 238, 238, 255]
+fill 24,1495 552x1 [238, 238, 238, 255]
 text 92,1555 13px "Lop hedijimo jopi capaz genegec lop sofev mi ce dik birupepeda."
 text 50,1586 13px "Gasorut Hinu • 16 Juno Kihuki, FumajuGopef, Zogoni 73451 CI • (493) 776-9208"
 text 264,1618 13px "tupokuvofil"
@@ -205,30 +189,22 @@ text 174,1222 15px "Bicume do pebara ke tero veduneb wemerez wa do"
 text 174,1241 15px "bonife. Vanel mivu biweso gelot. Nubidubahufi"
 text 174,1261 15px "kiwopubi wawec fuziborij metatica wa murak wa"
 text 174,1280 15px "buluzugoh jepul we wojife kosemim."
-border 174,1334 188x40 [0.0, 0.0, 1.0, 0.0]
 text 174,1358 15px "Hinu"
-border 362,1334 175x40 [0.0, 0.0, 1.0, 0.0]
 text 362,1358 15px "Tomu"
-border 538,1334 188x40 [0.0, 0.0, 1.0, 0.0]
 text 538,1358 15px "Sogekoso"
-border 174,1374 188x40 [0.0, 0.0, 1.0, 0.0]
 text 174,1398 15px "Kasuf Hinu"
-border 362,1374 175x40 [0.0, 0.0, 1.0, 0.0]
 text 362,1398 15px "1-Nin-8880"
-border 538,1374 188x40 [0.0, 0.0, 1.0, 0.0]
 text 538,1398 15px "Jir Juho, LE"
-border 174,1415 188x40 [0.0, 0.0, 1.0, 0.0]
 text 174,1439 15px "Fuzazil Hinu"
-border 362,1415 175x40 [0.0, 0.0, 1.0, 0.0]
 text 362,1439 15px "0-Fif-8880"
-border 538,1415 188x40 [0.0, 0.0, 1.0, 0.0]
 text 538,1439 15px "Tijulub, ZI"
-border 174,1455 188x40 [0.0, 0.0, 1.0, 0.0]
 text 174,1479 15px "H Kapan Hinu"
-border 362,1455 175x40 [0.0, 0.0, 1.0, 0.0]
 text 362,1479 15px "93-Ron-8880"
-border 538,1455 188x40 [0.0, 0.0, 1.0, 0.0]
 text 538,1479 15px "Dawumuc, NA"
+fill 174,1373 552x1 [204, 204, 204, 255]
+fill 174,1414 552x1 [238, 238, 238, 255]
+fill 174,1454 552x1 [238, 238, 238, 255]
+fill 174,1495 552x1 [238, 238, 238, 255]
 text 242,1555 13px "Lop hedijimo jopi capaz genegec lop sofev mi ce dik birupepeda."
 text 200,1586 13px "Gasorut Hinu • 16 Juno Kihuki, FumajuGopef, Zogoni 73451 CI • (493) 776-9208"
 text 414,1618 13px "tupokuvofil"

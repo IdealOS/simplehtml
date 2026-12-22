@@ -226,7 +226,7 @@ impl Engine<'_> {
         if s.width != Length::Auto || matches!(self.node(c).kind, Kind::Image(_)) {
             return self.block_width(c, room, TextAlign::Start, false).0;
         }
-        let pb = self.h_padding_border(s, cw);
+        let pb = self.h_edges(c, cw);
         let (min, max) = self.intrinsic_of(c);
         (max + pb).min(room).max(min + pb)
     }

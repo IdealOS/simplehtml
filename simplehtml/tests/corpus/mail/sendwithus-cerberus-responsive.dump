@@ -5,12 +5,12 @@ bands: [0, 601]
 == from 0px
 Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
   Generic Block {bg #222222, align Center, width Percent(100.0)}
-    LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, margin [Auto, Auto, Auto, Auto]}
+    LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, border-box, margin [Auto, Auto, Auto, Auto]}
       Generic TableRowGroup {valign Middle}
         Presentation TableRow
           Presentation cell 1x1 TableCell {align Center, padding [Px(20.0), Px(0.0), Px(20.0), Px(0.0)], valign Middle}
             img Remote("https://example.com/y3ztkx") alt="riw_baso" Some(200)xSome(50) {width Px(200.0)}
-    LayoutTable Table {bg #ffffff, align Start, width Percent(100.0), table-layout fixed, margin [Auto, Auto, Auto, Auto]}
+    LayoutTable Table {bg #ffffff, align Start, width Percent(100.0), table-layout fixed, border-box, margin [Auto, Auto, Auto, Auto]}
       Generic TableRowGroup {valign Middle}
         Presentation TableRow
           Presentation cell 1x1 TableCell {valign Middle}
@@ -20,7 +20,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
             " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. Gadicege jusojud cebatihus gihoru. Wugazide viwavukafuk keloca cado ke fetezah. Gadicege be bubif go wadup pevidot faledafo telikoh go\u{a0}luki. "
             br
             br
-            LayoutTable Table {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+            LayoutTable Table {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 TableCell {bg #222222, valign Middle}
@@ -33,18 +33,18 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
           Presentation cell 1x1 TableCell {bg #222222, align Center, valign Middle}
             img Remote("https://example.com/d9yrjoc7piog8t8wraqpx") alt="" NonexNone hidden
             Generic Block
-              LayoutTable Table {width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+              LayoutTable Table {width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                 Generic TableRowGroup {valign Middle}
                   Presentation TableRow
                     Presentation cell 1x1 TableCell {color #ffffff, size 15, Sans, padding [Px(40.0), Px(40.0), Px(40.0), Px(40.0)], valign Middle}
                       " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. Gadicege jusojud cebatihus gihoru. Wugazide viwavukafuk keloca cado ke fetezah. Gadicege be bubif go wadup pevidot faledafo telikoh go\u{a0}luki. "
         Presentation TableRow
           Presentation cell 1x1 TableCell {align Center, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Top}
-            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 Block {align Center, width Percent(100.0), valign Middle}
-                    LayoutTable Table {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -53,7 +53,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                           Presentation cell 1x1 Block {color #555555, size 15, Sans, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
                             " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. "
                   Presentation cell 1x1 Block {align Center, width Percent(100.0), valign Middle}
-                    LayoutTable Table {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -63,11 +63,11 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                             " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. "
         Presentation TableRow
           Presentation cell 1x1 TableCell {align Center, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Top}
-            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 Block {align Center, width Percent(100.0), valign Middle}
-                    LayoutTable Table {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -76,7 +76,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                           Presentation cell 1x1 Block {color #555555, size 15, Sans, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
                             " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. "
                   Presentation cell 1x1 Block {align Center, width Percent(100.0), valign Middle}
-                    LayoutTable Table {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -85,7 +85,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                           Presentation cell 1x1 Block {color #555555, size 15, Sans, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(0.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
                             " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. "
                   Presentation cell 1x1 Block {align Center, width Percent(100.0), valign Middle}
-                    LayoutTable Table {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -95,17 +95,17 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                             " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. "
         Presentation TableRow
           Presentation cell 1x1 TableCell {align Center, width Percent(100.0), padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Top}
-            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 Block {align Center, width Percent(100.0), valign Middle}
-                    LayoutTable Table {width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {padding [Px(0.0), Px(10.0), Px(0.0), Px(10.0)], valign Top}
                             img Remote("https://example.com/y7jo") alt="riw_baso" Some(170)xNone {width Px(170.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
                   Presentation cell 1x1 Block {align Center, width Percent(100.0), valign Middle}
-                    LayoutTable Table {width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 Block {color #555555, size 15, Sans, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Top}
@@ -118,7 +118,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                             br
                             br
                             " "
-                            LayoutTable InlineBlock {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                            LayoutTable InlineBlock {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {bg #222222, valign Middle}
@@ -129,17 +129,17 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                                       "\u{a0}\u{a0}\u{a0}\u{a0} "
         Presentation TableRow
           Presentation cell 1x1 TableCell {align Center, width Percent(100.0), padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Top}
-            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 Block {align Center, width Percent(100.0), valign Middle}
-                    LayoutTable Table {width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {padding [Px(0.0), Px(10.0), Px(0.0), Px(10.0)], valign Top}
                             img Remote("https://example.com/y7jo") alt="riw_baso" Some(170)xNone {width Px(170.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
                   Presentation cell 1x1 Block {align Center, width Percent(100.0), valign Middle}
-                    LayoutTable Table {width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 Block {color #555555, size 15, Sans, margin [Px(0.0), Auto, Px(0.0), Auto], padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Top}
@@ -152,7 +152,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                             br
                             br
                             " "
-                            LayoutTable InlineBlock {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                            LayoutTable InlineBlock {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {bg #222222, valign Middle}
@@ -161,7 +161,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                                       Generic Inline {color #ffffff}
                                         "M Gecupo"
                                       "\u{a0}\u{a0}\u{a0}\u{a0} "
-    LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, margin [Auto, Auto, Auto, Auto]}
+    LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, border-box, margin [Auto, Auto, Auto, Auto]}
       Generic TableRowGroup {valign Middle}
         Presentation TableRow
           Presentation cell 1x1 TableCell {color #888888, size 12, Sans, align Center, width Percent(100.0), padding [Px(40.0), Px(10.0), Px(40.0), Px(10.0)], valign Middle}
@@ -187,12 +187,12 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
 == from 601px
 Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
   Generic Block {bg #222222, align Center, width Percent(100.0)}
-    LayoutTable Table {align Start, width Px(600.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+    LayoutTable Table {align Start, width Px(600.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
       Generic TableRowGroup {valign Middle}
         Presentation TableRow
           Presentation cell 1x1 TableCell {align Center, padding [Px(20.0), Px(0.0), Px(20.0), Px(0.0)], valign Middle}
             img Remote("https://example.com/y3ztkx") alt="riw_baso" Some(200)xSome(50) {width Px(200.0)}
-    LayoutTable Table {bg #ffffff, align Start, width Px(600.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+    LayoutTable Table {bg #ffffff, align Start, width Px(600.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
       Generic TableRowGroup {valign Middle}
         Presentation TableRow
           Presentation cell 1x1 TableCell {valign Middle}
@@ -202,7 +202,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
             " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. Gadicege jusojud cebatihus gihoru. Wugazide viwavukafuk keloca cado ke fetezah. Gadicege be bubif go wadup pevidot faledafo telikoh go\u{a0}luki. "
             br
             br
-            LayoutTable Table {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+            LayoutTable Table {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 TableCell {bg #222222, valign Middle}
@@ -215,18 +215,18 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
           Presentation cell 1x1 TableCell {bg #222222, align Center, valign Middle}
             img Remote("https://example.com/d9yrjoc7piog8t8wraqpx") alt="" NonexNone hidden
             Generic Block
-              LayoutTable Table {width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+              LayoutTable Table {width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                 Generic TableRowGroup {valign Middle}
                   Presentation TableRow
                     Presentation cell 1x1 TableCell {color #ffffff, size 15, Sans, padding [Px(40.0), Px(40.0), Px(40.0), Px(40.0)], valign Middle}
                       " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. Gadicege jusojud cebatihus gihoru. Wugazide viwavukafuk keloca cado ke fetezah. Gadicege be bubif go wadup pevidot faledafo telikoh go\u{a0}luki. "
         Presentation TableRow
           Presentation cell 1x1 TableCell {align Center, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Top}
-            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 TableCell {valign Middle}
-                    LayoutTable Table {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {align Center, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -235,7 +235,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                           Presentation cell 1x1 TableCell {color #555555, size 15, Sans, align Left, padding [Px(0.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
                             " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. "
                   Presentation cell 1x1 TableCell {valign Middle}
-                    LayoutTable Table {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {align Center, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -245,11 +245,11 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                             " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. "
         Presentation TableRow
           Presentation cell 1x1 TableCell {align Center, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Top}
-            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 TableCell {width Percent(33.33), valign Middle}
-                    LayoutTable Table {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {align Center, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -258,7 +258,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                           Presentation cell 1x1 TableCell {color #555555, size 15, Sans, align Left, padding [Px(0.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
                             " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. "
                   Presentation cell 1x1 TableCell {width Percent(33.33), valign Middle}
-                    LayoutTable Table {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {align Center, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -267,7 +267,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                           Presentation cell 1x1 TableCell {color #555555, size 15, Sans, align Left, padding [Px(0.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
                             " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. "
                   Presentation cell 1x1 TableCell {width Percent(33.33), valign Middle}
-                    LayoutTable Table {table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {align Center, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -277,17 +277,17 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                             " Wugazide daw caho kasuvitinabu, fetezah kal se, gamihopo dohir. Cugik zekavi gitalo parodomu wo gogigu nevireru bet betorer batolo, bet rehufezo sejikupel. "
         Presentation TableRow
           Presentation cell 1x1 TableCell {align Center, width Percent(100.0), padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Top}
-            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 TableCell {width Percent(33.33), valign Middle}
-                    LayoutTable Table {width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {padding [Px(0.0), Px(10.0), Px(0.0), Px(10.0)], valign Top}
                             img Remote("https://example.com/y7jo") alt="riw_baso" Some(170)xNone {width Px(170.0)}
                   Presentation cell 1x1 TableCell {width Percent(66.66), valign Middle}
-                    LayoutTable Table {width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {color #555555, size 15, Sans, align Left, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Top}
@@ -300,7 +300,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                             br
                             br
                             " "
-                            LayoutTable Table {float Left, table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                            LayoutTable Table {float Left, table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {bg #222222, align Center, valign Middle}
@@ -311,17 +311,17 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                                       "\u{a0}\u{a0}\u{a0}\u{a0} "
         Presentation TableRow
           Presentation cell 1x1 TableCell {align Center, width Percent(100.0), padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Top}
-            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+            LayoutTable Table {align Start, width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
               Generic TableRowGroup {valign Middle}
                 Presentation TableRow
                   Presentation cell 1x1 TableCell {width Percent(33.33), valign Middle}
-                    LayoutTable Table {width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {padding [Px(0.0), Px(10.0), Px(0.0), Px(10.0)], valign Top}
                             img Remote("https://example.com/y7jo") alt="riw_baso" Some(170)xNone {width Px(170.0)}
                   Presentation cell 1x1 TableCell {width Percent(66.66), valign Middle}
-                    LayoutTable Table {width Percent(100.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                    LayoutTable Table {width Percent(100.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {color #555555, size 15, Sans, align Left, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Top}
@@ -334,7 +334,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                             br
                             br
                             " "
-                            LayoutTable Table {float Left, table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+                            LayoutTable Table {float Left, table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {bg #222222, align Center, valign Middle}
@@ -343,7 +343,7 @@ Document Block {bg #222222, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0)
                                       Generic Inline {color #ffffff}
                                         "M Gecupo"
                                       "\u{a0}\u{a0}\u{a0}\u{a0} "
-    LayoutTable Table {align Start, width Px(600.0), table-layout fixed, margin [Px(0.0), Auto, Px(0.0), Auto]}
+    LayoutTable Table {align Start, width Px(600.0), table-layout fixed, border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
       Generic TableRowGroup {valign Middle}
         Presentation TableRow
           Presentation cell 1x1 TableCell {color #888888, size 12, Sans, align Center, width Percent(100.0), padding [Px(40.0), Px(10.0), Px(40.0), Px(10.0)], valign Middle}

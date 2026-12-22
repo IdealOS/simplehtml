@@ -4,23 +4,23 @@ bands: [0, 601]
 
 == from 0px
 Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
-  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #ffffff, size 13, Arial, align Left, width Percent(100.0), valign Top}
-          LayoutTable Table {width Percent(100.0)}
+          LayoutTable Table {width Percent(100.0), border-box}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {bg #1f1f1f, width Percent(100.0), valign Middle}
                   Generic Block {align Center}
-                    LayoutTable Table {align Start, width Px(600.0)}
+                    LayoutTable Table {align Start, width Px(600.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {bg #1f1f1f, align Left, width Px(270.0), padding [Px(10.0), Px(10.0), Px(10.0), Px(20.0)], valign Top}
                             Link Inline {color #0000ee} -> #
                               img Remote("https://example.com/kxh3vaxndk0yazxrx1i3qjyoatac4yvpv2fccmlfl0vwkfg3t0h88a.gif") alt="Tatu Geno" Some(142)xSome(30) {width Px(142.0)}
                           Presentation cell 1x1 TableCell {bg #1f1f1f, align Left, width Px(270.0), padding [Px(10.0), Px(15.0), Px(10.0), Px(10.0)], valign Top}
-                            LayoutTable Table {float Right}
+                            LayoutTable Table {float Right, border-box}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {valign Middle}
@@ -41,7 +41,7 @@ Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {border [0.0, 0.0, 1.0, 0.0], valign Middle}
                   Generic Block {align Center}
-                    LayoutTable Table {align Start, width Px(600.0)}
+                    LayoutTable Table {align Start, width Px(600.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {align Left, padding [Px(20.0), Px(20.0), Px(0.0), Px(20.0)], valign Middle}
@@ -53,7 +53,7 @@ Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
                             br
                             " "
                             br
-                            LayoutTable Table {bg #ffffff, width Percent(100.0)}
+                            LayoutTable Table {bg #ffffff, width Percent(100.0), border-box}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {bg #d84a38, width Px(130.0), valign Middle}
@@ -65,7 +65,7 @@ Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
                             br
                             br
                           Presentation cell 1x1 TableCell {align Left, padding [Px(20.0), Px(0.0), Px(0.0), Px(0.0)], valign Bottom}
-                            LayoutTable Table {width Percent(100.0)}
+                            LayoutTable Table {width Percent(100.0), border-box}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {width Px(220.0), padding [Px(0.0), Px(20.0), Px(0.0), Px(0.0)], valign Bottom}
@@ -73,7 +73,7 @@ Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {bg #f8f8f8, border [0.0, 0.0, 1.0, 0.0], valign Top}
                   Generic Block {align Center}
-                    LayoutTable Table {align Start, width Px(600.0)}
+                    LayoutTable Table {align Start, width Px(600.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {align Left, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Top}
@@ -93,7 +93,7 @@ Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {bg #1f1f1f, valign Middle}
                   Generic Block {align Center}
-                    LayoutTable Table {color #ffffff, bg #1f1f1f, align Start, width Px(600.0)}
+                    LayoutTable Table {color #ffffff, bg #1f1f1f, align Start, width Px(600.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {bg #1f1f1f, size 12, align Left, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Middle}
@@ -111,23 +111,23 @@ Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
 
 == from 601px
 Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
-  LayoutTable Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+  LayoutTable Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {bg #ffffff, size 13, Arial, align Left, width Percent(100.0), valign Top}
-          LayoutTable Table {width Percent(100.0)}
+          LayoutTable Table {width Percent(100.0), border-box}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {bg #1f1f1f, width Percent(100.0), valign Middle}
                   Generic Block {align Center}
-                    LayoutTable Table {align Start, width Px(600.0)}
+                    LayoutTable Table {align Start, width Px(600.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {bg #1f1f1f, align Left, width Px(270.0), padding [Px(10.0), Px(10.0), Px(10.0), Px(20.0)], valign Top}
                             Link Inline {color #0000ee} -> #
                               img Remote("https://example.com/kxh3vaxndk0yazxrx1i3qjyoatac4yvpv2fccmlfl0vwkfg3t0h88a.gif") alt="Tatu Geno" Some(142)xSome(30) {width Px(142.0)}
                           Presentation cell 1x1 TableCell {bg #1f1f1f, align Left, width Px(270.0), padding [Px(10.0), Px(15.0), Px(10.0), Px(10.0)], valign Top}
-                            LayoutTable Table {float Right}
+                            LayoutTable Table {float Right, border-box}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {valign Middle}
@@ -148,7 +148,7 @@ Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {border [0.0, 0.0, 1.0, 0.0], valign Middle}
                   Generic Block {align Center}
-                    LayoutTable Table {align Start, width Px(600.0)}
+                    LayoutTable Table {align Start, width Px(600.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {align Left, padding [Px(20.0), Px(20.0), Px(0.0), Px(20.0)], valign Middle}
@@ -160,7 +160,7 @@ Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
                             br
                             " "
                             br
-                            LayoutTable Table {bg #ffffff, width Percent(100.0)}
+                            LayoutTable Table {bg #ffffff, width Percent(100.0), border-box}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {bg #d84a38, width Px(130.0), valign Middle}
@@ -172,7 +172,7 @@ Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
                             br
                             br
                           Presentation cell 1x1 TableCell {align Left, padding [Px(20.0), Px(0.0), Px(0.0), Px(0.0)], valign Bottom}
-                            LayoutTable Table {width Percent(100.0)}
+                            LayoutTable Table {width Percent(100.0), border-box}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {width Px(220.0), padding [Px(0.0), Px(20.0), Px(0.0), Px(0.0)], valign Bottom}
@@ -180,7 +180,7 @@ Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {bg #f8f8f8, border [0.0, 0.0, 1.0, 0.0], valign Top}
                   Generic Block {align Center}
-                    LayoutTable Table {align Start, width Px(600.0)}
+                    LayoutTable Table {align Start, width Px(600.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {align Left, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Top}
@@ -200,7 +200,7 @@ Document Block {color #37302d, bg #ffffff, width Percent(100.0)}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {bg #1f1f1f, valign Middle}
                   Generic Block {align Center}
-                    LayoutTable Table {color #ffffff, bg #1f1f1f, align Start, width Px(600.0)}
+                    LayoutTable Table {color #ffffff, bg #1f1f1f, align Start, width Px(600.0), border-box}
                       Generic TableRowGroup {valign Middle}
                         Presentation TableRow
                           Presentation cell 1x1 TableCell {bg #1f1f1f, size 12, align Left, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Middle}

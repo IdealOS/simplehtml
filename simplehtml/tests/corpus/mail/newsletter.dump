@@ -4,11 +4,11 @@ bands: [0, 601]
 
 == from 0px
 Document Block {bg #eeeeee}
-  Presentation Table {width Percent(100.0)}
+  Presentation Table {width Percent(100.0), border-box}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {align Center, valign Middle}
-          LayoutTable Table {bg #ffffff, align Start, width Percent(100.0)}
+          LayoutTable Table {bg #ffffff, align Start, width Percent(100.0), border-box}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -45,11 +45,11 @@ Document Block {bg #eeeeee}
 
 == from 601px
 Document Block {bg #eeeeee}
-  Presentation Table {width Percent(100.0)}
+  Presentation Table {width Percent(100.0), border-box}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {align Center, valign Middle}
-          LayoutTable Table {bg #ffffff, align Start, width Px(600.0)}
+          LayoutTable Table {bg #ffffff, align Start, width Px(600.0), border-box}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}

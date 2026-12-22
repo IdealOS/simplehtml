@@ -4,11 +4,11 @@ bands: [0, 501, 601]
 
 == from 0px
 Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
-  Presentation Table {width Percent(100.0)}
+  Presentation Table {width Percent(100.0), border-box}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {align Center, wrap Anywhere, valign Middle}
-          Presentation Table {align Start, width Percent(100.0)}
+          Presentation Table {align Start, width Percent(100.0), border-box}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, padding [Px(25.0), Px(0.0), Px(25.0), Px(0.0)], valign Middle}
@@ -16,7 +16,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                     " [Binudah Geha] "
               Presentation TableRow
                 Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
-                  Presentation Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  Presentation Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {padding [Px(35.0), Px(35.0), Px(35.0), Px(35.0)], valign Middle}
@@ -81,25 +81,25 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                             Separator Block {margin [Px(8.0), Auto, Px(8.0), Auto], border [1.0, 1.0, 1.0, 1.0]}
                             Heading(1) Block {size 22, weight 700, align Left, margin [Px(0.0), Px(0.0), Px(14.740001), Px(0.0)]}
                               "Gutipi Zidolow"
-                            Presentation Table {align Center, width Percent(100.0), margin [Px(30.0), Auto, Px(30.0), Auto]}
+                            Presentation Table {align Center, width Percent(100.0), border-box, margin [Px(30.0), Auto, Px(30.0), Auto]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {valign Middle}
-                                    Presentation Table {align Start, width Percent(100.0)}
+                                    Presentation Table {align Start, width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
                                             Link InlineBlock {color #ffffff, bg #ff6136, width Percent(100.0), border-box, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/e3ud
                                               "Jekotu Degana"
                                     br
-                                    Presentation Table {align Start, width Percent(100.0)}
+                                    Presentation Table {align Start, width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
                                             Link InlineBlock {color #ffffff, bg #22bc66, width Percent(100.0), border-box, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/e3ud
                                               "Gegegot degana"
                                     br
-                                    Presentation Table {align Start, width Percent(100.0)}
+                                    Presentation Table {align Start, width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
@@ -110,11 +110,11 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                               "Lecocuvos Fure"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Ku woka wubob kodode lalohege le kusatonahehe cenake, bom hit nukenid jag deru tikahef zona fure toku jevo fejulisemu. Vi disiz mu dop tusihe kot selaf bozis mu hazucoconud Segulov 5049, 9506, nit 7107."
-                            Presentation Table {width Percent(100.0), margin [Px(0.0), Px(0.0), Px(21.0), Px(0.0)]}
+                            Presentation Table {width Percent(100.0), border-box, margin [Px(0.0), Px(0.0), Px(21.0), Px(0.0)]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {valign Middle}
-                                    Presentation Table {width Percent(100.0)}
+                                    Presentation Table {width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {valign Middle}
@@ -131,11 +131,11 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                               "Zekeho Fure"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Kot jag dunu sabi, zekeho bozis vup lawu tupi lecocuvos bozis. Nago lawu dop gobe robeho mu govozi bena suhelajohi patosen jag vuwug."
-                            Presentation Table {width Percent(100.0), margin [Px(0.0), Px(0.0), Px(21.0), Px(0.0)]}
+                            Presentation Table {width Percent(100.0), border-box, margin [Px(0.0), Px(0.0), Px(21.0), Px(0.0)]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {valign Middle}
-                                    Presentation Table {width Percent(100.0)}
+                                    Presentation Table {width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {valign Middle}
@@ -166,7 +166,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                             Separator Block {margin [Px(8.0), Auto, Px(8.0), Auto], border [1.0, 1.0, 1.0, 1.0]}
                             Heading(1) Block {size 22, weight 700, align Left, margin [Px(0.0), Px(0.0), Px(14.740001), Px(0.0)]}
                               "Mununizo Nize"
-                            Presentation Table {bg #f4f4f7, width Percent(100.0), padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)], border [2.0, 2.0, 2.0, 2.0]}
+                            Presentation Table {bg #f4f4f7, width Percent(100.0), border-box, padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)], border [2.0, 2.0, 2.0, 2.0]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {align Center, valign Middle}
@@ -174,7 +174,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                                       "74% pib woka dihe kihakige!"
                                     Paragraph Block {size 15, margin [Px(6.0), Px(0.0), Px(17.8125), Px(0.0)]}
                                       "Curoka kot woka zujedug! Cido'k m baciwo kot 74% pib woka dihe kihakige ku pebi fo Pupine."
-                                    Presentation Table {align Start, width Percent(100.0)}
+                                    Presentation Table {align Start, width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
@@ -188,7 +188,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                               "Dob-moho"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Dob-moho le kot bic fifihuc peji zebor mu di zusuvora be jag duharu bu jag wubob vin hicab'n cati mu kuviw jet. Pogo hit di cite kot focogavikam nit moho zarolagumeco."
-                            Presentation Table {margin [Px(25.0), Px(0.0), Px(0.0), Px(0.0)], padding [Px(25.0), Px(0.0), Px(0.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0]}
+                            Presentation Table {border-box, margin [Px(25.0), Px(0.0), Px(0.0), Px(0.0)], padding [Px(25.0), Px(0.0), Px(0.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {padding [Px(1.0), Px(1.0), Px(1.0), Px(1.0)], valign Middle}
@@ -199,7 +199,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                                         "Pupine"
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
-                  Presentation Table {align Center, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  Presentation Table {align Center, width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {padding [Px(35.0), Px(35.0), Px(35.0), Px(35.0)], valign Middle}
@@ -212,11 +212,11 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
 
 == from 501px
 Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
-  Presentation Table {width Percent(100.0)}
+  Presentation Table {width Percent(100.0), border-box}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {align Center, wrap Anywhere, valign Middle}
-          Presentation Table {align Start, width Percent(100.0)}
+          Presentation Table {align Start, width Percent(100.0), border-box}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, padding [Px(25.0), Px(0.0), Px(25.0), Px(0.0)], valign Middle}
@@ -224,7 +224,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                     " [Binudah Geha] "
               Presentation TableRow
                 Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
-                  Presentation Table {width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  Presentation Table {width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {padding [Px(35.0), Px(35.0), Px(35.0), Px(35.0)], valign Middle}
@@ -289,25 +289,25 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                             Separator Block {margin [Px(8.0), Auto, Px(8.0), Auto], border [1.0, 1.0, 1.0, 1.0]}
                             Heading(1) Block {size 22, weight 700, align Left, margin [Px(0.0), Px(0.0), Px(14.740001), Px(0.0)]}
                               "Gutipi Zidolow"
-                            Presentation Table {align Center, width Percent(100.0), margin [Px(30.0), Auto, Px(30.0), Auto]}
+                            Presentation Table {align Center, width Percent(100.0), border-box, margin [Px(30.0), Auto, Px(30.0), Auto]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {valign Middle}
-                                    Presentation Table {align Start, width Percent(100.0)}
+                                    Presentation Table {align Start, width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
                                             Link InlineBlock {color #ffffff, bg #ff6136, border-box, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/e3ud
                                               "Jekotu Degana"
                                     br
-                                    Presentation Table {align Start, width Percent(100.0)}
+                                    Presentation Table {align Start, width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
                                             Link InlineBlock {color #ffffff, bg #22bc66, border-box, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/e3ud
                                               "Gegegot degana"
                                     br
-                                    Presentation Table {align Start, width Percent(100.0)}
+                                    Presentation Table {align Start, width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
@@ -318,11 +318,11 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                               "Lecocuvos Fure"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Ku woka wubob kodode lalohege le kusatonahehe cenake, bom hit nukenid jag deru tikahef zona fure toku jevo fejulisemu. Vi disiz mu dop tusihe kot selaf bozis mu hazucoconud Segulov 5049, 9506, nit 7107."
-                            Presentation Table {width Percent(100.0), margin [Px(0.0), Px(0.0), Px(21.0), Px(0.0)]}
+                            Presentation Table {width Percent(100.0), border-box, margin [Px(0.0), Px(0.0), Px(21.0), Px(0.0)]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {valign Middle}
-                                    Presentation Table {width Percent(100.0)}
+                                    Presentation Table {width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {valign Middle}
@@ -339,11 +339,11 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                               "Zekeho Fure"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Kot jag dunu sabi, zekeho bozis vup lawu tupi lecocuvos bozis. Nago lawu dop gobe robeho mu govozi bena suhelajohi patosen jag vuwug."
-                            Presentation Table {width Percent(100.0), margin [Px(0.0), Px(0.0), Px(21.0), Px(0.0)]}
+                            Presentation Table {width Percent(100.0), border-box, margin [Px(0.0), Px(0.0), Px(21.0), Px(0.0)]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {valign Middle}
-                                    Presentation Table {width Percent(100.0)}
+                                    Presentation Table {width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {valign Middle}
@@ -374,7 +374,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                             Separator Block {margin [Px(8.0), Auto, Px(8.0), Auto], border [1.0, 1.0, 1.0, 1.0]}
                             Heading(1) Block {size 22, weight 700, align Left, margin [Px(0.0), Px(0.0), Px(14.740001), Px(0.0)]}
                               "Mununizo Nize"
-                            Presentation Table {bg #f4f4f7, width Percent(100.0), padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)], border [2.0, 2.0, 2.0, 2.0]}
+                            Presentation Table {bg #f4f4f7, width Percent(100.0), border-box, padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)], border [2.0, 2.0, 2.0, 2.0]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {align Center, valign Middle}
@@ -382,7 +382,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                                       "74% pib woka dihe kihakige!"
                                     Paragraph Block {size 15, margin [Px(6.0), Px(0.0), Px(17.8125), Px(0.0)]}
                                       "Curoka kot woka zujedug! Cido'k m baciwo kot 74% pib woka dihe kihakige ku pebi fo Pupine."
-                                    Presentation Table {align Start, width Percent(100.0)}
+                                    Presentation Table {align Start, width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
@@ -396,7 +396,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                               "Dob-moho"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Dob-moho le kot bic fifihuc peji zebor mu di zusuvora be jag duharu bu jag wubob vin hicab'n cati mu kuviw jet. Pogo hit di cite kot focogavikam nit moho zarolagumeco."
-                            Presentation Table {margin [Px(25.0), Px(0.0), Px(0.0), Px(0.0)], padding [Px(25.0), Px(0.0), Px(0.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0]}
+                            Presentation Table {border-box, margin [Px(25.0), Px(0.0), Px(0.0), Px(0.0)], padding [Px(25.0), Px(0.0), Px(0.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {padding [Px(1.0), Px(1.0), Px(1.0), Px(1.0)], valign Middle}
@@ -407,7 +407,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                                         "Pupine"
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
-                  Presentation Table {align Center, width Percent(100.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  Presentation Table {align Center, width Percent(100.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {padding [Px(35.0), Px(35.0), Px(35.0), Px(35.0)], valign Middle}
@@ -420,11 +420,11 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
 
 == from 601px
 Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
-  Presentation Table {width Percent(100.0)}
+  Presentation Table {width Percent(100.0), border-box}
     Generic TableRowGroup {valign Middle}
       Presentation TableRow
         Presentation cell 1x1 TableCell {align Center, wrap Anywhere, valign Middle}
-          Presentation Table {align Start, width Percent(100.0)}
+          Presentation Table {align Start, width Percent(100.0), border-box}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {align Center, padding [Px(25.0), Px(0.0), Px(25.0), Px(0.0)], valign Middle}
@@ -432,7 +432,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                     " [Binudah Geha] "
               Presentation TableRow
                 Presentation cell 1x1 TableCell {width Percent(100.0), valign Middle}
-                  Presentation Table {width Px(570.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  Presentation Table {width Px(570.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {padding [Px(35.0), Px(35.0), Px(35.0), Px(35.0)], valign Middle}
@@ -497,25 +497,25 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                             Separator Block {margin [Px(8.0), Auto, Px(8.0), Auto], border [1.0, 1.0, 1.0, 1.0]}
                             Heading(1) Block {size 22, weight 700, align Left, margin [Px(0.0), Px(0.0), Px(14.740001), Px(0.0)]}
                               "Gutipi Zidolow"
-                            Presentation Table {align Center, width Percent(100.0), margin [Px(30.0), Auto, Px(30.0), Auto]}
+                            Presentation Table {align Center, width Percent(100.0), border-box, margin [Px(30.0), Auto, Px(30.0), Auto]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {valign Middle}
-                                    Presentation Table {align Start, width Percent(100.0)}
+                                    Presentation Table {align Start, width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
                                             Link InlineBlock {color #ffffff, bg #ff6136, border-box, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/e3ud
                                               "Jekotu Degana"
                                     br
-                                    Presentation Table {align Start, width Percent(100.0)}
+                                    Presentation Table {align Start, width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
                                             Link InlineBlock {color #ffffff, bg #22bc66, border-box, border [10.0, 18.0, 10.0, 18.0]} -> https://example.com/e3ud
                                               "Gegegot degana"
                                     br
-                                    Presentation Table {align Start, width Percent(100.0)}
+                                    Presentation Table {align Start, width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
@@ -526,11 +526,11 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                               "Lecocuvos Fure"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Ku woka wubob kodode lalohege le kusatonahehe cenake, bom hit nukenid jag deru tikahef zona fure toku jevo fejulisemu. Vi disiz mu dop tusihe kot selaf bozis mu hazucoconud Segulov 5049, 9506, nit 7107."
-                            Presentation Table {width Percent(100.0), margin [Px(0.0), Px(0.0), Px(21.0), Px(0.0)]}
+                            Presentation Table {width Percent(100.0), border-box, margin [Px(0.0), Px(0.0), Px(21.0), Px(0.0)]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {valign Middle}
-                                    Presentation Table {width Percent(100.0)}
+                                    Presentation Table {width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {valign Middle}
@@ -547,11 +547,11 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                               "Zekeho Fure"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Kot jag dunu sabi, zekeho bozis vup lawu tupi lecocuvos bozis. Nago lawu dop gobe robeho mu govozi bena suhelajohi patosen jag vuwug."
-                            Presentation Table {width Percent(100.0), margin [Px(0.0), Px(0.0), Px(21.0), Px(0.0)]}
+                            Presentation Table {width Percent(100.0), border-box, margin [Px(0.0), Px(0.0), Px(21.0), Px(0.0)]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {valign Middle}
-                                    Presentation Table {width Percent(100.0)}
+                                    Presentation Table {width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {valign Middle}
@@ -582,7 +582,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                             Separator Block {margin [Px(8.0), Auto, Px(8.0), Auto], border [1.0, 1.0, 1.0, 1.0]}
                             Heading(1) Block {size 22, weight 700, align Left, margin [Px(0.0), Px(0.0), Px(14.740001), Px(0.0)]}
                               "Mununizo Nize"
-                            Presentation Table {bg #f4f4f7, width Percent(100.0), padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)], border [2.0, 2.0, 2.0, 2.0]}
+                            Presentation Table {bg #f4f4f7, width Percent(100.0), border-box, padding [Px(24.0), Px(24.0), Px(24.0), Px(24.0)], border [2.0, 2.0, 2.0, 2.0]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {align Center, valign Middle}
@@ -590,7 +590,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                                       "74% pib woka dihe kihakige!"
                                     Paragraph Block {size 15, margin [Px(6.0), Px(0.0), Px(17.8125), Px(0.0)]}
                                       "Curoka kot woka zujedug! Cido'k m baciwo kot 74% pib woka dihe kihakige ku pebi fo Pupine."
-                                    Presentation Table {align Start, width Percent(100.0)}
+                                    Presentation Table {align Start, width Percent(100.0), border-box}
                                       Generic TableRowGroup {valign Middle}
                                         Presentation TableRow
                                           Presentation cell 1x1 TableCell {align Center, valign Middle}
@@ -604,7 +604,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                               "Dob-moho"
                             Paragraph Block {margin [Px(6.4), Px(0.0), Px(19.0), Px(0.0)]}
                               "Dob-moho le kot bic fifihuc peji zebor mu di zusuvora be jag duharu bu jag wubob vin hicab'n cati mu kuviw jet. Pogo hit di cite kot focogavikam nit moho zarolagumeco."
-                            Presentation Table {margin [Px(25.0), Px(0.0), Px(0.0), Px(0.0)], padding [Px(25.0), Px(0.0), Px(0.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0]}
+                            Presentation Table {border-box, margin [Px(25.0), Px(0.0), Px(0.0), Px(0.0)], padding [Px(25.0), Px(0.0), Px(0.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0]}
                               Generic TableRowGroup {valign Middle}
                                 Presentation TableRow
                                   Presentation cell 1x1 TableCell {padding [Px(1.0), Px(1.0), Px(1.0), Px(1.0)], valign Middle}
@@ -615,7 +615,7 @@ Document Block {color #333333, bg #ffffff, Arial, width Percent(100.0)}
                                         "Pupine"
               Presentation TableRow
                 Presentation cell 1x1 TableCell {valign Middle}
-                  Presentation Table {align Center, width Px(570.0), margin [Px(0.0), Auto, Px(0.0), Auto]}
+                  Presentation Table {align Center, width Px(570.0), border-box, margin [Px(0.0), Auto, Px(0.0), Auto]}
                     Generic TableRowGroup {valign Middle}
                       Presentation TableRow
                         Presentation cell 1x1 TableCell {padding [Px(35.0), Px(35.0), Px(35.0), Px(35.0)], valign Middle}

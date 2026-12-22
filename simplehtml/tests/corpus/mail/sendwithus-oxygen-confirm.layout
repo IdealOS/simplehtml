@@ -9,7 +9,7 @@ image 10,34 137x47 node 19
 image 464,34 44x47 node 22
 image 515,34 38x47 node 25
 image 560,34 40x47 node 28
-fill 0,101 600x414 [247, 247, 247, 255]
+fill 0,101 600x415 [247, 247, 247, 255]
 text 116,185 32px "Jiga sasim zok wujekas!"
 text 60,219 14px "Hu rudahi tu vop loh dace ruwe hu vedi wujekas bod jiga sasim"
 text 494,219 14px "#71723"
@@ -30,13 +30,9 @@ text 324,392 18px "Keru Wujekas"
 text 324,412 14px "Cedalaj 43, 2871"
 text 324,457 18px "Sasim"
 text 324,478 14px "#24239"
-fill 0,515 600x527 [255, 255, 255, 255]
-border 0,515 600x527 [1.0, 0.0, 1.0, 0.0]
-border 20,566 300x27 [0.0, 0.0, 1.0, 0.0]
+fill 0,516 600x526 [255, 255, 255, 255]
 text 20,581 14px "Veke"
-border 320,566 163x27 [0.0, 0.0, 1.0, 0.0]
 text 320,581 14px "Cit"
-border 483,566 97x27 [0.0, 0.0, 1.0, 0.0]
 text 483,581 14px "Puvor"
 border 20,613 112x94 [1.0, 1.0, 1.0, 1.0]
 image 21,614 110x92 node 116
@@ -50,20 +46,22 @@ text 145,748 14px "Raju Hulis"
 text 145,769 14px "Toresa gosili"
 text 320,748 14px "9"
 text 483,748 14px "$69.75"
-border 320,854 163x137 [1.0, 0.0, 0.0, 0.0]
 text 410,890 14px "Junonebe"
 text 445,918 14px "Hiz"
 text 410,948 14px "Pikogota"
 text 438,976 14px "Puvor"
-border 483,854 97x137 [1.0, 0.0, 0.0, 0.0]
 text 483,890 14px "$67.78"
 text 483,918 14px "$9.22"
 text 483,948 14px "$9.97"
 text 483,976 14px "$56.28"
-fill 0,1042 600x134 [247, 247, 247, 255]
+fill 20,592 560x1 [204, 204, 204, 255]
+fill 320,854 260x1 [204, 204, 204, 255]
+fill 0,1041 600x134 [247, 247, 247, 255]
 text 262,1082 14px "Noziwib Wuk"
 text 244,1102 14px "4901 Noziwib Ne"
 text 262,1124 14px "Hirodozomi"
+fill 0,515 600x1 [229, 229, 229, 255]
+fill 0,1041 600x1 [229, 229, 229, 255]
 link 0 262,276 35x45 296,276 7x45 304,276 35x45 222,276 155x45
 == 600px
 size 600x1176
@@ -76,7 +74,7 @@ image 10,34 137x47 node 19
 image 464,34 44x47 node 22
 image 515,34 38x47 node 25
 image 560,34 40x47 node 28
-fill 0,101 600x414 [247, 247, 247, 255]
+fill 0,101 600x415 [247, 247, 247, 255]
 text 116,185 32px "Jiga sasim zok wujekas!"
 text 60,219 14px "Hu rudahi tu vop loh dace ruwe hu vedi wujekas bod jiga sasim"
 text 494,219 14px "#71723"
@@ -97,13 +95,9 @@ text 324,392 18px "Keru Wujekas"
 text 324,412 14px "Cedalaj 43, 2871"
 text 324,457 18px "Sasim"
 text 324,478 14px "#24239"
-fill 0,515 600x527 [255, 255, 255, 255]
-border 0,515 600x527 [1.0, 0.0, 1.0, 0.0]
-border 20,566 300x27 [0.0, 0.0, 1.0, 0.0]
+fill 0,516 600x526 [255, 255, 255, 255]
 text 20,581 14px "Veke"
-border 320,566 163x27 [0.0, 0.0, 1.0, 0.0]
 text 320,581 14px "Cit"
-border 483,566 97x27 [0.0, 0.0, 1.0, 0.0]
 text 483,581 14px "Puvor"
 border 20,613 112x94 [1.0, 1.0, 1.0, 1.0]
 image 21,614 110x92 node 116
@@ -117,20 +111,22 @@ text 145,748 14px "Raju Hulis"
 text 145,769 14px "Toresa gosili"
 text 320,748 14px "9"
 text 483,748 14px "$69.75"
-border 320,854 163x137 [1.0, 0.0, 0.0, 0.0]
 text 410,890 14px "Junonebe"
 text 445,918 14px "Hiz"
 text 410,948 14px "Pikogota"
 text 438,976 14px "Puvor"
-border 483,854 97x137 [1.0, 0.0, 0.0, 0.0]
 text 483,890 14px "$67.78"
 text 483,918 14px "$9.22"
 text 483,948 14px "$9.97"
 text 483,976 14px "$56.28"
-fill 0,1042 600x134 [247, 247, 247, 255]
+fill 20,592 560x1 [204, 204, 204, 255]
+fill 320,854 260x1 [204, 204, 204, 255]
+fill 0,1041 600x134 [247, 247, 247, 255]
 text 262,1082 14px "Noziwib Wuk"
 text 244,1102 14px "4901 Noziwib Ne"
 text 262,1124 14px "Hirodozomi"
+fill 0,515 600x1 [229, 229, 229, 255]
+fill 0,1041 600x1 [229, 229, 229, 255]
 link 0 262,276 35x45 296,276 7x45 304,276 35x45 222,276 155x45
 == 900px
 size 900x1176
@@ -143,7 +139,7 @@ image 160,34 137x47 node 19
 image 614,34 44x47 node 22
 image 665,34 38x47 node 25
 image 710,34 40x47 node 28
-fill 0,101 900x414 [247, 247, 247, 255]
+fill 0,101 900x415 [247, 247, 247, 255]
 text 266,185 32px "Jiga sasim zok wujekas!"
 text 210,219 14px "Hu rudahi tu vop loh dace ruwe hu vedi wujekas bod jiga sasim"
 text 644,219 14px "#71723"
@@ -164,13 +160,9 @@ text 474,392 18px "Keru Wujekas"
 text 474,412 14px "Cedalaj 43, 2871"
 text 474,457 18px "Sasim"
 text 474,478 14px "#24239"
-fill 0,515 900x527 [255, 255, 255, 255]
-border 0,515 900x527 [1.0, 0.0, 1.0, 0.0]
-border 170,566 300x27 [0.0, 0.0, 1.0, 0.0]
+fill 0,516 900x526 [255, 255, 255, 255]
 text 170,581 14px "Veke"
-border 470,566 163x27 [0.0, 0.0, 1.0, 0.0]
 text 470,581 14px "Cit"
-border 633,566 97x27 [0.0, 0.0, 1.0, 0.0]
 text 633,581 14px "Puvor"
 border 170,613 112x94 [1.0, 1.0, 1.0, 1.0]
 image 171,614 110x92 node 116
@@ -184,18 +176,20 @@ text 295,748 14px "Raju Hulis"
 text 295,769 14px "Toresa gosili"
 text 470,748 14px "9"
 text 633,748 14px "$69.75"
-border 470,854 163x137 [1.0, 0.0, 0.0, 0.0]
 text 560,890 14px "Junonebe"
 text 595,918 14px "Hiz"
 text 560,948 14px "Pikogota"
 text 588,976 14px "Puvor"
-border 633,854 97x137 [1.0, 0.0, 0.0, 0.0]
 text 633,890 14px "$67.78"
 text 633,918 14px "$9.22"
 text 633,948 14px "$9.97"
 text 633,976 14px "$56.28"
-fill 0,1042 900x134 [247, 247, 247, 255]
+fill 170,592 560x1 [204, 204, 204, 255]
+fill 470,854 260x1 [204, 204, 204, 255]
+fill 0,1041 900x134 [247, 247, 247, 255]
 text 412,1082 14px "Noziwib Wuk"
 text 394,1102 14px "4901 Noziwib Ne"
 text 412,1124 14px "Hirodozomi"
+fill 0,515 900x1 [229, 229, 229, 255]
+fill 0,1041 900x1 [229, 229, 229, 255]
 link 0 412,276 35x45 446,276 7x45 454,276 35x45 372,276 155x45

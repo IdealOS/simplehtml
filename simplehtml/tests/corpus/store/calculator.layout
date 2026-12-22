@@ -57,17 +57,15 @@ text 84,1544 16px "Hasapag pahuvavelemo"
 text 68,1544 16px "•"
 fill 24,1603 312x153 [255, 255, 255, 255]
 text 44,1644 20px "Hupotaw"
-border 44,1661 88x37 [1.0, 0.0, 0.0, 0.0]
 text 44,1684 16px "Wovobot"
-border 132,1661 184x37 [1.0, 0.0, 0.0, 0.0]
 text 132,1684 16px "HUD-3.1-de-juzof"
-border 44,1698 88x38 [1.0, 0.0, 0.0, 0.0]
 text 44,1722 16px "Ragefuvalu"
-border 132,1698 184x38 [1.0, 0.0, 0.0, 0.0]
 fill 134,1706 66x24 [232, 232, 237, 255]
 text 144,1722 13px "Zelepir"
 fill 212,1706 85x24 [232, 232, 237, 255]
 text 222,1722 13px "Badebajewi"
+fill 44,1661 272x1 [232, 232, 237, 255]
+fill 44,1698 272x1 [232, 232, 237, 255]
 link 0 152,256 56x19 132,248 96x35
 == 600px
 size 600x1343
@@ -114,17 +112,15 @@ text 84,1107 16px "Hasapag pahuvavelemo"
 text 68,1107 16px "•"
 fill 24,1166 552x153 [255, 255, 255, 255]
 text 44,1207 20px "Hupotaw"
-border 44,1224 166x37 [1.0, 0.0, 0.0, 0.0]
 text 44,1248 16px "Wovobot"
-border 210,1224 346x37 [1.0, 0.0, 0.0, 0.0]
 text 210,1248 16px "HUD-3.1-de-juzof"
-border 44,1261 166x38 [1.0, 0.0, 0.0, 0.0]
 text 44,1285 16px "Ragefuvalu"
-border 210,1261 346x38 [1.0, 0.0, 0.0, 0.0]
 fill 212,1269 66x24 [232, 232, 237, 255]
 text 222,1285 13px "Zelepir"
 fill 290,1269 85x24 [232, 232, 237, 255]
 text 300,1285 13px "Badebajewi"
+fill 44,1224 512x1 [232, 232, 237, 255]
+fill 44,1261 512x1 [232, 232, 237, 255]
 link 0 176,155 56x19 156,147 96x35
 == 900px
 size 900x1179
@@ -164,15 +160,13 @@ text 130,944 16px "Hasapag pahuvavelemo"
 text 114,944 16px "•"
 fill 70,1003 760x153 [255, 255, 255, 255]
 text 90,1044 20px "Hupotaw"
-border 90,1061 234x37 [1.0, 0.0, 0.0, 0.0]
 text 90,1084 16px "Wovobot"
-border 324,1061 486x37 [1.0, 0.0, 0.0, 0.0]
 text 324,1084 16px "HUD-3.1-de-juzof"
-border 90,1098 234x38 [1.0, 0.0, 0.0, 0.0]
 text 90,1122 16px "Ragefuvalu"
-border 324,1098 486x38 [1.0, 0.0, 0.0, 0.0]
 fill 326,1106 66x24 [232, 232, 237, 255]
 text 336,1122 13px "Zelepir"
 fill 403,1106 85x24 [232, 232, 237, 255]
 text 413,1122 13px "Badebajewi"
+fill 90,1061 720x1 [232, 232, 237, 255]
+fill 90,1098 720x1 [232, 232, 237, 255]
 link 0 222,136 56x19 202,128 96x35

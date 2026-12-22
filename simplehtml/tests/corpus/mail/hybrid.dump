@@ -6,7 +6,7 @@ bands: [0, 481]
 Document Block {bg #eef2f1}
   Generic Block {bg #eef2f1, align Center, width Percent(100.0)}
     Generic Block {bg #ffffff, margin [Px(0.0), Auto, Px(0.0), Auto]}
-      LayoutTable Table {align Start, width Percent(100.0)}
+      LayoutTable Table {align Start, width Percent(100.0), border-box}
         Generic TableRowGroup {valign Middle}
           Presentation TableRow
             Presentation cell 1x1 TableCell {color #0f766e, size 24, weight 700, Georgia, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Middle}
@@ -16,7 +16,7 @@ Document Block {bg #eef2f1}
                 "View online"
       Generic Block {size 0}
         Generic InlineBlock {width Percent(100.0), valign Top}
-          LayoutTable Table {width Percent(100.0)}
+          LayoutTable Table {width Percent(100.0), border-box}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 15, Arial, align Left, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -26,7 +26,7 @@ Document Block {bg #eef2f1}
                   Paragraph Block
                     "Eleven kilometres, one steep climb, and the best view in the county."
         Generic InlineBlock {width Percent(100.0), valign Top}
-          LayoutTable Table {width Percent(100.0)}
+          LayoutTable Table {width Percent(100.0), border-box}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 15, Arial, align Left, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -35,13 +35,13 @@ Document Block {bg #eef2f1}
                     "Along the river"
                   Paragraph Block
                     "Flat, shaded and dog-friendly. Bring a picnic."
-      LayoutTable Table {align Start, width Percent(100.0)}
+      LayoutTable Table {align Start, width Percent(100.0), border-box}
         Generic TableRowGroup {valign Middle}
           Presentation TableRow
             Presentation cell 1x1 TableCell {align Center, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Middle}
               Link InlineBlock {color #ffffff, bg #0f766e, padding [Px(12.0), Px(20.0), Px(12.0), Px(20.0)]} -> https://walks.example.org/book?utm_campaign=weekend
                 "Book a guided walk"
-      LayoutTable Table {align Start, width Percent(100.0)}
+      LayoutTable Table {align Start, width Percent(100.0), border-box}
         Generic TableRowGroup {valign Middle}
           Presentation TableRow
             Presentation cell 1x1 Block {color #666666, size 12, Arial, width Percent(100.0), padding [Px(10.0), Px(20.0), Px(10.0), Px(20.0)], valign Middle}
@@ -54,7 +54,7 @@ Document Block {bg #eef2f1}
 Document Block {bg #eef2f1}
   Generic Block {bg #eef2f1, align Center, width Percent(100.0)}
     Generic Block {bg #ffffff, margin [Px(0.0), Auto, Px(0.0), Auto]}
-      LayoutTable Table {align Start, width Percent(100.0)}
+      LayoutTable Table {align Start, width Percent(100.0), border-box}
         Generic TableRowGroup {valign Middle}
           Presentation TableRow
             Presentation cell 1x1 TableCell {color #0f766e, size 24, weight 700, Georgia, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Middle}
@@ -64,7 +64,7 @@ Document Block {bg #eef2f1}
                 "View online"
       Generic Block {size 0}
         Generic InlineBlock {width Percent(100.0), valign Top}
-          LayoutTable Table {width Percent(100.0)}
+          LayoutTable Table {width Percent(100.0), border-box}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 15, Arial, align Left, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -74,7 +74,7 @@ Document Block {bg #eef2f1}
                   Paragraph Block
                     "Eleven kilometres, one steep climb, and the best view in the county."
         Generic InlineBlock {width Percent(100.0), valign Top}
-          LayoutTable Table {width Percent(100.0)}
+          LayoutTable Table {width Percent(100.0), border-box}
             Generic TableRowGroup {valign Middle}
               Presentation TableRow
                 Presentation cell 1x1 TableCell {size 15, Arial, align Left, padding [Px(10.0), Px(10.0), Px(10.0), Px(10.0)], valign Middle}
@@ -83,13 +83,13 @@ Document Block {bg #eef2f1}
                     "Along the river"
                   Paragraph Block
                     "Flat, shaded and dog-friendly. Bring a picnic."
-      LayoutTable Table {align Start, width Percent(100.0)}
+      LayoutTable Table {align Start, width Percent(100.0), border-box}
         Generic TableRowGroup {valign Middle}
           Presentation TableRow
             Presentation cell 1x1 TableCell {align Center, padding [Px(20.0), Px(20.0), Px(20.0), Px(20.0)], valign Middle}
               Link InlineBlock {color #ffffff, bg #0f766e, padding [Px(12.0), Px(20.0), Px(12.0), Px(20.0)]} -> https://walks.example.org/book?utm_campaign=weekend
                 "Book a guided walk"
-      LayoutTable Table {align Start, width Percent(100.0)}
+      LayoutTable Table {align Start, width Percent(100.0), border-box}
         Generic TableRowGroup {valign Middle}
           Presentation TableRow
             Presentation cell 1x1 TableCell {color #666666, size 12, Arial, width Percent(50.0), padding [Px(10.0), Px(20.0), Px(10.0), Px(20.0)], valign Middle}

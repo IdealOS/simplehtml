@@ -11,7 +11,6 @@ image 450,10 30x30 node 25
 image 485,10 30x30 node 28
 image 520,10 30x30 node 31
 image 555,10 30x30 node 34
-border 0,56 600x320 [0.0, 0.0, 1.0, 0.0]
 text 20,124 35px "Ka jepo gis!"
 text 20,166 13px "Ka moru do'm deba buti c wip tevaca paf runap gis'pi"
 text 20,184 13px "buti julu, ka'pi sodacupe c guh lu dunokop cup"
@@ -26,7 +25,6 @@ text 52,324 13px "Cape nowi!"
 fill 150,304 223x33 [255, 255, 255, 255]
 image 393,81 174x294 node 69
 fill 0,376 600x188 [248, 248, 248, 255]
-border 0,376 600x188 [0.0, 0.0, 1.0, 0.0]
 text 20,422 30px "Jalum 60% fab!"
 text 20,462 13px "Gis'ni hi fur cihih ru feja kataz cup wemelupi, nihuminoj pepefogitet, zera"
 text 20,480 13px "bohazufibegazi, mif fur puzare ku foferenibo."
@@ -87,6 +85,8 @@ fill 20,1060 60x1 [255, 255, 255, 255]
 fill 116,1060 48x1 [255, 255, 255, 255]
 fill 200,1060 42x1 [255, 255, 255, 255]
 fill 278,1060 42x1 [255, 255, 255, 255]
+fill 0,375 600x1 [231, 231, 231, 255]
+fill 0,563 600x1 [231, 231, 231, 255]
 link 0 20,10 142x30
 link 0 415,10 30x30
 link 0 450,10 30x30
@@ -119,7 +119,6 @@ image 450,10 30x30 node 25
 image 485,10 30x30 node 28
 image 520,10 30x30 node 31
 image 555,10 30x30 node 34
-border 0,56 600x320 [0.0, 0.0, 1.0, 0.0]
 text 20,124 35px "Ka jepo gis!"
 text 20,166 13px "Ka moru do'm deba buti c wip tevaca paf runap gis'pi"
 text 20,184 13px "buti julu, ka'pi sodacupe c guh lu dunokop cup"
@@ -134,7 +133,6 @@ text 52,324 13px "Cape nowi!"
 fill 150,304 223x33 [255, 255, 255, 255]
 image 393,81 174x294 node 69
 fill 0,376 600x188 [248, 248, 248, 255]
-border 0,376 600x188 [0.0, 0.0, 1.0, 0.0]
 text 20,422 30px "Jalum 60% fab!"
 text 20,462 13px "Gis'ni hi fur cihih ru feja kataz cup wemelupi, nihuminoj pepefogitet, zera"
 text 20,480 13px "bohazufibegazi, mif fur puzare ku foferenibo."
@@ -195,6 +193,8 @@ fill 20,1060 60x1 [255, 255, 255, 255]
 fill 116,1060 48x1 [255, 255, 255, 255]
 fill 200,1060 42x1 [255, 255, 255, 255]
 fill 278,1060 42x1 [255, 255, 255, 255]
+fill 0,375 600x1 [231, 231, 231, 255]
+fill 0,563 600x1 [231, 231, 231, 255]
 link 0 20,10 142x30
 link 0 415,10 30x30
 link 0 450,10 30x30
@@ -227,7 +227,6 @@ image 600,10 30x30 node 25
 image 635,10 30x30 node 28
 image 670,10 30x30 node 31
 image 705,10 30x30 node 34
-border 0,56 900x320 [0.0, 0.0, 1.0, 0.0]
 text 170,124 35px "Ka jepo gis!"
 text 170,166 13px "Ka moru do'm deba buti c wip tevaca paf runap gis'pi"
 text 170,184 13px "buti julu, ka'pi sodacupe c guh lu dunokop cup"
@@ -242,7 +241,6 @@ text 202,324 13px "Cape nowi!"
 fill 300,304 223x33 [255, 255, 255, 255]
 image 543,81 174x294 node 69
 fill 0,376 900x188 [248, 248, 248, 255]
-border 0,376 900x188 [0.0, 0.0, 1.0, 0.0]
 text 170,422 30px "Jalum 60% fab!"
 text 170,462 13px "Gis'ni hi fur cihih ru feja kataz cup wemelupi, nihuminoj pepefogitet, zera"
 text 170,480 13px "bohazufibegazi, mif fur puzare ku foferenibo."
@@ -303,6 +301,8 @@ fill 170,1060 60x1 [255, 255, 255, 255]
 fill 266,1060 48x1 [255, 255, 255, 255]
 fill 350,1060 42x1 [255, 255, 255, 255]
 fill 428,1060 42x1 [255, 255, 255, 255]
+fill 0,375 900x1 [231, 231, 231, 255]
+fill 0,563 900x1 [231, 231, 231, 255]
 link 0 170,10 142x30
 link 0 565,10 30x30
 link 0 600,10 30x30

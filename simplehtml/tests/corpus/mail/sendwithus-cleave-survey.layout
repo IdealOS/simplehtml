@@ -2,7 +2,6 @@
 size 360x634
 fill 0,0 360x634 [255, 255, 255, 255]
 fill 0,0 600x634 [255, 255, 255, 255]
-border 0,50 181x534 [0.0, 1.0, 0.0, 0.0]
 image 0,80 40x31 node 14
 text 0,145 16px "Zejilof We"
 text 0,169 16px "7777 Nuzas Foja"
@@ -50,6 +49,7 @@ text 534,339 16px "22"
 text 558,339 16px "\u{a0}"
 text 262,365 14px "(5 jipat keniwad - 22 jipat sohu fizod)"
 image 360,402 76x16 node 116
+fill 180,50 1x534 [217, 218, 218, 255]
 link 0 250,319 8x30 238,318 32x32
 link 0 282,319 8x30 270,318 32x32
 link 0 314,319 8x30 302,318 32x32
@@ -64,7 +64,6 @@ link 0 534,319 16x30 526,318 32x32
 size 600x634
 fill 0,0 600x634 [255, 255, 255, 255]
 fill 0,0 600x634 [255, 255, 255, 255]
-border 0,50 181x534 [0.0, 1.0, 0.0, 0.0]
 image 0,80 40x31 node 14
 text 0,145 16px "Zejilof We"
 text 0,169 16px "7777 Nuzas Foja"
@@ -112,6 +111,7 @@ text 534,339 16px "22"
 text 558,339 16px "\u{a0}"
 text 262,365 14px "(5 jipat keniwad - 22 jipat sohu fizod)"
 image 360,402 76x16 node 116
+fill 180,50 1x534 [217, 218, 218, 255]
 link 0 250,319 8x30 238,318 32x32
 link 0 282,319 8x30 270,318 32x32
 link 0 314,319 8x30 302,318 32x32
@@ -126,7 +126,6 @@ link 0 534,319 16x30 526,318 32x32
 size 900x634
 fill 0,0 900x634 [255, 255, 255, 255]
 fill 0,0 900x634 [255, 255, 255, 255]
-border 150,50 181x534 [0.0, 1.0, 0.0, 0.0]
 image 150,80 40x31 node 14
 text 150,145 16px "Zejilof We"
 text 150,169 16px "7777 Nuzas Foja"
@@ -174,6 +173,7 @@ text 684,339 16px "22"
 text 708,339 16px "\u{a0}"
 text 412,365 14px "(5 jipat keniwad - 22 jipat sohu fizod)"
 image 510,402 76x16 node 116
+fill 330,50 1x534 [217, 218, 218, 255]
 link 0 400,319 8x30 388,318 32x32
 link 0 432,319 8x30 420,318 32x32
 link 0 464,319 8x30 452,318 32x32

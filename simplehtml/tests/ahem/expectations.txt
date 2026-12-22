@@ -16,7 +16,7 @@ margin-collapse: pass
 media-query: pass
 table-align: pass
 table-auto: pass
-table-collapse: fail: collapsed borders are placed as separate ones
+table-collapse: pass
 table-nested: pass
 table-spans: pass
 table-widths: pass
@@ -31,3 +31,4 @@ aspect-ratio: pass
 position: pass
 grid: pass
 table-rtl: pass
+table-collapse-borders: pass

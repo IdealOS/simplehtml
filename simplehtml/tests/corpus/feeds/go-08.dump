@@ -150,7 +150,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Heading(3) Block {size 18.72, weight 700, margin [Px(18.72), Px(0.0), Px(18.72), Px(0.0)]} #xkmkcnfnfjjlb
               "Hepefeg-Gageb Bofe / Zadohonoz Felazakiz"
             Generic Block
-              Table Table {table-layout fixed}
+              Table Table {table-layout fixed, border-box}
                 Generic TableRowGroup {valign Middle}
                   Row TableRow
                     ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(1.2), Px(3.2), Px(1.2), Px(3.2)], valign Middle}
@@ -261,7 +261,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Heading(3) Block {size 18.72, weight 700, margin [Px(18.72), Px(0.0), Px(18.72), Px(0.0)]} #xpmfwwbtwfgmh
               "Lamov/Zesulu pizadubibo"
             Generic Block
-              Table Table {table-layout fixed}
+              Table Table {table-layout fixed, border-box}
                 Generic TableRowGroup {valign Middle}
                   Row TableRow
                     ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(1.2), Px(3.2), Px(1.2), Px(3.2)], valign Middle}
@@ -373,7 +373,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Heading(3) Block {size 18.72, weight 700, margin [Px(18.72), Px(0.0), Px(18.72), Px(0.0)]} #xtfncgscmbjtj
               "Jasilufemo pizadubibo"
             Generic Block
-              Table Table {table-layout fixed}
+              Table Table {table-layout fixed, border-box}
                 Generic TableRowGroup {valign Middle}
                   Row TableRow
                     ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(1.2), Px(3.2), Px(1.2), Px(3.2)], valign Middle}
@@ -804,7 +804,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Heading(3) Block {size 18.72, weight 700, margin [Px(18.72), Px(0.0), Px(18.72), Px(0.0)]} #xcdbscgrpbfks
               "Futirof for doboma himesek pizadubibo"
             Generic Block
-              Table Table {table-layout fixed}
+              Table Table {table-layout fixed, border-box}
                 Generic TableRowGroup {valign Middle}
                   Row TableRow
                     ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(1.2), Px(3.2), Px(1.2), Px(3.2)], valign Middle}
@@ -1032,7 +1032,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Heading(3) Block {size 18.72, weight 700, margin [Px(18.72), Px(0.0), Px(18.72), Px(0.0)]} #xzlncktjlvjcm
               "Kamusarumi pizadubibo"
             Generic Block
-              Table Table {table-layout fixed}
+              Table Table {table-layout fixed, border-box}
                 Generic TableRowGroup {valign Middle}
                   Row TableRow
                     ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(1.2), Px(3.2), Px(1.2), Px(3.2)], valign Middle}
@@ -1212,7 +1212,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Heading(3) Block {size 18.72, weight 700, margin [Px(18.72), Px(0.0), Px(18.72), Px(0.0)]} #xblclslsgjtrk
               "Cenuvozesu pizadubibo"
             Generic Block
-              Table Table {table-layout fixed}
+              Table Table {table-layout fixed, border-box}
                 Generic TableRowGroup {valign Middle}
                   Row TableRow
                     ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(1.2), Px(3.2), Px(1.2), Px(3.2)], valign Middle}
@@ -1322,7 +1322,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Heading(3) Block {size 18.72, weight 700, margin [Px(18.72), Px(0.0), Px(18.72), Px(0.0)]} #xwbtfdbczvllg
               "Vohu Vusiruk"
             Generic Block
-              Table Table {table-layout fixed}
+              Table Table {table-layout fixed, border-box}
                 Generic TableRowGroup {valign Middle}
                   Row TableRow
                     ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(1.2), Px(3.2), Px(1.2), Px(3.2)], valign Middle}
@@ -1392,7 +1392,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Heading(3) Block {size 18.72, weight 700, margin [Px(18.72), Px(0.0), Px(18.72), Px(0.0)]} #xbbrcnchddbfn
               "Vewuv for galiho pizadubibo"
             Generic Block
-              Table Table {table-layout fixed}
+              Table Table {table-layout fixed, border-box}
                 Generic TableRowGroup {valign Middle}
                   Row TableRow
                     ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(1.2), Px(3.2), Px(1.2), Px(3.2)], valign Middle}
@@ -1511,7 +1511,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
             Heading(3) Block {size 18.72, weight 700, margin [Px(18.72), Px(0.0), Px(18.72), Px(0.0)]} #xwtdjvtdplkcm
               "Womo-zeje tupibijor pizadubibo"
             Generic Block
-              Table Table {table-layout fixed}
+              Table Table {table-layout fixed, border-box}
                 Generic TableRowGroup {valign Middle}
                   Row TableRow
                     ColumnHeader cell 1x1 TableCell {weight 700, align Left, padding [Px(1.2), Px(3.2), Px(1.2), Px(3.2)], valign Middle}

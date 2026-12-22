@@ -261,7 +261,7 @@ impl Engine<'_> {
 
     /// An element item's (min-content, max-content) border-box widths.
     fn flex_item_widths(&mut self, c: NodeId, cw: f32) -> (f32, f32) {
-        let pb = self.h_padding_border(self.style(c), cw);
+        let pb = self.h_edges(c, cw);
         match &self.node(c).kind {
             Kind::Image(img) => {
                 let img = img.clone();
@@ -469,7 +469,7 @@ impl Engine<'_> {
             return it;
         };
         let s = self.style(c);
-        let pb = self.h_padding_border(s, cw);
+        let pb = self.h_edges(c, cw);
         let fl = self.flex_of(c);
         (it.grow, it.shrink, it.align) = (fl.grow, fl.shrink, fl.align_self.unwrap_or(align_items));
         let basis = fl.basis;
@@ -597,7 +597,7 @@ impl Engine<'_> {
         let mut hidden = false;
         if let Some(c) = src.0 {
             let s = self.style(c);
-            let pb = self.h_padding_border(s, cw);
+            let pb = self.h_edges(c, cw);
             let fl = self.flex_of(c);
             (it.grow, it.shrink, it.align) = (fl.grow, fl.shrink, fl.align_self.unwrap_or(align_items));
             basis = fl.basis;

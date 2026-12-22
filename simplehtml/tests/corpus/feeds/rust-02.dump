@@ -56,7 +56,7 @@ Document Block {margin [Px(8.0), Px(8.0), Px(8.0), Px(8.0)]}
     " nuduko, jil mepurokogud wuf rakure merez sihil cudawe, nozap 7 fowocor."
   Paragraph Block {margin [Px(16.0), Px(0.0), Px(16.0), Px(0.0)]}
     "Fe jil mitow wureh, kuz cih hojo jil zovelajijo tepe-loba zuwa sirara goh jil nihi-lonir caduvufiwa fe tud surun, nipa zuhejazo l wewulo sirij wide biriten zebuje vubarer sarizonojacapu, hecopeja fa jil seha bebew nozap l pepuriwili humocewo."
-  Table Table
+  Table Table {border-box}
     Generic TableRowGroup {valign Middle}
       Row TableRow
         ColumnHeader cell 1x1 TableCell {weight 700, align Center, padding [Px(1.0), Px(1.0), Px(1.0), Px(1.0)], valign Middle}
