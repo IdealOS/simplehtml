@@ -147,6 +147,8 @@ document.fonts.load("16px Ahem").then(() => document.fonts.ready).then(() => {
     if (!n.data.trim()) continue;
     // Text that isn't drawn has boxes, but nothing to compare.
     if (getComputedStyle(n.parentElement).visibility !== "visible") continue;
+    // (Nor inside a closed <details>, which checkVisibility knows of.)
+    if (!n.parentElement.checkVisibility() || n.parentElement.matches("details:not([open])")) continue;
     // Without the spaces at either end, which simplehtml's runs of text
     // leave out (a space between two words of one run stays).
     const range = document.createRange();

@@ -230,21 +230,17 @@ impl<'a, 'b> Canvas<'a, 'b> {
         if c.0[3] == 0 {
             return;
         }
-        // Half the font size, centred on the lower-case letters' middle.
-        let (side, mid) = (size * 0.5, y - size * 0.3);
-        let left = x + size * 0.08;
+        // Chrome's, in a square 0.66em wide, centred a third of an em up.
+        let side = size * 0.66;
+        let (left, top) = (x, y - size * 0.33 - side * 0.5);
         let points = if open {
             [
-                (left, mid - side * 0.35),
-                (left + side, mid - side * 0.35),
-                (left + side * 0.5, mid + side * 0.5),
+                (left, top + side * 0.07),
+                (left + side, top + side * 0.07),
+                (left + side * 0.5, top + side * 0.93),
             ]
         } else {
-            [
-                (left + side * 0.1, mid - side * 0.5),
-                (left + side * 0.95, mid),
-                (left + side * 0.1, mid + side * 0.5),
-            ]
+            [(left, top), (left + side * 0.86, top + side * 0.5), (left, top + side)]
         };
         let mut pb = tiny_skia::PathBuilder::new();
         for (i, (px, py)) in points.into_iter().enumerate() {

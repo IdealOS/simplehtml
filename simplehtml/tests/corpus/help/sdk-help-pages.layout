@@ -177,8 +177,10 @@ fill 16,1870 508x1 [221, 221, 221, 255]
 fill 16,1927 508x1 [221, 221, 221, 255]
 fill 105,1513 1x496 [221, 221, 221, 255]
 fill 362,1513 1x496 [221, 221, 221, 255]
-text 16,2038 16px "▸ Can help pages run scripts?"
-text 16,2062 16px "▸ How wide is the help window?"
+text 16,2038 16px "▸"
+text 33,2038 16px "Can help pages run scripts?"
+text 16,2062 16px "▸"
+text 33,2062 16px "How wide is the help window?"
 link 0 176,18 24x24 176,42 40x24
 link 1 228,18 56x24
 link 2 296,18 32x24 296,42 48x24
@@ -358,8 +360,10 @@ fill 16,1546 568x1 [221, 221, 221, 255]
 fill 16,1579 568x1 [221, 221, 221, 255]
 fill 119,1213 1x424 [221, 221, 221, 255]
 fill 376,1213 1x424 [221, 221, 221, 255]
-text 16,1666 16px "▸ Can help pages run scripts?"
-text 16,1690 16px "▸ How wide is the help window?"
+text 16,1666 16px "▸"
+text 33,1666 16px "Can help pages run scripts?"
+text 16,1690 16px "▸"
+text 33,1690 16px "How wide is the help window?"
 link 0 344,15 24x24 368,15 8x24 376,15 40x24
 link 1 428,15 56x24
 link 2 496,15 32x24 528,15 8x24 536,15 48x24
@@ -531,8 +535,10 @@ fill 16,1272 868x1 [221, 221, 221, 255]
 fill 16,1305 868x1 [221, 221, 221, 255]
 fill 190,1035 1x304 [221, 221, 221, 255]
 fill 447,1035 1x304 [221, 221, 221, 255]
-text 16,1368 16px "▸ Can help pages run scripts?"
-text 16,1392 16px "▸ How wide is the help window?"
+text 16,1368 16px "▸"
+text 33,1368 16px "Can help pages run scripts?"
+text 16,1392 16px "▸"
+text 33,1392 16px "How wide is the help window?"
 link 0 644,15 24x24 668,15 8x24 676,15 40x24
 link 1 728,15 56x24
 link 2 796,15 32x24 828,15 8x24 836,15 48x24

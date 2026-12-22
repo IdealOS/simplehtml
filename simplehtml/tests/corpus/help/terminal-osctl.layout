@@ -72,7 +72,8 @@ text 16,1069 16px "What the app printed with"
 text 228,1069 16px "console.log"
 text 320,1069 16px ","
 text 16,1092 16px "newest last."
-text 16,1131 16px "▸ Options"
+text 16,1131 16px "▸"
+text 33,1131 16px "Options"
 border 16,1166 328x31 [0.0, 0.0, 1.0, 0.0]
 text 16,1185 18px "db"
 fill 43,1171 60x17 [231, 242, 231, 255]
@@ -94,7 +95,8 @@ end clip
 fill 303,1437 41x23 [239, 239, 239, 255]
 border 303,1437 41x23 [1.0, 1.0, 1.0, 1.0]
 text 310,1453 13px "Copy"
-text 16,1485 16px "▸ The query's fields"
+text 16,1485 16px "▸"
+text 33,1485 16px "The query's fields"
 text 16,1523 15px "osctl db get ID"
 text 16,1562 16px "One document by its id, with every field."
 text 16,1600 15px "osctl db get-blob HASH"
@@ -122,7 +124,8 @@ text 34,1988 13px " osctl config set mail.keepDays 365"
 end clip
 text 16,2033 15px "osctl config reset KEY"
 text 16,2072 16px "Back to the built-in value."
-text 16,2111 16px "▸ Which keys are there?"
+text 16,2111 16px "▸"
+text 33,2111 16px "Which keys are there?"
 border 16,2146 328x31 [0.0, 0.0, 1.0, 0.0]
 text 16,2164 18px "bus"
 fill 52,2151 72x17 [253, 234, 234, 255]
@@ -297,7 +300,8 @@ fill 224,881 96x18 [242, 242, 242, 255]
 text 16,895 16px "What the app printed with"
 text 228,895 16px "console.log"
 text 320,895 16px ", newest last."
-text 16,934 16px "▸ Options"
+text 16,934 16px "▸"
+text 33,934 16px "Options"
 border 16,969 568x31 [0.0, 0.0, 1.0, 0.0]
 text 16,987 18px "db"
 fill 43,974 60x17 [231, 242, 231, 255]
@@ -318,7 +322,8 @@ end clip
 fill 543,1216 41x23 [239, 239, 239, 255]
 border 543,1216 41x23 [1.0, 1.0, 1.0, 1.0]
 text 550,1232 13px "Copy"
-text 16,1264 16px "▸ The query's fields"
+text 16,1264 16px "▸"
+text 33,1264 16px "The query's fields"
 text 16,1302 15px "osctl db get ID"
 text 16,1341 16px "One document by its id, with every field."
 text 16,1379 15px "osctl db get-blob HASH"
@@ -345,7 +350,8 @@ text 34,1744 13px " osctl config set mail.keepDays 365"
 end clip
 text 16,1789 15px "osctl config reset KEY"
 text 16,1828 16px "Back to the built-in value."
-text 16,1867 16px "▸ Which keys are there?"
+text 16,1867 16px "▸"
+text 33,1867 16px "Which keys are there?"
 border 16,1902 568x31 [0.0, 0.0, 1.0, 0.0]
 text 16,1920 18px "bus"
 fill 52,1907 72x17 [253, 234, 234, 255]
@@ -510,7 +516,8 @@ fill 224,881 96x18 [242, 242, 242, 255]
 text 16,895 16px "What the app printed with"
 text 228,895 16px "console.log"
 text 320,895 16px ", newest last."
-text 16,934 16px "▸ Options"
+text 16,934 16px "▸"
+text 33,934 16px "Options"
 border 16,969 868x31 [0.0, 0.0, 1.0, 0.0]
 text 16,987 18px "db"
 fill 43,974 60x17 [231, 242, 231, 255]
@@ -531,7 +538,8 @@ end clip
 fill 843,1216 41x23 [239, 239, 239, 255]
 border 843,1216 41x23 [1.0, 1.0, 1.0, 1.0]
 text 850,1232 13px "Copy"
-text 16,1264 16px "▸ The query's fields"
+text 16,1264 16px "▸"
+text 33,1264 16px "The query's fields"
 text 16,1302 15px "osctl db get ID"
 text 16,1341 16px "One document by its id, with every field."
 text 16,1379 15px "osctl db get-blob HASH"
@@ -556,7 +564,8 @@ text 34,1698 13px " osctl config set mail.keepDays 365"
 end clip
 text 16,1743 15px "osctl config reset KEY"
 text 16,1781 16px "Back to the built-in value."
-text 16,1821 16px "▸ Which keys are there?"
+text 16,1821 16px "▸"
+text 33,1821 16px "Which keys are there?"
 border 16,1855 868x31 [0.0, 0.0, 1.0, 0.0]
 text 16,1874 18px "bus"
 fill 52,1861 72x17 [253, 234, 234, 255]
