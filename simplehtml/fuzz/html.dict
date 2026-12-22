@@ -175,6 +175,7 @@
 "font-style:"
 "line-height:"
 "letter-spacing:"
+"word-spacing:"
 "text-align:"
 "vertical-align:"
 "white-space:"

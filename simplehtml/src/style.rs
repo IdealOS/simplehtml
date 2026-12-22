@@ -843,6 +843,9 @@ pub struct Style {
     /// `letter-spacing`, in CSS pixels: added between letters; may be negative.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::letter_spacing"))]
     pub letter_spacing: f32,
+    /// `word-spacing`, in CSS pixels: added to each space; may be negative.
+    #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::word_spacing"))]
+    pub word_spacing: f32,
     /// `text-align`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::text_align"))]
     pub text_align: TextAlign,
@@ -1072,6 +1075,9 @@ mod initial {
     pub fn letter_spacing(v: &f32) -> bool {
         *v == style().letter_spacing
     }
+    pub fn word_spacing(v: &f32) -> bool {
+        *v == style().word_spacing
+    }
     pub fn text_align(v: &TextAlign) -> bool {
         *v == style().text_align
     }
@@ -1194,6 +1200,7 @@ impl Default for Style {
             italic: false,
             line_height: LineHeight::Normal,
             letter_spacing: 0.0,
+            word_spacing: 0.0,
             text_align: TextAlign::Start,
             vertical_align: VerticalAlign::Baseline,
             underline: false,
@@ -1287,6 +1294,7 @@ impl Style {
             LineHeight::Factor(v) => h.write_u32(v.to_bits() ^ 2),
         }
         h.write_u32(self.letter_spacing.to_bits());
+        h.write_u32(self.word_spacing.to_bits());
         discriminant(&self.text_align).hash(h);
         discriminant(&self.vertical_align).hash(h);
         (self.underline, self.line_through, self.overline).hash(h);
@@ -1333,6 +1341,7 @@ impl Style {
             within("font size", self.font_size, MIN_FONT_SIZE..=MAX_FONT_SIZE)?;
         }
         within("letter spacing", self.letter_spacing, -MAX_LENGTH..=MAX_LENGTH)?;
+        within("word spacing", self.word_spacing, -MAX_LENGTH..=MAX_LENGTH)?;
         for r in self.border_radius.get().iter().flatten() {
             if *r == Length::Auto {
                 return Err("border radius auto".into());
@@ -1471,6 +1480,7 @@ impl Style {
             italic: self.italic,
             line_height: self.line_height,
             letter_spacing: self.letter_spacing,
+            word_spacing: self.word_spacing,
             text_align: self.text_align,
             // Decorations aren't inherited in CSS, but they're drawn through
             // every inline box inside, which comes to the same for text.
@@ -1788,6 +1798,9 @@ impl Style {
             "line-height" => set(&mut self.line_height, line_height(lower, size)),
             "letter-spacing" => {
                 set(&mut self.letter_spacing, if lower == "normal" { Some(0.0) } else { px(lower, size) })
+            }
+            "word-spacing" => {
+                set(&mut self.word_spacing, if lower == "normal" { Some(0.0) } else { px(lower, size) })
             }
             "text-align" => set(&mut self.text_align, text_align(lower)),
             "vertical-align" => set(&mut self.vertical_align, vertical_align(lower)),
@@ -2355,6 +2368,7 @@ impl Style {
             }
             "line-height" => self.line_height = from.line_height,
             "letter-spacing" => self.letter_spacing = from.letter_spacing,
+            "word-spacing" => self.word_spacing = from.word_spacing,
             "text-align" => self.text_align = from.text_align,
             "vertical-align" => self.vertical_align = from.vertical_align,
             "text-decoration" | "text-decoration-line" => {
@@ -2519,6 +2533,7 @@ const PROPERTIES: &[&str] = &[
     "font",
     "line-height",
     "letter-spacing",
+    "word-spacing",
     "text-align",
     "vertical-align",
     "text-decoration",
@@ -2689,6 +2704,7 @@ pub fn verdict(name: &str, value: &str) -> Verdict {
             ("font-style", "italic"),
             ("line-height", "3.3"),
             ("letter-spacing", "3px"),
+            ("word-spacing", "5px"),
             ("text-align", "justify"),
             ("vertical-align", "super"),
             ("text-decoration", "underline overline line-through"),

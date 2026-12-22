@@ -240,7 +240,10 @@ fn style(u: &mut Unstructured) -> Result<Style> {
                     _ => LineHeight::Factor(number(u, 0..=4)?),
                 }
             }
-            7 => s.letter_spacing = u.int_in_range(-20..=40)? as f32,
+            7 => {
+                let px = u.int_in_range(-20..=40)? as f32;
+                if u.arbitrary()? { s.word_spacing = px } else { s.letter_spacing = px }
+            }
             8 => {
                 s.text_align = pick(
                     u,
