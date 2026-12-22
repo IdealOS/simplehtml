@@ -92,9 +92,33 @@ pub fn families(family: Family) -> &'static [&'static str] {
     }
 }
 
+/// The weight to ask for, for text of `weight` in `family`: the nearest its
+/// faces here come in, as CSS picks it (of regular and bold, regular up to 500
+/// and bold from 600; Gelasio has all from 400 to 700). For font systems that
+/// take a face only at the very weight asked for, and otherwise go to another
+/// family. The generic serif and monospace fonts are taken to come in regular
+/// and bold, as most do; the sans-serif one may well have more, so its weight
+/// is left as it is.
+pub fn weight(family: Family, weight: u16) -> u16 {
+    match family {
+        Family::Sans => weight,
+        Family::Georgia => weight.clamp(400, 700),
+        _ if weight > 500 => 700,
+        _ => 400,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn weights_are_the_nearest_a_family_has() {
+        let of = |family| [100, 400, 500, 501, 600, 700, 900].map(|w| weight(family, w));
+        assert_eq!(of(Family::Arial), [400, 400, 400, 700, 700, 700, 700]);
+        assert_eq!(of(Family::Georgia), [400, 400, 500, 501, 600, 700, 700]);
+        assert_eq!(of(Family::Sans), [100, 400, 500, 501, 600, 700, 900]);
+    }
 
     #[test]
     fn every_face_is_a_font_file_and_every_family_has_one() {
