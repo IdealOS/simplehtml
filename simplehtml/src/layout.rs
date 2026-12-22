@@ -1295,15 +1295,22 @@ fn group_links(areas: Vec<(NodeId, u32, Rect)>) -> Vec<LinkArea> {
     let mut out: Vec<LinkArea> = Vec::with_capacity(areas.len());
     let mut at: FxHashMap<NodeId, usize> =
         FxHashMap::with_capacity_and_hasher(areas.len(), Default::default());
-    for (node, link, rect) in areas {
-        if rect.w <= 0.0 || rect.h <= 0.0 {
+    // A link's areas (one a word) come one after another, but for a link
+    // laid out in parts: a list made for all of them isn't grown either.
+    for run in areas.chunk_by(|a, b| a.0 == b.0) {
+        let (node, link, _) = run[0];
+        let shown = run.iter().map(|&(.., rect)| rect).filter(|r| !(r.w <= 0.0 || r.h <= 0.0));
+        let n = shown.clone().count();
+        if n == 0 {
             continue;
         }
         match at.get(&node) {
-            Some(&i) => out[i].rects.push(rect),
+            Some(&i) => out[i].rects.extend(shown),
             None => {
                 at.insert(node, out.len());
-                out.push(LinkArea { node, link, rects: vec![rect] });
+                let mut rects = Vec::with_capacity(n);
+                rects.extend(shown);
+                out.push(LinkArea { node, link, rects });
             }
         }
     }
