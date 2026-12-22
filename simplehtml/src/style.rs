@@ -500,7 +500,7 @@ pub enum Family {
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 pub enum LineHeight {
-    /// `normal`: 1.2 times the font size.
+    /// `normal`: what the font asks for (`Measure::normal_line_height`).
     Normal,
     /// CSS pixels.
     Px(f32),

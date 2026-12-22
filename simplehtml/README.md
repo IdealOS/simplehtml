@@ -28,7 +28,7 @@ The work comes in two stages, so the risky part can run in a sandbox:
    - an accessibility tree (`a11y`);
    - counters of the work done.
 
-   Fonts come from you, through the four-method `Measure` trait.
+   Fonts come from you, through the `Measure` trait (only `width` is required).
    `FixedMeasure` is a stand-in for tests.
 
 [PAINT.md](PAINT.md) describes every draw command, so you can write a painter

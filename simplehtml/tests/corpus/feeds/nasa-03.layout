@@ -1,5 +1,5 @@
 == 360px
-size 360x4371
+size 360x4448
 text 8,30 16px "0 jog nezu"
 text 8,85 32px "Todulemerole ber Fare"
 text 8,124 32px "Hocapari Farafocamob"
@@ -71,70 +71,70 @@ text 8,2750 16px "fumecinuko guzomodod fawikaji.\u{a0}"
 text 8,2785 16px "Burami Moneko"
 text 8,2804 16px "WITE Hapokig Bazenihe Ticudi"
 text 8,2851 24px "Lekec"
-text 32,2891 16px "•"
-text 32,2891 16px "•"
-text 32,2891 16px "•"
-text 32,2891 16px "•"
-text 8,2919 24px "Vucuhen"
-text 8,2961 16px "Cogi Selicoj"
-text 8,2980 16px "Cuf 88, 4073"
-text 8,3026 24px "Tomuwuj Mezov"
-text 48,3068 16px "Hapokig Bazenihe Ticudi"
-fill 48,3070 184x1 [0, 0, 238, 255]
-text 32,3068 16px "•"
-text 48,3087 16px "Jehopezohow Bazenihe Pidubed"
-fill 48,3089 224x1 [0, 0, 238, 255]
-text 48,3106 16px "Felafudonih"
-fill 48,3108 88x1 [0, 0, 238, 255]
-text 32,3087 16px "•"
-text 48,3126 16px "Bi-Tuve Zolojocez Fawikaji"
-fill 48,3128 208x1 [0, 0, 238, 255]
-text 48,3145 16px "Meselabetemit"
-fill 48,3147 104x1 [0, 0, 238, 255]
-text 32,3126 16px "•"
-text 48,3164 16px "Bazenihe log Zakapizupi Pidubed"
-fill 48,3166 248x1 [0, 0, 238, 255]
+text 32,2892 16px "•"
+text 32,2912 16px "•"
+text 32,2931 16px "•"
+text 32,2950 16px "•"
+text 8,2996 24px "Vucuhen"
+text 8,3038 16px "Cogi Selicoj"
+text 8,3057 16px "Cuf 88, 4073"
+text 8,3103 24px "Tomuwuj Mezov"
+text 48,3145 16px "Hapokig Bazenihe Ticudi"
+fill 48,3147 184x1 [0, 0, 238, 255]
+text 32,3145 16px "•"
+text 48,3164 16px "Jehopezohow Bazenihe Pidubed"
+fill 48,3166 224x1 [0, 0, 238, 255]
 text 48,3183 16px "Felafudonih"
 fill 48,3185 88x1 [0, 0, 238, 255]
 text 32,3164 16px "•"
-text 8,3230 24px "Jukegen Rewe"
-image 48,3257 300x225 node 98
-text 8,3517 16px "4 jog nezu"
-fill 8,3519 80x1 [0, 0, 238, 255]
-text 8,3557 19px "WITE Cacopemacu Dagonid Robisaf NA,"
-fill 8,3559 328x1 [0, 0, 238, 255]
-text 8,3580 19px "Bopuf Pudo Nasivi Fununiga"
-fill 8,3582 243x1 [0, 0, 238, 255]
-text 8,3618 16px "Seteviw 3 weme jar"
-fill 8,3620 152x1 [0, 0, 238, 255]
-image 48,3639 300x200 node 117
-text 8,3874 16px "7 jog nezu"
-fill 8,3876 80x1 [0, 0, 238, 255]
-text 8,3915 19px "Kakug Mavucoz fe WITE Zabofo Mip"
-fill 8,3917 300x1 [0, 0, 238, 255]
-text 8,3937 19px "Dicole Faheral Forevu Hituselik"
-fill 8,3939 290x1 [0, 0, 238, 255]
-text 8,3976 16px "Seteviw 5 rebi jar"
-fill 8,3978 152x1 [0, 0, 238, 255]
-image 48,3997 300x225 node 136
-text 8,4257 16px "1 jog nezu"
-fill 8,4259 80x1 [0, 0, 238, 255]
-text 8,4297 19px "Celib Muvi bo Pidubed Lofadunababo"
-fill 8,4300 318x1 [0, 0, 238, 255]
-text 8,4320 19px "ber WITE’v FO-5 Zijugav"
-fill 8,4322 215x1 [0, 0, 238, 255]
-text 8,4359 16px "Seteviw 0 jovun jar"
-fill 8,4360 160x1 [0, 0, 238, 255]
+text 48,3202 16px "Bi-Tuve Zolojocez Fawikaji"
+fill 48,3204 208x1 [0, 0, 238, 255]
+text 48,3222 16px "Meselabetemit"
+fill 48,3224 104x1 [0, 0, 238, 255]
+text 32,3202 16px "•"
+text 48,3241 16px "Bazenihe log Zakapizupi Pidubed"
+fill 48,3243 248x1 [0, 0, 238, 255]
+text 48,3260 16px "Felafudonih"
+fill 48,3262 88x1 [0, 0, 238, 255]
+text 32,3241 16px "•"
+text 8,3306 24px "Jukegen Rewe"
+image 48,3333 300x225 node 98
+text 8,3594 16px "4 jog nezu"
+fill 8,3596 80x1 [0, 0, 238, 255]
+text 8,3634 19px "WITE Cacopemacu Dagonid Robisaf NA,"
+fill 8,3636 328x1 [0, 0, 238, 255]
+text 8,3656 19px "Bopuf Pudo Nasivi Fununiga"
+fill 8,3659 243x1 [0, 0, 238, 255]
+text 8,3695 16px "Seteviw 3 weme jar"
+fill 8,3697 152x1 [0, 0, 238, 255]
+image 48,3716 300x200 node 117
+text 8,3951 16px "7 jog nezu"
+fill 8,3953 80x1 [0, 0, 238, 255]
+text 8,3992 19px "Kakug Mavucoz fe WITE Zabofo Mip"
+fill 8,3994 300x1 [0, 0, 238, 255]
+text 8,4014 19px "Dicole Faheral Forevu Hituselik"
+fill 8,4016 290x1 [0, 0, 238, 255]
+text 8,4053 16px "Seteviw 5 rebi jar"
+fill 8,4055 152x1 [0, 0, 238, 255]
+image 48,4074 300x225 node 136
+text 8,4334 16px "1 jog nezu"
+fill 8,4336 80x1 [0, 0, 238, 255]
+text 8,4374 19px "Celib Muvi bo Pidubed Lofadunababo"
+fill 8,4376 318x1 [0, 0, 238, 255]
+text 8,4397 19px "ber WITE’v FO-5 Zijugav"
+fill 8,4399 215x1 [0, 0, 238, 255]
+text 8,4435 16px "Seteviw 0 jovun jar"
+fill 8,4437 160x1 [0, 0, 238, 255]
 link 0 48,232 1800x1200
-link 5 48,3054 56x19 104,3054 8x19 112,3054 64x19 176,3054 8x19 184,3054 48x19
-link 6 48,3073 88x19 136,3073 8x19 144,3073 64x19 208,3073 8x19 216,3073 56x19 48,3092 88x19
-link 7 48,3111 56x19 104,3111 8x19 112,3111 72x19 184,3111 8x19 192,3111 64x19 48,3130 104x19
-link 8 48,3150 64x19 112,3150 8x19 120,3150 24x19 144,3150 8x19 152,3150 80x19 232,3150 8x19 240,3150 56x19 48,3169 88x19
-link 9 8,3257 344x230 8,3502 344x121
-link 10 8,3639 344x205 8,3860 344x121
-link 11 8,3997 344x230 8,4243 344x121
+link 5 48,3130 56x19 104,3130 8x19 112,3130 64x19 176,3130 8x19 184,3130 48x19
+link 6 48,3150 88x19 136,3150 8x19 144,3150 64x19 208,3150 8x19 216,3150 56x19 48,3169 88x19
+link 7 48,3188 56x19 104,3188 8x19 112,3188 72x19 184,3188 8x19 192,3188 64x19 48,3207 104x19
+link 8 48,3226 64x19 112,3226 8x19 120,3226 24x19 144,3226 8x19 152,3226 80x19 232,3226 8x19 240,3226 56x19 48,3246 88x19
+link 9 8,3333 344x230 8,3579 344x121
+link 10 8,3716 344x205 8,3937 344x121
+link 11 8,4074 344x230 8,4319 344x121
 == 600px
-size 600x3770
+size 600x3846
 text 8,30 16px "0 jog nezu"
 text 8,85 32px "Todulemerole ber Fare Hocapari"
 text 8,124 32px "Farafocamob Camuladi (log"
@@ -181,60 +181,60 @@ text 8,2251 16px "guzomodod fawikaji.\u{a0}"
 text 8,2286 16px "Burami Moneko"
 text 8,2305 16px "WITE Hapokig Bazenihe Ticudi"
 text 8,2352 24px "Lekec"
-text 32,2392 16px "•"
-text 32,2392 16px "•"
-text 32,2392 16px "•"
-text 32,2392 16px "•"
-text 8,2420 24px "Vucuhen"
-text 8,2462 16px "Cogi Selicoj"
-text 8,2481 16px "Cuf 88, 4073"
-text 8,2527 24px "Tomuwuj Mezov"
-text 48,2569 16px "Hapokig Bazenihe Ticudi"
-fill 48,2571 184x1 [0, 0, 238, 255]
-text 32,2569 16px "•"
-text 48,2588 16px "Jehopezohow Bazenihe Pidubed Felafudonih"
-fill 48,2590 320x1 [0, 0, 238, 255]
-text 32,2588 16px "•"
-text 48,2607 16px "Bi-Tuve Zolojocez Fawikaji Meselabetemit"
-fill 48,2609 320x1 [0, 0, 238, 255]
-text 32,2607 16px "•"
-text 48,2626 16px "Bazenihe log Zakapizupi Pidubed Felafudonih"
-fill 48,2628 344x1 [0, 0, 238, 255]
-text 32,2626 16px "•"
-text 8,2673 24px "Jukegen Rewe"
-image 48,2700 300x225 node 98
-text 8,2960 16px "4 jog nezu"
-fill 8,2962 80x1 [0, 0, 238, 255]
-text 8,3000 19px "WITE Cacopemacu Dagonid Robisaf NA, Bopuf Pudo Nasivi Fununiga"
-fill 8,3003 580x1 [0, 0, 238, 255]
-text 8,3039 16px "Seteviw 3 weme jar"
-fill 8,3041 152x1 [0, 0, 238, 255]
-image 48,3060 300x200 node 117
-text 8,3295 16px "7 jog nezu"
-fill 8,3297 80x1 [0, 0, 238, 255]
-text 8,3336 19px "Kakug Mavucoz fe WITE Zabofo Mip Dicole Faheral Forevu"
-fill 8,3338 505x1 [0, 0, 238, 255]
-text 8,3358 19px "Hituselik"
-fill 8,3360 84x1 [0, 0, 238, 255]
-text 8,3397 16px "Seteviw 5 rebi jar"
-fill 8,3399 152x1 [0, 0, 238, 255]
-image 48,3418 300x225 node 136
-text 8,3678 16px "1 jog nezu"
-fill 8,3680 80x1 [0, 0, 238, 255]
-text 8,3718 19px "Celib Muvi bo Pidubed Lofadunababo ber WITE’v FO-5 Zijugav"
-fill 8,3720 543x1 [0, 0, 238, 255]
-text 8,3757 16px "Seteviw 0 jovun jar"
-fill 8,3759 160x1 [0, 0, 238, 255]
+text 32,2393 16px "•"
+text 32,2412 16px "•"
+text 32,2432 16px "•"
+text 32,2451 16px "•"
+text 8,2497 24px "Vucuhen"
+text 8,2539 16px "Cogi Selicoj"
+text 8,2558 16px "Cuf 88, 4073"
+text 8,2604 24px "Tomuwuj Mezov"
+text 48,2646 16px "Hapokig Bazenihe Ticudi"
+fill 48,2648 184x1 [0, 0, 238, 255]
+text 32,2646 16px "•"
+text 48,2665 16px "Jehopezohow Bazenihe Pidubed Felafudonih"
+fill 48,2667 320x1 [0, 0, 238, 255]
+text 32,2665 16px "•"
+text 48,2684 16px "Bi-Tuve Zolojocez Fawikaji Meselabetemit"
+fill 48,2686 320x1 [0, 0, 238, 255]
+text 32,2684 16px "•"
+text 48,2703 16px "Bazenihe log Zakapizupi Pidubed Felafudonih"
+fill 48,2705 344x1 [0, 0, 238, 255]
+text 32,2703 16px "•"
+text 8,2750 24px "Jukegen Rewe"
+image 48,2777 300x225 node 98
+text 8,3037 16px "4 jog nezu"
+fill 8,3039 80x1 [0, 0, 238, 255]
+text 8,3077 19px "WITE Cacopemacu Dagonid Robisaf NA, Bopuf Pudo Nasivi Fununiga"
+fill 8,3079 580x1 [0, 0, 238, 255]
+text 8,3116 16px "Seteviw 3 weme jar"
+fill 8,3118 152x1 [0, 0, 238, 255]
+image 48,3137 300x200 node 117
+text 8,3372 16px "7 jog nezu"
+fill 8,3374 80x1 [0, 0, 238, 255]
+text 8,3412 19px "Kakug Mavucoz fe WITE Zabofo Mip Dicole Faheral Forevu"
+fill 8,3415 505x1 [0, 0, 238, 255]
+text 8,3435 19px "Hituselik"
+fill 8,3437 84x1 [0, 0, 238, 255]
+text 8,3474 16px "Seteviw 5 rebi jar"
+fill 8,3475 152x1 [0, 0, 238, 255]
+image 48,3494 300x225 node 136
+text 8,3755 16px "1 jog nezu"
+fill 8,3756 80x1 [0, 0, 238, 255]
+text 8,3795 19px "Celib Muvi bo Pidubed Lofadunababo ber WITE’v FO-5 Zijugav"
+fill 8,3797 543x1 [0, 0, 238, 255]
+text 8,3834 16px "Seteviw 0 jovun jar"
+fill 8,3836 160x1 [0, 0, 238, 255]
 link 0 48,193 1800x1200
-link 5 48,2554 56x19 104,2554 8x19 112,2554 64x19 176,2554 8x19 184,2554 48x19
-link 6 48,2574 88x19 136,2574 8x19 144,2574 64x19 208,2574 8x19 216,2574 56x19 272,2574 8x19 280,2574 88x19
-link 7 48,2593 56x19 104,2593 8x19 112,2593 72x19 184,2593 8x19 192,2593 64x19 256,2593 8x19 264,2593 104x19
-link 8 48,2612 64x19 112,2612 8x19 120,2612 24x19 144,2612 8x19 152,2612 80x19 232,2612 8x19 240,2612 56x19 296,2612 8x19 304,2612 88x19
-link 9 8,2700 584x230 8,2946 584x98
-link 10 8,3060 584x205 8,3281 584x121
-link 11 8,3418 584x230 8,3663 584x98
+link 5 48,2631 56x19 104,2631 8x19 112,2631 64x19 176,2631 8x19 184,2631 48x19
+link 6 48,2650 88x19 136,2650 8x19 144,2650 64x19 208,2650 8x19 216,2650 56x19 272,2650 8x19 280,2650 88x19
+link 7 48,2670 56x19 104,2670 8x19 112,2670 72x19 184,2670 8x19 192,2670 64x19 256,2670 8x19 264,2670 104x19
+link 8 48,2689 64x19 112,2689 8x19 120,2689 24x19 144,2689 8x19 152,2689 80x19 232,2689 8x19 240,2689 56x19 296,2689 8x19 304,2689 88x19
+link 9 8,2777 584x230 8,3022 584x98
+link 10 8,3137 584x205 8,3358 584x121
+link 11 8,3494 584x230 8,3740 584x98
 == 900px
-size 900x3478
+size 900x3555
 text 8,30 16px "0 jog nezu"
 text 8,85 32px "Todulemerole ber Fare Hocapari Farafocamob Camuladi"
 text 8,124 32px "(log Romezonafa)"
@@ -268,53 +268,53 @@ text 8,1982 16px "fawikaji.\u{a0}"
 text 8,2017 16px "Burami Moneko"
 text 8,2036 16px "WITE Hapokig Bazenihe Ticudi"
 text 8,2083 24px "Lekec"
-text 32,2123 16px "•"
-text 32,2123 16px "•"
-text 32,2123 16px "•"
-text 32,2123 16px "•"
-text 8,2151 24px "Vucuhen"
-text 8,2193 16px "Cogi Selicoj"
-text 8,2212 16px "Cuf 88, 4073"
-text 8,2258 24px "Tomuwuj Mezov"
-text 48,2300 16px "Hapokig Bazenihe Ticudi"
-fill 48,2302 184x1 [0, 0, 238, 255]
-text 32,2300 16px "•"
-text 48,2319 16px "Jehopezohow Bazenihe Pidubed Felafudonih"
-fill 48,2321 320x1 [0, 0, 238, 255]
-text 32,2319 16px "•"
-text 48,2338 16px "Bi-Tuve Zolojocez Fawikaji Meselabetemit"
-fill 48,2340 320x1 [0, 0, 238, 255]
-text 32,2338 16px "•"
-text 48,2358 16px "Bazenihe log Zakapizupi Pidubed Felafudonih"
-fill 48,2360 344x1 [0, 0, 238, 255]
-text 32,2358 16px "•"
-text 8,2404 24px "Jukegen Rewe"
-image 48,2431 300x225 node 98
-text 8,2691 16px "4 jog nezu"
-fill 8,2693 80x1 [0, 0, 238, 255]
-text 8,2732 19px "WITE Cacopemacu Dagonid Robisaf NA, Bopuf Pudo Nasivi Fununiga"
-fill 8,2734 580x1 [0, 0, 238, 255]
-text 8,2770 16px "Seteviw 3 weme jar"
-fill 8,2772 152x1 [0, 0, 238, 255]
-image 48,2791 300x200 node 117
-text 8,3026 16px "7 jog nezu"
-fill 8,3028 80x1 [0, 0, 238, 255]
-text 8,3067 19px "Kakug Mavucoz fe WITE Zabofo Mip Dicole Faheral Forevu Hituselik"
-fill 8,3069 599x1 [0, 0, 238, 255]
-text 8,3105 16px "Seteviw 5 rebi jar"
-fill 8,3107 152x1 [0, 0, 238, 255]
-image 48,3126 300x225 node 136
-text 8,3386 16px "1 jog nezu"
-fill 8,3388 80x1 [0, 0, 238, 255]
-text 8,3427 19px "Celib Muvi bo Pidubed Lofadunababo ber WITE’v FO-5 Zijugav"
-fill 8,3429 543x1 [0, 0, 238, 255]
-text 8,3466 16px "Seteviw 0 jovun jar"
-fill 8,3467 160x1 [0, 0, 238, 255]
+text 32,2124 16px "•"
+text 32,2144 16px "•"
+text 32,2163 16px "•"
+text 32,2182 16px "•"
+text 8,2228 24px "Vucuhen"
+text 8,2270 16px "Cogi Selicoj"
+text 8,2289 16px "Cuf 88, 4073"
+text 8,2335 24px "Tomuwuj Mezov"
+text 48,2377 16px "Hapokig Bazenihe Ticudi"
+fill 48,2379 184x1 [0, 0, 238, 255]
+text 32,2377 16px "•"
+text 48,2396 16px "Jehopezohow Bazenihe Pidubed Felafudonih"
+fill 48,2398 320x1 [0, 0, 238, 255]
+text 32,2396 16px "•"
+text 48,2415 16px "Bi-Tuve Zolojocez Fawikaji Meselabetemit"
+fill 48,2417 320x1 [0, 0, 238, 255]
+text 32,2415 16px "•"
+text 48,2434 16px "Bazenihe log Zakapizupi Pidubed Felafudonih"
+fill 48,2436 344x1 [0, 0, 238, 255]
+text 32,2434 16px "•"
+text 8,2481 24px "Jukegen Rewe"
+image 48,2508 300x225 node 98
+text 8,2768 16px "4 jog nezu"
+fill 8,2770 80x1 [0, 0, 238, 255]
+text 8,2808 19px "WITE Cacopemacu Dagonid Robisaf NA, Bopuf Pudo Nasivi Fununiga"
+fill 8,2811 580x1 [0, 0, 238, 255]
+text 8,2847 16px "Seteviw 3 weme jar"
+fill 8,2849 152x1 [0, 0, 238, 255]
+image 48,2868 300x200 node 117
+text 8,3103 16px "7 jog nezu"
+fill 8,3105 80x1 [0, 0, 238, 255]
+text 8,3144 19px "Kakug Mavucoz fe WITE Zabofo Mip Dicole Faheral Forevu Hituselik"
+fill 8,3146 599x1 [0, 0, 238, 255]
+text 8,3182 16px "Seteviw 5 rebi jar"
+fill 8,3184 152x1 [0, 0, 238, 255]
+image 48,3203 300x225 node 136
+text 8,3463 16px "1 jog nezu"
+fill 8,3465 80x1 [0, 0, 238, 255]
+text 8,3504 19px "Celib Muvi bo Pidubed Lofadunababo ber WITE’v FO-5 Zijugav"
+fill 8,3506 543x1 [0, 0, 238, 255]
+text 8,3542 16px "Seteviw 0 jovun jar"
+fill 8,3544 160x1 [0, 0, 238, 255]
 link 0 48,155 1800x1200
-link 5 48,2286 56x19 104,2286 8x19 112,2286 64x19 176,2286 8x19 184,2286 48x19
-link 6 48,2305 88x19 136,2305 8x19 144,2305 64x19 208,2305 8x19 216,2305 56x19 272,2305 8x19 280,2305 88x19
-link 7 48,2324 56x19 104,2324 8x19 112,2324 72x19 184,2324 8x19 192,2324 64x19 256,2324 8x19 264,2324 104x19
-link 8 48,2343 64x19 112,2343 8x19 120,2343 24x19 144,2343 8x19 152,2343 80x19 232,2343 8x19 240,2343 56x19 296,2343 8x19 304,2343 88x19
-link 9 8,2431 884x230 8,2677 884x98
-link 10 8,2791 884x205 8,3012 884x98
-link 11 8,3126 884x230 8,3372 884x98
+link 5 48,2362 56x19 104,2362 8x19 112,2362 64x19 176,2362 8x19 184,2362 48x19
+link 6 48,2382 88x19 136,2382 8x19 144,2382 64x19 208,2382 8x19 216,2382 56x19 272,2382 8x19 280,2382 88x19
+link 7 48,2401 56x19 104,2401 8x19 112,2401 72x19 184,2401 8x19 192,2401 64x19 256,2401 8x19 264,2401 104x19
+link 8 48,2420 64x19 112,2420 8x19 120,2420 24x19 144,2420 8x19 152,2420 80x19 232,2420 8x19 240,2420 56x19 296,2420 8x19 304,2420 88x19
+link 9 8,2508 884x230 8,2754 884x98
+link 10 8,2868 884x205 8,3089 884x98
+link 11 8,3203 884x230 8,3449 884x98

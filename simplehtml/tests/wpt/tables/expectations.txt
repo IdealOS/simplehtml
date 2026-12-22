@@ -7,14 +7,14 @@ bidi-border-collapse-002: fail: #wpt-10 is 47,96.4 135x21.200005, Chrome's 49.5,
 bidi-border-collapse-003: fail: #wpt-10 is 42,101.4 130x26.200005, Chrome's 47,89.5 132.5x20.5
 bidi-border-collapse-004: fail: #wpt-10 is 42,101.4 130x26.200005, Chrome's 47,87 132.5x20.5
 border-collapse-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-collapse-002: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-collapse-002: pass
 border-collapse-003: fail: #parent is 8,78.4 584x62.4, Chrome's 8,64 584x51
 border-collapse-004: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
 border-collapse-005: fail: #wpt-10 is 10,31.2 82x21.2, Chrome's 9,28 83x19
-border-collapse-applies-to-001: fail: #left is 8,104.000015 74x64, Chrome's 8,80 74x64
-border-collapse-applies-to-002: fail: #bottom is 8,207.6 100x110, Chrome's 8,190 100x110
-border-collapse-applies-to-003: fail: #bottom is 40,284.4 100x110, Chrome's 40,254 100x110
-border-collapse-applies-to-005: fail: #left is 8,97.600006 110x100, Chrome's 8,80 110x100
+border-collapse-applies-to-001: pass
+border-collapse-applies-to-002: pass
+border-collapse-applies-to-003: pass
+border-collapse-applies-to-005: pass
 border-collapse-applies-to-006: fail: #left is 8,78.4 110x99.99999, Chrome's 8,64 105x100
 border-collapse-applies-to-008: fail: #left is 10,99.600006 110x100, Chrome's 8,80 110x100
 border-collapse-applies-to-009: fail: #left is 10,99.600006 110x100, Chrome's 8,80 110x100
@@ -24,9 +24,9 @@ border-collapse-applies-to-012: fail: #bottom is 10,201.6 100x100, Chrome's 8,19
 border-collapse-applies-to-013: fail: #bottom is 10,201.6 100x100, Chrome's 8,190 100x110
 border-collapse-applies-to-014: fail: #left is 10,99.600006 110x100, Chrome's 8,80 110x100
 border-collapse-applies-to-015: fail: #bottom is 10,209.6 96x10, Chrome's 8,190 100x100
-border-collapse-applies-to-016: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-collapse-applies-to-016: pass
 border-collapse-inherited-001: fail: #container is 8,97.600006 584x50.399994, Chrome's 8,80 584x41
-border-collapse-initial-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-collapse-initial-001: pass
 border-collapse-offset-002: fail: #wpt-2 is 8,8 110x76.4, Chrome's 8,8 120x64
 border-collapse-visibility-collapse-001.tentative: fail: "Test passes if there is a filled green s": a line at 8,25.600002 512x16, Chrome's 8,8 512x16
 border-collapse-visibility-collapse-002.tentative: fail: "Test passes if there is a filled green s": a line at 8,25.600002 512x16, Chrome's 8,8 512x16
@@ -72,12 +72,12 @@ border-conflict-element-036: fail: #test has no box, Chrome's is 72.83,66.5 62.3
 border-conflict-element-037: fail: #winning has no box, Chrome's is 10.5,66.5 62.33x187
 border-conflict-element-038: fail: #winning has no box, Chrome's is 135.17,66.5 62.33x187
 border-conflict-element-039: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-conflict-resolution-001: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
+border-conflict-resolution-001: pass
 border-conflict-resolution-002: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
 border-conflict-resolution-003: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
 border-conflict-resolution-004: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
 border-conflict-resolution-005: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-border-conflict-resolution-006: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
+border-conflict-resolution-006: pass
 border-conflict-style-001: fail: #center is 116,213.6 108x48, Chrome's 113.5,217.5 103x55
 border-conflict-style-002: fail: #center is 116,213.6 108x48, Chrome's 113.5,217.5 103x55
 border-conflict-style-003: fail: #bottom is 116,165.6 108x48, Chrome's 113.5,162.5 103x55
@@ -122,9 +122,9 @@ border-conflict-style-041: fail: #center is 106,126.4 108x47.999992, Chrome's 10
 border-conflict-style-042: fail: #center is 106,126.4 108x47.999992, Chrome's 106,114 98x50
 border-conflict-style-043: fail: #center is 106,126.4 108x47.999992, Chrome's 106,114 98x50
 border-conflict-style-044: fail: #center is 106,126.4 108x47.999992, Chrome's 106,114 98x50
-border-conflict-style-045: fail: #center is 106,126.4 98x47.999992, Chrome's 106,114 98x50
+border-conflict-style-045: pass
 border-conflict-style-046: fail: #center is 106,126.4 98x47.999992, Chrome's 106,114 98x50
-border-conflict-style-047: fail: #center is 106,126.4 98x47.999992, Chrome's 106,114 98x50
+border-conflict-style-047: pass
 border-conflict-style-048: fail: #center is 106,126.4 108x47.999992, Chrome's 106,114 98x50
 border-conflict-style-049: fail: #center is 106,126.4 98x47.999992, Chrome's 106,114 98x50
 border-conflict-style-050: fail: #center is 106,126.4 98x47.999992, Chrome's 106,114 98x50
@@ -142,9 +142,9 @@ border-conflict-style-061: fail: #center is 74,213.6 108x48, Chrome's 76.5,212.5
 border-conflict-style-062: fail: #center is 74,213.6 108x48, Chrome's 76.5,212.5 103x55
 border-conflict-style-063: fail: #center is 74,213.6 108x48, Chrome's 76.5,212.5 103x55
 border-conflict-style-064: fail: #center is 74,213.6 108x48, Chrome's 76.5,212.5 103x55
-border-conflict-style-065: fail: #center is 74,126.4 98x47.999992, Chrome's 74,114 98x50
+border-conflict-style-065: pass
 border-conflict-style-066: fail: #center is 74,213.6 92x48, Chrome's 76.5,212.5 87x55
-border-conflict-style-067: fail: #center is 74,126.4 66x47.999992, Chrome's 74,114 66x50
+border-conflict-style-067: pass
 border-conflict-style-068: fail: #center is 74,213.6 108x48, Chrome's 76.5,212.5 103x55
 border-conflict-style-069: fail: #center is 74,213.6 92x48, Chrome's 76.5,212.5 87x55
 border-conflict-style-070: fail: #center is 74,213.6 92x48, Chrome's 76.5,212.5 87x55
@@ -178,7 +178,7 @@ border-conflict-style-097: fail: #center is 100,213.6 92x48, Chrome's 97.5,217.5
 border-conflict-style-098: fail: #center is 100,213.6 108x48, Chrome's 97.5,217.5 103x55
 border-conflict-style-099: fail: #center is 100,213.6 92x48, Chrome's 97.5,217.5 87x55
 border-conflict-style-100: fail: #center is 100,213.6 92x48, Chrome's 97.5,217.5 87x55
-border-conflict-w-000: fail: #wpt-10 is 106,126.4 98x47.999992, Chrome's 106,114 98x50
+border-conflict-w-000: pass
 border-conflict-w-001: fail: #wpt-10 is 116,126.4 108x47.999992, Chrome's 113.5,121.5 103x55
 border-conflict-w-002: fail: #wpt-10 is 100,126.4 98x47.999992, Chrome's 97.5,121.5 98x55
 border-conflict-w-003: fail: #wpt-10 is 116,126.4 108x47.999992, Chrome's 113.5,121.5 103x55
@@ -187,7 +187,7 @@ border-conflict-w-005: fail: #wpt-10 is 100,126.4 98x47.999992, Chrome's 97.5,12
 border-conflict-w-006: fail: #wpt-10 is 116,126.4 108x47.999992, Chrome's 113.5,121.5 103x55
 border-conflict-w-007: fail: #wpt-10 is 116,126.4 108x47.999992, Chrome's 113.5,121.5 103x55
 border-conflict-w-008: fail: #wpt-10 is 100,126.4 98x47.999992, Chrome's 97.5,121.5 98x55
-border-conflict-w-009: fail: #wpt-10 is 74,126.4 98x47.999992, Chrome's 74,114 98x50
+border-conflict-w-009: pass
 border-conflict-w-010: fail: #wpt-10 is 106,126.4 118x47.999992, Chrome's 106,114 98x50
 border-conflict-w-011: fail: #wpt-10 is 116,126.4 118x47.999992, Chrome's 116,124 108x60
 border-conflict-w-012: fail: #wpt-10 is 100,126.4 118x47.999992, Chrome's 100,124 108x60
@@ -268,7 +268,7 @@ border-conflict-w-086: fail: #wpt-10 is 116,126.4 108x47.999992, Chrome's 116,12
 border-conflict-w-087: fail: #wpt-10 is 116,126.4 108x47.999992, Chrome's 116,124 103x60
 border-conflict-w-088: fail: #wpt-10 is 100,126.4 102x47.999992, Chrome's 100,124 92x60
 border-conflict-w-089: fail: #wpt-10 is 74,126.4 102x47.999992, Chrome's 79,119 92x60
-border-conflict-w-090: fail: #wpt-10 is 106,126.4 98x47.999992, Chrome's 106,114 98x50
+border-conflict-w-090: pass
 border-conflict-w-091: fail: #wpt-10 is 116,126.4 108x47.999992, Chrome's 113.5,121.5 103x55
 border-conflict-w-092: fail: #wpt-10 is 100,126.4 92x47.999992, Chrome's 97.5,121.5 87x55
 border-conflict-w-093: fail: #wpt-10 is 116,126.4 108x47.999992, Chrome's 113.5,121.5 103x55
@@ -277,7 +277,7 @@ border-conflict-w-095: fail: #wpt-10 is 100,126.4 92x47.999992, Chrome's 97.5,12
 border-conflict-w-096: fail: #wpt-10 is 116,126.4 108x47.999992, Chrome's 113.5,121.5 103x55
 border-conflict-w-097: fail: #wpt-10 is 116,126.4 108x47.999992, Chrome's 113.5,121.5 103x55
 border-conflict-w-098: fail: #wpt-10 is 100,126.4 92x47.999992, Chrome's 97.5,121.5 87x55
-border-conflict-w-099: fail: #wpt-10 is 74,126.4 66x47.999992, Chrome's 74,114 66x50
+border-conflict-w-099: pass
 border-conflict-width-001: fail: #cell1 is 116,78.4 118x48, Chrome's 116,66.5 108x57.5
 border-conflict-width-002: fail: #cell1 is 116,78.4 118x48, Chrome's 116,66.5 108x57.5
 border-conflict-width-003: fail: #cell1 is 116,78.4 118x48, Chrome's 116,66.5 108x57.5
@@ -322,9 +322,9 @@ border-conflict-width-041: fail: #cell1 is 106,78.4 118x48, Chrome's 106,64 98x5
 border-conflict-width-042: fail: #cell1 is 106,78.4 118x48, Chrome's 106,64 98x50
 border-conflict-width-043: fail: #cell1 is 106,78.4 118x48, Chrome's 106,64 98x50
 border-conflict-width-044: fail: #cell1 is 106,78.4 118x48, Chrome's 106,64 98x50
-border-conflict-width-045: fail: #cell1 is 106,78.4 98x48, Chrome's 106,64 98x50
+border-conflict-width-045: pass
 border-conflict-width-046: fail: #cell1 is 106,78.4 102x48, Chrome's 106,64 98x50
-border-conflict-width-047: fail: #cell1 is 106,126.4 98x47.999992, Chrome's 106,114 98x50
+border-conflict-width-047: pass
 border-conflict-width-048: fail: #cell1 is 106,78.4 118x48, Chrome's 106,64 98x50
 border-conflict-width-049: fail: #cell1 is 106,78.4 102x48, Chrome's 106,64 98x50
 border-conflict-width-050: fail: #cell1 is 106,78.4 102x48, Chrome's 106,64 98x50
@@ -342,9 +342,9 @@ border-conflict-width-061: fail: #cell1 is 74,78.4 118x48, Chrome's 79,64 108x55
 border-conflict-width-062: fail: #cell1 is 74,78.4 118x48, Chrome's 79,64 108x55
 border-conflict-width-063: fail: #cell1 is 74,78.4 118x48, Chrome's 79,64 108x55
 border-conflict-width-064: fail: #cell1 is 74,78.4 118x48, Chrome's 79,64 108x55
-border-conflict-width-065: fail: #cell1 is 74,78.4 98x48, Chrome's 74,64 98x50
+border-conflict-width-065: pass
 border-conflict-width-066: fail: #cell1 is 74,78.4 102x48, Chrome's 79,64 92x55
-border-conflict-width-067: fail: #cell1 is 74,126.4 66x47.999992, Chrome's 74,114 66x50
+border-conflict-width-067: pass
 border-conflict-width-068: fail: #cell1 is 74,78.4 118x48, Chrome's 79,64 108x55
 border-conflict-width-069: fail: #cell1 is 74,78.4 102x48, Chrome's 79,64 92x55
 border-conflict-width-070: fail: #cell1 is 74,78.4 102x48, Chrome's 79,64 92x55
@@ -379,48 +379,48 @@ border-conflict-width-098: fail: #cell1 is 100,78.4 118x48, Chrome's 100,66.5 10
 border-conflict-width-099: fail: #cell1 is 100,78.4 102x48, Chrome's 100,66.5 92x57.5
 border-conflict-width-100: fail: #cell1 is 100,78.4 102x48, Chrome's 100,66.5 92x57.5
 border-spacing-001: fail: #test is 8,78.4 100x99.99999, Chrome's 8,64 104x104
-border-spacing-002: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-004: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-005: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-spacing-002: pass
+border-spacing-004: pass
+border-spacing-005: pass
 border-spacing-012: fail: #test is 8,78.4 100x99.99999, Chrome's 8,64 104x104
-border-spacing-013: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-015: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-016: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-spacing-013: pass
+border-spacing-015: pass
+border-spacing-016: pass
 border-spacing-023: fail: #test is 8,78.4 100x99.99999, Chrome's 8,64 104x104
-border-spacing-024: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-026: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-027: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-spacing-024: pass
+border-spacing-026: pass
+border-spacing-027: pass
 border-spacing-034: fail: #test is 8,78.4 100x99.99999, Chrome's 8,64 104x104
-border-spacing-035: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-037: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-038: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-spacing-035: pass
+border-spacing-037: pass
+border-spacing-038: pass
 border-spacing-045: fail: #test is 8,78.4 100x99.99999, Chrome's 8,64 104x104
-border-spacing-046: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-048: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-049: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-spacing-046: pass
+border-spacing-048: pass
+border-spacing-049: pass
 border-spacing-056: fail: #test is 8,78.4 100x99.99999, Chrome's 8,64 104x104
-border-spacing-057: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-059: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-060: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-spacing-057: pass
+border-spacing-059: pass
+border-spacing-060: pass
 border-spacing-067: fail: #test is 8,78.4 100x99.99999, Chrome's 8,64 104x104
-border-spacing-068: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-070: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-071: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-spacing-068: pass
+border-spacing-070: pass
+border-spacing-071: pass
 border-spacing-078: fail: #test is 8,78.4 100x99.99999, Chrome's 8,64 104x104
-border-spacing-079: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-081: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-082: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-089: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-090: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-border-spacing-091: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-spacing-079: pass
+border-spacing-081: pass
+border-spacing-082: pass
+border-spacing-089: pass
+border-spacing-090: pass
+border-spacing-091: pass
 border-spacing-093: fail: #wpt-2 is 8,24 584x76.8, Chrome's 8,16 584x64
 border-spacing-094: fail: #wpt-2 is 8,24 584x76.8, Chrome's 8,16 584x64
 border-spacing-095: fail: "Test passes if there is a filled green s": a line at 8,25.600002 512x16, Chrome's 8,8 512x16
 border-spacing-applies-to-001: fail: #parent is 8,116.8 160x88.399994, Chrome's 8,96 160x57
-border-spacing-applies-to-002: fail: #div1 is 8,97.600006 120x120, Chrome's 8,80 120x120
-border-spacing-applies-to-003: fail: #div1 is 40,136 120x120, Chrome's 40,112 120x120
-border-spacing-applies-to-005: fail: #parent is 8,116.8 240x249.60002, Chrome's 8,96 240x246
-border-spacing-applies-to-006: fail: #table is 8,97.600006 160x260, Chrome's 8,80 160x300
+border-spacing-applies-to-002: pass
+border-spacing-applies-to-003: pass
+border-spacing-applies-to-005: pass
+border-spacing-applies-to-006: pass
 border-spacing-applies-to-008: fail: #table is 8,97.600006 124x206, Chrome's 8,80 120x240
 border-spacing-applies-to-009: fail: #table is 8,97.600006 124x206, Chrome's 8,80 120x240
 border-spacing-applies-to-010: fail: #table is 8,97.600006 124x206, Chrome's 8,80 120x240
@@ -429,14 +429,14 @@ border-spacing-applies-to-012: fail: #table is 8,97.600006 124x206, Chrome's 8,8
 border-spacing-applies-to-013: fail: #table is 8,97.600006 124x206, Chrome's 8,80 120x240
 border-spacing-applies-to-014: fail: #table is 8,97.600006 246x104, Chrome's 8,80 240x120
 border-spacing-applies-to-015: fail: #table is 8,97.600006 2x240, Chrome's 8,80 120x240
-border-spacing-applies-to-016: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+border-spacing-applies-to-016: pass
 border-spacing-initial-001: fail: #table is 8,78.4 198x23.200005, Chrome's 8,64 192x16
 border-spacing-values-001: fail: #table1 is 8,78.4 156x150, Chrome's 8,64 164x164
-border-style-inset-001: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
+border-style-inset-001: pass
 border-style-inset-002: fail: #table1 is 8,116.8 146x85.2, Chrome's 8,96 146x146
-border-style-outset-001: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
+border-style-outset-001: pass
 border-style-outset-002: fail: #table1 is 8,97.600006 146x84, Chrome's 8,80 146x146
-caption-side-initial-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+caption-side-initial-001: pass
 caption-vs-table-box-001: fail: #caption is 25,133.8 100x98, Chrome's 8,96 98x98
 collapsing-border-model-001: fail: #div1 is 8,78.4 220x120, Chrome's 8,64 220x120
 collapsing-border-model-003: fail: #div1 is 8,78.4 100x144, Chrome's 8,64 100x144
@@ -464,11 +464,11 @@ column-background-001: fail: #col has no box, Chrome's is 8,64 96x96
 column-background-002: fail: #columngroup1 has no box, Chrome's is 8,64 96x96
 column-border-001: fail: #wpt-10 is 56,121.600006 48x24, Chrome's 63.5,109 53x24
 column-border-002: fail: #wpt-10 is 8,97.600006 96x24, Chrome's 10.5,82.5 106x26.5
-column-horizontal-alignment-001: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-column-horizontal-alignment-002: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-column-horizontal-alignment-003: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-column-horizontal-alignment-004: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-column-horizontal-alignment-005: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
+column-horizontal-alignment-001: pass
+column-horizontal-alignment-002: pass
+column-horizontal-alignment-003: pass
+column-horizontal-alignment-004: pass
+column-horizontal-alignment-005: pass
 column-visibility-001: fail: #col1 has no box, Chrome's is 174,64 0x0
 column-visibility-002: fail: #table is 8,78.4 584x82.80001, Chrome's 8,64 336x64
 column-visibility-003: fail: #collapsed-column has no box, Chrome's is 268,82 0x0
@@ -476,11 +476,11 @@ column-visibility-004: fail: #collapsed-column has no box, Chrome's is 110,66 0x
 column-width-001: fail: #cell is 10,80.4 96x95.99999, Chrome's 8,64 96x96
 column-width-002: fail: #cell is 10,80.4 48x95.99999, Chrome's 8,64 96x96
 columns-001: fail: #wpt-10 is 184,97.600006 160x21.199997, Chrome's 188,84 0x26
-data-alignment-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-data-alignment-002: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
-data-alignment-003: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
+data-alignment-001: pass
+data-alignment-002: pass
+data-alignment-003: pass
 data-alignment-004: fail: #wpt-10 is 10,423.6 168x159.99997, Chrome's 10,422 168x168
-empty-cells-initial-001: fail: #wpt-10 is 94,103.600006 82x21.199997, Chrome's 94,86 82x18
+empty-cells-initial-001: pass
 missing-cell-rendering-001: fail: #table is 8,97.600006 200x48.399994, Chrome's 8,80 164x36
 row-visibility-001: fail: #row1 is 10,80.4 100x100, Chrome's 8,64 100x0
 row-visibility-002: fail: #row is 10,80.4 100x100, Chrome's 8,64 100x0
@@ -490,14 +490,14 @@ separated-border-model-001: fail: #wpt-2 is 8,24 584x76.8, Chrome's 8,16 584x64
 separated-border-model-003: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
 separated-border-model-006: fail: #wpt-10 has no box, Chrome's is 33,105 61x18
 table-001: fail: #table is 8,78.4 70x69.99999, Chrome's 8,64 64x64
-table-anonymous-block-004: fail: #div1 is 8,78.4 400x21.200005, Chrome's 8,64 400x18
-table-anonymous-block-007: fail: #wpt-2 is 8,24 584x76.8, Chrome's 8,16 584x64
+table-anonymous-block-004: pass
+table-anonymous-block-007: pass
 table-anonymous-block-013: fail: #caption is 8,328.00003 372x19.200012, Chrome's 8,272 368x16
-table-anonymous-block-017: fail: #wpt-2 is 8,24 584x76.8, Chrome's 8,16 584x64
+table-anonymous-block-017: pass
 table-anonymous-objects-209: fail: #wpt-2 is 8,8 584x19.2, Chrome's 8,8 192x16
 table-anonymous-objects-212: fail: #wpt-2 is 8,27.2 584x19.2, Chrome's 8,24 80x16
 table-anonymous-objects-213: fail: #wpt-2 has no box, Chrome's is 8,5 166x22
-table-anonymous-whitespace-001: fail: #wpt-10 is 20,169 22x25.199997, Chrome's 20,145 22x22
+table-anonymous-whitespace-001: pass
 table-borders-001: fail: #wpt-10 is 8,110.4 136x32, Chrome's 9.5,101 139x35.5
 table-borders-002: fail: #wpt-10 is 8,110.4 34x31.999992, Chrome's 9.5,102.5 35.5x37
 table-borders-003: fail: #wpt-10 is 8,78.4 136x32, Chrome's 9.5,65.5 142x35.5
@@ -525,11 +525,11 @@ table-header-group-001: fail: #wpt-10 is 12,135.6 32x32, Chrome's 10,178 32x32
 table-header-group-002: fail: #tbody has no box, Chrome's is 8,128 64x64
 table-header-group-004: fail: #tbody has no box, Chrome's is 8,164 98x1782
 table-header-group-005: fail: #wpt-10 has no box, Chrome's is 8,180 50x50
-table-height-algorithm-001: fail: #reference is 8,78.4 240x260, Chrome's 8,64 240x260
+table-height-algorithm-001: pass
 table-height-algorithm-002: fail: #reference is 8,97.600006 320x160, Chrome's 8,80 320x160
-table-height-algorithm-003: fail: #ruler is 8,97.600006 320x160, Chrome's 8,80 320x160
+table-height-algorithm-003: pass
 table-height-algorithm-004: fail: #reference is 8,78.4 400x200, Chrome's 8,64 400x200
-table-height-algorithm-008: fail: #reference is 8,97.600006 320x160, Chrome's 8,80 320x160
+table-height-algorithm-008: pass
 table-height-algorithm-009: fail: #reference is 8,78.4 200x200, Chrome's 8,64 200x200
 table-height-algorithm-010: fail: #ruler is 8,78.4 400x200, Chrome's 8,64 400x200
 table-height-algorithm-011: fail: #big is 10,80.4 302x110.00001, Chrome's 10,66 302x92
@@ -546,13 +546,13 @@ table-height-algorithm-021: fail: #large is 304,81.4 285x96, Chrome's 303.95,67 
 table-height-algorithm-022: fail: #large is 304,81.4 285x96, Chrome's 303.95,67 285.05x80
 table-height-algorithm-023: fail: #large is 304,81.4 285x96, Chrome's 303.95,67 285.05x80
 table-height-algorithm-024: fail: #large is 304,81.4 285x96, Chrome's 303.95,67 285.05x80
-table-height-algorithm-027: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+table-height-algorithm-027: pass
 table-height-algorithm-028: fail: #cell is 10,99.600006 242x42, Chrome's 10,82 202x96
 table-height-algorithm-029: fail: #bottom is 112,174.4 18x59.600006, Chrome's 112,144 18x160
 table-height-algorithm-030: fail: #short is 104,116.8 80x80, Chrome's 88,96 80x80
 table-height-algorithm-031: fail: #wpt-10 is 200,99.600006 180x127.2, Chrome's 200,82 180x128
-table-intro-example-001: fail: #row1 is 10,138 496x80, Chrome's 10,114 496x84
-table-intro-example-002: fail: #row1 is 10,157.2 496x80, Chrome's 10,114 496x84
+table-intro-example-001: pass
+table-intro-example-002: pass
 table-intro-example-003: fail: #row1 is 8,174.4 326x21.2, Chrome's 9.5,145.5 329x21
 table-layer-transparency-001: fail: #wpt-10 is 10,61.2 34x31.999996, Chrome's 10,50 34x34
 table-layer-transparency-002: fail: #wpt-10 is 8,78.4 34x32, Chrome's 8,64 34x34
@@ -560,14 +560,14 @@ table-layer-transparency-004: fail: #wpt-10 is 8,78.4 34x32, Chrome's 8,64 34x34
 table-layer-transparency-006: fail: #wpt-10 is 8,78.4 34x32, Chrome's 8,64 34x34
 table-layer-transparency-007: fail: #wpt-10 is 8,78.4 34x32, Chrome's 8,64 34x34
 table-layer-transparency-009: fail: #wpt-10 is 8,78.4 34x32, Chrome's 8,64 34x34
-table-layer-transparency-011: fail: #wpt-10 is 52,139.6 34x32, Chrome's 52,108 34x34
+table-layer-transparency-011: pass
 table-layout-initial-001: fail: #div1 is 8,118.4 400x40, Chrome's 8,104 400x40
-table-layout-property-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-table-layout-property-002: fail: #wpt-10 is 13,168.20001 296x40.399994, Chrome's 13,141 296x34
+table-layout-property-001: pass
+table-layout-property-002: pass
 table-margin-001: fail: #wpt-6 is 163,148.28 0x14.4, Chrome's 19,164 115.2x15
 table-margin-002: fail: #wpt-3 is 3,3 320x176.48, Chrome's 3,3 448x177
 table-margin-003: fail: #wpt-2 is 0,0 600x19.2, Chrome's 0,0 600x16
-table-margin-004: fail: #wpt-10 is 31,355.8 80x20, Chrome's 31,319 80x20
+table-margin-004: pass
 table-organization-001: fail: #cg1 has no box, Chrome's is 11,83 70x142
 table-organization-002: fail: #tb1 has no box, Chrome's is 11,83 142x70
 table-row-001: fail: #table is 8,78.4 138x138, Chrome's 8,64 128x128
@@ -579,28 +579,28 @@ table-vertical-align-baseline-004: fail: #wpt-10 is 147,10 64x59.2, Chrome's 147
 table-vertical-align-baseline-005: fail: #wpt-10 is 147,50 64x19.2, Chrome's 147,50 64x16
 table-vertical-align-baseline-006: fail: #wpt-3 has no box, Chrome's is 10,10 202x201
 table-vertical-align-baseline-007: fail: #wpt-10 is 147,50 64x19.2, Chrome's 147,50 64x16
-table-visual-layout-001: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+table-visual-layout-001: pass
 table-visual-layout-002: fail: #div1 is 8,103.4 25x25, Chrome's 8,89 25x25
-table-visual-layout-003: fail: #row is 10,114.4 112x32, Chrome's 10,104 112x36
-table-visual-layout-004: fail: #wpt-10 is 10,405.6 84x100, Chrome's 10,340 84x84
+table-visual-layout-003: pass
+table-visual-layout-004: pass
 table-visual-layout-005: fail: #rowgroup has no box, Chrome's is 10,104 150x74
 table-visual-layout-006: fail: #cell has no box, Chrome's is 48,66 74x150
 table-visual-layout-007: fail: #wpt-10 is 86,99.600006 36x32, Chrome's 86,82 36x36
 table-visual-layout-008: fail: #wpt-10 is 86,99.600006 36x32, Chrome's 10,82 36x36
 table-visual-layout-009: fail: #black has no box, Chrome's is 48,66 74x150
-table-visual-layout-010: fail: #cell is 10,99.600006 102x304, Chrome's 10,82 102x310
-table-visual-layout-011: fail: #cell is 10,99.600006 310x100, Chrome's 10,82 310x102
-table-visual-layout-012: fail: #cell is 114,99.600006 102x304, Chrome's 114,82 102x310
-table-visual-layout-013: fail: #cell is 222,201.6 210x202, Chrome's 222,188 210x210
-table-visual-layout-014: fail: #cell is 222,201.6 210x202, Chrome's 10,188 210x210
-table-visual-layout-015: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+table-visual-layout-010: pass
+table-visual-layout-011: pass
+table-visual-layout-012: pass
+table-visual-layout-013: pass
+table-visual-layout-014: pass
+table-visual-layout-015: pass
 table-visual-layout-016: fail: #cell is 10,133.6 36x34, Chrome's 10,120 36x36
-table-visual-layout-017: fail: #wpt-10 is 42,110.4 34x31.999992, Chrome's 42,98 34x34
+table-visual-layout-017: pass
 table-visual-layout-018: fail: #wpt-10 is 76,78.4 34x32, Chrome's 76,64 34x34
 table-visual-layout-019: fail: #wpt-10 is 42,129.6 34x32, Chrome's 42,120 34x34
 table-visual-layout-020: fail: #wpt-10 is 85,100.600006 34x32, Chrome's 85,80 34x34
 table-visual-layout-021: fail: #wpt-10 is 8,129.6 102x32, Chrome's 8,120 102x34
 table-visual-layout-022: fail: #wpt-10 is 48,100.600006 34x32, Chrome's 48,80 34x34
-tables-002: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-tables-003: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
-tables-004: fail: #wpt-2 is 8,24 584x38.4, Chrome's 8,16 584x32
+tables-002: pass
+tables-003: pass
+tables-004: pass

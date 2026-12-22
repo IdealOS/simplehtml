@@ -83,6 +83,23 @@ fn line(fonts: &mut FontSystem, text: &str, attrs: &Attrs, size: f32) -> Buffer 
     buffer
 }
 
+/// The line height `font` asks for, as browsers work it out: its ascent,
+/// descent and line gap, each rounded to a whole pixel. The font is the one
+/// its letters are drawn in; characters that font lacks, drawn in another,
+/// don't change it.
+pub(crate) fn normal_line_height(fonts: &mut FontSystem, font: &Font) -> f32 {
+    let attrs = attrs(fonts.db(), font);
+    let buffer = line(fonts, "x", &attrs, font.size);
+    let used = buffer.layout_runs().flat_map(|r| r.glyphs).map(|g| (g.font_id, g.font_weight)).next();
+    let height = used.and_then(|(id, weight)| fonts.get_font(id, weight)).map(|f| {
+        let m = f.metrics();
+        let px = |units: f32| (units.abs() * font.size / m.units_per_em as f32).round();
+        px(m.ascent) + px(m.descent) + px(m.leading)
+    });
+    // No font, or one that says nothing of its lines.
+    height.filter(|h| h.is_finite() && *h > 0.0).unwrap_or(font.size * 1.2)
+}
+
 impl Text {
     /// `text`'s advance set on one line in `font`.
     pub(crate) fn width(&mut self, fonts: &mut FontSystem, text: &str, font: &Font) -> f32 {
