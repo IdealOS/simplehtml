@@ -11,6 +11,7 @@ After that come correctness and speed. New features come only after both.
   - adds Chromium references, flipping `fail` to `pass` where it now
     matches (`simplehtml/tests/compat/`, `simplehtml/tests/wpt/`);
   - adds a fuzzer grammar rule (`simplehtml/fuzz/`);
+  - updates its row in [docs/compatibility.md](docs/compatibility.md);
   - checks that trees in the stored format still read (`Doc::VERSION`).
 - **A performance change** keeps the layout dumps and pixel snapshots
   identical. It shows its work counters and instruction counts before and

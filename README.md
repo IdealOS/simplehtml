@@ -41,6 +41,9 @@ CI also fuzzes each target for a minute, and gates pull requests on
 instruction counts measured under Valgrind. A pull request fails when any
 count is more than 3% above its base's.
 
+[docs/compatibility.md](docs/compatibility.md) says how close its layout is to
+Chrome's, and which HTML and CSS it supports.
+
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules every pull request
 follows, and [docs/roadmap.md](docs/roadmap.md) for where the renderer is
 going.
