@@ -2,7 +2,7 @@ normalize: 2021 allocations
 
 == 360px
 fuel 71
-allocations 226
+allocations 210
 boxes 20
 text_runs 18
 words 51
@@ -18,7 +18,7 @@ paints 19
 
 == 600px
 fuel 69
-allocations 224
+allocations 208
 boxes 20
 text_runs 18
 words 51
@@ -34,7 +34,7 @@ paints 17
 
 == 900px
 fuel 66
-allocations 217
+allocations 201
 boxes 20
 text_runs 18
 words 51

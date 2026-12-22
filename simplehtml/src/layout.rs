@@ -5525,19 +5525,101 @@ impl<'a> Engine<'a> {
         }
     }
 
+    /// A row of the cells there are `loose`, if any, taking them.
+    fn loose_row(
+        &self,
+        g: &mut Grid,
+        taken: &mut Vec<usize>,
+        table: NodeId,
+        group: Option<NodeId>,
+        loose: &mut Vec<NodeId>,
+    ) {
+        if !loose.is_empty() {
+            let most = loose.len();
+            self.grid_row(g, taken, table, (None, group), loose.drain(..), most);
+        }
+    }
+
+    /// Puts a row of `kids`, `most` at most, on the grid, the row and its group
+    /// `node` and `group`. Anonymous cells' content flows in `style_from`'s
+    /// style.
+    fn grid_row(
+        &self,
+        g: &mut Grid,
+        taken: &mut Vec<usize>,
+        style_from: NodeId,
+        (node, group): (Option<NodeId>, Option<NodeId>),
+        kids: impl Iterator<Item = NodeId>,
+        most: usize,
+    ) {
+        const MAX_COLS: usize = 1000;
+        let mut cells = Vec::with_capacity(most);
+        let mut col = 0;
+        let mut anon: Vec<NodeId> = Vec::new();
+        let mut place = |slot_node: Option<NodeId>,
+                         anon_kids: Vec<NodeId>,
+                         colspan: usize,
+                         rowspan: usize,
+                         taken: &mut Vec<usize>,
+                         col: &mut usize| {
+            while *col < taken.len() && taken[*col] > 0 {
+                *col += 1;
+            }
+            if *col >= MAX_COLS {
+                return;
+            }
+            let colspan = colspan.min(MAX_COLS - *col);
+            if taken.len() < *col + colspan {
+                taken.resize(*col + colspan, 0);
+            }
+            for t in &mut taken[*col..*col + colspan] {
+                *t = rowspan;
+            }
+            cells.push(Slot {
+                node: slot_node,
+                anon: anon_kids,
+                style_from,
+                col: *col,
+                colspan,
+                rowspan,
+                edges: None,
+            });
+            *col += colspan;
+        };
+        for k in kids {
+            // Anything shown as a cell gets a cell of its own, a `<td>` or
+            // not (`<span style="display: table-cell">`). Wrapped in an
+            // anonymous cell instead, its content would be itself, which
+            // makes the same anonymous table again, without end.
+            if self.display(k) == Display::TableCell {
+                let (colspan, rowspan) = match self.node(k).kind {
+                    Kind::Cell { colspan, rowspan } => (colspan as usize, rowspan as usize),
+                    _ => (1, 1),
+                };
+                if !anon.is_empty() {
+                    place(None, std::mem::take(&mut anon), 1, 1, taken, &mut col);
+                }
+                place(Some(k), Vec::new(), colspan, rowspan, taken, &mut col);
+            } else {
+                anon.push(k);
+            }
+        }
+        if !anon.is_empty() {
+            place(None, anon, 1, 1, taken, &mut col);
+        }
+        g.ncols = g.ncols.max(col).max(taken.len());
+        for t in taken.iter_mut() {
+            *t = t.saturating_sub(1);
+        }
+        g.rows.push(Row { node, group, cells });
+    }
+
     /// A table's rows and cells placed on a grid of columns.
     fn grid(&self, table: NodeId, parts: &[NodeId]) -> Grid {
         let mut g =
             Grid { rows: Vec::new(), ncols: 0, captions: Vec::new(), cols: Vec::new(), collapsed: None };
-        // Each row, the group it's in, and its cells.
-        type Rows = Vec<(Option<NodeId>, Option<NodeId>, Vec<NodeId>)>;
-        let mut rows: Rows = Vec::new();
+        let mut taken: Vec<usize> = Vec::new(); // rows left for each column, from rowspans above
         let mut loose: Vec<NodeId> = Vec::new();
-        let flush_loose = |loose: &mut Vec<NodeId>, group: Option<NodeId>, rows: &mut Rows| {
-            if !loose.is_empty() {
-                rows.push((None, group, std::mem::take(loose)));
-            }
-        };
         for &p in parts {
             match self.display(p) {
                 Display::TableCaption => g.captions.push(p),
@@ -5550,91 +5632,28 @@ impl<'a> Engine<'a> {
                     }
                 }
                 Display::TableRowGroup => {
-                    flush_loose(&mut loose, None, &mut rows);
+                    self.loose_row(&mut g, &mut taken, table, None, &mut loose);
                     // Loose cells between rows share one anonymous row, as in CSS.
-                    let mut loose_cells: Vec<NodeId> = Vec::new();
-                    for r in self.shown_children(p) {
+                    for r in self.shown(p) {
                         if self.display(r) == Display::TableRow {
-                            flush_loose(&mut loose_cells, Some(p), &mut rows);
-                            rows.push((Some(r), Some(p), self.shown_children(r)));
+                            self.loose_row(&mut g, &mut taken, table, Some(p), &mut loose);
+                            let most = self.node(r).children.len();
+                            self.grid_row(&mut g, &mut taken, r, (Some(r), Some(p)), self.shown(r), most);
                         } else {
-                            loose_cells.push(r);
+                            loose.push(r);
                         }
                     }
-                    flush_loose(&mut loose_cells, Some(p), &mut rows);
+                    self.loose_row(&mut g, &mut taken, table, Some(p), &mut loose);
                 }
                 Display::TableRow => {
-                    flush_loose(&mut loose, None, &mut rows);
-                    rows.push((Some(p), None, self.shown_children(p)));
+                    self.loose_row(&mut g, &mut taken, table, None, &mut loose);
+                    let most = self.node(p).children.len();
+                    self.grid_row(&mut g, &mut taken, p, (Some(p), None), self.shown(p), most);
                 }
                 _ => loose.push(p),
             }
         }
-        flush_loose(&mut loose, None, &mut rows);
-        const MAX_COLS: usize = 1000;
-        let mut taken: Vec<usize> = Vec::new(); // rows left for each column, from rowspans above
-        g.rows.reserve_exact(rows.len());
-        for (node, group, kids) in rows {
-            let mut cells = Vec::with_capacity(kids.len());
-            let mut col = 0;
-            let mut anon: Vec<NodeId> = Vec::new();
-            let mut place = |slot_node: Option<NodeId>,
-                             anon_kids: Vec<NodeId>,
-                             colspan: usize,
-                             rowspan: usize,
-                             taken: &mut Vec<usize>,
-                             col: &mut usize| {
-                while *col < taken.len() && taken[*col] > 0 {
-                    *col += 1;
-                }
-                if *col >= MAX_COLS {
-                    return;
-                }
-                let colspan = colspan.min(MAX_COLS - *col);
-                if taken.len() < *col + colspan {
-                    taken.resize(*col + colspan, 0);
-                }
-                for t in &mut taken[*col..*col + colspan] {
-                    *t = rowspan;
-                }
-                cells.push(Slot {
-                    node: slot_node,
-                    anon: anon_kids,
-                    style_from: node.unwrap_or(table),
-                    col: *col,
-                    colspan,
-                    rowspan,
-                    edges: None,
-                });
-                *col += colspan;
-            };
-            for k in kids {
-                // Anything shown as a cell gets a cell of its own, a `<td>` or
-                // not (`<span style="display: table-cell">`). Wrapped in an
-                // anonymous cell instead, its content would be itself, which
-                // makes the same anonymous table again, without end.
-                if self.display(k) == Display::TableCell {
-                    let (colspan, rowspan) = match self.node(k).kind {
-                        Kind::Cell { colspan, rowspan } => (colspan as usize, rowspan as usize),
-                        _ => (1, 1),
-                    };
-                    if !anon.is_empty() {
-                        place(None, std::mem::take(&mut anon), 1, 1, &mut taken, &mut col);
-                    }
-                    place(Some(k), Vec::new(), colspan, rowspan, &mut taken, &mut col);
-                } else {
-                    anon.push(k);
-                }
-            }
-            if !anon.is_empty() {
-                place(None, anon, 1, 1, &mut taken, &mut col);
-            }
-            g.ncols = g.ncols.max(col).max(taken.len());
-            for t in &mut taken {
-                *t = t.saturating_sub(1);
-            }
-            g.rows.push(Row { node, group, cells });
-        }
+        self.loose_row(&mut g, &mut taken, table, None, &mut loose);
         let n = g.rows.len();
         // Rowspans can't reach past the last row.
         for (ri, row) in g.rows.iter_mut().enumerate() {
