@@ -9,6 +9,25 @@ cargo run --release -p browser                    # the start page
 cargo run --release -p browser -- https://example.com/
 ```
 
+## Screenshots
+
+Real pages, as the browser drew them on December 22, 2026. Pages like these,
+mostly text, tables and pictures, suit it best.
+
+| | |
+|---|---|
+| [![The OpenBSD home page, with its sidebar and banner](screenshots/openbsd.png)](screenshots/openbsd.png) [openbsd.org](https://www.openbsd.org/) | [![Hacker News on the day Rust 1.0 came out](screenshots/hacker-news.png)](screenshots/hacker-news.png) [Hacker News, May 15, 2015](https://news.ycombinator.com/front?day=2015-05-15) |
+| [![The contents and peacock cover of Pride and Prejudice](screenshots/gutenberg.png)](screenshots/gutenberg.png) [*Pride and Prejudice* at Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) | [![The CSS 2 box model chapter in dark mode, with matches for "margin" highlighted](screenshots/css-spec-dark.png)](screenshots/css-spec-dark.png) [The CSS 2 specification](https://www.w3.org/TR/CSS2/box.html), in dark mode, finding "margin" |
+
+Each was made with `--png`, such as:
+
+```sh
+cargo run --release -p browser -- --dark --find margin --scale 1.5 \
+  --png css-spec-dark.png https://www.w3.org/TR/CSS2/box.html
+```
+
+## How it works
+
 - **Fetching off the window's thread:** each page is fetched with ureq, read
   and normalized on a thread of its own, which then loads its pictures and
   wakes the window (`fetch.rs`). A slow, huge or hostile page can't freeze
