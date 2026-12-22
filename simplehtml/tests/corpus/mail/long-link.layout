@@ -1,0 +1,43 @@
+== 360px
+size 360x360
+text 16,35 24px "Reset your password"
+text 16,73 16px "Hello Sam, someone asked to reset the"
+text 16,97 16px "password for your account. If it was you,"
+text 16,121 16px "open the link below. It works for one"
+text 16,145 16px "hour."
+text 16,185 16px "https://accounts.example.com/reset-"
+fill 16,187 280x1 [0, 0, 238, 255]
+text 16,209 16px "password/users/sam-example/"
+fill 16,211 216x1 [0, 0, 238, 255]
+text 16,233 16px "confirm/4f9a1c/7be2d0/93ac5e/18f7b4/"
+fill 16,235 288x1 [0, 0, 238, 255]
+text 16,257 16px "continue-to/settings/security/passwords"
+fill 16,259 312x1 [0, 0, 238, 255]
+text 16,297 16px "If it wasn't you, you can ignore this"
+text 16,321 16px "email. Your password stays as it is."
+link 0 16,168 280x24 16,192 216x24 16,216 288x24 16,240 312x24
+== 600px
+size 600x288
+text 16,35 24px "Reset your password"
+text 16,73 16px "Hello Sam, someone asked to reset the password for your account. If it"
+text 16,97 16px "was you, open the link below. It works for one hour."
+text 16,137 16px "https://accounts.example.com/reset-password/users/sam-example/"
+fill 16,139 496x1 [0, 0, 238, 255]
+text 16,161 16px "confirm/4f9a1c/7be2d0/93ac5e/18f7b4/continue-to/settings/security/"
+fill 16,163 528x1 [0, 0, 238, 255]
+text 16,185 16px "passwords"
+fill 16,187 72x1 [0, 0, 238, 255]
+text 16,225 16px "If it wasn't you, you can ignore this email. Your password stays as it"
+text 16,249 16px "is."
+link 0 16,120 496x24 16,144 528x24 16,168 72x24
+== 900px
+size 900x240
+text 16,35 24px "Reset your password"
+text 16,73 16px "Hello Sam, someone asked to reset the password for your account. If it was you, open the link below. It"
+text 16,97 16px "works for one hour."
+text 16,137 16px "https://accounts.example.com/reset-password/users/sam-example/confirm/4f9a1c/7be2d0/93ac5e/18f7b4/continue-"
+fill 16,139 856x1 [0, 0, 238, 255]
+text 16,161 16px "to/settings/security/passwords"
+fill 16,163 240x1 [0, 0, 238, 255]
+text 16,201 16px "If it wasn't you, you can ignore this email. Your password stays as it is."
+link 0 16,120 856x24 16,144 240x24

@@ -1688,17 +1688,99 @@ const SOFT_HYPHEN: char = '\u{ad}';
 const NO_BREAK_SPACE: char = '\u{a0}';
 
 /// Whether a word might have places inside it a line may break, by a quick
-/// look: letters, digits and the punctuation that never breaks between them
-/// (UAX 14's AL, NU, IS and QU) don't. Most words are these.
+/// look at the characters that come before one. Most words have none.
 fn may_break_inside(word: &str) -> bool {
-    !word.bytes().all(|b| b.is_ascii_alphanumeric() || b".,;:'\"".contains(&b))
+    let bytes = word.as_bytes();
+    let Some((_, before)) = bytes.split_last() else { return false };
+    before.iter().any(|&b| BEFORE_BREAK[b as usize]) && looks_breakable(word)
+}
+
+/// The rest of [`may_break_inside`], out of the way of the words it's not
+/// asked about.
+#[inline(never)]
+fn looks_breakable(word: &str) -> bool {
+    if word.is_ascii() {
+        return word.as_bytes().windows(2).any(|w| ascii_breaks(w[0], w[1]));
+    }
+    word.chars().any(|c| if c.is_ascii() { BEFORE_BREAK[c as usize] } else { !never_breaks(c) })
+}
+
+/// Whether a line never breaks beside `c`, which isn't ASCII, for its own
+/// sake: the common ones, letters of the alphabets with spaces between words
+/// and curly quotes. (`unicode_linebreak` has the last word on the rest.)
+fn never_breaks(c: char) -> bool {
+    matches!(c,
+        // The last two fill out many an email's hidden preview text.
+        NO_BREAK_SPACE | '\u{34f}' | '\u{200c}'
+        | '\u{c0}'..='\u{24f}'
+        | '\u{388}'..='\u{481}'
+        | '\u{5d0}'..='\u{5ea}'
+        | '\u{620}'..='\u{64a}'
+        | '\u{2018}' | '\u{2019}' | '\u{201c}' | '\u{201d}')
+}
+
+/// The bytes a line may break after: those `ascii_breaks` looks for, those
+/// it may break after before a character that isn't ASCII, and any that
+/// aren't ASCII themselves.
+const BEFORE_BREAK: [bool; 256] = {
+    let mut t = [false; 256];
+    let mut b = 0;
+    while b < 256 {
+        t[b] = b >= 0x80
+            || matches!(
+                b as u8,
+                b'!' | b'|'
+                    | b'}'
+                    | b'-'
+                    | b'/'
+                    | b'?'
+                    | b','
+                    | b'.'
+                    | b':'
+                    | b';'
+                    | b')'
+                    | b']'
+                    | b'$'
+                    | b'%'
+                    | b'+'
+                    | b'\\'
+            );
+        b += 1;
+    }
+    t
+};
+
+/// Whether a line may break between `a` and `b`, ASCII characters inside a
+/// word: UAX 14's answer, which for these depends on nothing else around
+/// them, for a small part of what asking `unicode_linebreak` costs. But
+/// never after `!`, `|` or `}`, as in Chrome.
+fn ascii_breaks(a: u8, b: u8) -> bool {
+    match a {
+        b'-' | b'/' | b'?' => match b {
+            b'0'..=b'9' => a == b'?',
+            b'a'..=b'z' | b'A'..=b'Z' => true,
+            _ => b"#$%&(*+<=>@[\\^_`{~".contains(&b),
+        },
+        b',' | b'.' | b':' | b';' => b"$%(+[\\{".contains(&b),
+        b')' | b']' => b"([{".contains(&b),
+        b'$' | b'%' | b'+' | b'\\' => b"$%+\\".contains(&b),
+        _ => false,
+    }
 }
 
 /// Where a line may break inside `word` (UAX 14), as byte offsets into
 /// `out`: each the end of a part that may end a line. Not its ends.
 fn breaks_inside(word: &str, out: &mut Vec<usize>) {
     out.clear();
-    out.extend(unicode_linebreak::linebreaks(word).map(|(at, _)| at).filter(|&at| at > 0 && at < word.len()));
+    let bytes = word.as_bytes();
+    if word.is_ascii() {
+        out.extend((1..bytes.len()).filter(|&at| ascii_breaks(bytes[at - 1], bytes[at])));
+        return;
+    }
+    out.extend(unicode_linebreak::linebreaks(word).map(|(at, _)| at).filter(|&at| {
+        let ascii = at < bytes.len() && bytes[at].is_ascii() && at > 0 && bytes[at - 1].is_ascii();
+        at > 0 && at < bytes.len() && (!ascii || ascii_breaks(bytes[at - 1], bytes[at]))
+    }));
 }
 
 /// What to do with a word that doesn't fit the room left on its line,
@@ -5524,14 +5606,15 @@ impl<'a> Engine<'a> {
         (min, max)
     }
 
-    fn pieces_intrinsic(&self, pieces: &[Piece]) -> (f32, f32) {
+    fn pieces_intrinsic(&mut self, pieces: &[Piece]) -> (f32, f32) {
         let (mut min, mut max) = (0.0f32, 0.0f32);
         let (mut word, mut line) = (0.0f32, 0.0f32);
         // What `word` has of boxes opened since the last place to break,
         // which go with the box they're around; and whether `word` ends with
         // that box, which only the ends of boxes stay with.
         let (mut opening, mut boxed) = (0.0f32, false);
-        for p in pieces {
+        let mut rest = pieces.iter();
+        while let Some(p) = rest.next() {
             if boxed && !matches!(p, Piece::Close { .. }) {
                 min = min.max(word);
                 (word, boxed) = (0.0, false);
@@ -5559,6 +5642,21 @@ impl<'a> Engine<'a> {
                         let n = if text.is_ascii() { text.len() } else { text.chars().count() }.max(1) as f32;
                         min = min.max(word + width / n);
                         word = 0.0;
+                        continue;
+                    }
+                    // A line may break inside it too, where `break_lines`
+                    // would: a long web address is as narrow as its widest
+                    // part. That can't matter to a word no wider than the
+                    // widest so far with a space after it (but for a space
+                    // that can't end a line, too rare to look for), which
+                    // nearly every word is, so this is kept cheap.
+                    if (word + width > min
+                        || !matches!(rest.as_slice().first(), None | Some(Piece::Space { .. })))
+                        && may_break_inside(text)
+                        && let Some((first, widest, last)) = self.parts_of(*node, text)
+                    {
+                        min = min.max(word + first).max(widest);
+                        word = last;
                         continue;
                     }
                     word += width;
@@ -5591,6 +5689,32 @@ impl<'a> Engine<'a> {
             }
         }
         (min.max(word), max.max(line))
+    }
+
+    /// How wide the parts of `word`, in text node `node`, are between the
+    /// places a line may break inside it: the first, the widest of those in
+    /// the middle, and the last. None if it has no such place.
+    #[inline(never)]
+    fn parts_of(&mut self, node: NodeId, word: &str) -> Option<(f32, f32, f32)> {
+        let mut breaks = std::mem::take(&mut self.breaks);
+        breaks_inside(word, &mut breaks);
+        let s = self.style(node);
+        let (font, ls) = (Font::of(s), Spacing::of(s));
+        let word = Cow::Borrowed(word);
+        let mut parts = None;
+        let mut from = 0;
+        for &at in &breaks {
+            let part = slice(&word, from..at);
+            let w = part_of(&part, part.len(), |t| self.measure(t, &font) + ls.add(t)).1;
+            parts = Some(match parts {
+                None => (w, 0.0),
+                Some((first, widest)) => (first, w.max(widest)),
+            });
+            from = at;
+        }
+        self.breaks = breaks;
+        let last = &word[from..];
+        parts.map(|(first, widest)| (first, widest, self.measure(last, &font) + ls.add(last)))
     }
 
     /// What a block child adds to its parent's intrinsic widths: its own,
@@ -6856,6 +6980,48 @@ mod tests {
         assert_eq!(alpha(27), "aa");
         assert_eq!(roman(14), "xiv");
         assert_eq!(roman(1999), "mcmxcix");
+    }
+
+    #[test]
+    fn ascii_words_break_as_unicode_says() {
+        use super::{breaks_inside, may_break_inside};
+        // Every three printable characters, one letter and one digit
+        // standing for them all, but for the breaks Chrome doesn't have.
+        let chars: Vec<u8> =
+            (b'!'..=b'~').filter(|c| !c.is_ascii_alphanumeric() || b"a1".contains(c)).collect();
+        let mut out = Vec::new();
+        for i in 0..chars.len().pow(3) {
+            let n = chars.len();
+            let bytes = [chars[i / n / n], chars[i / n % n], chars[i % n]];
+            let word = str::from_utf8(&bytes).unwrap();
+            breaks_inside(word, &mut out);
+            let unicode: Vec<usize> = unicode_linebreak::linebreaks(word)
+                .map(|(at, _)| at)
+                .filter(|&at| at < 3 && !b"!|}".contains(&bytes[at - 1]))
+                .collect();
+            assert_eq!(out, unicode, "{word}");
+            assert_eq!(may_break_inside(word), !out.is_empty(), "{word}");
+        }
+    }
+
+    #[test]
+    fn letters_and_quotes_never_break_a_word() {
+        // Every such character, between any two that aren't looked at either.
+        let quiet: Vec<char> = (b'!'..=b'~')
+            .filter(|&b| !BEFORE_BREAK[b as usize])
+            .map(char::from)
+            .chain("éשبж’“\u{a0}".chars())
+            .collect();
+        for c in ('\u{80}'..='\u{ffff}').filter(|&c| never_breaks(c)) {
+            for a in &quiet {
+                for b in &quiet {
+                    let word: String = [*a, c, *b].iter().collect();
+                    let mut out = Vec::new();
+                    breaks_inside(&word, &mut out);
+                    assert!(out.is_empty() && !may_break_inside(&word), "{word}: {out:?}");
+                }
+            }
+        }
     }
 
     #[test]

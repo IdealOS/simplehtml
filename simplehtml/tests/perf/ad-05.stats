@@ -1,10 +1,10 @@
 
 == 360px
-fuel 556
+fuel 557
 allocations 1312
 boxes 177
 text_runs 124
-words 371
+words 393
 intrinsic_hits 41
 intrinsic_misses 137
 aside_hits 0
@@ -12,15 +12,15 @@ aside_misses 0
 cells_reused 0
 table_passes 66
 most_table_passes 2
-lines 83
-paints 141
+lines 84
+paints 142
 
 == 600px
 fuel 531
-allocations 1237
+allocations 1238
 boxes 170
 text_runs 129
-words 372
+words 390
 intrinsic_hits 39
 intrinsic_misses 135
 aside_hits 0
@@ -33,10 +33,10 @@ paints 128
 
 == 900px
 fuel 528
-allocations 1235
+allocations 1236
 boxes 170
 text_runs 129
-words 371
+words 389
 intrinsic_hits 39
 intrinsic_misses 135
 aside_hits 0
