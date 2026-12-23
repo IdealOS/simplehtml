@@ -228,7 +228,9 @@ fn normalize(page: &Page, profile: Profile) -> Doc {
         (Profile::Untrusted, Some(url)) => {
             simplehtml::normalize_at(&page.html, Some(url), &Limits::default())
         }
-        (Profile::Web, url) => simplehtml::normalize_web(&page.html, url.as_deref(), &Limits::default()),
+        (Profile::Web, url) => {
+            simplehtml::normalize_web(&page.html, url.as_deref(), &Limits::of(Profile::Web))
+        }
         _ => simplehtml::normalize_profile(&page.html, profile),
     }
 }

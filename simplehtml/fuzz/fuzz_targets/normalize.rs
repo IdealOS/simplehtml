@@ -12,6 +12,6 @@ fuzz_target!(|data: &[u8]| {
     let doc = simplehtml::normalize(&html);
     simplehtml_fuzz::check(&doc, &WIDTHS, &|_| None);
     // And as a web page, which reads more CSS.
-    let doc = simplehtml::normalize_web(&html, None, &simplehtml::Limits::default());
+    let doc = simplehtml::normalize_web(&html, None, &simplehtml::Limits::of(simplehtml::Profile::Web));
     simplehtml_fuzz::check(&doc, &WIDTHS, &|_| None);
 });

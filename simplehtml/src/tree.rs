@@ -68,7 +68,8 @@ pub struct Limits {
 ///
 /// A web page is untrusted content that has the whole view to itself, as in a
 /// browser. It's laid out with the CSS a first-party page gets, and gets
-/// nothing else of it: the limits are the untrusted ones, and it has no
+/// nothing else of it: the limits are the untrusted ones but for more width
+/// bands, and it has no
 /// commands, forms, dialogs, host elements, `:hover` styles or links in the
 /// embedder's schemes.
 ///
@@ -107,7 +108,10 @@ impl Limits {
     /// The limits for a document of `profile`.
     pub fn of(profile: Profile) -> Limits {
         match profile {
-            Profile::Untrusted | Profile::Web => Limits::default(),
+            Profile::Untrusted => Limits::default(),
+            // Web pages change with the width in more places than mail does:
+            // Hacker News in 12.
+            Profile::Web => Limits { bands: 16, ..Limits::default() },
             // Bigger documents, as docs can be long references. Not deeper and
             // no more bands: those bound layout's recursion and its work per
             // resize whatever the content.
@@ -717,6 +721,12 @@ impl Doc {
         self.controls.clear();
         for n in &mut self.nodes {
             n.untrusted = false;
+        }
+        // A web page may have more bands: the widest are laid out as the last kept.
+        let most = Limits::of(Profile::Untrusted).bands;
+        self.bands.truncate(most);
+        for set in &mut self.sets {
+            set.truncate(most);
         }
         // And what only first-party pages get: flexbox lays out as blocks.
         for s in &mut self.styles {

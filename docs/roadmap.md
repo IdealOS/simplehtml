@@ -46,15 +46,15 @@ Known work that has an issue. The order here isn't a priority.
 
 The work comes in two stages. `normalize` parses with html5ever, keeps a whitelist of elements and CSS properties, resolves the cascade per media-query width band, and emits a bounded `Doc`. It can run in a sandboxed process; IdealOS does this for mail and feeds. `layout` takes a `Doc`, a width and a `Measure` trait, and returns paints, link areas, anchors and an accessibility tree. The embedder draws the paints. `simplehtml-paint` draws them on the CPU, and IdealOS's compositor draws them on the GPU.
 
-| Limit | Untrusted and web | First-party |
-| --- | --- | --- |
-| Nodes | 20,000 | 50,000 |
-| Table cells | 10,000 | 20,000 |
-| Text | 512 KB | 2 MB |
-| Links | 2,000 | 5,000 |
-| Styles | 4,000 | 8,000 |
-| Depth | 64 | 64 |
-| Width bands (the ranges between `@media` breakpoints) | 4 | 4 |
+| Limit | Untrusted | Web | First-party |
+| --- | --- | --- | --- |
+| Nodes | 20,000 | 20,000 | 50,000 |
+| Table cells | 10,000 | 10,000 | 20,000 |
+| Text | 512 KB | 512 KB | 2 MB |
+| Links | 2,000 | 2,000 | 5,000 |
+| Styles | 4,000 | 4,000 | 8,000 |
+| Depth | 64 | 64 | 64 |
+| Width bands (the ranges between `@media` breakpoints) | 4 | 16 | 4 |
 
 **In every page**: block flow with margin collapsing, inline text with Unicode line breaking and bidi, inline-block, floats and `clear`, images (with `srcset` and `<picture>`), lists, tables (auto and fixed column widths, spans, collapsed borders, right to left), borders and rounded corners, background colours and pictures, `box-sizing`, height limits, opacity, white-space modes, the text properties email uses, `details`, media queries, and an accessibility tree.
 

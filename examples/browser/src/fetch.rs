@@ -136,7 +136,10 @@ fn page(url: &str, start: &str) -> Result<(String, Doc), String> {
             Some(base) => with_stylesheets(&html, &base),
             None => html,
         };
-        return Ok((at.clone(), simplehtml::normalize_web(&html, Some(&at), &Limits::default())));
+        return Ok((
+            at.clone(),
+            simplehtml::normalize_web(&html, Some(&at), &Limits::of(simplehtml::Profile::Web)),
+        ));
     }
     let path = url.strip_prefix("file://").unwrap_or(url);
     let size = std::fs::metadata(path).map_err(|e| e.to_string())?.len();
@@ -146,7 +149,11 @@ fn page(url: &str, start: &str) -> Result<(String, Doc), String> {
     let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
     Ok((
         format!("file://{path}"),
-        simplehtml::normalize_web(&String::from_utf8_lossy(&bytes), None, &Limits::default()),
+        simplehtml::normalize_web(
+            &String::from_utf8_lossy(&bytes),
+            None,
+            &Limits::of(simplehtml::Profile::Web),
+        ),
     ))
 }
 
