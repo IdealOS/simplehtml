@@ -157,12 +157,14 @@ pub struct Matcher {
     /// Each element's place among its siblings, by DOM index: worked out
     /// for all of a parent's children when one is first asked for.
     places: RefCell<Vec<Option<Place>>>,
+    /// The same among those of its type, which takes more working out.
+    of_type: RefCell<Vec<Option<(u32, u32)>>>,
     left: Cell<u32>,
 }
 
 impl Default for Matcher {
     fn default() -> Matcher {
-        Matcher { places: RefCell::default(), left: Cell::new(COMPOUND_BUDGET) }
+        Matcher { places: RefCell::default(), of_type: RefCell::default(), left: Cell::new(COMPOUND_BUDGET) }
     }
 }
 
@@ -171,9 +173,6 @@ impl Default for Matcher {
 struct Place {
     index: u32,
     count: u32,
-    /// Among those with its type.
-    type_index: u32,
-    type_count: u32,
     /// The element before it.
     before: Option<u32>,
 }
@@ -188,21 +187,45 @@ impl Matcher {
             return p;
         }
         let Some(parent) = dom.nodes[el].parent else { return Place::default() };
-        let mut types: HashMap<&QualName, u32> = HashMap::new();
         let (mut count, mut before) = (0, None);
         let siblings = &dom.nodes[parent].children;
         for &c in siblings {
-            if let Data::Element { name, .. } = &dom.nodes[c].data {
+            if matches!(dom.nodes[c].data, Data::Element { .. }) {
                 count += 1;
-                let of_type = types.entry(name).or_default();
-                *of_type += 1;
-                places[c] = Some(Place { index: count, type_index: *of_type, before, ..Place::default() });
+                places[c] = Some(Place { index: count, before, ..Place::default() });
                 before = Some(c as u32);
             }
         }
         for &c in siblings {
+            if let Some(p) = &mut places[c] {
+                p.count = count;
+            }
+        }
+        places[el].unwrap_or_default()
+    }
+
+    /// Its index and the count, among its siblings of its type.
+    fn place_of_type(&self, dom: &Dom, el: usize) -> (u32, u32) {
+        let mut places = self.of_type.borrow_mut();
+        if places.is_empty() {
+            places.resize(dom.nodes.len(), None);
+        }
+        if let Some(p) = places[el] {
+            return p;
+        }
+        let Some(parent) = dom.nodes[el].parent else { return (0, 0) };
+        let mut types: HashMap<&QualName, u32> = HashMap::new();
+        let siblings = &dom.nodes[parent].children;
+        for &c in siblings {
+            if let Data::Element { name, .. } = &dom.nodes[c].data {
+                let of_type = types.entry(name).or_default();
+                *of_type += 1;
+                places[c] = Some((*of_type, 0));
+            }
+        }
+        for &c in siblings {
             if let (Data::Element { name, .. }, Some(p)) = (&dom.nodes[c].data, &mut places[c]) {
-                (p.count, p.type_count) = (count, types[name]);
+                p.1 = types[name];
             }
         }
         places[el].unwrap_or_default()
@@ -374,8 +397,12 @@ impl Pseudo {
                 _ => true,
             }),
             Pseudo::Nth { a, b, last, of_type } => {
-                let p = page.matcher.place(page.dom, el);
-                let (index, count) = if *of_type { (p.type_index, p.type_count) } else { (p.index, p.count) };
+                let (index, count) = if *of_type {
+                    page.matcher.place_of_type(page.dom, el)
+                } else {
+                    let p = page.matcher.place(page.dom, el);
+                    (p.index, p.count)
+                };
                 let n = if *last { count + 1 - index.min(count) } else { index };
                 let (a, past) = (*a as i64, n as i64 - *b as i64);
                 if a == 0 { past == 0 } else { past % a == 0 && past / a >= 0 }

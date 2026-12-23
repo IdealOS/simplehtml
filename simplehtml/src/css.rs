@@ -497,7 +497,12 @@ fn matching_brace(text: &str, open: usize) -> Option<usize> {
     None
 }
 
+/// `text` split at each `sep` outside quotes and brackets.
 pub fn split_outside(text: &str, sep: char) -> Vec<&str> {
+    // Mostly it has neither, and looking for them char by char is slow.
+    if !text.bytes().any(|b| matches!(b, b'"' | b'\'' | b'(')) {
+        return text.split(sep).collect();
+    }
     let mut parts = Vec::new();
     let mut rest = text;
     while let Some(i) = find_outside(rest, |c| c == sep) {

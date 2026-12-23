@@ -12,7 +12,7 @@ use std::collections::HashMap;
 use std::hash::Hasher;
 use std::rc::Rc;
 
-use rustc_hash::{FxHashMap, FxHasher};
+use rustc_hash::{FxHashMap, FxHashSet, FxHasher};
 
 use html5ever::{LocalName, local_name};
 
@@ -293,8 +293,8 @@ fn bands(dom: &Dom, rules: &[Rule], max: usize) -> Vec<u32> {
 }
 
 /// The tags, ids and classes in a page, as [`Selector::names`] gives them.
-fn names_of(dom: &Dom) -> std::collections::HashSet<(u8, &str)> {
-    let mut names = std::collections::HashSet::new();
+fn names_of(dom: &Dom) -> FxHashSet<(u8, &str)> {
+    let mut names = FxHashSet::default();
     for i in dom.descendants(DOCUMENT) {
         let Some(tag) = dom.tag(i) else { continue };
         names.insert((b't', &**tag));
