@@ -5,7 +5,7 @@ corpus/feeds/go-01                                 534.4     136.4     310.6    
 corpus/feeds/go-02                                1031.2     278.6     378.7     144.8     215.5
 corpus/feeds/go-03                                 186.7      50.4     108.7      31.6      53.8
 corpus/feeds/go-04                                 100.8      22.7      36.8       9.9      26.3
-corpus/feeds/go-05                                 378.4     104.7     172.3      62.8      90.0
+corpus/feeds/go-05                                 395.5     104.8     172.3      62.8      90.0
 corpus/feeds/go-06                                 311.6      79.9     234.6      54.7     105.9
 corpus/feeds/go-07                                 571.5     169.7     362.4     108.8     218.3
 corpus/feeds/go-08                                2087.6     450.8     626.7     212.7     253.9
