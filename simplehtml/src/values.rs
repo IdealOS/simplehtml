@@ -31,7 +31,22 @@ pub struct Needs {
 }
 
 impl Needs {
+    pub fn any(self) -> bool {
+        self.vars | self.view | self.rem
+    }
+
     pub fn of(value: &str) -> Needs {
+        // Nearly every value needs nothing: `var()` and the view's units have
+        // a `v`, and `rem` is the rest.
+        let b = value.as_bytes();
+        let may = |i: usize| match b[i] | 0x20 {
+            b'v' => true,
+            b'r' => b.get(i + 1).is_some_and(|c| c | 0x20 == b'e'),
+            _ => false,
+        };
+        if !(0..b.len()).any(may) {
+            return Needs::default();
+        }
         let mut n = Needs { vars: find_var(value).is_some(), ..Needs::default() };
         each_unit(value, |_, unit, _| match unit_kind(unit) {
             Some(Unit::Rem) => n.rem = true,

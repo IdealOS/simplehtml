@@ -284,8 +284,8 @@ struct Declared<'r> {
     specificity: u32,
     /// The rule's place among the sheets' rules.
     order: usize,
-    name: String,
-    value: String,
+    name: Cow<'r, str>,
+    value: Cow<'r, str>,
     needs: Needs,
     media: Option<&'r Media>,
 }
@@ -1612,25 +1612,27 @@ impl<'a> Builder<'a> {
             *self.computed_vars.borrow_mut() = c.vars.clone();
             return c.styles.clone();
         }
-        let plain = |origin, name: &str, value: String| Declared {
-            origin,
-            important: false,
-            specificity: 0,
-            order: 0,
-            name: name.to_string(),
-            value,
-            needs: Needs::default(),
-            media: None,
-        };
+        fn plain<'r>(origin: Origin, name: Cow<'r, str>, value: Cow<'r, str>) -> Declared<'r> {
+            Declared {
+                origin,
+                important: false,
+                specificity: 0,
+                order: 0,
+                name,
+                value,
+                needs: Needs::default(),
+                media: None,
+            }
+        }
         let mut decls: Vec<Declared> = Vec::new();
         // Buttons are drawn as buttons only in a first-party page's own
         // content, where they can do something (#710).
         let defaults = if tag == "button" && !buttons { &[] } else { browser_defaults(ua) };
         for (n, v) in defaults {
-            decls.push(plain(Origin::Browser, n, v.to_string()));
+            decls.push(plain(Origin::Browser, n[..].into(), v[..].into()));
         }
         for (n, v) in &attributes {
-            decls.push(plain(Origin::Attribute, n, v.clone()));
+            decls.push(plain(Origin::Attribute, n[..].into(), v[..].into()));
         }
         for &(ri, rule, spec) in &matched {
             for d in &rule.decls {
@@ -1639,8 +1641,8 @@ impl<'a> Builder<'a> {
                     important: d.important,
                     specificity: spec,
                     order: ri,
-                    name: d.name.clone(),
-                    value: d.value.clone(),
+                    name: Cow::Borrowed(&d.name),
+                    value: Cow::Borrowed(&d.value),
                     needs: d.needs,
                     media: rule.media.as_ref(),
                 });
@@ -1651,7 +1653,7 @@ impl<'a> Builder<'a> {
                 decls.push(Declared {
                     important: d.important,
                     needs: d.needs,
-                    ..plain(Origin::Inline, &d.name, d.value)
+                    ..plain(Origin::Inline, d.name.into(), d.value.into())
                 });
             }
         }
@@ -1662,7 +1664,7 @@ impl<'a> Builder<'a> {
         if dom.quirks {
             for d in decls.iter_mut().filter(|d| d.name == "font-size") {
                 if let Some(px) = unitless_length(&d.value) {
-                    d.value = px;
+                    d.value = px.into();
                 }
             }
         }
@@ -1702,17 +1704,36 @@ impl<'a> Builder<'a> {
         };
         let mut legacy_bands = 0u64;
         let mut background: Option<String> = None;
+        // Whether `band`'s style is the one before it's: mostly it is.
+        let fixed = !decls.iter().any(|d| d.needs.any());
+        let legacy_in = |band: usize| parent_legacy & 1u64.checked_shl(band as u32).unwrap_or(0) != 0;
+        let as_before = |band: usize| {
+            let (Some(&width), true) = (self.bands.get(band), fixed) else { return false };
+            let before = self.bands[band - 1];
+            legacy_in(band) == legacy_in(band - 1)
+                && decls.iter().filter_map(|d| d.media).all(|m| m.applies(width) == m.applies(before))
+                && parent.get(band) == parent.get(band - 1)
+        };
+        // The next band's style, when it's the same as the last one's.
+        let mut next: Option<Style> = None;
         let styles: Rc<[Style]> = self
             .bands
             .iter()
             .zip(parent)
             .enumerate()
             .map(|(band, (&width, p))| {
-                let mut s = p.inherit();
                 let bit = 1u64.checked_shl(band as u32).unwrap_or(0);
-                let mut legacy = parent_legacy & bit != 0;
+                let mut legacy = legacy_in(band);
+                if let Some(s) = next.take() {
+                    if legacy_bands & (bit >> 1) != 0 {
+                        legacy_bands |= bit;
+                    }
+                    next = as_before(band + 1).then(|| s.clone());
+                    return s;
+                }
+                let mut s = p.inherit();
                 let applies = |d: &&Declared| d.media.is_none_or(|m| m.applies(width));
-                let sizes = |d: &&Declared| matches!(d.name.as_str(), "font-size" | "font" | "direction");
+                let sizes = |d: &&Declared| matches!(&*d.name, "font-size" | "font" | "direction");
                 // Font sizes first: other lengths in `em` depend on them. And
                 // the direction: logical sides (`padding-inline-start`) do.
                 for d in decls.iter().filter(applies).filter(sizes) {
@@ -1739,7 +1760,9 @@ impl<'a> Builder<'a> {
                     if let Some(u) = style::background_url(&d.name, &v) {
                         picture = u.map(str::to_string);
                     }
-                    if page_styles && matches!(d.name.trim_start_matches("-webkit-"), "mask" | "mask-image") {
+                    if page_styles
+                        && matches!(&*d.name, "mask" | "mask-image" | "-webkit-mask" | "-webkit-mask-image")
+                    {
                         masked = v.contains("url(");
                     }
                     if d.name == "text-align"
@@ -1769,6 +1792,7 @@ impl<'a> Builder<'a> {
                     s.extras = None;
                 }
                 s.finish();
+                next = as_before(band + 1).then(|| s.clone());
                 s
             })
             .collect();
@@ -1814,7 +1838,7 @@ impl<'a> Builder<'a> {
             let own: Own = decls
                 .iter()
                 .filter(|d| d.name.starts_with("--") && d.media.is_none_or(|m| m.applies(width)))
-                .map(|d| (d.name.as_str(), d.value.as_str()))
+                .map(|d| (&*d.name, &*d.value))
                 .collect();
             let same = last.as_ref().is_some_and(|(o, p)| *o == own && Rc::ptr_eq(p, above));
             let made = match bands.last() {
@@ -1832,11 +1856,23 @@ impl<'a> Builder<'a> {
 
     /// `d`'s value as it's read in band `band`, with its `var()`s and the
     /// units of the view and the root worked out.
+    #[inline(always)]
     fn ready<'d>(&self, d: &'d Declared, band: usize, vars: Option<&BandVars>, share: bool) -> Ready<'d> {
-        if d.needs == Needs::default() {
+        if !d.needs.any() {
             return Ready::Value(Cow::Borrowed(&d.value));
         }
-        let mut value = Cow::Borrowed(d.value.as_str());
+        self.make_ready(d, band, vars, share)
+    }
+
+    #[inline(never)]
+    fn make_ready<'d>(
+        &self,
+        d: &'d Declared,
+        band: usize,
+        vars: Option<&BandVars>,
+        share: bool,
+    ) -> Ready<'d> {
+        let mut value = Cow::Borrowed(&*d.value);
         let mut needs = d.needs;
         if needs.vars {
             let mut budget = self.var_budget.get();
@@ -1858,7 +1894,7 @@ impl<'a> Builder<'a> {
         if needs.view || (needs.rem && rem != 16.0) {
             // Nothing scrolls inside a page, so a box held to the view's
             // height would cut its content off.
-            if needs.view && matches!(d.name.as_str(), "height" | "max-height") {
+            if needs.view && matches!(&*d.name, "height" | "max-height") {
                 return Ready::Unread;
             }
             let next = self.bands.get(band + 1).copied().unwrap_or(u32::MAX);
@@ -1866,7 +1902,7 @@ impl<'a> Builder<'a> {
                 width: self.bands[band].max(LEAST_VIEW.min(next)) as f32,
                 height: VIEW_HEIGHT,
                 rem,
-                share: share && matches!(d.name.as_str(), "width" | "min-width" | "max-width"),
+                share: share && matches!(&*d.name, "width" | "min-width" | "max-width"),
             };
             let made = values::with_sizes(&value, &sizes).into_owned();
             value = Cow::Owned(made);
