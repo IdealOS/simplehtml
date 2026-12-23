@@ -3,6 +3,7 @@
 block-flow: pass
 blocks-misc: pass
 box-model: pass
+css-nesting: pass
 details: pass
 details-marker: pass
 display-contents: pass
@@ -15,8 +16,11 @@ inline-boxes: pass
 inline-wrap: pass
 line-height-normal: pass
 lists: pass
+logical-properties: pass
 margin-collapse: pass
+max-height-clipped: pass
 media-query: pass
+selector-has: pass
 table-align: pass
 table-auto: pass
 table-collapse: pass

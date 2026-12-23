@@ -1,0 +1,20 @@
+<!DOCTYPE html><!-- first-party --><html><head><style>body{font-size:16px;line-height:20px;margin:8px}
+.card{width:300px;margin-bottom:6px;padding:4px;
+  .title{height:20px;margin-left:10px}
+  > .body{height:30px; & + .foot{margin-top:7px} }
+  &.wide{width:400px}
+  .foot{height:10px}
+  .x &{margin-left:20px}
+  @media (min-width:100px){padding:8px; .title{height:24px}}
+  @media (max-width:50px){padding:80px}
+  &:not(.wide) .title{margin-left:30px}
+  @supports (display:grid){ .body{margin-top:3px} }
+  border:0 solid;
+}
+ul.n{margin:0;padding:0;width:200px; li{display:block;height:10px; &:first-child{height:15px} &:nth-child(2), &.z{margin-left:9px}}}
+</style></head><body>
+<div id="a" class="card"><div id="a1" class="title"></div><div id="a2" class="body"></div><div id="a3" class="foot"></div></div>
+<div id="b" class="card wide"><div id="b1" class="title"></div><div><div id="b2" class="body"></div></div><div id="b3" class="foot"></div></div>
+<div class="x"><div id="c" class="card"><div id="c1" class="title"></div></div></div>
+<ul class="n" id="d"><li id="d1"></li><li id="d2"></li><li id="d3" class="z"></li><li id="d4"></li></ul>
+</body></html>

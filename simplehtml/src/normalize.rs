@@ -1930,7 +1930,7 @@ impl<'a> Builder<'a> {
         if needs.view || (needs.rem && rem != 16.0) {
             // Nothing scrolls inside a page, so a box held to the view's
             // height would cut its content off.
-            if needs.view && matches!(&*d.name, "height" | "max-height") {
+            if needs.view && matches!(&*d.name, "height" | "max-height" | "block-size" | "max-block-size") {
                 return Ready::Unread;
             }
             let next = self.bands.get(band + 1).copied().unwrap_or(u32::MAX);
