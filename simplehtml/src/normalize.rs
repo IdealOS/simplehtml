@@ -23,6 +23,7 @@ use crate::style::{self, Display, Length, Style, TextAlign, WhiteSpace};
 use crate::tree::{
     Command, Doc, Image, ImageSrc, Kind, Limits, Node, NodeId, Profile, Role, State, StateStyle, VERSION,
 };
+use crate::values::{self, Needs, Sizes, Vars};
 
 /// Something normalizing a page left out, for the dropped-feature census.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -265,6 +266,13 @@ fn bands(rules: &[Rule], max: usize) -> Vec<u32> {
     starts.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
     let mut out: Vec<u32> =
         std::iter::once(0).chain(starts.into_iter().map(|s| s.0)).take(max.max(1)).collect();
+    if rules.iter().flat_map(|r| &r.decls).any(|d| d.needs.view) {
+        for w in VIEW_BANDS {
+            if out.len() < max && !out.iter().any(|o| o.abs_diff(w) < 60) {
+                out.push(w);
+            }
+        }
+    }
     out.sort_unstable();
     out
 }
@@ -278,7 +286,35 @@ struct Declared<'r> {
     order: usize,
     name: String,
     value: String,
+    needs: Needs,
     media: Option<&'r Media>,
+}
+
+/// An element's custom properties in each band, with a number no others have.
+struct BandVars {
+    /// Not 0, which is an element with none.
+    id: u32,
+    bands: Vec<Rc<Vars>>,
+}
+
+/// What `vh` is a hundredth of: a page isn't laid out again when its view's
+/// height changes, so it stands for any.
+const VIEW_HEIGHT: f32 = 800.0;
+
+/// The narrowest view `vw` is worked out for.
+const LEAST_VIEW: u32 = 360;
+
+/// Widths to start bands at in a page with `vw`, which is worked out once a
+/// band: the ones that matter most first.
+const VIEW_BANDS: [u32; 11] = [960, 1200, 720, 1440, 480, 1080, 840, 1320, 600, 1680, 1920];
+
+/// A declaration's value, once what it needs is worked out.
+enum Ready<'d> {
+    Value(Cow<'d, str>),
+    /// A `var()` with no value: the property is as if `unset`.
+    Invalid,
+    /// Left alone, as if it weren't given.
+    Unread,
 }
 
 /// How many full selector matches one document may take.
@@ -315,6 +351,8 @@ struct Cascade<'k> {
     /// Whether a `<button>` is drawn as one.
     buttons: bool,
     parent_legacy: u64,
+    /// The parent's custom properties, by [`BandVars::id`].
+    vars: u32,
 }
 
 impl Cascade<'_> {
@@ -322,7 +360,7 @@ impl Cascade<'_> {
         use std::hash::Hash;
         let mut h = FxHasher::default();
         (self.parent, self.tag, self.attributes, &self.rules, self.inline).hash(&mut h);
-        (self.page_styles, self.buttons, self.parent_legacy).hash(&mut h);
+        (self.page_styles, self.buttons, self.parent_legacy, self.vars).hash(&mut h);
         h.finish()
     }
 }
@@ -342,6 +380,9 @@ struct Computed {
     /// [`Builder::computed_legacy`] and [`Builder::computed_background`].
     legacy: u64,
     background: Option<String>,
+    parent_vars: u32,
+    /// Its own custom properties.
+    vars: Option<Rc<BandVars>>,
     /// The styles' set, once an element has been made with them.
     set: std::cell::Cell<Option<u16>>,
 }
@@ -357,6 +398,7 @@ impl Computed {
             && self.page_styles == key.page_styles
             && self.buttons == key.buttons
             && self.parent_legacy == key.parent_legacy
+            && self.parent_vars == key.vars
     }
 }
 
@@ -373,6 +415,16 @@ struct Builder<'a> {
     /// The `background-image` address [`Self::compute`] last found (in the
     /// first band that has one), for the picture node it makes.
     computed_background: std::cell::RefCell<Option<String>>,
+    /// The custom properties of the element whose children are being built,
+    /// and those [`Self::compute`] last worked out. `None` in a page (or
+    /// above an element) with none.
+    vars: Option<Rc<BandVars>>,
+    computed_vars: std::cell::RefCell<Option<Rc<BandVars>>>,
+    next_vars: std::cell::Cell<u32>,
+    /// Bytes of values `var()`s may still be put in.
+    var_budget: std::cell::Cell<usize>,
+    /// The root element's font size in each band, if it isn't 16 px in all.
+    root_sizes: Vec<f32>,
     rules: Vec<Rule>,
     /// Rules by the key of their selectors' last compounds.
     index: RuleIndex,
@@ -435,6 +487,8 @@ struct Builder<'a> {
     /// Each element made into a node: its DOM index and its node. Only
     /// kept when `states` is set: a first-party page with state rules.
     elements: Vec<(usize, NodeId)>,
+    /// Those elements' custom properties, by DOM index.
+    element_vars: HashMap<usize, Option<Rc<BandVars>>>,
     states: bool,
 }
 
@@ -467,6 +521,11 @@ impl<'a> Builder<'a> {
             legacy_align: Vec::with_capacity(limits.depth + 2),
             computed_legacy: std::cell::Cell::new(0),
             computed_background: std::cell::RefCell::new(None),
+            vars: None,
+            computed_vars: std::cell::RefCell::default(),
+            next_vars: std::cell::Cell::new(1),
+            var_budget: std::cell::Cell::new(values::VAR_BUDGET),
+            root_sizes: Vec::new(),
             nodes: Vec::new(),
             styles: Vec::new(),
             style_hashes: FxHashMap::default(),
@@ -494,6 +553,7 @@ impl<'a> Builder<'a> {
             hovered: std::cell::RefCell::new(Vec::new()),
             focused: std::cell::Cell::new(None),
             elements: Vec::new(),
+            element_vars: HashMap::new(),
             states: false,
         }
     }
@@ -507,6 +567,10 @@ impl<'a> Builder<'a> {
             None => base,
         };
         self.legacy_align.push(self.computed_legacy.get());
+        self.vars = self.computed_vars.borrow().clone();
+        if html_styles.iter().any(|s| s.font_size != 16.0) {
+            self.root_sizes = html_styles.iter().map(|s| s.font_size).collect();
+        }
         let body = dom.body();
         if let Some(b) = body {
             self.link_color = dom.attr(b, "link").map(legacy_color);
@@ -517,6 +581,7 @@ impl<'a> Builder<'a> {
         };
         if body.is_some() {
             *self.legacy_align.last_mut().expect("pushed above") = self.computed_legacy.get();
+            self.vars = self.computed_vars.borrow().clone();
         }
         // The body's background is the page's; the root element's stands in for it.
         for (r, h) in root_styles.iter_mut().zip(&html_styles) {
@@ -615,6 +680,7 @@ impl<'a> Builder<'a> {
             .map(|(_, c)| c)
             .filter(|c| c.states != 0)
             .collect();
+        let root_vars = self.vars.clone();
         let mut triggers: Vec<(usize, NodeId, State)> = Vec::new();
         for &(el, node) in &self.elements {
             if node == 0 || self.nodes[node as usize].untrusted {
@@ -658,6 +724,8 @@ impl<'a> Builder<'a> {
             let parent_styles: Vec<Style> =
                 self.sets[parent_set as usize].iter().map(|&i| self.styles[i as usize].clone()).collect();
             let mut changes = Vec::new();
+            let above = dom.nodes[el].parent.and_then(|p| self.element_vars.get(&p)).cloned();
+            self.vars = above.unwrap_or_else(|| root_vars.clone());
             self.restyle(el, &node_of, &parent_styles, &mut changes, &mut left);
             if !changes.is_empty() {
                 out.push(StateStyle { node, end: end[node as usize], state, changes });
@@ -695,6 +763,7 @@ impl<'a> Builder<'a> {
             .zip(self.sets[base_set as usize].clone())
             .map(|(s, base)| self.styles[base as usize].with_paint_of(s))
             .collect();
+        let vars = self.computed_vars.borrow().clone();
         let set = self.intern(&styles);
         if set != base_set {
             changes.push((node, base_set, set));
@@ -707,11 +776,13 @@ impl<'a> Builder<'a> {
                 }
             }
         }
+        let above = std::mem::replace(&mut self.vars, vars);
         for &c in &self.dom.nodes[el].children.clone() {
             if matches!(self.dom.nodes[c].data, Data::Element { .. }) {
                 self.restyle(c, node_of, &styles, changes, left);
             }
         }
+        self.vars = above;
     }
 
     fn push(&mut self, mut node: Node) -> NodeId {
@@ -872,6 +943,7 @@ impl<'a> Builder<'a> {
         let styles = self.compute(i, parent, Some(parent_set));
         let shared = self.computed_shared.take();
         let legacy = self.computed_legacy.get();
+        let vars = self.computed_vars.borrow().clone();
         let background = self.computed_background.take();
         if styles.iter().all(|s| s.display == Display::None) {
             return;
@@ -985,6 +1057,7 @@ impl<'a> Builder<'a> {
         }
         if self.states {
             self.elements.push((i, id));
+            self.element_vars.insert(i, vars.clone());
         }
         self.explicit_role[id as usize] = explicit;
         if let Some(ids) = dom.attr(i, "aria-labelledby") {
@@ -995,8 +1068,10 @@ impl<'a> Builder<'a> {
         if !leaf {
             let mut children = Vec::new();
             self.legacy_align.push(legacy);
+            let above = std::mem::replace(&mut self.vars, vars);
             self.children_into(i, &styles, set, depth + 1, &mut children);
             self.legacy_align.pop();
+            self.vars = above;
             self.tidy_whitespace(&styles, &mut children);
             if let Some(url) = background
                 && styles.iter().any(|s| s.background_image)
@@ -1505,6 +1580,7 @@ impl<'a> Builder<'a> {
         let ua = if check { "input:check" } else { tag };
         let parent_legacy = self.legacy_align.last().copied().unwrap_or(0);
         let inline = dom.attr(i, "style");
+        let parent_vars = self.vars.clone();
         // The census counts every element's declarations, so it works each
         // out. Past the style limit, unequal styles share a set.
         let share = parent_set.is_some() && self.counting.is_none() && !self.truncated;
@@ -1517,6 +1593,7 @@ impl<'a> Builder<'a> {
             page_styles,
             buttons,
             parent_legacy,
+            vars: parent_vars.as_ref().map_or(0, |v| v.id),
         };
         let hash = share.then(|| key.hash());
         self.computed_shared.set(None);
@@ -1527,6 +1604,7 @@ impl<'a> Builder<'a> {
             self.computed_shared.set(Some((hash, n)));
             self.computed_legacy.set(c.legacy);
             *self.computed_background.borrow_mut() = c.background.clone();
+            *self.computed_vars.borrow_mut() = c.vars.clone();
             return c.styles.clone();
         }
         let plain = |origin, name: &str, value: String| Declared {
@@ -1536,6 +1614,7 @@ impl<'a> Builder<'a> {
             order: 0,
             name: name.to_string(),
             value,
+            needs: Needs::default(),
             media: None,
         };
         let mut decls: Vec<Declared> = Vec::new();
@@ -1557,13 +1636,18 @@ impl<'a> Builder<'a> {
                     order: ri,
                     name: d.name.clone(),
                     value: d.value.clone(),
+                    needs: d.needs,
                     media: rule.media.as_ref(),
                 });
             }
         }
         if let Some(inline) = inline {
             for d in css::parse_decls(inline) {
-                decls.push(Declared { important: d.important, ..plain(Origin::Inline, &d.name, d.value) });
+                decls.push(Declared {
+                    important: d.important,
+                    needs: d.needs,
+                    ..plain(Origin::Inline, &d.name, d.value)
+                });
             }
         }
         // The cascade: importance, then origin (an important inline declaration
@@ -1577,25 +1661,42 @@ impl<'a> Builder<'a> {
                 }
             }
         }
+        // Custom properties first: the rest may use them.
+        let vars = if decls.iter().any(|d| d.name.starts_with("--")) {
+            let own = self.band_vars(&decls, parent_vars.as_deref());
+            decls.retain(|d| !d.name.starts_with("--"));
+            Some(own)
+        } else {
+            parent_vars
+        };
+        *self.computed_vars.borrow_mut() = vars.clone();
+        // `vw` in `width` and its kin is a share of the containing block, as
+        // it's mostly the whole view there, unless a margin in `vw` moves
+        // the box out of it.
+        let share = !decls.iter().any(|d| d.needs.view && d.name.starts_with("margin"));
         if let Some(c) = &self.counting {
             let mut c = c.borrow_mut();
+            let last = self.bands.len() - 1;
             for d in decls.iter().filter(|d| d.origin != Origin::Browser) {
-                c.declaration(&d.name, &d.value);
+                match self.ready(d, last, vars.as_deref(), share) {
+                    Ready::Value(v) => c.declaration(&d.name, &v),
+                    Ready::Invalid | Ready::Unread => c.declaration(&d.name, &d.value),
+                }
             }
         }
         // `parent` is the parent's style in the same width band: for `em` and
         // percentages of its font size, and for `inherit` and `unset`.
-        let apply = |s: &mut Style, d: &Declared, parent: &Style| {
-            if let Some(wide) = style::wide_keyword(&d.value) {
-                s.apply_wide(&d.name, wide, parent)
+        let apply = |s: &mut Style, name: &str, value: &str, parent: &Style| {
+            if let Some(wide) = style::wide_keyword(value) {
+                s.apply_wide(name, wide, parent)
             } else if page_styles {
-                s.apply_first_party(&d.name, &d.value, parent.font_size)
+                s.apply_first_party(name, value, parent.font_size)
             } else {
-                s.apply(&d.name, &d.value, parent.font_size)
+                s.apply(name, value, parent.font_size)
             }
         };
         let mut legacy_bands = 0u64;
-        let mut background: Option<&str> = None;
+        let mut background: Option<String> = None;
         let styles: Rc<[Style]> = self
             .bands
             .iter()
@@ -1610,16 +1711,28 @@ impl<'a> Builder<'a> {
                 // Font sizes first: other lengths in `em` depend on them. And
                 // the direction: logical sides (`padding-inline-start`) do.
                 for d in decls.iter().filter(applies).filter(sizes) {
-                    apply(&mut s, d, p);
+                    match self.ready(d, band, vars.as_deref(), share) {
+                        Ready::Value(v) => apply(&mut s, &d.name, &v, p),
+                        Ready::Invalid => s.apply_wide(&d.name, style::Wide::Unset, p),
+                        Ready::Unread => {}
+                    }
                 }
                 let mut picture = None;
                 for d in decls.iter().filter(applies).filter(|d| !sizes(d)) {
-                    apply(&mut s, d, p);
-                    if let Some(u) = style::background_url(&d.name, &d.value) {
-                        picture = u;
+                    let v = match self.ready(d, band, vars.as_deref(), share) {
+                        Ready::Value(v) => v,
+                        Ready::Invalid => {
+                            s.apply_wide(&d.name, style::Wide::Unset, p);
+                            continue;
+                        }
+                        Ready::Unread => continue,
+                    };
+                    apply(&mut s, &d.name, &v, p);
+                    if let Some(u) = style::background_url(&d.name, &v) {
+                        picture = u.map(str::to_string);
                     }
                     if d.name == "text-align"
-                        && let Some(l) = legacy_text_align(&d.value)
+                        && let Some(l) = legacy_text_align(&v)
                     {
                         legacy = l;
                     }
@@ -1634,7 +1747,7 @@ impl<'a> Builder<'a> {
                 if legacy {
                     legacy_bands |= bit;
                 }
-                background = background.or(picture);
+                background = background.take().or(picture);
                 if !page_styles && s.extras.is_some() {
                     // `box-shadow: inherit` in untrusted content in a
                     // first-party page: what it would take isn't its to have.
@@ -1644,7 +1757,6 @@ impl<'a> Builder<'a> {
                 s
             })
             .collect();
-        let background = background.map(str::to_string);
         self.computed_legacy.set(legacy_bands);
         *self.computed_background.borrow_mut() = background.clone();
         if let Some(hash) = hash {
@@ -1664,11 +1776,81 @@ impl<'a> Builder<'a> {
                     styles: styles.clone(),
                     legacy: legacy_bands,
                     background,
+                    parent_vars: key.vars,
+                    vars,
                     set: std::cell::Cell::new(None),
                 });
             }
         }
         styles
+    }
+
+    /// The custom properties `decls` (in the cascade's order) give an element,
+    /// in each band, over its parent's.
+    fn band_vars(&self, decls: &[Declared], parent: Option<&BandVars>) -> Rc<BandVars> {
+        type Own<'a> = Vec<(&'a str, &'a str)>;
+        let none = Rc::<Vars>::default();
+        let mut budget = self.var_budget.get();
+        let mut bands: Vec<Rc<Vars>> = Vec::with_capacity(self.bands.len());
+        // What the last band's were made from: the next's are mostly the same.
+        let mut last: Option<(Own, &Rc<Vars>)> = None;
+        for (b, &width) in self.bands.iter().enumerate() {
+            let above = parent.and_then(|p| p.bands.get(b)).unwrap_or(&none);
+            let own: Own = decls
+                .iter()
+                .filter(|d| d.name.starts_with("--") && d.media.is_none_or(|m| m.applies(width)))
+                .map(|d| (d.name.as_str(), d.value.as_str()))
+                .collect();
+            let same = last.as_ref().is_some_and(|(o, p)| *o == own && Rc::ptr_eq(p, above));
+            let made = match bands.last() {
+                Some(v) if same => v.clone(),
+                _ => Rc::new(Vars::declare(&own, above, &mut budget)),
+            };
+            bands.push(made);
+            last = Some((own, above));
+        }
+        self.var_budget.set(budget);
+        let id = self.next_vars.get();
+        self.next_vars.set(id + 1);
+        Rc::new(BandVars { id, bands })
+    }
+
+    /// `d`'s value as it's read in band `band`, with its `var()`s and the
+    /// units of the view and the root worked out.
+    fn ready<'d>(&self, d: &'d Declared, band: usize, vars: Option<&BandVars>, share: bool) -> Ready<'d> {
+        if d.needs == Needs::default() {
+            return Ready::Value(Cow::Borrowed(&d.value));
+        }
+        let mut value = Cow::Borrowed(d.value.as_str());
+        let mut needs = d.needs;
+        if needs.vars {
+            let mut budget = self.var_budget.get();
+            let none = Vars::default();
+            let vars = vars.and_then(|v| v.bands.get(band)).map_or(&none, |v| v);
+            let made = values::with_vars(&value, vars, &mut budget);
+            self.var_budget.set(budget);
+            let Some(made) = made else { return Ready::Invalid };
+            needs = Needs::of(&made);
+            value = Cow::Owned(made);
+        }
+        let rem = self.root_sizes.get(band).copied().unwrap_or(16.0);
+        if needs.view || (needs.rem && rem != 16.0) {
+            // Nothing scrolls inside a page, so a box held to the view's
+            // height would cut its content off.
+            if needs.view && matches!(d.name.as_str(), "height" | "max-height") {
+                return Ready::Unread;
+            }
+            let next = self.bands.get(band + 1).copied().unwrap_or(u32::MAX);
+            let sizes = Sizes {
+                width: self.bands[band].max(LEAST_VIEW.min(next)) as f32,
+                height: VIEW_HEIGHT,
+                rem,
+                share: share && matches!(d.name.as_str(), "width" | "min-width" | "max-width"),
+            };
+            let made = values::with_sizes(&value, &sizes).into_owned();
+            value = Cow::Owned(made);
+        }
+        Ready::Value(value)
     }
 
     /// The rules with a selector matching `i`: (rule index, rule, the highest
@@ -2258,7 +2440,8 @@ fn length_text(l: Length) -> String {
     match l {
         Length::Px(p) => format!("{p}px"),
         Length::Percent(p) => format!("{p}%"),
-        Length::Auto => "auto".into(),
+        // No attribute gives one.
+        Length::Auto | Length::Calc(_) => "auto".into(),
     }
 }
 

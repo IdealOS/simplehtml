@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><style>
+:root{--pad:10px;--wide:calc(100% - var(--pad) * 2);--Case:30px}
+body{font-size:16px;line-height:20px;margin:8px}
+.box{padding:var(--pad) var(--none, 5px)}
+.more{--pad:20px;margin-left:var(--Case)}
+.loop{--x:var(--y);--y:var(--x);width:50px;width:var(--x)}
+@media (min-width:500px){.wide{--pad:40px}}
+</style></head><body>
+<div id="a" class="box">Words</div>
+<div id="b" class="more"><div id="c" class="box">Words</div></div>
+<div id="d" style="width:var(--wide)">Words</div>
+<div id="e" class="more" style="width:var(--wide)">Words</div>
+<div id="f" class="wide"><p id="g" class="box">Words</p></div>
+<div id="h" class="loop">Words</div>
+<div id="i" style="margin:10px;margin:var(--missing)">Words</div>
+<div id="j" style="--w:120px;width:var(--w)">Words</div>
+<div id="k" style="font-size:var(--big,)">Words</div>
+</body></html>

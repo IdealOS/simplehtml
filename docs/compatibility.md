@@ -63,7 +63,7 @@ says everywhere else.
 |---|---|---|---|
 | Blocks, inline text, `inline-block` | Yes | Yes | |
 | `float`, `clear` | Yes | Yes | |
-| Widths, heights, `min-` and `max-`, `box-sizing` | Yes | Yes | Lengths and percentages. Not `min-content` or `fit-content` |
+| Widths, heights, `min-` and `max-`, `box-sizing` | Yes | Yes | Lengths, percentages and `calc()`. Not `min-content` or `fit-content` |
 | `overflow` | Partly | Partly | Anything but `visible` clips. Nothing scrolls inside a page |
 | Flexbox | No | Partly | Not `order`, `align-content`, baseline alignment, wrapped columns or `wrap-reverse`. `inline-flex` is an inline block |
 | Grid | No | Partly | Not named lines or areas, `order`, `dense`, column flow or subgrids |
@@ -109,12 +109,15 @@ says everywhere else.
 | Attribute selectors | Partly | Partly | `[a]` and `[a=b]` only |
 | `:hover`, `:focus`, `:focus-visible` | No | Partly | They change how a box is painted, not its layout |
 | `:link`, `:any-link` | Yes | Yes | `:visited` never matches, by design: a page can't learn where its reader has been |
+| `:root` | Yes | Yes | |
 | Other pseudo-classes, `+`, `~` | No | No | Such as `:first-child`, `:not()` and `:has()` |
 | `::before`, `::after` | No | No | |
 | `@media` | Partly | Partly | `min-width` and `max-width`. Rules for dark mode aren't used |
 | `@supports`, `@layer`, `@container`, `@import`, nested rules | No | No | |
-| `px`, `pt`, `em`, `rem`, `%` and other fixed units | Yes | Yes | Not `vw` or `vh` |
-| `calc()`, `min()`, `clamp()`, `var()` | No | No | |
+| `px`, `pt`, `em`, `rem`, `%` and other fixed units | Yes | Yes | |
+| `vw`, `vh` and their kin | Partly | Partly | `vw` is worked out for each of the page's width bands, from the narrowest view in it, so it changes in steps. In a width it's a share of the containing block. `vh` takes the view as 800 px high, and a `height` or `max-height` with one isn't read, as nothing scrolls inside a page |
+| `var()` and custom properties | Yes | Yes | In style sheets and `style` attributes. Not `@property` |
+| `calc()`, `min()`, `max()`, `clamp()` | Partly | Partly | Anywhere a length or a number goes, but not in colours. Not comparing two different percentages with lengths added, nor `round()`, `sin()` and the like. `env()` is 0 |
 
 To see which of these a set of pages loses, run
 `cargo run -p simplehtml --bin html-census -- --dir DIR`.

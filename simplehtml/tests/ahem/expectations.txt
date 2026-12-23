@@ -38,3 +38,6 @@ table-collapse-borders: pass
 word-spacing: pass
 percent-height: pass
 nowrap-phrases: pass
+values-calc: pass
+values-var: pass
+values-rem: pass

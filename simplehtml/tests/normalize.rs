@@ -528,7 +528,7 @@ fn a_page_with_a_base_has_its_relative_links_and_pictures_resolved() {
 fn the_census_counts_what_normalizing_leaves_out() {
     use simplehtml::{Dropped, normalize_census};
     let html = "<style>.a { position: absolute; display: flex } .b { color: red }</style>\
-        <div class='a'>x</div><div class='a'>y</div><p class='b' style='width: calc(50% - 1px)'>z</p>\
+        <div class='a'>x</div><div class='a'>y</div><p class='b' style='width: calc(50% - 1)'>z</p>\
         <form><input name='q'><textarea></textarea></form><svg><path d=''/></svg>\
         <iframe src='https://x.example'></iframe><script>1</script><h1>Title</h1>";
     let (doc, census) = normalize_census(html, &Limits::default());
@@ -862,4 +862,62 @@ fn a_web_page_keeps_more_width_bands() {
     doc.demote();
     doc.validate(&Limits::default()).unwrap();
     assert_eq!(normalize_with(&html, &Limits::default()).bands.len(), 4);
+}
+
+/// The style of the element around `text` in the band that's `width` wide.
+fn style_at<'d>(doc: &'d Doc, text: &str, width: u32) -> &'d simplehtml::style::Style {
+    let band = doc.bands.iter().rposition(|b| *b <= width).unwrap();
+    doc.style(parent_of(doc, find_text(doc, text)), band)
+}
+
+#[test]
+fn custom_properties_are_inherited_and_change_with_the_width() {
+    let doc = normalize(
+        "<style>:root{--ink:#010203;--gap:4px;--both:var(--gap) 8px}\
+         .in{--ink:red;color:var(--ink)} p{color:var(--ink);padding:var(--both)}\
+         .bad{color:blue;color:var(--nothing);margin:7px;margin:var(--ink)}\
+         .big{font-size:var(--big, 30px)} \
+         @media (min-width:600px){:root{--ink:lime}}</style>\
+         <p>one</p><div class=in>two<p>three</p></div><p style='--ink:#fff'>four</p>\
+         <div class=in><div class=bad>five</div></div><p class=big>six</p>",
+    );
+    let color = |t: &str, w| style_at(&doc, t, w).color;
+    assert_eq!(color("one", 400), Rgba([1, 2, 3, 255]));
+    assert_eq!(color("one", 900), Rgba([0, 255, 0, 255]));
+    assert_eq!([color("two", 900), color("three", 900)], [Rgba([255, 0, 0, 255]); 2]);
+    assert_eq!(color("four", 400), Rgba([255; 4]));
+    assert_eq!(style_at(&doc, "one", 400).padding[..2], [Length::Px(4.0), Length::Px(8.0)]);
+    // With no value it's as `unset`; one that's no margin isn't read.
+    assert_eq!(color("five", 400), Rgba([255, 0, 0, 255]));
+    assert_eq!(style_at(&doc, "five", 400).margin[0], Length::Px(7.0));
+    assert_eq!(style_at(&doc, "six", 400).font_size, 30.0);
+    doc.validate(&Limits::default()).unwrap();
+}
+
+#[test]
+fn units_of_the_view_and_the_root_element() {
+    let doc = normalize(
+        "<style>html{font-size:62.5%} p{font-size:1.6rem;padding-left:2vw} \
+         .full{width:100vw;height:100vh;min-height:50vh} \
+         .out{width:100vw;margin-left:calc(50% - 50vw)}</style>\
+         <p>one</p><div class=full>two</div><div class=out>three</div>",
+    );
+    assert!(doc.bands.len() > 1, "a page with vw has bands to work it out in");
+    let s = style_at(&doc, "one", 1000);
+    assert_eq!((s.font_size, s.padding[3]), (16.0, Length::Px(19.2)));
+    assert_eq!(style_at(&doc, "one", 100).padding[3], Length::Px(7.2));
+    let s = style_at(&doc, "two", 1000);
+    assert_eq!((s.width, s.height, s.min_height), (Length::Percent(100.0), Length::Auto, Length::Px(400.0)));
+    let s = style_at(&doc, "three", 1000);
+    assert_eq!(s.width, Length::Px(960.0), "moved out of its box by the view's width: as wide as that");
+    assert!(matches!(s.margin[3], Length::Calc(c) if c.of(600.0) == -180.0), "{:?}", s.margin);
+    doc.validate(&Limits::default()).unwrap();
+}
+
+#[test]
+fn a_calc_length_survives_being_stored() {
+    let doc = normalize("<div style='width:calc(100% - 20px)'>x</div>");
+    let back: Doc = serde_json::from_str(&serde_json::to_string(&doc).unwrap()).unwrap();
+    back.validate(&Limits::default()).unwrap();
+    assert_eq!(style_at(&back, "x", 400), style_at(&doc, "x", 400));
 }
