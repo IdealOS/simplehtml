@@ -93,7 +93,7 @@ says everywhere else.
 | Feature | Untrusted | First-party | Notes |
 |---|---|---|---|
 | Colours | Partly | Partly | Names, hex, `rgb()` and `hsl()`. Not `oklch()` or `color-mix()` |
-| Background colours and pictures | Yes | Yes | |
+| Background colours and pictures | Yes | Yes | Of a background's layers, the first picture is drawn, with the colour |
 | Linear and radial gradients | No | Yes | Repeating ones too. Not conic |
 | Logical properties | Yes | Yes | `margin-`, `padding-`, `border-` and `inset-` with `inline`, `block` and their `-start` and `-end`; `inline-size`, `block-size` and their `min-` and `max-`; `border-start-start-radius` and the like. For horizontal writing only, by `direction`. `inset-` only where `position` is read |
 | Borders and rounded corners | Partly | Partly | `double`, `groove` and the like are drawn solid. Not `border-image` |
