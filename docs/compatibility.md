@@ -64,11 +64,12 @@ says everywhere else.
 | Blocks, inline text, `inline-block` | Yes | Yes | |
 | `float`, `clear` | Yes | Yes | |
 | Widths, heights, `min-` and `max-`, `box-sizing` | Yes | Yes | Lengths, percentages and `calc()`. Not `min-content` or `fit-content` |
-| `overflow` | Partly | Partly | Anything but `visible` clips. Nothing scrolls inside a page |
+| `overflow` | Partly | Partly | Anything but `visible` clips. Nothing scrolls inside a page. A `max-height` cuts a box short when it clips or a box around it does; elsewhere its content is never cut |
 | Flexbox | No | Partly | Not `order`, `align-content`, baseline alignment, wrapped columns or `wrap-reverse`. `inline-flex` is an inline block |
 | Grid | No | Partly | With `grid-template-areas`, `grid-template`, `grid-area` and named lines (`[name]`, outside `repeat()`). Not `order`, `dense`, column flow or subgrids |
 | `display: contents` | No | Partly | In a flex or grid container, its children are the container's items. Elsewhere it's an inline |
-| `position: relative`, `absolute` | No | Yes | `z-index` isn't read |
+| `position: relative`, `absolute` | No | Yes | |
+| `z-index` | No | Yes | On positioned boxes. One with a `z-index` keeps those inside it together. One under zero inside such a box is drawn over the box's content, not under it |
 | `position: fixed`, `sticky` | No | No | `fixed` is left out by design |
 | `aspect-ratio`, `object-fit` | No | Yes | |
 | Multiple columns | No | No | |
@@ -93,8 +94,9 @@ says everywhere else.
 | Feature | Untrusted | First-party | Notes |
 |---|---|---|---|
 | Colours | Partly | Partly | Names, hex, `rgb()` and `hsl()`. Not `oklch()` or `color-mix()` |
-| Background colours and pictures | Yes | Yes | |
+| Background colours and pictures | Yes | Yes | Of a background's layers, the first picture is drawn, with the colour |
 | Linear and radial gradients | No | Yes | Repeating ones too. Not conic |
+| Logical properties | Yes | Yes | `margin-`, `padding-`, `border-` and `inset-` with `inline`, `block` and their `-start` and `-end`; `inline-size`, `block-size` and their `min-` and `max-`; `border-start-start-radius` and the like. For horizontal writing only, by `direction`. `inset-` only where `position` is read |
 | Borders and rounded corners | Partly | Partly | `double`, `groove` and the like are drawn solid. Not `border-image` |
 | `box-shadow` | No | Yes | |
 | `opacity` | Yes | Yes | |
@@ -111,12 +113,14 @@ says everywhere else.
 | `:not()`, `:is()`, `:where()` | Yes | Yes | |
 | `:hover`, `:focus`, `:focus-visible` | No | Partly | They change how a box is painted, not its layout. In `:not()` and its like no element is ever in one |
 | `:link`, `:any-link` | Yes | Yes | `:visited` never matches, by design: a page can't learn where its reader has been |
-| Other pseudo-classes | No | No | Such as `:has()`. `:checked` and `:disabled` go by the attribute |
+| `:has()` | Yes | Yes | With `>`, `+` and `~` at its start. Not with `:hover` or `:focus` in it |
+| Other pseudo-classes | No | No | `:checked` and `:disabled` go by the attribute |
 | `::before`, `::after` | No | No | |
 | `@media` | Partly | Partly | `min-width`, `max-width` and ranges (`width >= 40em`), with `calc()`. Rules for dark mode aren't used |
 | `@supports` | Yes | Yes | It answers for simplehtml, so a page's plainer rules are used where there are some |
 | `@layer` | Yes | Yes | Not `@import`'s |
-| `@container`, `@import`, nested rules | No | No | |
+| Nested rules | Yes | Yes | With `&`, and `@media`, `@supports` and `@layer` in a rule. Not `@scope` |
+| `@container`, `@import` | No | No | An embedder can fetch what a sheet imports and put it in its place |
 | `px`, `pt`, `em`, `rem`, `%` and other fixed units | Yes | Yes | |
 | `vw`, `vh` and their kin | Partly | Partly | `vw` is worked out for each of the page's width bands, from the narrowest view in it, so it changes in steps. In a width it's a share of the containing block. `vh` takes the view as 800 px high, and a `height` or `max-height` with one isn't read, as nothing scrolls inside a page |
 | `var()` and custom properties | Yes | Yes | In style sheets and `style` attributes. Not `@property`. A declaration that uses one the page declares nowhere isn't read, as its sheet may be missing |

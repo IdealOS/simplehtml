@@ -205,20 +205,134 @@ fn parse_rules(css: &str, at: At, rules: &mut Vec<Rule>, layers: &mut Layers, us
             // Other at-rules (@font-face, @keyframes, @page) are skipped.
             continue;
         }
-        let selectors: Vec<Selector> = split_outside(prelude, ',')
-            .into_iter()
-            .filter_map(|s| parse_selector(s, uses.states).ok())
-            .take(MAX_SELECTORS)
-            .collect();
-        if selectors.is_empty() {
+        // Nearly every block is declarations alone.
+        if !body.contains('{') {
+            let selectors: Vec<Selector> = split_outside(prelude, ',')
+                .into_iter()
+                .filter_map(|s| parse_selector(s, uses.states).ok())
+                .take(MAX_SELECTORS)
+                .collect();
+            if selectors.is_empty() {
+                continue;
+            }
+            let decls = parse_decls(body);
+            if !decls.is_empty() {
+                let layer = at.layer.unwrap_or(UNLAYERED);
+                rules.push(Rule { selectors, decls, media: at.media.cloned(), layer });
+            }
             continue;
         }
-        let decls = parse_decls(body);
-        if !decls.is_empty() {
-            let layer = at.layer.unwrap_or(UNLAYERED);
-            rules.push(Rule { selectors, decls, media: at.media.cloned(), layer });
+        let parents: Vec<String> = split_outside(prelude, ',')
+            .into_iter()
+            .take(MAX_SELECTORS)
+            .map(|s| s.trim().to_string())
+            .collect();
+        style_rule(&parents, body, at, rules, layers, uses);
+    }
+}
+
+/// A style rule: its declarations for `parents` (its selectors, as text),
+/// then the rules nested in its block, each read with `&` as a parent.
+/// `@media`, `@supports` and `@layer` in the block hold more of the same.
+fn style_rule(
+    parents: &[String],
+    body: &str,
+    at: At,
+    rules: &mut Vec<Rule>,
+    layers: &mut Layers,
+    uses: Uses,
+) {
+    let max_rules = if uses.page_styles { MAX_PAGE_RULES } else { MAX_RULES };
+    if at.depth > MAX_NESTING || rules.len() >= max_rules || parents.is_empty() {
+        return;
+    }
+    let (declarations, nested) =
+        if body.contains('{') { split_block(body) } else { (body.into(), Vec::new()) };
+    let decls = parse_decls(&declarations);
+    if !decls.is_empty() {
+        let selectors: Vec<Selector> =
+            parents.iter().filter_map(|s| parse_selector(s, uses.states).ok()).take(MAX_SELECTORS).collect();
+        if !selectors.is_empty() {
+            rules.push(Rule {
+                selectors,
+                decls,
+                media: at.media.cloned(),
+                layer: at.layer.unwrap_or(UNLAYERED),
+            });
         }
     }
+    let inside = At { depth: at.depth + 1, ..at };
+    for (prelude, body) in nested {
+        let Some(rule) = prelude.strip_prefix('@') else {
+            let mut inner = Vec::new();
+            for child in split_outside(prelude, ',') {
+                for parent in parents {
+                    if inner.len() < MAX_SELECTORS {
+                        inner.push(nest(parent, child.trim()));
+                    }
+                }
+            }
+            style_rule(&inner, body, inside, rules, layers, uses);
+            continue;
+        };
+        let end = rule.find(|c: char| c.is_whitespace() || c == '(').unwrap_or(rule.len());
+        let (keyword, condition) = rule.split_at(end);
+        if keyword.eq_ignore_ascii_case("media") {
+            let inner = parse_media(condition);
+            let both = match at.media {
+                Some(outer) => intersect(outer, &inner),
+                None => inner,
+            };
+            style_rule(parents, body, At { media: Some(&both), ..inside }, rules, layers, uses);
+        } else if keyword.eq_ignore_ascii_case("supports") && supports(condition, uses, 0) == Some(true) {
+            style_rule(parents, body, inside, rules, layers, uses);
+        } else if keyword.eq_ignore_ascii_case("layer")
+            && let Some(layer) = layers.find(at.layer, condition)
+        {
+            style_rule(parents, body, At { layer: Some(layer), ..inside }, rules, layers, uses);
+        }
+    }
+}
+
+/// A nested rule's selector with its parent's in it: where `&` is, or
+/// before it as an ancestor if there's none (`.a { .b {} }` is `.a .b`, and
+/// `.a { > .b {} }` is `.a > .b`).
+fn nest(parent: &str, child: &str) -> String {
+    if !child.contains('&') {
+        return format!("{parent} {child}");
+    }
+    // At the start, the parent's selector is as good as written there. Further
+    // in, or more than once, it has to be one thing: `:is()` of it.
+    match child.strip_prefix('&') {
+        Some(rest) if !rest.contains('&') => format!("{parent}{rest}"),
+        _ => child.replace('&', &format!(":is({parent})")),
+    }
+}
+
+/// A rule's block that has blocks in it, as its declarations and the nested
+/// rules' (prelude, block).
+fn split_block(body: &str) -> (String, Vec<(&str, &str)>) {
+    let (mut declarations, mut nested) = (String::new(), Vec::new());
+    let mut rest = body;
+    while let Some(stop) = find_outside(rest, |c| c == '{' || c == ';') {
+        if rest.as_bytes()[stop] == b';' {
+            declarations.push_str(&rest[..=stop]);
+            rest = &rest[stop + 1..];
+            continue;
+        }
+        let close = matching_brace(rest, stop).unwrap_or(rest.len());
+        let prelude = rest[..stop].trim();
+        // A custom property's value may have braces in it: it's no rule.
+        if prelude.starts_with("--") {
+            let end = close.min(rest.len() - 1);
+            declarations.push_str(&rest[..=end]);
+        } else {
+            nested.push((prelude, &rest[stop + 1..close.max(stop + 1)]));
+        }
+        rest = rest.get(close + 1..).unwrap_or("");
+    }
+    declarations.push_str(rest);
+    (declarations, nested)
 }
 
 /// Declarations as a `style` attribute or a rule's block holds them.
@@ -526,6 +640,66 @@ mod tests {
     }
 
     #[test]
+    fn nested_rules_take_their_parents_selectors() {
+        let sheet = |css: &str| {
+            let mut rules = Vec::new();
+            parse_sheet_with(
+                css,
+                &mut rules,
+                &mut Layers::default(),
+                Uses { page_styles: true, ..Uses::default() },
+            );
+            rules
+        };
+        let texts = |css: &str| -> Vec<(usize, String, Option<Media>)> {
+            sheet(css)
+                .iter()
+                .map(|r| {
+                    let decls: Vec<String> =
+                        r.decls.iter().map(|d| format!("{}:{}", d.name, d.value)).collect();
+                    (r.selectors.len(), decls.join(";"), r.media.clone())
+                })
+                .collect()
+        };
+        // Declarations before, between and after the nested rules are the parent's.
+        let got = texts(".a { color: red; .b { top: 1px } margin: 0; &.x, > i { left: 2px } padding: 3px }");
+        assert_eq!(got.len(), 3);
+        assert_eq!(got[0], (1, "color:red;margin:0;padding:3px".into(), None));
+        assert_eq!((got[1].0, got[1].1.as_str()), (1, "top:1px"));
+        assert_eq!((got[2].0, got[2].1.as_str()), (2, "left:2px"));
+        // A nested rule is the same as its selector written out.
+        let same = |nested: &str, flat: &str| {
+            let (a, b) = (sheet(nested), sheet(flat));
+            assert_eq!(a.len(), b.len(), "{nested}");
+            for (a, b) in a.iter().zip(&b) {
+                assert_eq!(format!("{:?}", a.selectors), format!("{:?}", b.selectors), "{nested}");
+            }
+        };
+        same(".a { .b { top: 0 } }", ".a .b { top: 0 }");
+        same(".a .x { &.b { top: 0 } }", ".a .x.b { top: 0 }");
+        same(".a { > .b { top: 0 } + i { top: 0 } }", ".a > .b { top: 0 } .a + i { top: 0 }");
+        same(".a, .c { .b { top: 0 } }", ".a .b, .c .b { top: 0 }");
+        same(".a { .b & { top: 0 } }", ".b :is(.a) { top: 0 }");
+        same(".a { .b { .c { top: 0 } } }", ".a .b .c { top: 0 }");
+        same(".a { :not(&) { top: 0 } }", ":not(:is(.a)) { top: 0 }");
+        // A condition in a rule holds declarations for the rule, and more rules.
+        let got = texts(
+            ".a { @media (max-width: 500px) { color: red; .b { top: 0 } } @supports (display: grid) { left: 0 } }",
+        );
+        assert_eq!(got.len(), 3);
+        assert_eq!((got[0].1.as_str(), got[0].2.clone()), ("color:red", Some(Media(vec![(0, 500)]))));
+        assert_eq!((got[1].1.as_str(), got[1].2.clone()), ("top:0", Some(Media(vec![(0, 500)]))));
+        assert_eq!((got[2].1.as_str(), got[2].2.clone()), ("left:0", None));
+        // A custom property keeps its braces, and nothing nests for ever.
+        assert_eq!(texts(".a { --x: {a:b}; color: red }")[0].1, "--x:{a:b};color:red");
+        let deep = format!("{}top:0{}", ".a{".repeat(100), "}".repeat(100));
+        assert!(sheet(&deep).len() <= MAX_NESTING + 1);
+        // A wide list in a wide list stops at the most selectors a rule has.
+        let wide = vec![".a"; 40].join(",");
+        assert_eq!(sheet(&format!("{wide} {{ {wide} {{ top: 0 }} }}"))[0].selectors.len(), MAX_SELECTORS);
+    }
+
+    #[test]
     fn rules_selectors_and_declarations() {
         let rules = sheet(
             "/* hi */ p, .a.b { color: red; margin:0 !important } \
@@ -680,7 +854,7 @@ mod tests {
             ("(width: var(--a))", true, true),
             ("(nothing: x)", false, false),
             ("((color: red) and (not (color: nope)))", true, true),
-            ("selector(a:first-child) and (not selector(a:has(b)))", true, true),
+            ("selector(a:first-child) and (not selector(a:dir(rtl)))", true, true),
             ("(color: red) and (color: red) or (color: red)", false, false),
             ("color: red", false, false),
             ("(color: red) nonsense", false, false),

@@ -28,7 +28,7 @@ const BLOCKS: [&str; 16] = [
 const INLINES: [&str; 12] = ["span", "a", "b", "i", "font", "sup", "sub", "code", "br", "img", "u", "small"];
 const CLASSES: [&str; 4] = ["a", "b", "c", "d"];
 
-const PROPERTIES: [&str; 49] = [
+const PROPERTIES: [&str; 55] = [
     "--a",
     "--b",
     "display",
@@ -54,6 +54,12 @@ const PROPERTIES: [&str; 49] = [
     "padding-top",
     "border",
     "border-left",
+    "padding-inline",
+    "margin-block",
+    "border-inline-start",
+    "border-block-width",
+    "inline-size",
+    "inset-inline",
     "border-collapse",
     "border-spacing",
     "font-size",
@@ -140,9 +146,10 @@ const VALUES: [&str; 58] = [
     "inherit",
 ];
 /// What a web page is laid out with besides, each with values it takes.
-const WEB: [(&str, &[&str]); 29] = [
+const WEB: [(&str, &[&str]); 30] = [
     ("display", &["flex", "grid", "inline-flex", "inline-grid", "block", "none", "contents"]),
     ("position", &["relative", "absolute", "static", "fixed", "sticky", "inherit"]),
+    ("z-index", &["1", "-1", "auto", "99999999999", "2", "0", "inherit"]),
     ("top", &["0", "100%", "-20px", "auto", "1e9px"]),
     ("right", &["0", "50%", "-99999px", "auto"]),
     ("bottom", &["0", "100%", "10px", "auto"]),
@@ -405,7 +412,17 @@ fn page(u: &mut Unstructured, web: bool) -> Result<String> {
                 pick(u, &["td", "*", "p", ":root", ":is(p, .a > td)", ""])?,
                 pick(u, &PSEUDOS)?,
                 pick(u, &[" ", " > ", " + ", " ~ "])?,
-                pick(u, &[".b", "*", ":not(.c, td)", ":nth-child(-n+3)"])?
+                pick(
+                    u,
+                    &[
+                        ".b",
+                        "*",
+                        ":not(.c, td)",
+                        ":nth-child(-n+3)",
+                        ":has(> .a, td ~ td)",
+                        ":has(+ * p):not(:has(b))"
+                    ]
+                )?
             ),
             _ => "*".to_string(),
         };
@@ -416,6 +433,18 @@ fn page(u: &mut Unstructured, web: bool) -> Result<String> {
         out.push_str(&selector);
         out.push('{');
         declarations(u, web, &mut out)?;
+        // A rule nested in it, some with a condition round it.
+        if u.ratio(1, 6)? {
+            let nested = pick(u, &["&.a", "> .b", ".c &", "p, & + div", "&:not(.d) td", ":is(&, .a) > *"])?;
+            let media = u.ratio(1, 3)?;
+            if media {
+                out.push_str(";@media (max-width: 500px) {margin:1px;");
+            }
+            out.push_str(&format!(";{nested}{{"));
+            declarations(u, web, &mut out)?;
+            out.push_str(if media { "}}" } else { "}" });
+            declarations(u, web, &mut out)?;
+        }
         out.push('}');
         if supports {
             out.push('}');

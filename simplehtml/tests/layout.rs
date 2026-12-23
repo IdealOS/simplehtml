@@ -1285,6 +1285,26 @@ fn a_background_picture_is_placed_in_its_box_by_size_and_position() {
 }
 
 #[test]
+fn a_background_in_layers_draws_its_picture() {
+    // Hacker News's vote arrow: the picture, then a gradient that isn't seen.
+    let doc = normalize(
+        "<table style='border-spacing:0'><tr><td style='width:10px;height:10px;padding:0;\
+         background:url(https://x/t.svg), linear-gradient(transparent, transparent) no-repeat;\
+         background-size:10px'></td></tr></table>",
+    );
+    let l = layout(&doc, 600.0, &mut Fixed, &|_| Some((32.0, 32.0)));
+    let found = l.paints.iter().find_map(|p| match p {
+        Paint::Background { rect, node, .. } => Some((rect.w, rect.h, *node)),
+        _ => None,
+    });
+    let (w, h, node) = found.expect("a background");
+    assert_eq!((w, h), (10.0, 10.0));
+    assert!(
+        matches!(&doc.nodes[node as usize].kind, simplehtml::Kind::Image(i) if i.src == simplehtml::ImageSrc::Remote("https://x/t.svg".into()))
+    );
+}
+
+#[test]
 fn decoration_lines_take_their_own_colour_and_style() {
     // Fixed measure: 16 px text, 8 px letters; lines 1 px thick (16 / 14,
     // at least 1 → 1.14).
