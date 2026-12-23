@@ -21,6 +21,7 @@ mod recent;
 mod selector;
 mod srcset;
 pub mod style;
+mod svg;
 pub mod text;
 pub mod theme;
 mod tree;

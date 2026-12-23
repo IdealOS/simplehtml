@@ -160,6 +160,18 @@ impl Default for Flex {
     }
 }
 
+/// `fill` on a drawing in the page.
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub enum SvgFill {
+    /// `currentColor`: the text colour.
+    Current,
+    /// Not filled.
+    None,
+    /// One colour.
+    Color(Rgba),
+}
+
 /// What first-party pages get besides flexbox (#713): kept apart from the
 /// rest of [`Style`] and made only where a first-party page sets one of
 /// them, as [`Flex`] is, so untrusted documents' styles (and their size,
@@ -191,6 +203,10 @@ pub struct Extras {
     /// `object-position`, unless it's `50% 50%`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub object_position: Option<[Length; 2]>,
+    /// `fill`, where a style gives one: what fills the shapes of a drawing
+    /// in the page (`<svg>`). Kept for the drawing's own element only.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+    pub fill: Option<SvgFill>,
     /// `position`, unless it's `static`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub position: Option<Position>,
@@ -1842,6 +1858,11 @@ impl Style {
         self.extras.as_ref().and_then(|x| x.inset).unwrap_or([Length::Auto; 4])
     }
 
+    /// Its `fill`, if a style gave it one.
+    pub fn fill(&self) -> Option<SvgFill> {
+        self.extras.as_ref().and_then(|x| x.fill)
+    }
+
     /// Its `object-fit`, if it isn't `fill`.
     pub fn object_fit(&self) -> Option<ObjectFit> {
         self.extras.as_ref().and_then(|x| x.object_fit)
@@ -2302,6 +2323,16 @@ impl Style {
             "box-shadow" => {
                 if let Some(shadows) = box_shadows(value, size) {
                     self.extras().shadows = shadows;
+                }
+            }
+            "fill" => {
+                let f = match lower {
+                    "currentcolor" => Some(SvgFill::Current),
+                    "none" => Some(SvgFill::None),
+                    _ => color::parse(value.trim()).map(SvgFill::Color),
+                };
+                if let Some(f) = f {
+                    self.extras().fill = Some(f);
                 }
             }
             "object-fit" => {

@@ -119,7 +119,7 @@ impl Loader {
                 }
                 fetch(url, self.limits.bytes)?
             }
-            ImageSrc::Relative(_) | ImageSrc::None => return None,
+            ImageSrc::Relative(_) | ImageSrc::Svg(_) | ImageSrc::None => return None,
         };
         (bytes.len() <= self.limits.bytes).then_some(bytes)
     }

@@ -325,3 +325,7 @@
 "grid-area:a"
 "display:contents"
 "span "
+"<svg viewBox=\"0 0 9 9\" width=1em>"
+"</svg>"
+"<path d=\"M0 0h9\"/>"
+"fill:currentColor"
