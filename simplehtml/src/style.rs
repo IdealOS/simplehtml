@@ -269,6 +269,92 @@ pub struct GridTemplate {
     pub auto_rows: Track,
     /// `justify-items`: how items sit across their areas.
     pub justify_items: Align,
+    /// `grid-template-areas`: the named areas, at most [`MAX_AREAS`].
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
+    pub areas: Vec<GridArea>,
+    /// The names given to lines among the columns (`[name] 1fr`): each
+    /// name's first line.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
+    pub column_names: Vec<LineName>,
+    /// The same among the rows.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
+    pub row_names: Vec<LineName>,
+}
+
+/// A grid line's name. `[NAME-start]` also names its line `NAME` for an
+/// item's start, and `[NAME-end]` for its end, as an area's edges are.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct LineName {
+    /// The name.
+    pub name: GridName,
+    /// The line, from 1.
+    pub line: u16,
+    /// Which end of an item it's for: `Some(true)` its end only.
+    pub end: Option<bool>,
+}
+
+/// The most areas and line names a grid has: more are left out.
+pub const MAX_AREAS: usize = 64;
+
+/// The name of a grid area or line, as a number that stands for it (names
+/// that differ only in case are the same one).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct GridName(pub u32);
+
+impl GridName {
+    /// The number that stands for `name`.
+    pub fn of(name: &str) -> GridName {
+        // FNV-1a.
+        let mut h: u32 = 0x811c_9dc5;
+        for b in name.bytes() {
+            h = (h ^ b.to_ascii_lowercase() as u32).wrapping_mul(0x0100_0193);
+        }
+        GridName(h)
+    }
+}
+
+/// A named area of a grid (`grid-template-areas`), between lines counted
+/// from 1.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct GridArea {
+    /// Its name.
+    pub name: GridName,
+    /// The name `NAME-start`, of the lines it starts at.
+    pub start: GridName,
+    /// The name `NAME-end`, of the lines it ends at.
+    pub end: GridName,
+    /// Its first row line and the one after its last row.
+    pub rows: [u16; 2],
+    /// Its first column line and the one after its last column.
+    pub columns: [u16; 2],
+}
+
+impl GridTemplate {
+    /// How many columns and rows its areas take.
+    pub fn areas_size(&self) -> (usize, usize) {
+        let most = |of: fn(&GridArea) -> u16| {
+            (self.areas.iter().map(of).max().unwrap_or(1) as usize).saturating_sub(1).min(MAX_AREAS)
+        };
+        (most(|a| a.columns[1]), most(|a| a.rows[1]))
+    }
+
+    /// The line `name` stands for at one end of an item (`end`) along the
+    /// columns or the `rows`: an area's edge, or a line with that name.
+    pub fn line(&self, name: GridName, rows: bool, end: bool) -> Option<u16> {
+        let lines = |a: &GridArea| if rows { a.rows } else { a.columns };
+        let area = self.areas.iter().find(|a| a.name == name).map(|a| lines(a)[end as usize]);
+        let edge = || {
+            self.areas
+                .iter()
+                .find_map(|a| (a.start == name).then(|| lines(a)[0]).or((a.end == name).then(|| lines(a)[1])))
+        };
+        let names = if rows { &self.row_names } else { &self.column_names };
+        let named = |of: Option<bool>| names.iter().find(|n| n.name == name && n.end == of).map(|n| n.line);
+        area.or_else(edge).or_else(|| named(Some(end))).or_else(|| named(None))
+    }
 }
 
 impl Default for GridTemplate {
@@ -281,6 +367,9 @@ impl Default for GridTemplate {
             auto_columns: Track::AUTO,
             auto_rows: Track::AUTO,
             justify_items: Align::Stretch,
+            areas: Vec::new(),
+            column_names: Vec::new(),
+            row_names: Vec::new(),
         }
     }
 }
@@ -322,6 +411,8 @@ pub enum GridLine {
     Line(i16),
     /// So many tracks from the other edge: at least 1, at most [`MAX_TRACKS`].
     Span(u16),
+    /// An area's edge, or a line by its name: see [`GridTemplate::line`].
+    Named(GridName),
 }
 
 /// How a box is positioned (`position`), other than in the flow.
@@ -980,6 +1071,10 @@ pub struct Style {
     /// `overflow` (or `overflow-x`, `-y`) other than `visible`: its content is cut to the box.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::overflow_hidden"))]
     pub overflow_hidden: bool,
+    /// `display: contents`: in a flex or grid container its children are
+    /// the container's items and it makes no box. Elsewhere it's an inline.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "std::ops::Not::not"))]
+    pub contents: bool,
     /// `float`: `None`, `Left` or `Right`. From HTML's `align` on a picture
     /// or a table too.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "initial::float"))]
@@ -1273,6 +1368,7 @@ impl Default for Style {
             list_style: ListStyle::Disc,
             visible: true,
             overflow_hidden: false,
+            contents: false,
             float: Side::None,
             clear: Side::None,
             opacity: 1.0,
@@ -1367,7 +1463,8 @@ impl Style {
         for l in [&self.width, &self.height, &self.max_width, &self.max_height] {
             length(l, h);
         }
-        (self.visible, self.overflow_hidden, self.border_collapse, self.border_box, self.rtl).hash(h);
+        (self.visible, self.overflow_hidden, self.border_collapse, self.border_box, self.rtl, self.contents)
+            .hash(h);
         discriminant(&self.float).hash(h);
         h.write_u32(self.opacity.to_bits());
         h.write_u32(self.border_spacing.to_bits());
@@ -1462,6 +1559,16 @@ impl Style {
                     }
                     tracks(&r.tracks)?;
                 }
+                let line = |l: u16| l >= 1 && l as usize <= MAX_TRACKS + 1;
+                let between = |l: [u16; 2]| l[0] >= 1 && l[0] < l[1] && l[1] as usize <= MAX_AREAS + 1;
+                let named = g.column_names.iter().chain(&g.row_names).all(|n| line(n.line));
+                let most = g.areas.len().max(g.column_names.len()).max(g.row_names.len());
+                if most > MAX_AREAS
+                    || !named
+                    || !g.areas.iter().all(|a| between(a.rows) && between(a.columns))
+                {
+                    return Err("grid areas or line names out of range".into());
+                }
             }
             if let Some(p) = x.grid_place {
                 for l in p.column.iter().chain(&p.row) {
@@ -1469,6 +1576,7 @@ impl Style {
                         GridLine::Auto => true,
                         GridLine::Line(n) => n != 0 && n.unsigned_abs() as usize <= MAX_TRACKS,
                         GridLine::Span(n) => n >= 1 && n as usize <= MAX_TRACKS,
+                        GridLine::Named(_) => true,
                     };
                     if !ok {
                         return Err(format!("grid line {l:?}"));
@@ -1785,6 +1893,7 @@ impl Style {
             "display" => {
                 if let Some(d) = display(lower) {
                     self.display = d;
+                    self.contents = lower == "contents";
                 }
             }
             "color" => set(&mut self.color, color::parse(v)),
@@ -2226,21 +2335,31 @@ impl Style {
                 self.extras().display_grid = true;
             }
             "grid-template-columns" | "grid-template-rows" => {
-                let Some((tracks, repeat)) = track_list(lower, size) else { return };
+                let Some((tracks, repeat, names)) = track_list(lower, size) else { return };
                 let g = self.grid_template();
                 if name == "grid-template-columns" {
-                    (g.columns, g.repeat_columns) = (tracks, repeat);
+                    (g.columns, g.repeat_columns, g.column_names) = (tracks, repeat, names);
                 } else {
-                    (g.rows, g.repeat_rows) = (tracks, repeat);
+                    (g.rows, g.repeat_rows, g.row_names) = (tracks, repeat, names);
                 }
             }
+            "grid-template-areas" => {
+                let Some(areas) = grid_areas(lower) else { return };
+                self.grid_template().areas = areas;
+            }
             "grid-template" => {
-                // Rows, then columns; areas' names aren't read.
-                let Some((rows, columns)) = split_slash(lower) else { return };
-                if let (Some(r), Some(c)) = (track_list(rows, size), track_list(columns, size)) {
-                    let g = self.grid_template();
-                    ((g.rows, g.repeat_rows), (g.columns, g.repeat_columns)) = (r, c);
+                // `none`, rows `/` columns, or areas with their rows' sizes
+                // `/` columns.
+                let (rows, columns) = split_slash(lower).unwrap_or((lower, "none"));
+                let Some((rows, areas)) = template_rows(rows, size) else { return };
+                let Some(columns) = track_list(columns, size) else { return };
+                if columns.1.is_some() && !areas.is_empty() {
+                    return;
                 }
+                let g = self.grid_template();
+                (g.rows, g.repeat_rows, g.row_names) = rows;
+                (g.columns, g.repeat_columns, g.column_names) = columns;
+                g.areas = areas;
             }
             "grid-auto-columns" | "grid-auto-rows" => {
                 let Some(t) = tokens(lower).next().and_then(|t| track(t, size)) else { return };
@@ -2283,20 +2402,22 @@ impl Style {
                 if lines.len() > if name == "grid-area" { 4 } else { 2 } {
                     return;
                 }
-                let at = |i: usize| lines.get(i).copied();
-                // A shorthand's end left out is `auto` (or, after a line
-                // number, the same: names aren't read).
+                // A shorthand's end left out is `auto`, or the name its
+                // start has.
+                let named = |l: GridLine| if let GridLine::Named(_) = l { l } else { GridLine::Auto };
+                let at = |i: usize, start: usize| lines.get(i).copied().unwrap_or(named(lines[start]));
                 let place = self.grid_place_mut();
                 match name {
-                    "grid-column" => place.column = [lines[0], at(1).unwrap_or(GridLine::Auto)],
-                    "grid-row" => place.row = [lines[0], at(1).unwrap_or(GridLine::Auto)],
+                    "grid-column" => place.column = [lines[0], at(1, 0)],
+                    "grid-row" => place.row = [lines[0], at(1, 0)],
                     "grid-column-start" => place.column[0] = lines[0],
                     "grid-column-end" => place.column[1] = lines[0],
                     "grid-row-start" => place.row[0] = lines[0],
                     "grid-row-end" => place.row[1] = lines[0],
                     _ => {
-                        place.row = [lines[0], at(2).unwrap_or(GridLine::Auto)];
-                        place.column = [at(1).unwrap_or(GridLine::Auto), at(3).unwrap_or(GridLine::Auto)];
+                        let column = at(1, 0);
+                        place.row = [lines[0], at(2, 0)];
+                        place.column = [column, lines.get(3).copied().unwrap_or(named(column))];
                     }
                 }
             }
@@ -2395,7 +2516,10 @@ impl Style {
             self.take_extras(name, from);
         }
         match name {
-            "display" => self.display = from.display,
+            "display" => {
+                self.display = from.display;
+                self.contents = from.contents;
+            }
             "color" => self.color = from.color,
             "background-color" => self.background = from.background,
             "background" => {
@@ -2957,24 +3081,47 @@ fn track(t: &str, em: f32) -> Option<Track> {
 }
 
 /// A grid track list (`grid-template-columns`): its tracks, `repeat()`s
-/// written out, and a `repeat(auto-fill, ...)` or `(auto-fit, ...)` apart.
-/// Line names are skipped. `none` is no tracks.
-fn track_list(v: &str, em: f32) -> Option<(Vec<Track>, Option<AutoRepeat>)> {
+/// written out, a `repeat(auto-fill, ...)` or `(auto-fit, ...)` apart, and
+/// the lines' names (not those in a `repeat()`). `none` is no tracks.
+fn track_list(v: &str, em: f32) -> Option<TrackList> {
     let mut out = Vec::new();
     let mut auto: Option<AutoRepeat> = None;
+    let mut names: Vec<LineName> = Vec::new();
     if v.trim() == "none" {
-        return Some((out, auto));
+        return Some((out, auto, names));
     }
-    // Names in brackets go: `[a b]` may hold spaces.
-    let mut v = v.to_string();
-    while let Some(open) = v.find('[') {
-        let close = v[open..].find(']').map_or(v.len(), |c| open + c + 1);
-        v.replace_range(open..close, " ");
+    // Names in brackets go apart: `[a b]` may hold spaces.
+    let (mut v, mut rest) = (String::new(), v);
+    while let Some(open) = rest.find('[') {
+        let close = rest[open..].find(']').map_or(rest.len(), |c| open + c);
+        v.push_str(&rest[..open]);
+        v.push_str(" [");
+        v.push_str(&rest[open + 1..close].replace(char::is_whitespace, ","));
+        v.push_str("] ");
+        rest = rest.get(close + 1..).unwrap_or("");
     }
+    v.push_str(rest);
     for t in tokens(&v) {
+        if let Some(inside) = t.strip_prefix('[') {
+            // Names after an auto repeat are on lines not known yet.
+            for name in inside.trim_end_matches(']').split(',').filter(|n| !n.is_empty()) {
+                let line = out.len() as u16 + 1;
+                let start = name.strip_suffix("-start").map(|n| (n, Some(false)));
+                let edge = start.or(name.strip_suffix("-end").map(|n| (n, Some(true))));
+                for (name, end) in [Some((name, None)), edge].into_iter().flatten() {
+                    let name = GridName::of(name);
+                    let new = names.iter().all(|n| (n.name, n.end) != (name, end));
+                    if auto.is_none() && names.len() < MAX_AREAS && new {
+                        names.push(LineName { name, line, end });
+                    }
+                }
+            }
+            continue;
+        }
         if let Some(inner) = t.strip_prefix("repeat(").and_then(|r| r.strip_suffix(')')) {
             let (count, list) = inner.split_once(',')?;
-            let tracks: Vec<Track> = tokens(list).map(|t| track(t, em)).collect::<Option<_>>()?;
+            let sizes = tokens(list).filter(|t| !t.starts_with('['));
+            let tracks: Vec<Track> = sizes.map(|t| track(t, em)).collect::<Option<_>>()?;
             if tracks.is_empty() {
                 return None;
             }
@@ -3002,24 +3149,142 @@ fn track_list(v: &str, em: f32) -> Option<(Vec<Track>, Option<AutoRepeat>)> {
         }
         out.truncate(MAX_TRACKS);
     }
-    Some((out, auto))
+    names.retain(|n| n.line as usize <= out.len() + 1);
+    Some((out, auto, names))
 }
 
-/// A grid line: `auto`, a number other than 0 or `span` and one; a line's
-/// name, which isn't read, is `auto`.
+/// A track list's tracks, its auto repeat and its lines' names.
+type TrackList = (Vec<Track>, Option<AutoRepeat>, Vec<LineName>);
+
+/// `grid-template-areas`: a string a row, a name a column (`.` for none).
+/// Each area is one rectangle, and every row as long. `none` is no areas.
+fn grid_areas(v: &str) -> Option<Vec<GridArea>> {
+    if v.trim() == "none" {
+        return Some(Vec::new());
+    }
+    let mut rows: Vec<&str> = Vec::new();
+    let mut rest = v.trim();
+    while let Some(quote) = rest.chars().next() {
+        if quote != '"' && quote != '\'' {
+            return None;
+        }
+        let close = rest[1..].find(quote)? + 1;
+        rows.push(&rest[1..close]);
+        rest = rest[close + 1..].trim_start();
+    }
+    areas_of(&rows)
+}
+
+fn areas_of(rows: &[&str]) -> Option<Vec<GridArea>> {
+    let mut areas: Vec<GridArea> = Vec::new();
+    let mut columns = None;
+    if rows.is_empty() || rows.len() > MAX_AREAS {
+        return None;
+    }
+    for (r, row) in rows.iter().enumerate() {
+        let names: Vec<&str> = row.split_whitespace().collect();
+        if names.is_empty() || names.len() > MAX_AREAS || *columns.get_or_insert(names.len()) != names.len() {
+            return None;
+        }
+        let (r, mut c) = (r as u16 + 1, 0);
+        while c < names.len() {
+            let name = names[c];
+            let run = names[c..].iter().take_while(|n| **n == name).count();
+            let (from, to) = (c as u16 + 1, (c + run) as u16 + 1);
+            c += run;
+            if name.bytes().all(|b| b == b'.') {
+                continue;
+            }
+            if !name.chars().all(|ch| ch.is_alphanumeric() || ch == '-' || ch == '_') {
+                return None;
+            }
+            let id = GridName::of(name);
+            let full = areas.len() >= MAX_AREAS;
+            match areas.iter_mut().find(|a| a.name == id) {
+                // The row below, across the same columns.
+                Some(a) if a.rows[1] == r && a.columns == [from, to] => a.rows[1] = r + 1,
+                Some(_) => return None,
+                None if full => {}
+                None => areas.push(GridArea {
+                    name: id,
+                    start: GridName::of(&format!("{name}-start")),
+                    end: GridName::of(&format!("{name}-end")),
+                    rows: [r, r + 1],
+                    columns: [from, to],
+                }),
+            }
+        }
+    }
+    Some(areas)
+}
+
+/// The rows of `grid-template`: a track list, or strings of area names,
+/// each with its row's size after it (`auto` if none) and lines' names
+/// round it.
+fn template_rows(v: &str, em: f32) -> Option<(TrackList, Vec<GridArea>)> {
+    if !v.contains(['"', '\'']) {
+        return Some((track_list(v, em)?, Vec::new()));
+    }
+    let (mut strings, mut sizes) = (Vec::new(), String::new());
+    let mut rest = v.trim();
+    // Whether the row before has its size yet.
+    let mut sized = true;
+    while !rest.is_empty() {
+        let first = rest.chars().next()?;
+        if first == '"' || first == '\'' {
+            if !sized {
+                sizes.push_str(" auto");
+            }
+            let close = rest[1..].find(first)? + 1;
+            strings.push(&rest[1..close]);
+            rest = rest[close + 1..].trim_start();
+            sized = false;
+            continue;
+        }
+        let end = if first == '[' { rest.find(']')? + 1 } else { tokens(rest).next()?.len() };
+        // Names after a row are on the line below it.
+        if first == '[' && !sized {
+            sizes.push_str(" auto");
+            sized = true;
+        } else if first != '[' {
+            if sized {
+                return None;
+            }
+            sized = true;
+        }
+        sizes.push(' ');
+        sizes.push_str(&rest[..end]);
+        rest = rest[end..].trim_start();
+    }
+    if !sized {
+        sizes.push_str(" auto");
+    }
+    let rows = track_list(&sizes, em)?;
+    (rows.1.is_none() && rows.0.len() == strings.len()).then_some(())?;
+    Some((rows, areas_of(&strings)?))
+}
+
+/// A grid line: `auto`, a number other than 0, `span` and one, or a name.
+/// A name with a number or `span` isn't read: it's the number alone.
 fn grid_line(v: &str) -> Option<GridLine> {
     let mut span = false;
     let mut n: Option<i64> = None;
+    let mut name = None;
     for t in v.split_whitespace() {
         match t {
             "span" => span = true,
             "auto" => return Some(GridLine::Auto),
             _ => match t.parse::<i64>() {
                 Ok(v) => n = Some(v),
-                Err(_) if t.chars().all(|c| c.is_alphanumeric() || c == '-' || c == '_') => {}
+                Err(_) if t.chars().all(|c| c.is_alphanumeric() || c == '-' || c == '_') => {
+                    name = Some(GridName::of(t));
+                }
                 Err(_) => return None,
             },
         }
+    }
+    if let (false, None, Some(name)) = (span, n, name) {
+        return Some(GridLine::Named(name));
     }
     let max = MAX_TRACKS as i64;
     Some(match (span, n) {

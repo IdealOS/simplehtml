@@ -1,0 +1,10 @@
+<!DOCTYPE html><!-- first-party --><html><head><style>body{font-size:16px;line-height:20px;margin:8px}.c{display:contents}.g{display:grid;width:400px;margin-bottom:6px}.f{display:flex;width:400px;margin-bottom:6px}.g div,.f div{min-height:20px}
+#a{grid-template-columns:100px 1fr 100px;grid-template-areas:'left head right' 'left body right'}
+#b{grid-template-columns:1fr 1fr}
+</style></head><body>
+<div id="a" class="g"><div id="a1" style="grid-area:left"></div><div class="c" style="padding:30px"><div id="a2" style="grid-area:head">Head</div><div id="a3" style="grid-area:body"></div></div><div id="a4" style="grid-area:right"></div></div>
+<div id="b" class="g"><div class="c"><div id="b1"></div><div class="c"><div id="b2"></div><div id="b3"></div></div></div><div id="b4"></div></div>
+<div id="d" class="f"><div id="d1" style="width:50px"></div><div class="c"><div id="d2" style="flex:1"></div><div id="d3" style="flex:2"></div></div><div id="d4" style="width:50px"></div></div>
+<div id="e" class="f"><div class="c"><div style="display:none"></div><div id="e2" style="flex:1"></div></div><div class="c"></div><div id="e3" style="width:80px"></div></div>
+<div id="h" class="g" style="grid-template-columns:1fr 1fr"><div id="h1"><div class="c"><div id="h2">Text</div></div></div><div id="h3"></div></div>
+</body></html>

@@ -2647,7 +2647,28 @@ impl<'a> Engine<'a> {
         // the list would start small and grow, allocating again each time.
         let mut kids = Vec::with_capacity(self.node(id).children.len());
         kids.extend(self.shown(id));
+        // In a flex or grid container, a `display: contents` child's
+        // children are items in its place.
+        let s = self.style(id);
+        if (s.display == Display::Flex || s.is_grid()) && kids.iter().any(|&k| self.style(k).contents) {
+            let mut all = Vec::with_capacity(kids.len());
+            for k in kids {
+                self.through_contents(k, 0, &mut all);
+            }
+            return all;
+        }
         kids
+    }
+
+    /// `id`, or what's in it if it's `display: contents`, added to `out`.
+    fn through_contents(&self, id: NodeId, depth: usize, out: &mut Vec<NodeId>) {
+        if self.style(id).contents && depth < 8 && !matches!(self.node(id).kind, Kind::Text(_)) {
+            for c in self.shown(id) {
+                self.through_contents(c, depth + 1, out);
+            }
+        } else {
+            out.push(id);
+        }
     }
 
     /// [`Self::shown_children`], without making a list.

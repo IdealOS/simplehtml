@@ -85,9 +85,13 @@ impl Engine<'_> {
         let t = self.style(id).grid().cloned().unwrap_or_default();
         let f = self.flex_of(id).clone();
         let (col_gap, row_gap) = (f.column_gap, f.row_gap);
+        let (area_cols, area_rows) = t.areas_size();
         let columns = template(&t.columns, t.repeat_columns.as_ref(), Some(w), col_gap);
+        let columns = tracks(&columns, columns.len().max(area_cols), t.auto_columns);
         let rows = template(&t.rows, t.repeat_rows.as_ref(), height, row_gap);
+        let rows = tracks(&rows, rows.len().max(area_rows), t.auto_rows);
         let mut cells = self.grid_cells(kids, w, f.align_items, t.justify_items);
+        by_number(&mut cells, &t, columns.len(), rows.len());
         let (ncols, nrows) = place(&mut cells, columns.len(), rows.len());
         let columns = tracks(&columns, ncols, t.auto_columns);
         let rows = tracks(&rows, nrows, t.auto_rows);
@@ -237,9 +241,12 @@ impl Engine<'_> {
         let t = self.style(id).grid().cloned().unwrap_or_default();
         let gap = self.flex_of(id).column_gap;
         let kids = self.shown_children(id);
+        let (area_cols, area_rows) = t.areas_size();
         let columns = template(&t.columns, t.repeat_columns.as_ref(), None, gap);
+        let columns = tracks(&columns, columns.len().max(area_cols), t.auto_columns);
         let mut cells = self.grid_cells(&kids, 0.0, Align::Stretch, Align::Stretch);
-        let (ncols, _) = place(&mut cells, columns.len(), t.rows.len());
+        by_number(&mut cells, &t, columns.len(), t.rows.len().max(area_rows));
+        let (ncols, _) = place(&mut cells, columns.len(), t.rows.len().max(area_rows));
         let columns = tracks(&columns, ncols, t.auto_columns);
         let spans: Vec<Spanned> =
             cells.iter().map(|c| (c.area.column, c.area.columns, c.widths.0, c.widths.1)).collect();
@@ -305,6 +312,30 @@ fn collapsed(t: &GridTemplate, cells: &[Cell], ncols: usize, made: usize) -> Vec
     (0..ncols).map(|i| i >= at && i < at + made && !used[i]).collect()
 }
 
+/// Gives the items' named lines their numbers in `t`, which has `columns`
+/// columns and `rows` rows. A name it doesn't have is the first line past
+/// them all, as every line there has every name.
+fn by_number(cells: &mut [Cell], t: &GridTemplate, columns: usize, rows: usize) {
+    for c in cells {
+        for (rows, lines, tracks) in [(false, &mut c.place.column, columns), (true, &mut c.place.row, rows)] {
+            let past = GridLine::Line((tracks + 2).min(MAX_TRACKS) as i16);
+            let mut start_past = false;
+            for end in [false, true] {
+                if let GridLine::Named(name) = lines[end as usize] {
+                    lines[end as usize] = match t.line(name, rows, end) {
+                        Some(l) => GridLine::Line(l.clamp(1, MAX_TRACKS as u16) as i16),
+                        None if end && start_past => GridLine::Auto,
+                        None => {
+                            start_past = !end;
+                            past
+                        }
+                    };
+                }
+            }
+        }
+    }
+}
+
 /// `explicit` with implicit tracks (`auto`) after them, `n` in all.
 fn tracks(explicit: &[Track], n: usize, auto: Track) -> Vec<Track> {
     let mut out = explicit.to_vec();
@@ -325,7 +356,9 @@ fn place(cells: &mut [Cell], explicit_cols: usize, explicit_rows: usize) -> (usi
             let at = if n > 0 { n - 1 } else { explicit as i64 + 1 + n };
             at.clamp(0, MAX_TRACKS as i64 - 1) as usize
         };
-        match l {
+        // Names have their numbers by now.
+        match l.map(|l| if let GridLine::Named(_) = l { GridLine::Auto } else { l }) {
+            [_, GridLine::Named(_)] | [GridLine::Named(_), _] => (None, 1),
             [GridLine::Line(a), GridLine::Line(b)] => {
                 let (a, b) = (line(a), line(b));
                 let (a, b) = if a <= b { (a, b) } else { (b, a) };

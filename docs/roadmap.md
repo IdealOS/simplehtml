@@ -62,7 +62,7 @@ The work comes in two stages. `normalize` parses with html5ever, keeps a whiteli
 
 **In first-party pages only**: `:hover` and `:focus`, host elements, forms, and buttons that open dialogs and popovers or send commands to the app. In untrusted pages, `display: flex` and `grid` are laid out as blocks.
 
-**Left out of flexbox and grid**: `order` and baseline alignment in both; `align-content` and wrapped columns in flexbox; named lines and areas, `grid-auto-flow: column` and `dense`, `justify-content`, `align-content`, auto margins and subgrids in grid. `z-index` isn't read.
+**Left out of flexbox and grid**: `order` and baseline alignment in both; `align-content` and wrapped columns in flexbox; named lines in `repeat()`, `grid-auto-flow: column` and `dense`, `justify-content`, `align-content`, auto margins and subgrids in grid. `z-index` isn't read.
 
 **Left out everywhere, by design**: JavaScript, `position: fixed`, animations, and fetching web fonts.
 
