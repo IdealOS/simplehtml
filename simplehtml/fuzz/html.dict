@@ -320,4 +320,8 @@
 "minmax("
 "1fr"
 "grid-column:"
+"grid-template-areas:'a a' 'b .'"
+"grid-template:'a b' 1fr / [x-start] 1fr [x-end]"
+"grid-area:a"
+"display:contents"
 "span "

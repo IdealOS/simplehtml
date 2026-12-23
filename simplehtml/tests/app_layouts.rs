@@ -835,6 +835,61 @@ fn an_open_modal_is_drawn_over_positioned_boxes() {
 // ---- grid ----
 
 #[test]
+fn grid_areas_and_line_names_parse() {
+    use simplehtml::style::{GridLine, GridName};
+    let doc = normalize_first_party(
+        "<div id=a style=\"display: grid; grid-template-areas: 'head head' 'side main' '. main'\">a</div>\
+         <div id=b style=\"display: grid; grid-template: 'top top' 30px 'left right' 1fr / 120px minmax(0, 1fr)\">b</div>\
+         <div id=c style='display: grid; grid-template-columns: [full-start] 40px [content-start wide] 1fr [content-end] 40px [full-end]'>c</div>\
+         <div id=d style=\"display: grid; grid-template-areas: 'a b' 'b a'\">d</div>\
+         <div id=e style=\"display: grid; grid-template-areas: 'a b' 'a'\">e</div>\
+         <div id=f style=\"display: grid; grid-template-areas: 'a a' 'b b'; grid-template-areas: none\">f</div>\
+         <div id=g style='grid-area: Main'>g</div>\
+         <div id=h style='grid-column: content-start / full-end; grid-row: 2'>h</div>",
+    );
+    let style = |id| doc.style(by_id(&doc, id), 0);
+    let name = GridName::of;
+    let a = style("a").grid().unwrap();
+    let area = |n: &str| a.areas.iter().find(|x| x.name == name(n)).map(|x| (x.rows, x.columns));
+    assert_eq!(area("head"), Some(([1, 2], [1, 3])));
+    assert_eq!(area("side"), Some(([2, 3], [1, 2])));
+    assert_eq!(area("main"), Some(([2, 4], [2, 3])));
+    assert_eq!((a.areas.len(), a.areas_size()), (3, (2, 3)));
+    // An area's edges are lines named for it, each for its own end.
+    assert_eq!((a.line(name("main"), false, false), a.line(name("main"), false, true)), (Some(2), Some(3)));
+    assert_eq!(
+        (a.line(name("main-end"), true, false), a.line(name("nowhere"), true, false)),
+        (Some(4), None)
+    );
+    // `grid-template`: the areas, each row's size, then the columns.
+    let b = style("b").grid().unwrap();
+    assert_eq!((b.areas.len(), b.rows.len(), b.columns.len()), (3, 2, 2));
+    assert_eq!(b.rows[0], Track { min: Breadth::Px(30.0), max: Breadth::Px(30.0) });
+    // Named lines; `NAME-start` and `NAME-end` are also `NAME`'s two ends.
+    let c = style("c").grid().unwrap();
+    assert_eq!(c.columns.len(), 3);
+    assert_eq!(
+        (c.line(name("wide"), false, false), c.line(name("full-end"), false, true)),
+        (Some(2), Some(4))
+    );
+    assert_eq!(
+        (c.line(name("content"), false, false), c.line(name("content"), false, true)),
+        (Some(2), Some(3))
+    );
+    // Areas that aren't rectangles, or rows of different lengths, are none.
+    assert!(style("d").grid().is_none_or(|g| g.areas.is_empty()));
+    assert!(style("e").grid().is_none_or(|g| g.areas.is_empty()));
+    assert!(style("f").grid().is_none_or(|g| g.areas.is_empty()));
+    // Names are told apart whatever their case.
+    let g = style("g").grid_place();
+    assert_eq!(g.row, [GridLine::Named(name("main")); 2]);
+    assert_eq!(g.column, [GridLine::Named(name("Main")); 2]);
+    let h = style("h").grid_place();
+    assert_eq!(h.column, [GridLine::Named(name("content-start")), GridLine::Named(name("full-end"))]);
+    assert_eq!(h.row, [GridLine::Line(2), GridLine::Auto]);
+}
+
+#[test]
 fn grid_templates_and_places_parse_in_first_party_pages() {
     let doc = normalize_first_party(
         "<div id=a style='display: grid; grid-template-columns: [start] 100px repeat(2, 1fr) minmax(min-content, 30%) [end]'>a</div>\

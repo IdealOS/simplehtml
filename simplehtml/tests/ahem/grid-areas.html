@@ -1,0 +1,18 @@
+<!DOCTYPE html><!-- first-party --><html><head><style>body{font-size:16px;line-height:20px;margin:8px}.g{display:grid;width:400px;margin-bottom:6px}.g>div{min-height:20px}
+#a{grid-template-columns:100px 1fr;grid-template-areas:'head head' 'side main' 'foot foot';gap:4px 10px}
+#b{grid-template:'top top' 30px 'left right' 1fr / 120px minmax(0,1fr)}
+#c{grid-template-columns:[full-start] 40px [content-start] 1fr [content-end] 40px [full-end]}
+#d{grid-template-areas:'one two three' 'one four four'}
+#e{grid-template-columns:1fr 1fr;grid-template-areas:'x y'}
+@media (max-width:5000px){#e{grid-template-columns:minmax(0,1fr);grid-template-areas:'y' 'x'}}
+#f{grid-template-areas:'p q' 'p'}
+#h{grid-template-columns:80px 1fr;grid-template-areas:'nav .' 'nav body'}
+</style></head><body>
+<div id="a" class="g"><div id="a1" style="grid-area:main">Main</div><div id="a2" style="grid-area:side"></div><div id="a3" style="grid-area:foot"></div><div id="a4" style="grid-area:head"></div></div>
+<div id="b" class="g"><div id="b1" style="grid-area:right"></div><div id="b2" style="grid-area:top"></div><div id="b3" style="grid-area:left"></div></div>
+<div id="c" class="g"><div id="c1" style="grid-column:content"></div><div id="c2" style="grid-column:full"></div><div id="c3" style="grid-column:content-start / full-end"></div><div id="c4" style="grid-column-start:content-end"></div></div>
+<div id="d" class="g"><div id="d1" style="grid-area:four"></div><div id="d2" style="grid-area:one"></div><div id="d3"></div><div id="d4" style="grid-row:one-start / one-end;grid-column:three"></div><div id="d5" style="grid-area:nowhere"></div></div>
+<div id="e" class="g"><div id="e1" style="grid-area:x"></div><div id="e2" style="grid-area:y;height:30px"></div></div>
+<div id="f" class="g"><div id="f1" style="grid-area:p"></div><div id="f2" style="grid-area:q"></div></div>
+<div id="h" class="g"><div id="h1" style="grid-area:nav"></div><div id="h2" style="grid-area:body">Body</div><div id="h3" style="grid-area:2 / 1 / 3 / 3"></div><div id="h4" style="grid-area:body / nav"></div></div>
+</body></html>

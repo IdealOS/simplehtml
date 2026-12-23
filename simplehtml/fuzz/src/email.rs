@@ -140,8 +140,8 @@ const VALUES: [&str; 58] = [
     "inherit",
 ];
 /// What a web page is laid out with besides, each with values it takes.
-const WEB: [(&str, &[&str]); 26] = [
-    ("display", &["flex", "grid", "inline-flex", "inline-grid", "block", "none"]),
+const WEB: [(&str, &[&str]); 29] = [
+    ("display", &["flex", "grid", "inline-flex", "inline-grid", "block", "none", "contents"]),
     ("position", &["relative", "absolute", "static", "fixed", "sticky", "inherit"]),
     ("top", &["0", "100%", "-20px", "auto", "1e9px"]),
     ("right", &["0", "50%", "-99999px", "auto"]),
@@ -172,6 +172,9 @@ const WEB: [(&str, &[&str]); 26] = [
     ("grid-template-rows", &["50px auto", "1fr 2fr", "repeat(3, minmax(0, 1fr))"]),
     ("grid-column", &["1 / -1", "span 2", "3", "99999", "-5 / 2"]),
     ("grid-row", &["1 / 3", "span 3", "2", "1 / span 99999"]),
+    ("grid-template-areas", &["'a a' 'b c'", "'a .' 'a b' 'c c'", "'a b' 'b a'", "none"]),
+    ("grid-template", &["'a b' 40px 'c c' / [x-start] 1fr [x-end y] 2fr", "auto 1fr / repeat(2, 1fr)"]),
+    ("grid-area", &["a", "b", "c", "x", "1 / 1 / 3 / 2", "a / b"]),
     ("aspect-ratio", &["1", "16 / 9", "0 / 1", "99999 / 1"]),
     ("height", &["100%", "50%", "0", "300px"]),
     ("box-shadow", &["0 1px 2px red", "inset 0 0 99999px blue"]),

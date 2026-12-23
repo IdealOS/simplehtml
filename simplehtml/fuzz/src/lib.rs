@@ -356,6 +356,7 @@ fn style(u: &mut Unstructured) -> Result<Style> {
             40 => {
                 s.text_overflow = if u.arbitrary()? { TextOverflow::Ellipsis } else { TextOverflow::Clip };
                 s.overflow_hidden |= u.arbitrary::<bool>()?;
+                s.contents = u.ratio(1, 4)?;
             }
             // First-party pages' box shadows (simplehtml#12).
             41 => {
@@ -461,14 +462,37 @@ fn style(u: &mut Unstructured) -> Result<Style> {
                     auto_columns: track(u)?,
                     auto_rows: track(u)?,
                     justify_items: pick(u, &ALIGNS)?,
+                    areas: if u.ratio(1, 3)? {
+                        let name = |n: u8| simplehtml::style::GridName(n as u32 % 4);
+                        (0..u.int_in_range(0..=3)?)
+                            .map(|_| {
+                                let lines = |u: &mut Unstructured| -> Result<[u16; 2]> {
+                                    let from: u16 = u.int_in_range(1..=4)?;
+                                    Ok([from, from + u.int_in_range(1..=3)?])
+                                };
+                                Ok(simplehtml::style::GridArea {
+                                    name: name(u.arbitrary()?),
+                                    start: name(u.arbitrary()?),
+                                    end: name(u.arbitrary()?),
+                                    rows: lines(u)?,
+                                    columns: lines(u)?,
+                                })
+                            })
+                            .collect::<Result<_>>()?
+                    } else {
+                        Vec::new()
+                    },
+                    column_names: Vec::new(),
+                    row_names: Vec::new(),
                 }));
             }
             47 => {
                 use simplehtml::style::{GridLine, GridPlace};
                 let line = |u: &mut Unstructured| -> Result<GridLine> {
-                    Ok(match u.int_in_range(0..=2)? {
+                    Ok(match u.int_in_range(0..=3)? {
                         0 => GridLine::Auto,
                         1 => GridLine::Span(u.int_in_range(1..=5)?),
+                        2 => GridLine::Named(simplehtml::style::GridName(u.int_in_range(0..=3)?)),
                         _ => {
                             let n: i16 = u.int_in_range(-6..=6)?;
                             GridLine::Line(if n == 0 { 1 } else { n })

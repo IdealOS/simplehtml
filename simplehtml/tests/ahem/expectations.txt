@@ -5,6 +5,7 @@ blocks-misc: pass
 box-model: pass
 details: pass
 details-marker: pass
+display-contents: pass
 font-size: pass
 hidden: pass
 images: pass
@@ -33,6 +34,7 @@ floats: pass
 aspect-ratio: pass
 position: pass
 grid: pass
+grid-areas: pass
 table-rtl: pass
 table-collapse-borders: pass
 word-spacing: pass

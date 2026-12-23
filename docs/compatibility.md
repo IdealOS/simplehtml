@@ -66,7 +66,8 @@ says everywhere else.
 | Widths, heights, `min-` and `max-`, `box-sizing` | Yes | Yes | Lengths, percentages and `calc()`. Not `min-content` or `fit-content` |
 | `overflow` | Partly | Partly | Anything but `visible` clips. Nothing scrolls inside a page |
 | Flexbox | No | Partly | Not `order`, `align-content`, baseline alignment, wrapped columns or `wrap-reverse`. `inline-flex` is an inline block |
-| Grid | No | Partly | Not named lines or areas, `order`, `dense`, column flow or subgrids |
+| Grid | No | Partly | With `grid-template-areas`, `grid-template`, `grid-area` and named lines (`[name]`, outside `repeat()`). Not `order`, `dense`, column flow or subgrids |
+| `display: contents` | No | Partly | In a flex or grid container, its children are the container's items. Elsewhere it's an inline |
 | `position: relative`, `absolute` | No | Yes | `z-index` isn't read |
 | `position: fixed`, `sticky` | No | No | `fixed` is left out by design |
 | `aspect-ratio`, `object-fit` | No | Yes | |
