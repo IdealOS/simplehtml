@@ -11,6 +11,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::color::{self, Rgba};
 use crate::css::split_number;
+use crate::values;
 
 /// Lengths past this many pixels are clamped: nothing in a message needs more,
 /// and it keeps layout arithmetic finite.
@@ -33,6 +34,51 @@ pub enum Length {
     Px(f32),
     /// A percentage, as written (50.0 is 50%), of a length layout knows.
     Percent(f32),
+    /// A percentage and pixels together: `calc(100% - 20px)`,
+    /// `min(100%, 600px)`.
+    Calc(Calc),
+}
+
+/// A share of a length layout knows, plus pixels, held between two limits:
+/// what `calc()`, `min()`, `max()` and `clamp()` come to when they have a
+/// percentage.
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
+pub struct Calc {
+    /// The percentage, as written.
+    pub percent: f32,
+    /// CSS pixels added to it.
+    pub px: f32,
+    /// The least it comes to, in CSS pixels: `-MAX_LENGTH` for no limit.
+    pub min: f32,
+    /// The most it comes to, unless `min` is more: `MAX_LENGTH` for no limit.
+    pub max: f32,
+}
+
+impl Calc {
+    /// Pixels alone, within no limits.
+    pub fn px(px: f32) -> Calc {
+        Calc { percent: 0.0, px, min: -MAX_LENGTH, max: MAX_LENGTH }
+    }
+
+    /// What it comes to where the percentage is of `whole`.
+    pub fn of(&self, whole: f32) -> f32 {
+        (self.percent / 100.0 * whole + self.px).min(self.max).max(self.min)
+    }
+
+    /// Whether it's the same whatever the percentage is of.
+    pub(crate) fn fixed(&self) -> bool {
+        self.percent == 0.0
+    }
+
+    /// Whether it has a limit.
+    pub(crate) fn limited(&self) -> bool {
+        self.min > -MAX_LENGTH || self.max < MAX_LENGTH
+    }
+
+    fn nonnegative(self) -> Calc {
+        Calc { min: self.min.max(0.0), ..self }
+    }
 }
 
 /// `display`.
@@ -1278,6 +1324,10 @@ impl Style {
                     h.write_u8(2);
                     h.write_u32(v.to_bits());
                 }
+                Length::Calc(c) => {
+                    h.write_u8(3);
+                    [c.percent, c.px, c.min, c.max].iter().for_each(|v| h.write_u32(v.to_bits()));
+                }
             }
         }
         discriminant(&self.display).hash(h);
@@ -1336,6 +1386,12 @@ impl Style {
             Length::Auto => Ok(()),
             Length::Px(v) => within(what, v, least..=MAX_LENGTH),
             Length::Percent(v) => within(what, v, least.max(-MAX_PERCENT)..=MAX_PERCENT),
+            Length::Calc(c) => {
+                within(what, c.percent, -MAX_PERCENT..=MAX_PERCENT)?;
+                within(what, c.px, -MAX_LENGTH..=MAX_LENGTH)?;
+                within(what, c.min, least..=MAX_LENGTH)?;
+                within(what, c.max, -MAX_LENGTH..=MAX_LENGTH)
+            }
         };
         if self.font_size != 0.0 {
             within("font size", self.font_size, MIN_FONT_SIZE..=MAX_FONT_SIZE)?;
@@ -2180,7 +2236,7 @@ impl Style {
             }
             "grid-template" => {
                 // Rows, then columns; areas' names aren't read.
-                let Some((rows, columns)) = lower.split_once('/') else { return };
+                let Some((rows, columns)) = split_slash(lower) else { return };
                 if let (Some(r), Some(c)) = (track_list(rows, size), track_list(columns, size)) {
                     let g = self.grid_template();
                     ((g.rows, g.repeat_rows), (g.columns, g.repeat_columns)) = (r, c);
@@ -2481,9 +2537,10 @@ impl Style {
 
     /// `font: [style] [weight] size[/line-height] family`.
     fn font_shorthand(&mut self, lower: &str, parent_size: f32) {
-        let words: Vec<&str> = lower.split_whitespace().collect();
-        let Some(at) =
-            words.iter().position(|w| font_size(w.split('/').next().unwrap_or(""), parent_size).is_some())
+        let words: Vec<&str> = tokens(lower).collect();
+        let Some(at) = words
+            .iter()
+            .position(|w| font_size(split_slash(w).map_or(*w, |(s, _)| s), parent_size).is_some())
         else {
             return;
         };
@@ -2499,7 +2556,7 @@ impl Style {
                 },
             }
         }
-        let (size_word, lh) = match words[at].split_once('/') {
+        let (size_word, lh) = match split_slash(words[at]) {
             Some((s, l)) => (s, Some(l)),
             None => (words[at], None),
         };
@@ -2846,6 +2903,10 @@ fn breadth(t: &str, em: f32) -> Option<Breadth> {
             match length(t, em)? {
                 Length::Px(v) if v >= 0.0 => Breadth::Px(v),
                 Length::Percent(p) if p >= 0.0 => Breadth::Percent(p),
+                // `min(100%, 300px)`, as a track that shrinks with a narrow
+                // grid: its limit, as tracks have no such size.
+                Length::Calc(c) if c.max < MAX_LENGTH => Breadth::Px(c.max.max(c.min).max(0.0)),
+                Length::Calc(c) if c.min > 0.0 => Breadth::Px(c.min),
                 _ => return None,
             }
         }
@@ -2856,7 +2917,11 @@ fn breadth(t: &str, em: f32) -> Option<Breadth> {
 /// (taken as `minmax(auto, l)`).
 fn track(t: &str, em: f32) -> Option<Track> {
     if let Some(inner) = t.strip_prefix("minmax(").and_then(|r| r.strip_suffix(')')) {
-        let (a, b) = inner.split_once(',')?;
+        let mut sizes = split_commas(inner);
+        let (a, b) = (sizes.next()?, sizes.next()?);
+        if sizes.next().is_some() {
+            return None;
+        }
         let (min, max) = (breadth(a.trim(), em)?, breadth(b.trim(), em)?);
         return (!matches!(min, Breadth::Fr(_))).then_some(Track { min, max });
     }
@@ -3104,6 +3169,20 @@ fn radial_shape(v: &str, em: f32) -> Option<GradientKind> {
     Some(GradientKind::Radial { circle: circle.unwrap_or(false), size, at })
 }
 
+/// `v` either side of its first `/` that isn't in a function (`calc(1px / 2)`).
+fn split_slash(v: &str) -> Option<(&str, &str)> {
+    let mut depth = 0i32;
+    for (i, c) in v.char_indices() {
+        match c {
+            '(' => depth += 1,
+            ')' => depth -= 1,
+            '/' if depth <= 0 => return Some((&v[..i], &v[i + 1..])),
+            _ => {}
+        }
+    }
+    None
+}
+
 /// The parts of a comma-separated list, keeping functions (`rgb(1, 2, 3)`)
 /// whole.
 fn split_commas(v: &str) -> impl Iterator<Item = &str> {
@@ -3287,7 +3366,9 @@ fn corner_index(name: &str) -> Option<usize> {
 
 /// One corner's radius: a length or percentage, never negative.
 fn radius(t: &str, size: f32) -> Option<Length> {
-    length(t, size).filter(|l| matches!(*l, Length::Px(v) | Length::Percent(v) if v >= 0.0))
+    length(t, size)
+        .filter(|l| matches!(*l, Length::Px(v) | Length::Percent(v) if v >= 0.0) || of_calc(l))
+        .map(nonnegative)
 }
 
 /// `border-radius`: one to four radii across, then, after a `/`, one to
@@ -3298,7 +3379,7 @@ fn radii(v: &str, size: f32) -> Option<Radii> {
     if v == "0" || v == "0px" {
         return Some(Radii::SQUARE);
     }
-    let (across, down) = match v.split_once('/') {
+    let (across, down) = match split_slash(v) {
         Some((a, d)) => (a, Some(d)),
         None => (v, None),
     };
@@ -3330,21 +3411,47 @@ fn sides(v: &str, size: f32, auto_ok: bool) -> Option<Sides<Length>> {
     Some(if auto_ok { s } else { s.map(nonnegative) })
 }
 
+fn of_calc(l: &Length) -> bool {
+    matches!(l, Length::Calc(_))
+}
+
 fn nonnegative(l: Length) -> Length {
     match l {
         Length::Px(p) => Length::Px(p.max(0.0)),
         Length::Percent(p) => Length::Percent(p.max(0.0)),
+        Length::Calc(c) => Length::Calc(c.nonnegative()),
         Length::Auto => Length::Auto,
     }
 }
 
 fn number(v: &str) -> Option<f32> {
-    let n: f32 = v.trim().parse().ok()?;
+    let v = v.trim();
+    if v.ends_with(')') {
+        return match values::calc(v, &|t| px(t, 0.0))? {
+            values::Sum::Number(n) => Some(n),
+            values::Sum::Length(_) => None,
+        };
+    }
+    let n: f32 = v.parse().ok()?;
     n.is_finite().then_some(n)
+}
+
+/// A `calc()`, `min()`, `max()` or `clamp()` that's a length.
+fn calc_length(v: &str, em: f32) -> Option<Length> {
+    match values::calc(v, &|t| px(t, em))? {
+        values::Sum::Length(c) => Some(values::length(c)),
+        values::Sum::Number(_) => None,
+    }
 }
 
 /// A length in pixels; `em` is of the element's own font size.
 pub fn px(v: &str, em: f32) -> Option<f32> {
+    if v.ends_with(')') {
+        return match calc_length(v, em)? {
+            Length::Px(p) => Some(p.clamp(-MAX_LENGTH, MAX_LENGTH)),
+            _ => None,
+        };
+    }
     let (n, unit) = split_number(v)?;
     let px = match unit {
         "px" => n,
@@ -3365,6 +3472,10 @@ pub fn px(v: &str, em: f32) -> Option<f32> {
 /// A `width`, `height`, `min-width` or `max-width`: a [`length`] that isn't
 /// negative, as CSS has no negative sizes (the declaration is ignored).
 fn dimension(v: &str, em: f32) -> Option<Length> {
+    // A `calc()` that comes to less than nothing is nothing.
+    if v.ends_with(')') {
+        return calc_length(v, em).map(nonnegative);
+    }
     length(v, em).filter(|l| !matches!(l, Length::Px(p) | Length::Percent(p) if *p < 0.0))
 }
 
@@ -3376,6 +3487,9 @@ pub fn length(v: &str, em: f32) -> Option<Length> {
     let v = v.trim();
     if v == "auto" {
         return Some(Length::Auto);
+    }
+    if v.ends_with(')') {
+        return calc_length(v, em);
     }
     if let Some(p) = v.strip_suffix('%') {
         return number(p).map(|p| Length::Percent(p.clamp(-MAX_PERCENT, MAX_PERCENT)));
@@ -3405,6 +3519,12 @@ fn font_size(v: &str, parent: f32) -> Option<f32> {
         "xxx-large" => 48.0,
         "smaller" => parent / 1.2,
         "larger" => parent * 1.2,
+        v if v.ends_with(')') => match calc_length(v, parent)? {
+            Length::Px(p) => p.max(0.0),
+            Length::Percent(p) => (p / 100.0 * parent).max(0.0),
+            Length::Calc(c) => c.of(parent).max(0.0),
+            Length::Auto => return None,
+        },
         v => match v.strip_suffix('%') {
             Some(p) => number(p)? / 100.0 * parent,
             None => px(v, parent)?,
@@ -3435,6 +3555,9 @@ fn weight(v: &str, parent: u16) -> Option<u16> {
 fn line_height(v: &str, size: f32) -> Option<LineHeight> {
     if v == "normal" {
         return Some(LineHeight::Normal);
+    }
+    if let Some(Length::Calc(c)) = calc_length(v, size) {
+        return Some(LineHeight::Px(c.of(size).clamp(0.0, MAX_LENGTH)));
     }
     if let Some(n) = number(v) {
         return (n >= 0.0).then(|| LineHeight::Factor(n.min(MAX_LINE_FACTOR)));
@@ -3768,7 +3891,8 @@ mod tests {
         assert_eq!(verdict("box-sizing", "border-box"), Verdict::Applied);
         assert_eq!(verdict("box-sizing", "content-box"), Verdict::Applied);
         assert_eq!(verdict("box-sizing", "padding-box"), Verdict::UnusedValue, "never in a browser");
-        assert_eq!(verdict("width", "calc(100% - 2px)"), Verdict::UnusedValue);
+        assert_eq!(verdict("width", "calc(100% - 2px)"), Verdict::Applied);
+        assert_eq!(verdict("width", "calc(100% - 2)"), Verdict::UnusedValue);
         // A value the initial style has already is still a value it uses.
         assert_eq!(verdict("text-align", "left"), Verdict::Applied);
         assert_eq!(verdict("border-radius", "50%"), Verdict::Applied);
@@ -3828,6 +3952,45 @@ mod tests {
         // A border with no colour takes the text colour.
         let s = styled(&[("color", "blue"), ("border-bottom", "2px solid")]);
         assert_eq!(s.border[2].color, Some(Rgba([0, 0, 255, 255])));
+    }
+
+    #[test]
+    fn calc_and_its_kin_wherever_a_length_or_number_goes() {
+        let of = |decls: &[(&str, &str)]| {
+            let mut s = Style::default();
+            decls.iter().for_each(|(n, v)| s.apply_first_party(n, v, 20.0));
+            s
+        };
+        let s = of(&[
+            ("font-size", "calc(50% + 1em)"),
+            ("line-height", "calc(1 + 0.5)"),
+            ("margin", "calc(1px + 1px) auto max(3px, 1em)"),
+            ("padding-left", "calc(10px - 20px)"),
+            ("border", "calc(1px * 3) solid red"),
+            ("border-radius", "calc(10px / 2) / calc(100% - 4px)"),
+            ("width", "calc(50% + 10px)"),
+            ("letter-spacing", "calc(-1 * 2px)"),
+            ("opacity", "calc(1 / 2)"),
+            ("flex", "1 1 calc(50% - 10px)"),
+            ("display", "grid"),
+            ("grid-template-columns", "repeat(2, minmax(min(100%, 300px), 1fr))"),
+        ]);
+        assert_eq!((s.font_size, s.line_height), (30.0, LineHeight::Factor(1.5)));
+        assert_eq!(s.margin, [Length::Px(2.0), Length::Auto, Length::Px(30.0), Length::Auto]);
+        assert_eq!((s.padding[3], s.border[0].width), (Length::Px(0.0), 3.0));
+        let calc = |percent, px, min| Length::Calc(Calc { percent, px, min, max: MAX_LENGTH });
+        assert_eq!(s.border_radius.corner(0), [Length::Px(5.0), calc(100.0, -4.0, 0.0)]);
+        assert_eq!((s.width, s.letter_spacing, s.opacity), (calc(50.0, 10.0, 0.0), -2.0, 0.5));
+        assert_eq!(s.flex.as_ref().unwrap().basis, calc(50.0, -10.0, 0.0));
+        let track = &s.grid().unwrap().columns[0];
+        assert_eq!(track.min, Breadth::Px(300.0));
+        // Shorthands with a slash in a function, and one that isn't valid.
+        let s = of(&[
+            ("font", "calc(20px / 2)/calc(4px * 2) serif"),
+            ("width", "9px"),
+            ("width", "calc(1px + 1)"),
+        ]);
+        assert_eq!((s.font_size, s.line_height, s.width), (10.0, LineHeight::Px(8.0), Length::Px(9.0)));
     }
 
     #[test]

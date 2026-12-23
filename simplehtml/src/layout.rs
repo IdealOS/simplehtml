@@ -1649,6 +1649,7 @@ fn px(l: Length, of: f32) -> f32 {
     match l {
         Length::Px(p) => p,
         Length::Percent(p) => (p / 100.0 * of).clamp(-max, max),
+        Length::Calc(c) => c.of(of),
         Length::Auto => 0.0,
     }
 }
@@ -1838,6 +1839,7 @@ fn corner_radii(radii: &Radii, rect: Rect) -> Corners {
     let of = |l: Length, side: f32| match l {
         Length::Px(r) => r,
         Length::Percent(p) => side * p / 100.0,
+        Length::Calc(c) => c.of(side),
         Length::Auto => 0.0,
     };
     Corners::new(radii.map(|[x, y]| [of(x, rect.w), of(y, rect.h)])).fitted(rect.w, rect.h)
@@ -2824,10 +2826,10 @@ impl<'a> Engine<'a> {
             (_, Length::Auto) => cw - px(ml, cw) - px(mr, cw),
             (_, l) => sized(s, l, cw, pb),
         };
-        if let Length::Px(_) | Length::Percent(_) = s.max_width {
+        if let Length::Px(_) | Length::Percent(_) | Length::Calc(_) = s.max_width {
             w = w.min(sized(s, s.max_width, cw, pb));
         }
-        if let Length::Px(_) | Length::Percent(_) = s.min_width {
+        if let Length::Px(_) | Length::Percent(_) | Length::Calc(_) = s.min_width {
             w = w.max(sized(s, s.min_width, cw, pb));
         }
         if is_table {
@@ -2914,7 +2916,7 @@ impl<'a> Engine<'a> {
         let s = self.style(id);
         // A percentage of a height that isn't known is `auto`.
         let given_height = match s.height {
-            Length::Percent(_) if height_base.is_none() => Length::Auto,
+            Length::Percent(_) | Length::Calc(_) if height_base.is_none() => Length::Auto,
             h => h,
         };
         let height_base = height_base.unwrap_or(0.0);
@@ -2969,7 +2971,7 @@ impl<'a> Engine<'a> {
         }
         .map(|h| h.clamp(0.0, crate::style::MAX_LENGTH));
         let cap = match (given_height, ratio_height) {
-            (Length::Px(_) | Length::Percent(_), _) => {
+            (Length::Px(_) | Length::Percent(_) | Length::Calc(_), _) => {
                 content_size(s, s.height, height_base, edges).min(hi).max(lo)
             }
             (_, Some(h)) => h.min(hi).max(lo),
@@ -2988,7 +2990,7 @@ impl<'a> Engine<'a> {
         let link = self.link_of(id).map(|l| (id, l));
         let mut flow = if self.display(id) == Display::Flex {
             let given = match (given_height, ratio_height) {
-                (Length::Px(_) | Length::Percent(_), _) => {
+                (Length::Px(_) | Length::Percent(_) | Length::Calc(_), _) => {
                     Some(content_size(s, s.height, height_base, edges))
                 }
                 (_, Some(h)) => Some(h.min(hi).max(lo)),
@@ -3000,7 +3002,7 @@ impl<'a> Engine<'a> {
             laid
         } else if s.is_grid() {
             let given = match (given_height, ratio_height) {
-                (Length::Px(_) | Length::Percent(_), _) => {
+                (Length::Px(_) | Length::Percent(_) | Length::Calc(_), _) => {
                     Some(content_size(s, s.height, height_base, edges))
                 }
                 (_, Some(h)) => Some(h.min(hi).max(lo)),
@@ -3031,7 +3033,7 @@ impl<'a> Engine<'a> {
         if let Some(f) = forced {
             height = height.max(f);
         }
-        if let Length::Px(_) | Length::Percent(_) = given_height {
+        if let Length::Px(_) | Length::Percent(_) | Length::Calc(_) = given_height {
             let want = content_size(s, s.height, height_base, edges).min(hi).max(lo) + edges;
             height = if clip { want } else { height.max(want) };
         } else if let Some(h) = ratio_height {
@@ -3203,10 +3205,10 @@ impl<'a> Engine<'a> {
                 let (min, max) = self.intrinsic_of(a);
                 (max + pb).min(room).max(min + pb)
             };
-            if let Length::Px(_) | Length::Percent(_) = s.max_width {
+            if let Length::Px(_) | Length::Percent(_) | Length::Calc(_) = s.max_width {
                 w = w.min(sized(s, s.max_width, cb.w, pb));
             }
-            if let Length::Px(_) | Length::Percent(_) = s.min_width {
+            if let Length::Px(_) | Length::Percent(_) | Length::Calc(_) = s.min_width {
                 w = w.max(sized(s, s.min_width, cb.w, pb));
             }
             w.max(pb)
@@ -3452,6 +3454,7 @@ impl<'a> Engine<'a> {
         let at = |l: Length, room: f32| match l {
             Length::Px(p) => p,
             Length::Percent(p) => room * p / 100.0,
+            Length::Calc(c) => c.of(room),
             Length::Auto => 0.0,
         };
         let placed = Rect {
@@ -4023,7 +4026,9 @@ impl<'a> Engine<'a> {
                 // A percentage of nothing, while measuring, is left out.
                 let limit = |l: Length| match l {
                     Length::Px(_) => Some(sized(s, l, avail, edges)),
-                    Length::Percent(_) if !self.widths_only => Some(sized(s, l, avail, edges)),
+                    Length::Percent(_) | Length::Calc(_) if !self.widths_only => {
+                        Some(sized(s, l, avail, edges))
+                    }
                     _ => None,
                 };
                 if let Some(m) = limit(s.max_width) {
@@ -5546,7 +5551,7 @@ impl<'a> Engine<'a> {
         };
         let h = match s.height {
             Length::Auto => attr_h,
-            Length::Percent(_) => None,
+            Length::Percent(_) | Length::Calc(_) => None,
             l => Some(content_size(s, l, avail, vpb)),
         };
         let ratio = self.image_ratio(id, img);
@@ -5567,7 +5572,7 @@ impl<'a> Engine<'a> {
                 }
             },
         };
-        if let Length::Px(_) | Length::Percent(_) = s.max_width {
+        if let Length::Px(_) | Length::Percent(_) | Length::Calc(_) = s.max_width {
             let max = content_size(s, s.max_width, avail, hpb);
             if w > max {
                 h *= max / w;
@@ -5607,7 +5612,7 @@ impl<'a> Engine<'a> {
             let (min, max) = (min.iter().sum::<f32>() + spacing, max.iter().sum::<f32>() + spacing);
             // A fixed table as wide as a share of its container asks for all
             // the room there is, as in Chrome: what's in it doesn't say.
-            let share = matches!(self.style(id).width, Length::Percent(_));
+            let share = matches!(self.style(id).width, Length::Percent(_) | Length::Calc(_));
             if self.fixed_table(id) && share { (min, crate::style::MAX_LENGTH) } else { (min, max) }
         } else if self.display(id) == Display::Flex {
             self.flex_intrinsic(id)
@@ -6313,7 +6318,8 @@ impl<'a> Engine<'a> {
                 match self.style(col).width {
                     Length::Px(p) => fixed[i] = Some(p),
                     Length::Percent(p) => pct[i] = Some(p),
-                    Length::Auto => {}
+                    // As `auto`, as in browsers.
+                    Length::Auto | Length::Calc(_) => {}
                 }
             }
             c += span;
@@ -6329,7 +6335,7 @@ impl<'a> Engine<'a> {
                     match cw {
                         Length::Px(p) => fixed[i] = Some(fixed[i].map_or(p, |f| f.max(p))),
                         Length::Percent(p) => pct[i] = Some(pct[i].map_or(p, |f| f.max(p))),
-                        Length::Auto => {}
+                        Length::Auto | Length::Calc(_) => {}
                     }
                 } else {
                     multi.push((slot.col, slot.colspan, cmin, cmax));
@@ -6389,7 +6395,8 @@ impl<'a> Engine<'a> {
                 match self.style(col).width {
                     Length::Px(p) => fixed[i] = Some(p),
                     Length::Percent(p) => pct[i] = Some(p),
-                    Length::Auto => {}
+                    // As `auto`, as in browsers.
+                    Length::Auto | Length::Calc(_) => {}
                 }
             }
             c += span;
@@ -6409,7 +6416,7 @@ impl<'a> Engine<'a> {
                     range.for_each(|i| fixed[i] = Some(w));
                 }
                 Length::Percent(p) => range.for_each(|i| pct[i] = Some(p / span)),
-                Length::Auto => {}
+                Length::Auto | Length::Calc(_) => {}
             }
         }
         let min: Vec<f32> = fixed.iter().map(|f| f.unwrap_or(0.0)).collect();
@@ -6930,6 +6937,7 @@ fn object_fit(fit: ObjectFit, natural: (f32, f32), inner: Rect, at: [Length; 2])
     let place = |l: Length, room: f32| match l {
         Length::Px(p) => p,
         Length::Percent(p) => room * p / 100.0,
+        Length::Calc(c) => c.of(room),
         Length::Auto => room / 2.0,
     };
     Rect { x: inner.x + place(at[0], inner.w - w), y: inner.y + place(at[1], inner.h - h), w, h }

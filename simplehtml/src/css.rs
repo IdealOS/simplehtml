@@ -5,14 +5,15 @@
 //! Selectors: type, `*`, `.class`, `#id`, `[attr]` and `[attr=value]`,
 //! combined with descendant (` `) and child (`>`) combinators, and the
 //! states `:hover` and `:focus` (`:focus-visible` is taken as `:focus`),
-//! which only first-party pages use. `:link` and `:any-link` are taken as
+//! which only first-party pages use. `:root` is the `html` element. `:link` and `:any-link` are taken as
 //! `[href]`; `:visited` never matches, as no page may learn where its reader
 //! has been. A selector with anything else (other
 //! pseudo-classes, sibling combinators) can never match here, so it is
 //! dropped, and a rule left with no selectors is dropped.
 //! Mistakes leave out only what they're in, as CSS's error recovery does.
 
-use crate::dom::Dom;
+use crate::dom::{DOCUMENT, Dom};
+use crate::values::Needs;
 
 /// One declaration: `name: value [!important]`, the name lower case.
 #[derive(Clone, Debug, PartialEq)]
@@ -20,6 +21,8 @@ pub struct Decl {
     pub name: String,
     pub value: String,
     pub important: bool,
+    /// What the value needs before it can be read.
+    pub needs: Needs,
 }
 
 /// The widths a rule applies at: any of these ranges, in CSS pixels, inclusive.
@@ -64,8 +67,25 @@ pub struct Compound {
     pub classes: Vec<String>,
     /// Attribute name (lower case) and the value it must equal, if any.
     pub attrs: Vec<(String, Option<String>)>,
+    /// What else it must be.
+    pub pseudos: Vec<Pseudo>,
     /// The states it must be in: [`HOVER`] and [`FOCUS`] bits.
     pub states: u8,
+}
+
+/// A pseudo-class that depends on where an element is in the page.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Pseudo {
+    /// `:root`: the `html` element.
+    Root,
+}
+
+impl Pseudo {
+    fn matches(&self, dom: &Dom, el: usize) -> bool {
+        match self {
+            Pseudo::Root => dom.nodes[el].parent == Some(DOCUMENT),
+        }
+    }
 }
 
 /// `:hover`: the pointer is over the element, or over something in it.
@@ -121,7 +141,8 @@ impl Selector {
         let (mut a, mut b, mut c) = (0u32, 0u32, 0u32);
         for (_, p) in &self.parts {
             a += p.id.is_some() as u32;
-            b += (p.classes.len() + p.attrs.len() + p.states.count_ones() as usize) as u32;
+            let states = p.states.count_ones() as usize;
+            b += (p.classes.len() + p.attrs.len() + p.pseudos.len() + states) as u32;
             c += p.tag.is_some() as u32;
         }
         a.min(99) * 10_000 + b.min(99) * 100 + c.min(99)
@@ -202,7 +223,7 @@ fn compound_matches(dom: &Dom, el: usize, c: &Compound, state: &dyn Fn(usize) ->
         (None, _) => false,
         (Some(_), None) => true,
         (Some(have), Some(want)) => have == want,
-    })
+    }) && c.pseudos.iter().all(|p| p.matches(dom, el))
 }
 
 /// Parses a style sheet. Its `:hover` and `:focus` selectors are dropped,
@@ -275,10 +296,13 @@ pub fn parse_decls(block: &str) -> Vec<Decl> {
     let mut out = Vec::new();
     for part in split_outside(block, ';') {
         let Some((name, value)) = part.split_once(':') else { continue };
-        let name = name.trim().to_ascii_lowercase();
+        let name = name.trim();
         let mut value = value.trim();
-        if name.is_empty() || value.is_empty() || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
-        {
+        // A custom property (`--name`) keeps its case, and may be empty.
+        let custom = name.len() > 2 && name.starts_with("--");
+        let name = if custom { name.to_string() } else { name.to_ascii_lowercase() };
+        let ok = |c: char| c.is_ascii_alphanumeric() || c == '-' || (custom && (c == '_' || !c.is_ascii()));
+        if name.is_empty() || (value.is_empty() && !custom) || !name.chars().all(ok) {
             continue;
         }
         let mut important = false;
@@ -288,7 +312,7 @@ pub fn parse_decls(block: &str) -> Vec<Decl> {
             important = true;
             value = value[..bang].trim_end();
         }
-        out.push(Decl { name, value: value.to_string(), important });
+        out.push(Decl { name, value: value.to_string(), important, needs: Needs::of(value) });
     }
     out
 }
@@ -372,6 +396,8 @@ fn parse_selector(text: &str, states: bool) -> Option<Selector> {
                 let is = |n: &str| name.eq_ignore_ascii_case(n);
                 if is("link") || is("any-link") {
                     current.attrs.push(("href".to_string(), None));
+                } else if is("root") {
+                    current.pseudos.push(Pseudo::Root);
                 } else if states && is("hover") {
                     current.states |= HOVER;
                 } else if states && (is("focus") || is("focus-visible")) {
@@ -580,8 +606,8 @@ mod tests {
         assert_eq!(
             rules[0].decls,
             vec![
-                Decl { name: "color".into(), value: "red".into(), important: false },
-                Decl { name: "margin".into(), value: "0".into(), important: true },
+                Decl { name: "color".into(), value: "red".into(), important: false, needs: Needs::default() },
+                Decl { name: "margin".into(), value: "0".into(), important: true, needs: Needs::default() },
             ]
         );
         let s = &rules[1].selectors[0];

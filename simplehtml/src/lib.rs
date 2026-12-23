@@ -24,6 +24,7 @@ pub mod text;
 pub mod theme;
 mod tree;
 pub mod url;
+mod values;
 
 pub use color::Rgba;
 pub use normalize::{

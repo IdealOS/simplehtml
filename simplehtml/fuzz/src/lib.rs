@@ -8,8 +8,8 @@
 use libfuzzer_sys::arbitrary::{Result, Unstructured};
 use simplehtml::layout::check_widths;
 use simplehtml::style::{
-    BackgroundSize, Border, BorderStyle, DecorationStyle, Display, Family, Length, LineHeight, ListStyle,
-    OverflowWrap, Side, Style, TextAlign, TextOverflow, TextTransform, VerticalAlign, WhiteSpace,
+    BackgroundSize, Border, BorderStyle, Calc, DecorationStyle, Display, Family, Length, LineHeight,
+    ListStyle, OverflowWrap, Side, Style, TextAlign, TextOverflow, TextTransform, VerticalAlign, WhiteSpace,
 };
 use simplehtml::{Doc, Image, ImageSrc, Kind, Limits, Node, NodeId, Rgba, Role, VERSION};
 
@@ -115,9 +115,15 @@ fn number(u: &mut Unstructured, plausible: std::ops::RangeInclusive<i32>) -> Res
 }
 
 fn length(u: &mut Unstructured) -> Result<Length> {
-    Ok(match u.int_in_range(0..=3)? {
+    Ok(match u.int_in_range(0..=4)? {
         0 => Length::Auto,
         1 => Length::Percent(number(u, -10..=200)?),
+        2 => Length::Calc(Calc {
+            percent: number(u, -100..=200)?,
+            px: number(u, -500..=500)?,
+            min: number(u, 0..=600)?,
+            max: number(u, -10..=1200)?,
+        }),
         _ => Length::Px(number(u, -50..=1200)?),
     })
 }
