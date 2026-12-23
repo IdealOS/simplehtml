@@ -105,15 +105,17 @@ says everywhere else.
 
 | Feature | Untrusted | First-party | Notes |
 |---|---|---|---|
-| Type, class, id, descendant and child selectors | Yes | Yes | |
-| Attribute selectors | Partly | Partly | `[a]` and `[a=b]` only |
-| `:hover`, `:focus`, `:focus-visible` | No | Partly | They change how a box is painted, not its layout |
+| Type, class, id and attribute selectors, and every combinator | Yes | Yes | Not names with escapes, such as `.md\:flex` |
+| `:first-child`, `:nth-child()`, `:last-of-type` and their kin, `:empty`, `:root` | Yes | Yes | Not `:nth-child(… of …)` |
+| `:not()`, `:is()`, `:where()` | Yes | Yes | |
+| `:hover`, `:focus`, `:focus-visible` | No | Partly | They change how a box is painted, not its layout. In `:not()` and its like no element is ever in one |
 | `:link`, `:any-link` | Yes | Yes | `:visited` never matches, by design: a page can't learn where its reader has been |
-| `:root` | Yes | Yes | |
-| Other pseudo-classes, `+`, `~` | No | No | Such as `:first-child`, `:not()` and `:has()` |
+| Other pseudo-classes | No | No | Such as `:has()`. `:checked` and `:disabled` go by the attribute |
 | `::before`, `::after` | No | No | |
-| `@media` | Partly | Partly | `min-width` and `max-width`. Rules for dark mode aren't used |
-| `@supports`, `@layer`, `@container`, `@import`, nested rules | No | No | |
+| `@media` | Partly | Partly | `min-width`, `max-width` and ranges (`width >= 40em`), with `calc()`. Rules for dark mode aren't used |
+| `@supports` | Yes | Yes | It answers for simplehtml, so a page's plainer rules are used where there are some |
+| `@layer` | Yes | Yes | Not `@import`'s |
+| `@container`, `@import`, nested rules | No | No | |
 | `px`, `pt`, `em`, `rem`, `%` and other fixed units | Yes | Yes | |
 | `vw`, `vh` and their kin | Partly | Partly | `vw` is worked out for each of the page's width bands, from the narrowest view in it, so it changes in steps. In a width it's a share of the containing block. `vh` takes the view as 800 px high, and a `height` or `max-height` with one isn't read, as nothing scrolls inside a page |
 | `var()` and custom properties | Yes | Yes | In style sheets and `style` attributes. Not `@property`. A declaration that uses one the page declares nowhere isn't read, as its sheet may be missing |

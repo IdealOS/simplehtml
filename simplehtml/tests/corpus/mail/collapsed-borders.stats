@@ -1,4 +1,4 @@
-normalize: 838 allocations
+normalize: 883 allocations
 
 == 360px
 fuel 134
@@ -14,7 +14,7 @@ cells_reused 0
 table_passes 8
 most_table_passes 2
 lines 25
-paints 45
+paints 46
 
 == 600px
 fuel 134
@@ -30,7 +30,7 @@ cells_reused 0
 table_passes 8
 most_table_passes 2
 lines 25
-paints 45
+paints 46
 
 == 900px
 fuel 134
@@ -46,7 +46,7 @@ cells_reused 0
 table_passes 8
 most_table_passes 2
 lines 25
-paints 45
+paints 46
 
 == resized 600, 595, 590px
 fuel 80
@@ -62,4 +62,4 @@ cells_reused 13
 table_passes 4
 most_table_passes 1
 lines 12
-paints 45
+paints 46

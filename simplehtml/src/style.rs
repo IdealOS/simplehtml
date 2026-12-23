@@ -2729,6 +2729,29 @@ pub enum Verdict {
     Approximated,
 }
 
+/// Whether `name: value` is something this draws, for `@supports`. With
+/// `page_styles`, as [`Style::apply_first_party`] has it.
+pub(crate) fn supports(name: &str, value: &str, page_styles: bool) -> bool {
+    if name.starts_with("--") {
+        return true;
+    }
+    let name = name.to_ascii_lowercase();
+    // What a `var()` comes to isn't asked.
+    if values::Needs::of(value).vars {
+        return known_property(&name);
+    }
+    if page_styles {
+        let base = Style::default();
+        let mut s = base.clone();
+        s.apply_first_party(&name, value, 16.0);
+        if s != base {
+            return true;
+        }
+    }
+    let sizes = values::Sizes { width: 1000.0, height: 800.0, rem: 16.0, share: false };
+    verdict(&name, &values::with_sizes(value, &sizes)) == Verdict::Applied
+}
+
 /// Whether declaration `name: value` changes anything: tried on the initial
 /// style and on one that differs from it in every property, so a value that
 /// happens to equal one of them still shows up as used.

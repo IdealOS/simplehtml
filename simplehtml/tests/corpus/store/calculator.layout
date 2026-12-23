@@ -1,6 +1,6 @@
 == 360px
-size 360x1779
-fill 0,0 360x1779 [245, 245, 247, 255]
+size 360x1804
+fill 0,0 360x1804 [245, 245, 247, 255]
 fill 24,24 312x279 [255, 255, 255, 255]
 fill 132,44 96x96 [208, 228, 255, 255]
 image 132,44 96x96 node 3
@@ -55,15 +55,15 @@ text 68,1465 16px "•"
 text 44,1504 15px "Notipon 62~te"
 text 84,1544 16px "Hasapag pahuvavelemo"
 text 68,1544 16px "•"
-fill 24,1603 312x153 [255, 255, 255, 255]
+fill 24,1603 312x177 [255, 255, 255, 255]
 text 44,1644 20px "Hupotaw"
 text 44,1684 16px "Wovobot"
-text 132,1684 16px "HUD-3.1-de-juzof"
-text 44,1722 16px "Ragefuvalu"
-fill 134,1706 66x24 [232, 232, 237, 255]
-text 144,1722 13px "Zelepir"
-fill 212,1706 85x24 [232, 232, 237, 255]
-text 222,1722 13px "Badebajewi"
+text 153,1684 16px "HUD-3.1-de-juzof"
+text 44,1734 16px "Ragefuvalu"
+fill 155,1706 66x24 [232, 232, 237, 255]
+text 165,1722 13px "Zelepir"
+fill 155,1730 85x24 [232, 232, 237, 255]
+text 165,1746 13px "Badebajewi"
 fill 44,1661 272x1 [232, 232, 237, 255]
 fill 44,1698 272x1 [232, 232, 237, 255]
 link 0 152,256 56x19 132,248 96x35
@@ -113,12 +113,12 @@ text 68,1107 16px "•"
 fill 24,1166 552x153 [255, 255, 255, 255]
 text 44,1207 20px "Hupotaw"
 text 44,1248 16px "Wovobot"
-text 210,1248 16px "HUD-3.1-de-juzof"
+text 249,1248 16px "HUD-3.1-de-juzof"
 text 44,1285 16px "Ragefuvalu"
-fill 212,1269 66x24 [232, 232, 237, 255]
-text 222,1285 13px "Zelepir"
-fill 290,1269 85x24 [232, 232, 237, 255]
-text 300,1285 13px "Badebajewi"
+fill 251,1269 66x24 [232, 232, 237, 255]
+text 261,1285 13px "Zelepir"
+fill 328,1269 85x24 [232, 232, 237, 255]
+text 338,1285 13px "Badebajewi"
 fill 44,1224 512x1 [232, 232, 237, 255]
 fill 44,1261 512x1 [232, 232, 237, 255]
 link 0 176,155 56x19 156,147 96x35
@@ -161,12 +161,12 @@ text 114,944 16px "•"
 fill 70,1003 760x153 [255, 255, 255, 255]
 text 90,1044 20px "Hupotaw"
 text 90,1084 16px "Wovobot"
-text 324,1084 16px "HUD-3.1-de-juzof"
+text 378,1084 16px "HUD-3.1-de-juzof"
 text 90,1122 16px "Ragefuvalu"
-fill 326,1106 66x24 [232, 232, 237, 255]
-text 336,1122 13px "Zelepir"
-fill 403,1106 85x24 [232, 232, 237, 255]
-text 413,1122 13px "Badebajewi"
+fill 380,1106 66x24 [232, 232, 237, 255]
+text 390,1122 13px "Zelepir"
+fill 458,1106 85x24 [232, 232, 237, 255]
+text 468,1122 13px "Badebajewi"
 fill 90,1061 720x1 [232, 232, 237, 255]
 fill 90,1098 720x1 [232, 232, 237, 255]
 link 0 222,136 56x19 202,128 96x35

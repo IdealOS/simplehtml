@@ -10,6 +10,7 @@ use std::borrow::Cow;
 use std::collections::HashMap;
 use std::rc::Rc;
 
+use crate::css::closing_paren;
 use crate::style::{Calc, Length, MAX_LENGTH, MAX_PERCENT};
 
 /// The longest value `var()` makes, in bytes: longer ones are invalid.
@@ -168,7 +169,7 @@ fn substitute(
     while let Some(at) = find_var(rest) {
         out.push_str(&rest[..at]);
         let inner = &rest[at + 4..];
-        let close = closing(inner)?;
+        let close = closing_paren(inner)?;
         let (name, fallback) = match inner[..close].split_once(',') {
             Some((n, f)) => (n.trim(), Some(f)),
             None => (inner[..close].trim(), None),
@@ -199,23 +200,6 @@ fn find_var(v: &str) -> Option<usize> {
             && b[i..i + 3].eq_ignore_ascii_case(b"var")
             && (i == 0 || !(b[i - 1].is_ascii_alphanumeric() || b[i - 1] == b'-' || b[i - 1] == b'_'))
     })
-}
-
-/// The index in `inner` (the text after a `(`) of the bracket that closes it.
-fn closing(inner: &str) -> Option<usize> {
-    let (mut depth, mut quote) = (0usize, None);
-    for (i, c) in inner.char_indices() {
-        match (quote, c) {
-            (Some(q), c) if c == q => quote = None,
-            (Some(_), _) => {}
-            (None, '"' | '\'') => quote = Some(c),
-            (None, '(') => depth += 1,
-            (None, ')') if depth == 0 => return Some(i),
-            (None, ')') => depth -= 1,
-            _ => {}
-        }
-    }
-    None
 }
 
 enum Unit {
@@ -263,7 +247,7 @@ fn each_unit(v: &str, mut f: impl FnMut(&str, &str, std::ops::Range<usize>)) {
             }
             // Nor does an address.
             if b.get(i) == Some(&b'(') && b[start..i].eq_ignore_ascii_case(b"url") {
-                i = closing(&v[i + 1..]).map_or(b.len(), |c| i + 1 + c);
+                i = closing_paren(&v[i + 1..]).map_or(b.len(), |c| i + 1 + c);
             }
         } else if c.is_ascii_digit() || (c == b'.' && b.get(i + 1).is_some_and(u8::is_ascii_digit)) {
             let start = i;
@@ -465,7 +449,7 @@ impl Reader<'_, '_> {
             }
             // What the device's own edges cover (a notch): nothing here.
             "env" => {
-                let end = closing(self.rest)?;
+                let end = closing_paren(self.rest)?;
                 self.rest = &self.rest[end + 1..];
                 Some(Sum::Length(Calc::px(0.0)))
             }
