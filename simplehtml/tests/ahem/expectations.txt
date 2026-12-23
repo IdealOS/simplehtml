@@ -15,6 +15,7 @@ inline-boxes: pass
 inline-wrap: pass
 line-height-normal: pass
 lists: pass
+logical-properties: pass
 margin-collapse: pass
 media-query: pass
 table-align: pass
