@@ -411,7 +411,17 @@ fn page(u: &mut Unstructured, web: bool) -> Result<String> {
                 pick(u, &["td", "*", "p", ":root", ":is(p, .a > td)", ""])?,
                 pick(u, &PSEUDOS)?,
                 pick(u, &[" ", " > ", " + ", " ~ "])?,
-                pick(u, &[".b", "*", ":not(.c, td)", ":nth-child(-n+3)"])?
+                pick(
+                    u,
+                    &[
+                        ".b",
+                        "*",
+                        ":not(.c, td)",
+                        ":nth-child(-n+3)",
+                        ":has(> .a, td ~ td)",
+                        ":has(+ * p):not(:has(b))"
+                    ]
+                )?
             ),
             _ => "*".to_string(),
         };

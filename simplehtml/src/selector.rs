@@ -135,6 +135,12 @@ pub enum Pseudo {
     /// `:is()` that counts for nothing in specificity.
     Where(Vec<Selector>),
     Not(Vec<Selector>),
+    /// `:has()`: something in the element, or after it, matches one of
+    /// these. Each starts with an [`Pseudo::Anchor`] compound, which stands
+    /// for the element, so `:has(> a b)` is matched as `ANCHOR > a b`.
+    Has(Vec<Selector>),
+    /// The element a `:has()` is being asked about.
+    Anchor,
 }
 
 /// `:hover`: the pointer is over the element, or over something in it.
@@ -160,11 +166,18 @@ pub struct Matcher {
     /// The same among those of its type, which takes more working out.
     of_type: RefCell<Vec<Option<(u32, u32)>>>,
     left: Cell<u32>,
+    /// The element whose `:has()` is being matched, for [`Pseudo::Anchor`].
+    anchor: Cell<usize>,
 }
 
 impl Default for Matcher {
     fn default() -> Matcher {
-        Matcher { places: RefCell::default(), of_type: RefCell::default(), left: Cell::new(COMPOUND_BUDGET) }
+        Matcher {
+            places: RefCell::default(),
+            of_type: RefCell::default(),
+            left: Cell::new(COMPOUND_BUDGET),
+            anchor: Cell::new(usize::MAX),
+        }
     }
 }
 
@@ -298,7 +311,11 @@ impl Selector {
                         let most = of.iter().map(Selector::counts).max().unwrap_or_default();
                         (0..3).for_each(|i| n[i] += most[i]);
                     }
-                    Pseudo::Where(_) => {}
+                    Pseudo::Has(of) => {
+                        let most = of.iter().map(Selector::counts).max().unwrap_or_default();
+                        (0..3).for_each(|i| n[i] += most[i]);
+                    }
+                    Pseudo::Where(_) | Pseudo::Anchor => {}
                     _ => n[1] += 1,
                 }
             }
@@ -409,8 +426,59 @@ impl Pseudo {
             }
             Pseudo::Is(of) | Pseudo::Where(of) => of.iter().any(|s| s.matches(page, el)),
             Pseudo::Not(of) => !of.iter().any(|s| s.matches(page, el)),
+            Pseudo::Anchor => page.matcher.anchor.get() == el,
+            Pseudo::Has(of) => {
+                let outer = page.matcher.anchor.replace(el);
+                let has = of.iter().any(|s| has(page, el, s));
+                page.matcher.anchor.set(outer);
+                has
+            }
         }
     }
+}
+
+/// Whether anything `relative` (an anchor, then the rest) could match, in
+/// `el` or after it, does.
+fn has(page: &Page, el: usize, relative: &Selector) -> bool {
+    let Some((first, _)) = relative.parts.get(1) else { return false };
+    let nodes = &page.dom.nodes;
+    let element = |n: &usize| matches!(nodes[*n].data, Data::Element { .. });
+    // One step from the anchor and no further: its children or next sibling.
+    let near = relative.parts.len() == 2;
+    let matches = |d: usize| page.matcher.left.get() > 0 && relative.matches(page, d);
+    // Everything in `roots`, and in them unless `near`.
+    let any_in = |roots: &mut dyn Iterator<Item = usize>, deep: bool| {
+        let mut stack: Vec<usize> = Vec::new();
+        for root in roots {
+            if matches(root) {
+                return true;
+            }
+            if !deep {
+                continue;
+            }
+            stack.extend(nodes[root].children.iter().copied().filter(element));
+            while let Some(d) = stack.pop() {
+                if page.matcher.left.get() == 0 {
+                    return false;
+                }
+                if matches(d) {
+                    return true;
+                }
+                stack.extend(nodes[d].children.iter().copied().filter(element));
+            }
+        }
+        false
+    };
+    if first.goes_up() {
+        let deep = !(near && *first == Combinator::Child);
+        return any_in(&mut nodes[el].children.iter().copied().filter(element), deep);
+    }
+    let Some(parent) = nodes[el].parent else { return false };
+    let mut after = nodes[parent].children.iter().copied().skip_while(|&c| c != el).skip(1).filter(element);
+    if near && *first == Combinator::Next {
+        return after.next().is_some_and(matches);
+    }
+    any_in(&mut after, !near)
 }
 
 /// Why a selector is left out.
@@ -564,6 +632,32 @@ fn parse(text: &str, states: bool, depth: usize, room: &mut usize) -> Result<Sel
                             _ if of.is_empty() => never = true,
                             "is" => current.pseudos.push(Pseudo::Is(of)),
                             _ => current.pseudos.push(Pseudo::Where(of)),
+                        }
+                    }
+                    ("has", Some(inside)) => {
+                        if depth >= MAX_NESTING {
+                            return Err(Unread);
+                        }
+                        let mut of = Vec::new();
+                        for s in split_outside(inside, ',') {
+                            // What it's given starts at the element: `> a`, `+ a`, or in it.
+                            let s = s.trim();
+                            let (first, rest) = match s.chars().next() {
+                                Some('>') => (Combinator::Child, &s[1..]),
+                                Some('+') => (Combinator::Next, &s[1..]),
+                                Some('~') => (Combinator::Later, &s[1..]),
+                                _ => (Combinator::Descendant, s),
+                            };
+                            let Ok(mut relative) = parse(rest, false, depth + 1, room) else { continue };
+                            relative.parts[0].0 = first;
+                            let anchor = Compound { pseudos: vec![Pseudo::Anchor], ..Compound::default() };
+                            relative.parts.insert(0, (Combinator::Descendant, anchor));
+                            of.push(relative);
+                        }
+                        if of.is_empty() {
+                            never = true;
+                        } else {
+                            current.pseudos.push(Pseudo::Has(of));
                         }
                     }
                     _ => return Err(Unread),
@@ -742,6 +836,20 @@ mod tests {
             ("p:not(:hover)", "a b d e"),
             ("div > *:not(p)", "c"),
             (":is(span, .y, ::before, :has(a))", "c d"),
+            ("div:has(span)", "box"),
+            ("body:has(.x) > div", "box"),
+            ("div:has(> .y)", "box"),
+            ("div:has(> b)", ""),
+            ("p:has(+ span)", "b"),
+            ("p:has(~ .y)", "a b"),
+            ("p:has(~ span ~ p)", "a b"),
+            ("p:not(:has(+ p))", "b e"),
+            (":has(> body > div > .x) b", "f"),
+            ("body:has(div > .x + p) > b", "f"),
+            ("body:has(b > .x) > b", ""),
+            // Looked for in the element, not round it.
+            ("div:has(body p)", ""),
+            ("div:has(i, span, :hover)", "box"),
             ("div :where(#a, #b) + *", "b c"),
             ("div :not(:is(p, :not(.zz)))", ""),
             // Not the element's ancestor, though it's looked for on the left.
@@ -750,10 +858,11 @@ mod tests {
         ] {
             assert_eq!(ids(LIST, selector), want, "{selector}");
         }
-        for bad in ["p +", "+ p", "p + ~ p", "p > > p", "p:not()", "p:not(::before)", "p:has(a)", "p:not(a"] {
+        for bad in ["p +", "+ p", "p + ~ p", "p > > p", "p:not()", "p:not(::before)", "p:not(a", "p:has(a"] {
             assert_eq!(parse_selector(bad, false), Err(Unmatched::Unread), "{bad}");
         }
         assert_eq!(parse_selector("a:is(:hover)", false), Err(Unmatched::Never));
+        assert_eq!(parse_selector("div:has(:hover)", false), Err(Unmatched::Never));
         assert_eq!(parse_selector("a:visited", true), Err(Unmatched::Never));
     }
 
