@@ -19,6 +19,9 @@ After that come correctness and speed. New features come only after both.
 - **Any rise in work counters or instruction counts** is explained in the
   pull request. The bench job fails a pull request when any count is more
   than 3% above its base's.
+- **Any rise in memory** is explained in the pull request, too, and kept as
+  small as it can be. `simplehtml/tests/memory.txt` has what each corpus page
+  takes; `cargo test` fails when a page takes 2% more than its line there.
 - **A bug fix** adds a regression test. A crash the fuzzer found goes in
   `simplehtml/tests/regressions/` (see `simplehtml/fuzz/regress.sh`).
 

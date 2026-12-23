@@ -166,6 +166,7 @@ Pull requests are gated only on measurements that repeat from run to run. Wall-c
 | Tier | Runs | Measures | Gate |
 | --- | --- | --- | --- |
 | 1. Work counters | Every pull request, in `cargo test` | Layout's work and allocations per corpus page (`NAME.stats`) | Fails on any change until the snapshot is updated |
+| 1. Memory | Every pull request, in `cargo test` | The most bytes held while reading, laying out and resizing each corpus page, and those its tree and layout keep (`tests/memory.txt`); the sizes of `Style` and `Node` | Fails on 2% more for a page, or 0.5% for all of them, until the table is updated |
 | 2. Instruction counts | Every pull request, the `bench` job | Normalize, first layout and resize per page, and a feed batch, under Valgrind | Fails above +3% on any benchmark |
 | 3. Pi nightly | Every night, in m7 | `html-bench` medians and peak memory on a Pi 4, [charted](https://idealos.github.io/m7/metrics/) | Opens an m7 issue when a number moves more than 10% from its 7-night median |
 
