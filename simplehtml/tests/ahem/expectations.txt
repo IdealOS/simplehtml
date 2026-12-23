@@ -17,6 +17,7 @@ line-height-normal: pass
 lists: pass
 logical-properties: pass
 margin-collapse: pass
+max-height-clipped: pass
 media-query: pass
 table-align: pass
 table-auto: pass

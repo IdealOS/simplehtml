@@ -1618,6 +1618,10 @@ struct Engine<'a> {
     /// its content is (its `height` is given): what percentage heights in it
     /// are of. In any other block, they're `auto` (CSS 2.1 10.5).
     containing_height: Option<f32>,
+    /// Whether the box being laid out is in one that clips, with every box
+    /// between them as high as its content: there a `max-height` cuts a box short, as what
+    /// overflows it is cut off by the one around it.
+    in_clip: bool,
     /// The page's width: absolute boxes with no positioned ancestor are
     /// placed in the page (as wide as this, as high as what's laid out).
     page_width: f32,
@@ -2314,6 +2318,7 @@ impl<'a> Engine<'a> {
             absolutes: FxHashMap::default(),
             containing_width: 0.0,
             containing_height: None,
+            in_clip: false,
             page_width: 0.0,
             layered: false,
         }
@@ -2961,6 +2966,8 @@ impl<'a> Engine<'a> {
         let outer_width = std::mem::replace(&mut self.containing_width, cwid);
         let outer_height = self.containing_height;
         let clip = s.overflow_hidden;
+        let in_clip = self.in_clip;
+        self.in_clip = clip || (in_clip && given_height == Length::Auto);
         // The box's own paints (and its clip) go under its content; they're
         // held here and filled in once the height is known, so the content
         // needn't move to make room.
@@ -3061,11 +3068,12 @@ impl<'a> Engine<'a> {
             let want = h.min(hi).max(lo) + edges;
             height = if clip { want } else { height.max(want) };
         } else {
-            if clip {
+            if clip || in_clip {
                 height = height.min(hi + edges);
             }
             height = height.max(lo + edges);
         }
+        self.in_clip = in_clip;
         let rect = Rect { x, y, w, h: height };
         self.sink.boxes.push((id, rect, true));
         self.fill_box_paints(paint_start, under_n, Some(id), s, rect, opacity, true);
