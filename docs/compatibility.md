@@ -64,7 +64,7 @@ says everywhere else.
 | Blocks, inline text, `inline-block` | Yes | Yes | |
 | `float`, `clear` | Yes | Yes | |
 | Widths, heights, `min-` and `max-`, `box-sizing` | Yes | Yes | Lengths, percentages and `calc()`. Not `min-content` or `fit-content` |
-| `overflow` | Partly | Partly | Anything but `visible` clips. Nothing scrolls inside a page |
+| `overflow` | Partly | Partly | Anything but `visible` clips. Nothing scrolls inside a page. A `max-height` cuts a box short when it clips or a box around it does; elsewhere its content is never cut |
 | Flexbox | No | Partly | Not `order`, `align-content`, baseline alignment, wrapped columns or `wrap-reverse`. `inline-flex` is an inline block |
 | Grid | No | Partly | With `grid-template-areas`, `grid-template`, `grid-area` and named lines (`[name]`, outside `repeat()`). Not `order`, `dense`, column flow or subgrids |
 | `display: contents` | No | Partly | In a flex or grid container, its children are the container's items. Elsewhere it's an inline |
@@ -95,6 +95,7 @@ says everywhere else.
 | Colours | Partly | Partly | Names, hex, `rgb()` and `hsl()`. Not `oklch()` or `color-mix()` |
 | Background colours and pictures | Yes | Yes | |
 | Linear and radial gradients | No | Yes | Repeating ones too. Not conic |
+| Logical properties | Yes | Yes | `margin-`, `padding-`, `border-` and `inset-` with `inline`, `block` and their `-start` and `-end`; `inline-size`, `block-size` and their `min-` and `max-`; `border-start-start-radius` and the like. For horizontal writing only, by `direction`. `inset-` only where `position` is read |
 | Borders and rounded corners | Partly | Partly | `double`, `groove` and the like are drawn solid. Not `border-image` |
 | `box-shadow` | No | Yes | |
 | `opacity` | Yes | Yes | |

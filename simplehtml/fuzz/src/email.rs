@@ -28,7 +28,7 @@ const BLOCKS: [&str; 16] = [
 const INLINES: [&str; 12] = ["span", "a", "b", "i", "font", "sup", "sub", "code", "br", "img", "u", "small"];
 const CLASSES: [&str; 4] = ["a", "b", "c", "d"];
 
-const PROPERTIES: [&str; 49] = [
+const PROPERTIES: [&str; 55] = [
     "--a",
     "--b",
     "display",
@@ -54,6 +54,12 @@ const PROPERTIES: [&str; 49] = [
     "padding-top",
     "border",
     "border-left",
+    "padding-inline",
+    "margin-block",
+    "border-inline-start",
+    "border-block-width",
+    "inline-size",
+    "inset-inline",
     "border-collapse",
     "border-spacing",
     "font-size",

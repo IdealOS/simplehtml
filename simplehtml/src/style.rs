@@ -1878,10 +1878,49 @@ impl Style {
         !matches!(self.display, Display::Inline | Display::InlineBlock | Display::None)
     }
 
+    /// Applies a logical property (`padding-inline`, `inline-size`) as the
+    /// physical one or two it stands for ([`physical`]), and says whether
+    /// `name` was one.
+    fn apply_logical(&mut self, name: &str, v: &str, parent_size: f32, first_party: bool) -> bool {
+        let Some((first, second, split)) = physical(name, self.rtl) else { return false };
+        let set = |s: &mut Style, name: &str, v: &str| {
+            if first_party {
+                s.apply_first_party(name, v, parent_size)
+            } else {
+                s.apply(name, v, parent_size)
+            }
+        };
+        let Some(second) = second else {
+            set(self, &first, v);
+            return true;
+        };
+        // Two sides: a value for each, or one for both.
+        let (a, b) = if split {
+            let parts: Vec<&str> =
+                crate::css::split_outside(v, ' ').into_iter().filter(|p| !p.is_empty()).collect();
+            match parts[..] {
+                [one] => (one, one),
+                [a, b] => (a, b),
+                _ => return true,
+            }
+        } else {
+            (v, v)
+        };
+        set(self, &first, a);
+        set(self, &second, b);
+        true
+    }
+
     /// Applies one declaration. `parent_size` is the parent's font size, for
     /// `em` in `font-size` and for percentages of it. Unknown properties and
     /// values that don't parse change nothing.
     pub fn apply(&mut self, name: &str, value: &str, parent_size: f32) {
+        self.apply_as(name, value, parent_size, false);
+    }
+
+    /// [`Self::apply`], for a first-party or web page if `first_party`: a
+    /// logical property then sets what such a page may (`inset-inline`).
+    fn apply_as(&mut self, name: &str, value: &str, parent_size: f32, first_party: bool) {
         let v = value.trim();
         let lower = v.to_ascii_lowercase();
         let lower = lower.as_str();
@@ -2152,7 +2191,13 @@ impl Style {
                 },
             ),
             "direction" => self.rtl = lower == "rtl",
-            _ => self.apply_side(name, lower, v, size),
+            // A side's property, or else a logical one: looked for last,
+            // so the usual properties don't pay for the search.
+            _ => {
+                if !self.apply_side(name, lower, v, size) {
+                    self.apply_logical(name, v, parent_size, first_party);
+                }
+            }
         }
     }
 
@@ -2481,7 +2526,7 @@ impl Style {
                     }
                 }
             }
-            _ => self.apply(name, value, parent_size),
+            _ => self.apply_as(name, value, parent_size, true),
         }
     }
 
@@ -2512,6 +2557,13 @@ impl Style {
     /// Sets what property `name` (a longhand or a shorthand) decides to
     /// `from`'s values.
     pub fn take(&mut self, name: &str, from: &Style) {
+        if let Some((first, second, _)) = physical(name, self.rtl) {
+            self.take(&first, from);
+            if let Some(second) = second {
+                self.take(&second, from);
+            }
+            return;
+        }
         if self.extras.is_some() || from.extras.is_some() {
             self.take_extras(name, from);
         }
@@ -2627,20 +2679,23 @@ impl Style {
     }
 
     /// The per-side longhands: `margin-top`, `border-left-color`, ...
-    fn apply_side(&mut self, name: &str, lower: &str, original: &str, size: f32) {
+    /// A side's margin, padding or border; false if `name` isn't one.
+    fn apply_side(&mut self, name: &str, lower: &str, original: &str, size: f32) -> bool {
         let rtl = self.rtl;
         let side = |s: &str| side_index(s, rtl);
         if let Some(rest) = name.strip_prefix("margin-") {
-            if let (Some(i), Some(l)) = (side(rest), length(lower, size)) {
+            let Some(i) = side(rest) else { return false };
+            if let Some(l) = length(lower, size) {
                 self.margin[i] = l;
             }
         } else if let Some(rest) = name.strip_prefix("padding-") {
-            if let (Some(i), Some(l)) = (side(rest), length(lower, size)) {
+            let Some(i) = side(rest) else { return false };
+            if let Some(l) = length(lower, size) {
                 self.padding[i] = nonnegative(l);
             }
         } else if let Some(rest) = name.strip_prefix("border-") {
             let (s, part) = rest.split_once('-').unwrap_or((rest, ""));
-            let Some(i) = side(s) else { return };
+            let Some(i) = side(s) else { return false };
             match part {
                 "" => {
                     if let Some(b) = border(lower, size) {
@@ -2656,7 +2711,10 @@ impl Style {
                 }
                 _ => {}
             }
+        } else {
+            return false;
         }
+        true
     }
 
     /// `font: [style] [weight] size[/line-height] family`.
@@ -2790,6 +2848,9 @@ pub fn known_property(name: &str) -> bool {
     if PROPERTIES.contains(&name) {
         return true;
     }
+    if let Some((first, _, _)) = physical(name, false) {
+        return known_property(&first) || UNREAD_COUNTED.contains(&first.as_str());
+    }
     if let Some(side) = name.strip_prefix("margin-").or_else(|| name.strip_prefix("padding-")) {
         return SIDES.contains(&side) || matches!(side, "inline-start" | "inline-end");
     }
@@ -2816,6 +2877,91 @@ fn side_index(s: &str, rtl: bool) -> Option<usize> {
         "inline-end" => Some(if rtl { 3 } else { 1 }),
         _ => None,
     }
+}
+
+/// The physical property, or the two, that a logical one (`padding-inline`,
+/// `margin-block-start`, `inline-size`, `inset-inline-end`,
+/// `border-start-end-radius`) sets, in a horizontal writing mode going right
+/// to left (`rtl`) or not. With two, whether the value has one for each
+/// (`padding-inline: 1px 2px`) or is given to both whole (`border-inline`).
+/// `margin-` and `padding-inline-start` and `-end` are sides already
+/// ([`side_index`]).
+pub(crate) fn physical(name: &str, rtl: bool) -> Option<(String, Option<String>, bool)> {
+    // Asked of every declaration, and nearly none is one: one pass over the
+    // name for `block`'s k, `inl`, `-sta` or `-end` settles most.
+    let b = name.as_bytes();
+    let maybe = (0..b.len()).any(|i| match b[i] {
+        b'k' => true,
+        b'i' => b[i + 1..].starts_with(b"nl"),
+        b'-' => b[i + 1..].starts_with(b"sta") || b[i + 1..].starts_with(b"end"),
+        _ => false,
+    });
+    if !maybe
+        || (!name.contains("inline")
+            && !name.contains("block")
+            && !name.contains("-start-")
+            && !name.contains("-end-"))
+    {
+        return None;
+    }
+    let (start, end) = if rtl { ("right", "left") } else { ("left", "right") };
+    // A logical side, or both of an axis.
+    let sides = |s: &str| -> Option<(&'static str, Option<&'static str>)> {
+        Some(match s {
+            "inline-start" => (start, None),
+            "inline-end" => (end, None),
+            "block-start" => ("top", None),
+            "block-end" => ("bottom", None),
+            "inline" => (start, Some(end)),
+            "block" => ("top", Some("bottom")),
+            _ => return None,
+        })
+    };
+    let one = |n: &str| Some((n.to_string(), None, false));
+    let corner = |ltr: &str, other: &str| one(if rtl { other } else { ltr });
+    match name {
+        "inline-size" => return one("width"),
+        "block-size" => return one("height"),
+        "min-inline-size" => return one("min-width"),
+        "max-inline-size" => return one("max-width"),
+        "min-block-size" => return one("min-height"),
+        "max-block-size" => return one("max-height"),
+        "overflow-inline" => return one("overflow-x"),
+        "overflow-block" => return one("overflow-y"),
+        "border-start-start-radius" => return corner("border-top-left-radius", "border-top-right-radius"),
+        "border-start-end-radius" => return corner("border-top-right-radius", "border-top-left-radius"),
+        "border-end-start-radius" => {
+            return corner("border-bottom-left-radius", "border-bottom-right-radius");
+        }
+        "border-end-end-radius" => return corner("border-bottom-right-radius", "border-bottom-left-radius"),
+        _ => {}
+    }
+    if let Some(rest) = name.strip_prefix("inset-") {
+        let (a, b) = sides(rest)?;
+        return Some((a.to_string(), b.map(str::to_string), true));
+    }
+    for prefix in ["margin-", "padding-"] {
+        if let Some(rest) = name.strip_prefix(prefix) {
+            // `inline-start` and `inline-end` are read as sides.
+            if matches!(rest, "inline-start" | "inline-end") {
+                return None;
+            }
+            let (a, b) = sides(rest)?;
+            return Some((format!("{prefix}{a}"), b.map(|b| format!("{prefix}{b}")), true));
+        }
+    }
+    if let Some(rest) = name.strip_prefix("border-") {
+        // `border-inline-start-width`: the side, then what of it.
+        let (side, part) = ["-width", "-style", "-color"]
+            .iter()
+            .find_map(|p| rest.strip_suffix(p).map(|s| (s, *p)))
+            .unwrap_or((rest, ""));
+        let (a, b) = sides(side)?;
+        // `border-inline-width: 1px 2px` has a value a side; `border-inline:
+        // 1px solid` is all for both.
+        return Some((format!("border-{a}{part}"), b.map(|b| format!("border-{b}{part}")), !part.is_empty()));
+    }
+    None
 }
 
 /// A CSS-wide keyword, which any property takes: see [`Style::apply_wide`].
@@ -4035,6 +4181,44 @@ pub fn text_align_attr(v: &str) -> Option<TextAlign> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn logical_properties_set_the_physical_ones() {
+        let s = styled(&[("padding-inline", "10px 30px"), ("margin-block", "4px"), ("inline-size", "200px")]);
+        assert_eq!((s.padding[3], s.padding[1]), (Length::Px(10.0), Length::Px(30.0)));
+        assert_eq!(
+            (s.margin[0], s.margin[2], s.width),
+            (Length::Px(4.0), Length::Px(4.0), Length::Px(200.0))
+        );
+        // Right to left, the start is the right. `direction` is applied first.
+        let s = styled(&[
+            ("direction", "rtl"),
+            ("padding-inline", "10px 30px"),
+            ("border-inline-start", "2px solid"),
+        ]);
+        assert_eq!((s.padding[1], s.padding[3]), (Length::Px(10.0), Length::Px(30.0)));
+        assert_eq!((s.border[1].used_width(), s.border[3].used_width()), (2.0, 0.0));
+        // A value a side, or all of it for both.
+        let s = styled(&[
+            ("border-block", "3px solid"),
+            ("border-inline-width", "1px 5px"),
+            ("border-inline-style", "solid"),
+        ]);
+        assert_eq!([0, 1, 2, 3].map(|i| s.border[i].used_width()), [3.0, 5.0, 3.0, 1.0]);
+        // Three values are too many, and change nothing.
+        assert_eq!(styled(&[("padding-inline", "1px 2px 3px")]).padding, Style::default().padding);
+        for name in [
+            "margin-inline",
+            "padding-block-end",
+            "border-block-start-color",
+            "max-block-size",
+            "border-end-end-radius",
+        ] {
+            assert!(known_property(name), "{name}");
+        }
+        assert!(!known_property("margin-inline-middle") && !known_property("border-inline-shape"));
+        assert_eq!(physical("width", false), None);
+    }
+
     #[test]
     fn radii_print_short_and_never_alike() {
         use Length::{Percent, Px};
