@@ -325,3 +325,4 @@
 "grid-area:a"
 "display:contents"
 "span "
+"background:url(a),linear-gradient(red,blue) no-repeat"

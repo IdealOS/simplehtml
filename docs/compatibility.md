@@ -93,7 +93,7 @@ says everywhere else.
 | Feature | Untrusted | First-party | Notes |
 |---|---|---|---|
 | Colours | Partly | Partly | Names, hex, `rgb()` and `hsl()`. Not `oklch()` or `color-mix()` |
-| Background colours and pictures | Yes | Yes | |
+| Background colours and pictures | Yes | Yes | Of a background's layers, the first picture is drawn, with the colour |
 | Linear and radial gradients | No | Yes | Repeating ones too. Not conic |
 | Borders and rounded corners | Partly | Partly | `double`, `groove` and the like are drawn solid. Not `border-image` |
 | `box-shadow` | No | Yes | |

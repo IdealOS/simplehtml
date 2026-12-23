@@ -1919,7 +1919,10 @@ impl Style {
                 }
                 // The shorthand sets the picture's properties too, to their
                 // initial values where it doesn't give them.
-                self.background_image = tokens(v).any(|t| url_of(t).is_some());
+                // Of its layers, the picture's is the one read: one picture
+                // is drawn, the first there is.
+                let lower = picture_layer(lower);
+                self.background_image = tokens(lower).any(|t| url_of(t).is_some());
                 // `position / size`: the slash outside `url(…)`, which may
                 // have slashes of its own.
                 let (mut at, mut sized) = (Vec::new(), String::new());
@@ -1944,14 +1947,21 @@ impl Style {
                 self.background_size =
                     background_size(&sized, |t: &str| dimension(t, size)).unwrap_or(BackgroundSize::Auto);
             }
-            "background-image" => self.background_image = tokens(v).any(|t| url_of(t).is_some()),
-            "background-repeat" => set(&mut self.background_repeat, tokens(lower).find_map(repeat)),
-            "background-position" => {
-                set(&mut self.background_position, position(tokens(lower), |t: &str| length(t, size)))
+            "background-image" => {
+                self.background_image = tokens(picture_layer(v)).any(|t| url_of(t).is_some())
             }
-            "background-size" => {
-                set(&mut self.background_size, background_size(lower, |t: &str| dimension(t, size)))
+            // The first layer's, for these three.
+            "background-repeat" => {
+                set(&mut self.background_repeat, tokens(first_layer(lower)).find_map(repeat))
             }
+            "background-position" => set(
+                &mut self.background_position,
+                position(tokens(first_layer(lower)), |t: &str| length(t, size)),
+            ),
+            "background-size" => set(
+                &mut self.background_size,
+                background_size(first_layer(lower), |t: &str| dimension(t, size)),
+            ),
             "font-family" => self.family = family(lower),
             "font-size" => set(&mut self.font_size, font_size(lower, parent_size)),
             "font-weight" => {
@@ -3503,9 +3513,21 @@ pub fn background_url<'v>(name: &str, value: &'v str) -> Option<Option<&'v str>>
         matches!(v.trim().to_ascii_lowercase().as_str(), "inherit" | "initial" | "unset" | "revert")
     };
     match name {
-        "background" | "background-image" if !keeps(value) => Some(tokens(value).find_map(url_of)),
+        "background" | "background-image" if !keeps(value) => {
+            Some(tokens(picture_layer(value)).find_map(url_of))
+        }
         _ => None,
     }
+}
+
+/// Of a background value's comma-separated layers, the first with a picture
+/// (`url(…)`), or the first if none has.
+fn picture_layer(value: &str) -> &str {
+    split_commas(value).find(|l| tokens(l).any(|t| url_of(t).is_some())).unwrap_or_else(|| first_layer(value))
+}
+
+fn first_layer(value: &str) -> &str {
+    split_commas(value).next().unwrap_or(value)
 }
 
 /// The keywords a `background` shorthand may give besides a colour and a
@@ -4199,6 +4221,28 @@ mod tests {
         }
         s.finish();
         s
+    }
+
+    #[test]
+    fn a_background_in_layers_gives_its_first_picture() {
+        // Hacker News's vote arrow.
+        let arrow = "url(\"triangle.svg\"), linear-gradient(transparent, transparent) no-repeat";
+        assert_eq!(background_url("background", arrow), Some(Some("triangle.svg")));
+        let s = styled(&[("background", arrow), ("background-size", "10px, auto")]);
+        assert!(s.background_image);
+        assert_eq!(s.background_repeat, [true; 2], "the gradient's no-repeat isn't the picture's");
+        assert_eq!(s.background_size, BackgroundSize::Size(Length::Px(10.0), Length::Auto));
+        // The picture's layer gives its place, wherever it is among them.
+        let under = "linear-gradient(red, blue), url(a.png) no-repeat 5px 7px / 20px, #123456";
+        assert_eq!(background_url("background-image", under), Some(Some("a.png")));
+        let s = styled(&[("background", under)]);
+        assert!(s.background_image);
+        assert_eq!((s.background_repeat, s.background), ([false; 2], color::parse("#123456").unwrap()));
+        assert_eq!(s.background_position, [Length::Px(5.0), Length::Px(7.0)]);
+        // No picture: the first layer's, as before.
+        let s = styled(&[("background", "linear-gradient(red, blue) no-repeat, none")]);
+        assert_eq!((s.background_image, s.background_repeat), (false, [false; 2]));
+        assert_eq!(background_url("background", "linear-gradient(red, blue), none"), Some(None));
     }
 
     #[test]
