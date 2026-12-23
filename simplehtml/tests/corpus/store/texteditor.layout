@@ -1,6 +1,6 @@
 == 360px
-size 360x843
-fill 0,0 360x843 [245, 245, 247, 255]
+size 360x868
+fill 0,0 360x868 [245, 245, 247, 255]
 fill 24,24 312x260 [255, 255, 255, 255]
 fill 132,44 96x96 [208, 228, 255, 255]
 image 132,44 96x96 node 3
@@ -18,15 +18,15 @@ fill 24,490 312x160 [255, 255, 255, 255]
 text 44,531 20px "Liru'z zir"
 text 44,568 15px "Kucodod 62.4"
 text 44,607 16px "Biw godok."
-fill 24,666 312x153 [255, 255, 255, 255]
+fill 24,666 312x177 [255, 255, 255, 255]
 text 44,708 20px "Jojorub"
 text 44,748 16px "Jizigof"
-text 132,748 16px "LEJ-3.4-li-lujes"
-text 44,786 16px "Vimakohusu"
-fill 134,770 66x24 [232, 232, 237, 255]
-text 144,785 13px "Hugocoh"
-fill 212,770 85x24 [232, 232, 237, 255]
-text 222,785 13px "SisiFowebo"
+text 153,748 16px "LEJ-3.4-li-lujes"
+text 44,798 16px "Vimakohusu"
+fill 155,770 66x24 [232, 232, 237, 255]
+text 165,785 13px "Hugocoh"
+fill 155,794 85x24 [232, 232, 237, 255]
+text 165,810 13px "SisiFowebo"
 fill 44,724 272x1 [232, 232, 237, 255]
 fill 44,762 272x1 [232, 232, 237, 255]
 link 0 152,237 56x19 132,229 96x35
@@ -52,12 +52,12 @@ text 44,482 16px "Biw godok."
 fill 24,542 552x153 [255, 255, 255, 255]
 text 44,583 20px "Jojorub"
 text 44,624 16px "Jizigof"
-text 210,624 16px "LEJ-3.4-li-lujes"
+text 249,624 16px "LEJ-3.4-li-lujes"
 text 44,661 16px "Vimakohusu"
-fill 212,645 66x24 [232, 232, 237, 255]
-text 222,660 13px "Hugocoh"
-fill 290,645 85x24 [232, 232, 237, 255]
-text 300,660 13px "SisiFowebo"
+fill 251,645 66x24 [232, 232, 237, 255]
+text 261,660 13px "Hugocoh"
+fill 328,645 85x24 [232, 232, 237, 255]
+text 338,660 13px "SisiFowebo"
 fill 44,600 512x1 [232, 232, 237, 255]
 fill 44,637 512x1 [232, 232, 237, 255]
 link 0 176,136 56x19 156,128 96x35
@@ -82,12 +82,12 @@ text 90,458 16px "Biw godok."
 fill 70,518 760x153 [255, 255, 255, 255]
 text 90,559 20px "Jojorub"
 text 90,600 16px "Jizigof"
-text 324,600 16px "LEJ-3.4-li-lujes"
+text 378,600 16px "LEJ-3.4-li-lujes"
 text 90,637 16px "Vimakohusu"
-fill 326,621 66x24 [232, 232, 237, 255]
-text 336,636 13px "Hugocoh"
-fill 403,621 85x24 [232, 232, 237, 255]
-text 413,636 13px "SisiFowebo"
+fill 380,621 66x24 [232, 232, 237, 255]
+text 390,636 13px "Hugocoh"
+fill 458,621 85x24 [232, 232, 237, 255]
+text 468,636 13px "SisiFowebo"
 fill 90,576 720x1 [232, 232, 237, 255]
 fill 90,613 720x1 [232, 232, 237, 255]
 link 0 222,136 56x19 202,128 96x35

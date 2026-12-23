@@ -126,12 +126,12 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
       LayoutTable Table {width Percent(100.0), border-box}
         Generic TableRowGroup {valign Middle}
           Presentation TableRow
-            Presentation cell 1x1 TableCell {padding [Px(6.0), Px(0.0), Px(6.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0], valign Middle}
+            Presentation cell 1x1 TableCell {color #6e6e73, width Percent(40.0), padding [Px(6.0), Px(0.0), Px(6.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0], valign Middle}
               "Nifubur"
             Presentation cell 1x1 TableCell {padding [Px(6.0), Px(0.0), Px(6.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0], valign Middle}
               "CEJ-3.2-ze-lenes"
           Presentation TableRow
-            Presentation cell 1x1 TableCell {padding [Px(6.0), Px(0.0), Px(6.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0], valign Middle}
+            Presentation cell 1x1 TableCell {color #6e6e73, width Percent(40.0), padding [Px(6.0), Px(0.0), Px(6.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0], valign Middle}
               "Gehehenowi"
             Presentation cell 1x1 TableCell {padding [Px(6.0), Px(0.0), Px(6.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0], valign Middle}
               Generic InlineBlock {bg #e8e8ed, size 13, margin [Px(2.0), Px(2.0), Px(2.0), Px(2.0)], padding [Px(2.0), Px(10.0), Px(2.0), Px(10.0)]}
@@ -263,12 +263,12 @@ Document Block {color #1d1d1f, bg #f5f5f7, Sans}
       LayoutTable Table {width Percent(100.0), border-box}
         Generic TableRowGroup {valign Middle}
           Presentation TableRow
-            Presentation cell 1x1 TableCell {padding [Px(6.0), Px(0.0), Px(6.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0], valign Middle}
+            Presentation cell 1x1 TableCell {color #6e6e73, width Percent(40.0), padding [Px(6.0), Px(0.0), Px(6.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0], valign Middle}
               "Nifubur"
             Presentation cell 1x1 TableCell {padding [Px(6.0), Px(0.0), Px(6.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0], valign Middle}
               "CEJ-3.2-ze-lenes"
           Presentation TableRow
-            Presentation cell 1x1 TableCell {padding [Px(6.0), Px(0.0), Px(6.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0], valign Middle}
+            Presentation cell 1x1 TableCell {color #6e6e73, width Percent(40.0), padding [Px(6.0), Px(0.0), Px(6.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0], valign Middle}
               "Gehehenowi"
             Presentation cell 1x1 TableCell {padding [Px(6.0), Px(0.0), Px(6.0), Px(0.0)], border [1.0, 0.0, 0.0, 0.0], valign Middle}
               Generic InlineBlock {bg #e8e8ed, size 13, margin [Px(2.0), Px(2.0), Px(2.0), Px(2.0)], padding [Px(2.0), Px(10.0), Px(2.0), Px(10.0)]}

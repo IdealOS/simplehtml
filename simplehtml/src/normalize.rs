@@ -16,8 +16,9 @@ use rustc_hash::{FxHashMap, FxHasher};
 
 use html5ever::{LocalName, local_name};
 
-use crate::css::{self, Media, Rule, Selector};
+use crate::css::{self, Media, Rule};
 use crate::dom::{DOCUMENT, Data, Dom};
+use crate::selector::{self, Matcher, Page, Selector};
 use crate::srcset;
 use crate::style::{self, Display, Length, Style, TextAlign, WhiteSpace};
 use crate::tree::{
@@ -114,7 +115,7 @@ pub fn normalize_census(html: &str, limits: &Limits) -> (Doc, Census) {
     let dom = Dom::parse(html);
     let mut rules = Vec::new();
     collect_sheets(&dom, DOCUMENT, Profile::Untrusted, &mut rules);
-    let bands = bands(&rules, limits.bands);
+    let bands = bands(&dom, &rules, limits.bands);
     let mut b = Builder::new(&dom, rules, bands, limits);
     b.counting = Some(std::cell::RefCell::new(Counting::default()));
     b.build();
@@ -170,7 +171,7 @@ fn normalize_inner(html: &str, base: Option<&str>, profile: Profile, limits: &Li
     let mut rules = Vec::new();
     let bands = tracing::info_span!("normalize.style_sheets").in_scope(|| {
         collect_sheets(&dom, DOCUMENT, profile, &mut rules);
-        bands(&rules, limits.bands)
+        bands(&dom, &rules, limits.bands)
     });
     let mut b = Builder::new(&dom, rules, bands, limits);
     b.profile = profile;
@@ -232,7 +233,9 @@ fn collect_sheets(dom: &Dom, root: usize, profile: Profile, rules: &mut Vec<Rule
             dom.text(i, &mut text);
             // Only a first-party page changes with the pointer and the
             // focus: in others, `:hover` and `:focus` can never match.
-            css::parse_sheet_with_states(&text, rules, profile == Profile::FirstParty);
+            let uses =
+                css::Uses { states: profile == Profile::FirstParty, page_styles: profile.page_styles() };
+            css::parse_sheet_with(&text, rules, uses);
         }
     }
 }
@@ -250,17 +253,27 @@ fn in_untrusted(dom: &Dom, mut i: usize) -> bool {
 
 /// Where the width bands start: 0, then each width at which a media rule
 /// starts or stops applying, the most used first when there are too many.
-fn bands(rules: &[Rule], max: usize) -> Vec<u32> {
-    let mut uses: HashMap<u32, usize> = HashMap::new();
-    for media in rules.iter().filter_map(|r| r.media.as_ref()) {
-        for &(lo, hi) in &media.0 {
-            if lo > 0 {
-                *uses.entry(lo).or_default() += 1;
-            }
-            if hi < u32::MAX {
-                *uses.entry(hi.saturating_add(1)).or_default() += 1;
+fn bands(dom: &Dom, rules: &[Rule], max: usize) -> Vec<u32> {
+    let widths = |keep: &dyn Fn(&Rule) -> bool| {
+        let mut uses: HashMap<u32, usize> = HashMap::new();
+        for media in rules.iter().filter(|r| keep(r)).filter_map(|r| r.media.as_ref()) {
+            for &(lo, hi) in &media.0 {
+                if lo > 0 {
+                    *uses.entry(lo).or_default() += 1;
+                }
+                if hi < u32::MAX {
+                    *uses.entry(hi.saturating_add(1)).or_default() += 1;
+                }
             }
         }
+        uses
+    };
+    let mut uses = widths(&|_| true);
+    if uses.len() >= max {
+        // Too many: only those of rules for something in the page, not for
+        // what a mail program or a script puts there.
+        let names = names_of(dom);
+        uses = widths(&|r| r.selectors.iter().any(|s| s.names().all(|n| names.contains(&n))));
     }
     let mut starts: Vec<(u32, usize)> = uses.into_iter().collect();
     starts.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
@@ -275,6 +288,18 @@ fn bands(rules: &[Rule], max: usize) -> Vec<u32> {
     }
     out.sort_unstable();
     out
+}
+
+/// The tags, ids and classes in a page, as [`Selector::names`] gives them.
+fn names_of(dom: &Dom) -> std::collections::HashSet<(u8, &str)> {
+    let mut names = std::collections::HashSet::new();
+    for i in dom.descendants(DOCUMENT) {
+        let Some(tag) = dom.tag(i) else { continue };
+        names.insert((b't', &**tag));
+        names.extend(dom.attr(i, "id").map(|id| (b'#', id)));
+        names.extend(dom.attr(i, "class").unwrap_or("").split_ascii_whitespace().map(|c| (b'.', c)));
+    }
+    names
 }
 
 /// A declaration on its way through the cascade.
@@ -431,7 +456,7 @@ struct Builder<'a> {
     /// Rules by the key of their selectors' last compounds.
     index: RuleIndex,
     /// For each DOM node whose ancestors' bits have been worked out (see
-    /// [`css::key_bit`]), those bits: an element's are its parent's and the
+    /// [`selector::key_bit`]), those bits: an element's are its parent's and the
     /// parent's own, so each is worked out once, not by walking every
     /// ancestor of every element.
     above: std::cell::RefCell<Vec<Option<u64>>>,
@@ -444,6 +469,7 @@ struct Builder<'a> {
     /// Full selector matches left: a page built to make matching slow stops
     /// being styled by its sheets rather than taking the worker's time.
     budget: std::cell::Cell<u32>,
+    matcher: Matcher,
     bands: Vec<u32>,
     limits: &'a Limits,
     nodes: Vec<Node>,
@@ -519,6 +545,7 @@ impl<'a> Builder<'a> {
             shared: std::cell::RefCell::new(FxHashMap::default()),
             computed_shared: std::cell::Cell::new(None),
             budget: std::cell::Cell::new(MATCH_BUDGET),
+            matcher: Matcher::default(),
             bands,
             limits,
             // As deep as elements may nest, so it never grows.
@@ -677,7 +704,7 @@ impl<'a> Builder<'a> {
             }
         }
         // The compounds that ask for a state, and the elements they match.
-        let compounds: Vec<&css::Compound> = self
+        let compounds: Vec<&selector::Compound> = self
             .rules
             .iter()
             .flat_map(|r| &r.selectors)
@@ -687,12 +714,14 @@ impl<'a> Builder<'a> {
             .collect();
         let root_vars = self.vars.clone();
         let mut triggers: Vec<(usize, NodeId, State)> = Vec::new();
+        let parent = |i: usize| dom.nodes[i].parent;
+        let page = Page { dom, matcher: &self.matcher, parent: &parent, state: &|_| 0 };
         for &(el, node) in &self.elements {
             if node == 0 || self.nodes[node as usize].untrusted {
                 continue;
             }
-            for (bit, state) in [(css::HOVER, State::Hover), (css::FOCUS, State::Focus)] {
-                if compounds.iter().any(|c| c.states & bit != 0 && c.matches_ignoring_state(dom, el)) {
+            for (bit, state) in [(selector::HOVER, State::Hover), (selector::FOCUS, State::Focus)] {
+                if compounds.iter().any(|c| c.states & bit != 0 && c.matches_ignoring_state(&page, el)) {
                     triggers.push((el, node, state));
                 }
             }
@@ -1936,9 +1965,10 @@ impl<'a> Builder<'a> {
         let hovered = self.hovered.borrow();
         let focused = self.focused.get();
         let state = |el: usize| {
-            (if hovered.contains(&el) { css::HOVER } else { 0 })
-                | (if focused == Some(el) { css::FOCUS } else { 0 })
+            (if hovered.contains(&el) { selector::HOVER } else { 0 })
+                | (if focused == Some(el) { selector::FOCUS } else { 0 })
         };
+        let page = Page { dom, matcher: &self.matcher, parent, state: &state };
         let mut best: Vec<(usize, u32)> = Vec::new();
         for list in lists {
             for &(ri, si, need) in list {
@@ -1951,7 +1981,7 @@ impl<'a> Builder<'a> {
                 }
                 self.budget.set(left - 1);
                 let sel = &self.rules[ri].selectors[si];
-                if sel.matches(dom, i, parent, &state) {
+                if sel.matches(&page, i) {
                     best.push((ri, sel.specificity()));
                 }
             }
@@ -1968,13 +1998,13 @@ impl<'a> Builder<'a> {
         let own = |p: usize| {
             let mut bits = 0u64;
             if let Some(t) = dom.tag(p) {
-                bits |= css::key_bit(b't', t);
+                bits |= selector::key_bit(b't', t);
             }
             if let Some(id) = dom.attr(p, "id") {
-                bits |= css::key_bit(b'#', id);
+                bits |= selector::key_bit(b'#', id);
             }
             for c in dom.attr(p, "class").unwrap_or("").split_ascii_whitespace().take(32) {
-                bits |= css::key_bit(b'.', c);
+                bits |= selector::key_bit(b'.', c);
             }
             bits
         };

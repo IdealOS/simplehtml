@@ -2,17 +2,13 @@
 //! selectors and declarations, and the `@media` conditions email uses to switch
 //! layouts on narrow screens.
 //!
-//! Selectors: type, `*`, `.class`, `#id`, `[attr]` and `[attr=value]`,
-//! combined with descendant (` `) and child (`>`) combinators, and the
-//! states `:hover` and `:focus` (`:focus-visible` is taken as `:focus`),
-//! which only first-party pages use. `:root` is the `html` element. `:link` and `:any-link` are taken as
-//! `[href]`; `:visited` never matches, as no page may learn where its reader
-//! has been. A selector with anything else (other
-//! pseudo-classes, sibling combinators) can never match here, so it is
-//! dropped, and a rule left with no selectors is dropped.
+//! A selector that can never match here (see [`crate::selector`]) is dropped,
+//! and a rule left with no selectors is dropped. `@supports` asks what this
+//! can draw, so a page's plainer rules are used where it can't.
 //! Mistakes leave out only what they're in, as CSS's error recovery does.
 
-use crate::dom::{DOCUMENT, Dom};
+use crate::selector::{Selector, parse_selector};
+use crate::style;
 use crate::values::Needs;
 
 /// One declaration: `name: value [!important]`, the name lower case.
@@ -46,202 +42,40 @@ pub struct Rule {
     pub media: Option<Media>,
 }
 
-/// A selector: compounds from left to right, each with the combinator that
-/// joins it to the one before (the first one's is unused).
-#[derive(Clone, Debug, PartialEq)]
-pub struct Selector {
-    pub parts: Vec<(Combinator, Compound)>,
-}
-
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Combinator {
-    Descendant,
-    Child,
-}
-
-#[derive(Clone, Debug, Default, PartialEq)]
-pub struct Compound {
-    /// Lower case; `None` for `*` or no type.
-    pub tag: Option<String>,
-    pub id: Option<String>,
-    pub classes: Vec<String>,
-    /// Attribute name (lower case) and the value it must equal, if any.
-    pub attrs: Vec<(String, Option<String>)>,
-    /// What else it must be.
-    pub pseudos: Vec<Pseudo>,
-    /// The states it must be in: [`HOVER`] and [`FOCUS`] bits.
-    pub states: u8,
-}
-
-/// A pseudo-class that depends on where an element is in the page.
-#[derive(Clone, Debug, PartialEq)]
-pub enum Pseudo {
-    /// `:root`: the `html` element.
-    Root,
-}
-
-impl Pseudo {
-    fn matches(&self, dom: &Dom, el: usize) -> bool {
-        match self {
-            Pseudo::Root => dom.nodes[el].parent == Some(DOCUMENT),
-        }
-    }
-}
-
-/// `:hover`: the pointer is over the element, or over something in it.
-pub const HOVER: u8 = 1;
-/// `:focus`: the element has the keyboard's focus.
-pub const FOCUS: u8 = 2;
-
-impl Compound {
-    /// Whether element `el` matches it, whatever state it's in.
-    pub fn matches_ignoring_state(&self, dom: &Dom, el: usize) -> bool {
-        compound_matches(dom, el, self, &|_| self.states)
-    }
-}
-
 /// The most rules kept from one document's sheets, and the most selectors in a rule.
 const MAX_RULES: usize = 4000;
 const MAX_SELECTORS: usize = 64;
-/// Compounds in one selector: deeper ones are dropped (they'd be slow to match).
-const MAX_COMPOUNDS: usize = 8;
-
-/// One bit standing for an id, class or tag, for [`Selector::ancestor_bits`].
-pub fn key_bit(kind: u8, name: &str) -> u64 {
-    // FNV-1a: small, and good enough to spread names over 64 bits.
-    let mut h: u64 = 0xcbf2_9ce4_8422_2325 ^ kind as u64;
-    for b in name.bytes() {
-        h = (h ^ b as u64).wrapping_mul(0x100_0000_01b3);
-    }
-    1 << (h % 64)
+/// What a page's rules may use.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Uses {
+    /// `:hover` and `:focus` selectors (in a first-party page), which
+    /// otherwise can't match.
+    pub states: bool,
+    /// Flexbox, grid and the rest of [`style::Style::apply_first_party`].
+    pub page_styles: bool,
 }
 
-impl Selector {
-    /// Bits for the ids, classes and tags its ancestors must have. An element
-    /// whose ancestors' bits don't cover these can't match, which spares
-    /// walking up the tree for most rules.
-    pub fn ancestor_bits(&self) -> u64 {
-        let mut bits = 0;
-        for (_, c) in &self.parts[..self.parts.len().saturating_sub(1)] {
-            if let Some(t) = &c.tag {
-                bits |= key_bit(b't', t);
-            }
-            if let Some(id) = &c.id {
-                bits |= key_bit(b'#', id);
-            }
-            for class in &c.classes {
-                bits |= key_bit(b'.', class);
-            }
-        }
-        bits
-    }
-
-    /// Specificity as one number that orders as CSS's (ids, classes, types) does.
-    pub fn specificity(&self) -> u32 {
-        let (mut a, mut b, mut c) = (0u32, 0u32, 0u32);
-        for (_, p) in &self.parts {
-            a += p.id.is_some() as u32;
-            let states = p.states.count_ones() as usize;
-            b += (p.classes.len() + p.attrs.len() + p.pseudos.len() + states) as u32;
-            c += p.tag.is_some() as u32;
-        }
-        a.min(99) * 10_000 + b.min(99) * 100 + c.min(99)
-    }
-
-    /// Whether element `el` matches. `parents` walks up from an element;
-    /// `state` gives the states an element is in.
-    pub fn matches(
-        &self,
-        dom: &Dom,
-        el: usize,
-        parent: &dyn Fn(usize) -> Option<usize>,
-        state: &dyn Fn(usize) -> u8,
-    ) -> bool {
-        let Some(((_, last), rest)) = self.parts.split_last() else { return false };
-        if !compound_matches(dom, el, last, state) {
-            return false;
-        }
-        // Each part's combinator says how it joins to the part before it.
-        let join = self.parts.last().map(|p| p.0).unwrap_or(Combinator::Descendant);
-        match_rest(dom, el, rest, join, parent, state)
-    }
-
-    /// The states any of its compounds asks for.
-    pub fn states(&self) -> u8 {
-        self.parts.iter().fold(0, |s, (_, c)| s | c.states)
-    }
-}
-
-/// Matches `rest` (the compounds left of the one `el` matched) against `el`'s
-/// ancestors; `join` is the combinator between `rest`'s last compound and `el`.
-fn match_rest(
-    dom: &Dom,
-    el: usize,
-    rest: &[(Combinator, Compound)],
-    join: Combinator,
-    parent: &dyn Fn(usize) -> Option<usize>,
-    state: &dyn Fn(usize) -> u8,
-) -> bool {
-    let Some(((next_join, want), before)) = rest.split_last() else { return true };
-    let mut up = parent(el);
-    while let Some(p) = up {
-        if compound_matches(dom, p, want, state) && match_rest(dom, p, before, *next_join, parent, state) {
-            return true;
-        }
-        if join == Combinator::Child {
-            return false;
-        }
-        up = parent(p);
-    }
-    false
-}
-
-fn compound_matches(dom: &Dom, el: usize, c: &Compound, state: &dyn Fn(usize) -> u8) -> bool {
-    if c.states != 0 && c.states & !state(el) != 0 {
-        return false;
-    }
-    if let Some(tag) = &c.tag {
-        match dom.tag(el) {
-            Some(t) if &**t == tag.as_str() => {}
-            _ => return false,
-        }
-    } else if dom.tag(el).is_none() {
-        return false;
-    }
-    if let Some(id) = &c.id
-        && dom.attr(el, "id") != Some(id.as_str())
-    {
-        return false;
-    }
-    if !c.classes.is_empty() {
-        let have = dom.attr(el, "class").unwrap_or("");
-        if !c.classes.iter().all(|want| have.split_ascii_whitespace().any(|h| h == want)) {
-            return false;
-        }
-    }
-    c.attrs.iter().all(|(name, value)| match (dom.attr(el, name), value) {
-        (None, _) => false,
-        (Some(_), None) => true,
-        (Some(have), Some(want)) => have == want,
-    }) && c.pseudos.iter().all(|p| p.matches(dom, el))
-}
-
-/// Parses a style sheet. Its `:hover` and `:focus` selectors are dropped,
-/// as they can't match: see [`parse_sheet_with_states`].
+/// Parses a style sheet of a page that's neither first-party nor a web page.
 #[cfg(test)]
 pub fn parse_sheet(css: &str, rules: &mut Vec<Rule>) {
-    parse_sheet_with_states(css, rules, false);
+    parse_sheet_with(css, rules, Uses::default());
 }
 
-/// Parses a style sheet, keeping `:hover` and `:focus` selectors when
-/// `states` (in a first-party page).
-pub fn parse_sheet_with_states(css: &str, rules: &mut Vec<Rule>, states: bool) {
+/// Parses a style sheet.
+pub fn parse_sheet_with(css: &str, rules: &mut Vec<Rule>, uses: Uses) {
     let css = strip_comments(css);
-    parse_rules(&css, None, rules, states);
+    parse_rules(&css, None, rules, uses, 0);
 }
+
+/// How deep `@media` and `@supports` go in one another, and `@supports`'
+/// brackets.
+const MAX_NESTING: usize = 32;
 
 /// `media` is the condition of an enclosing `@media`.
-fn parse_rules(css: &str, media: Option<&Media>, rules: &mut Vec<Rule>, states: bool) {
+fn parse_rules(css: &str, media: Option<&Media>, rules: &mut Vec<Rule>, uses: Uses, depth: usize) {
+    if depth > MAX_NESTING {
+        return;
+    }
     let mut rest = css;
     loop {
         rest = rest.trim_start_matches(|c: char| c.is_whitespace() || c == ';');
@@ -266,7 +100,9 @@ fn parse_rules(css: &str, media: Option<&Media>, rules: &mut Vec<Rule>, states: 
         rest = rest.get(close + 1..).unwrap_or("");
 
         if let Some(at) = prelude.strip_prefix('@') {
-            let (keyword, condition) = at.split_once(|c: char| c.is_whitespace()).unwrap_or((at, ""));
+            // `@supports(` and `@media(` need no space.
+            let end = at.find(|c: char| c.is_whitespace() || c == '(').unwrap_or(at.len());
+            let (keyword, condition) = at.split_at(end);
             if keyword.eq_ignore_ascii_case("media") {
                 let inner = parse_media(condition);
                 // Nested @media: the inner condition within the outer one.
@@ -274,13 +110,18 @@ fn parse_rules(css: &str, media: Option<&Media>, rules: &mut Vec<Rule>, states: 
                     Some(outer) => intersect(outer, &inner),
                     None => inner,
                 };
-                parse_rules(body, Some(&both), rules, states);
+                parse_rules(body, Some(&both), rules, uses, depth + 1);
+            } else if keyword.eq_ignore_ascii_case("supports") && supports(condition, uses, 0) == Some(true) {
+                parse_rules(body, media, rules, uses, depth + 1);
             }
-            // Other at-rules (@font-face, @supports, @keyframes, @page) are skipped.
+            // Other at-rules (@font-face, @keyframes, @page) are skipped.
             continue;
         }
-        let selectors: Vec<Selector> =
-            prelude.split(',').filter_map(|s| parse_selector(s, states)).take(MAX_SELECTORS).collect();
+        let selectors: Vec<Selector> = split_outside(prelude, ',')
+            .into_iter()
+            .filter_map(|s| parse_selector(s, uses.states).ok())
+            .take(MAX_SELECTORS)
+            .collect();
         if selectors.is_empty() {
             continue;
         }
@@ -317,121 +158,63 @@ pub fn parse_decls(block: &str) -> Vec<Decl> {
     out
 }
 
-fn parse_selector(text: &str, states: bool) -> Option<Selector> {
-    let text = text.trim();
-    if text.is_empty() {
+/// Whether an `@supports` condition holds: whether what it asks about is
+/// drawn here. `None` if it isn't valid.
+fn supports(condition: &str, uses: Uses, depth: usize) -> Option<bool> {
+    let word = |t: &str, w: &str| {
+        let rest = t.get(..w.len()).filter(|s| s.eq_ignore_ascii_case(w)).map(|_| t[w.len()..].to_string());
+        rest.filter(|r| r.starts_with(|c: char| c.is_whitespace() || c == '('))
+    };
+    let c = condition.trim();
+    if depth > MAX_NESTING {
         return None;
     }
-    let mut parts = Vec::new();
-    let mut join = Combinator::Descendant;
-    let mut chars = text.char_indices().peekable();
-    let mut current = Compound::default();
-    let mut has_current = false;
-    while let Some(&(i, c)) = chars.peek() {
-        match c {
-            c if c.is_whitespace() || c == '>' => {
-                if has_current {
-                    parts.push((join, std::mem::take(&mut current)));
-                    has_current = false;
-                    join = Combinator::Descendant;
-                }
-                if c == '>' {
-                    join = Combinator::Child;
-                }
-                chars.next();
-            }
-            '*' => {
-                has_current = true;
-                chars.next();
-            }
-            '.' | '#' => {
-                chars.next();
-                let name = take_ident(text, &mut chars);
-                if name.is_empty() {
-                    return None;
-                }
-                if c == '.' {
-                    current.classes.push(name.to_string());
-                } else {
-                    current.id = Some(name.to_string());
-                }
-                has_current = true;
-            }
-            '[' => {
-                let close = text[i..].find(']')? + i;
-                let inside = &text[i + 1..close];
-                let (name, value) = match inside.split_once('=') {
-                    Some((n, v)) => {
-                        // `~=`, `^=` and the like aren't supported.
-                        if n.ends_with(['~', '|', '^', '$', '*']) {
-                            return None;
-                        }
-                        let v = v.trim().trim_matches(|c| c == '"' || c == '\'');
-                        (n.trim(), Some(v.to_string()))
-                    }
-                    None => (inside.trim(), None),
-                };
-                if name.is_empty() || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
-                {
-                    return None;
-                }
-                current.attrs.push((name.to_ascii_lowercase(), value));
-                has_current = true;
-                while chars.peek().is_some_and(|&(j, _)| j <= close) {
-                    chars.next();
-                }
-            }
-            c if c.is_alphanumeric() || c == '-' || c == '_' => {
-                if has_current {
-                    // A type after something else in one compound isn't valid.
-                    return None;
-                }
-                current.tag = Some(take_ident(text, &mut chars).to_ascii_lowercase());
-                has_current = true;
-            }
-            ':' => {
-                chars.next();
-                // `::` starts a pseudo-element, which never matches.
-                let name = take_ident(text, &mut chars);
-                let is = |n: &str| name.eq_ignore_ascii_case(n);
-                if is("link") || is("any-link") {
-                    current.attrs.push(("href".to_string(), None));
-                } else if is("root") {
-                    current.pseudos.push(Pseudo::Root);
-                } else if states && is("hover") {
-                    current.states |= HOVER;
-                } else if states && (is("focus") || is("focus-visible")) {
-                    current.states |= FOCUS;
-                } else {
-                    return None;
-                }
-                has_current = true;
-            }
-            // Other pseudo-classes, pseudo-elements, `+`, `~` and anything else.
-            _ => return None,
+    if let Some(rest) = word(c, "not") {
+        let (holds, rest) = supports_one(rest.trim(), uses, depth)?;
+        return rest.trim().is_empty().then_some(!holds);
+    }
+    let (mut holds, mut rest) = supports_one(c, uses, depth)?;
+    // All `and` or all `or`: mixed, they need brackets.
+    let mut joined = None;
+    loop {
+        let t = rest.trim();
+        if t.is_empty() {
+            return Some(holds);
         }
+        let (and, next) = match (word(t, "and"), word(t, "or")) {
+            (Some(n), _) => (true, n),
+            (_, Some(n)) => (false, n),
+            _ => return None,
+        };
+        if joined.is_some_and(|j| j != and) {
+            return None;
+        }
+        joined = Some(and);
+        let (more, after) = supports_one(next.trim(), uses, depth)?;
+        holds = if and { holds && more } else { holds || more };
+        rest = after;
     }
-    if has_current {
-        parts.push((join, current));
-    } else if !parts.is_empty() {
-        // A trailing combinator.
-        return None;
-    }
-    (!parts.is_empty() && parts.len() <= MAX_COMPOUNDS).then_some(Selector { parts })
 }
 
-fn take_ident<'a>(text: &'a str, chars: &mut std::iter::Peekable<std::str::CharIndices<'a>>) -> &'a str {
-    let start = chars.peek().map(|&(i, _)| i).unwrap_or(text.len());
-    let mut end = start;
-    while let Some(&(i, c)) = chars.peek() {
-        if c.is_alphanumeric() || c == '-' || c == '_' {
-            end = i + c.len_utf8();
-            chars.next();
-        } else {
-            break;
-        }
-    }
-    &text[start..end]
+/// The bracketed condition `t` starts with, and what's after it.
+fn supports_one(t: &str, uses: Uses, depth: usize) -> Option<(bool, String)> {
+    let open = t.find('(')?;
+    let inner = &t[open + 1..];
+    let close = closing_paren(inner)?;
+    let (inner, rest) = (inner[..close].trim(), inner[close + 1..].to_string());
+    let holds = match t[..open].trim() {
+        "" => match inner.split_once(':') {
+            Some((name, value)) if !name.contains('(') => {
+                let value = value.trim();
+                !value.is_empty() && style::supports(name.trim(), value, uses.page_styles)
+            }
+            _ => supports(inner, uses, depth + 1)?,
+        },
+        f if f.eq_ignore_ascii_case("selector") => parse_selector(inner, uses.states).is_ok(),
+        // `font-tech()` and the like.
+        _ => false,
+    };
+    Some((holds, rest))
 }
 
 /// A media query list. Width features and `prefers-color-scheme` are
@@ -552,6 +335,23 @@ fn find_outside(text: &str, pred: impl Fn(char) -> bool) -> Option<usize> {
     None
 }
 
+/// The index in `inner` (the text after a `(`) of the bracket that closes it.
+pub fn closing_paren(inner: &str) -> Option<usize> {
+    let (mut depth, mut quote) = (0usize, None);
+    for (i, c) in inner.char_indices() {
+        match (quote, c) {
+            (Some(q), c) if c == q => quote = None,
+            (Some(_), _) => {}
+            (None, '"' | '\'') => quote = Some(c),
+            (None, '(') => depth += 1,
+            (None, ')') if depth == 0 => return Some(i),
+            (None, ')') => depth -= 1,
+            _ => {}
+        }
+    }
+    None
+}
+
 /// The index of the `}` matching the `{` at `open`.
 fn matching_brace(text: &str, open: usize) -> Option<usize> {
     let mut depth = 0u32;
@@ -574,7 +374,7 @@ fn matching_brace(text: &str, open: usize) -> Option<usize> {
     None
 }
 
-fn split_outside(text: &str, sep: char) -> Vec<&str> {
+pub fn split_outside(text: &str, sep: char) -> Vec<&str> {
     let mut parts = Vec::new();
     let mut rest = text;
     while let Some(i) = find_outside(rest, |c| c == sep) {
@@ -588,6 +388,8 @@ fn split_outside(text: &str, sep: char) -> Vec<&str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::dom::Dom;
+    use crate::selector::{Combinator, FOCUS, HOVER, Matcher, Page};
 
     fn sheet(css: &str) -> Vec<Rule> {
         let mut rules = Vec::new();
@@ -620,7 +422,7 @@ mod tests {
     #[test]
     fn selectors_that_cant_match_here_are_dropped_not_the_rule() {
         let rules = sheet(
-            "a:visited, p { color: red } u + .body { x: y } p::before { content: 'x' } a:hover::after { x: y }",
+            "a:visited, p { color: red } u || .body { x: y } p::before { content: 'x' } a:hover::after { x: y }",
         );
         assert_eq!(rules.len(), 1, "only the rule with a usable selector stays");
         assert_eq!(rules[0].selectors.len(), 1);
@@ -638,7 +440,10 @@ mod tests {
         let parent = |n: usize| dom.nodes[n].parent;
         let matches = |id: &str| {
             let el = dom.descendants(crate::dom::DOCUMENT).find(|&i| dom.attr(i, "id") == Some(id)).unwrap();
-            s[0].matches(&dom, el, &parent, &|_| 0)
+            s[0].matches(
+                &Page { dom: &dom, matcher: &Matcher::default(), parent: &parent, state: &|_| 0 },
+                el,
+            )
         };
         assert!(matches("to") && !matches("no"));
     }
@@ -646,10 +451,10 @@ mod tests {
     #[test]
     fn hover_and_focus_are_states_a_compound_asks_for() {
         let mut rules = Vec::new();
-        parse_sheet_with_states(
+        parse_sheet_with(
             ".card:hover .title, a:focus-visible, button:hover:focus { color: red }",
             &mut rules,
-            true,
+            Uses { states: true, page_styles: true },
         );
         let mut without = Vec::new();
         parse_sheet(".card:hover .title { color: red }", &mut without);
@@ -668,9 +473,12 @@ mod tests {
             dom.descendants(crate::dom::DOCUMENT).find(|&i| dom.attr(i, "class") == Some("title")).unwrap();
         let card = dom.nodes[p].parent.unwrap();
         let parent = |n: usize| dom.nodes[n].parent;
-        assert!(!s[0].matches(&dom, p, &parent, &|_| 0));
-        assert!(s[0].matches(&dom, p, &parent, &|e| if e == card { HOVER } else { 0 }));
-        assert!(!s[0].matches(&dom, p, &parent, &|e| if e == p { HOVER } else { 0 }));
+        let matcher = Matcher::default();
+        let hovered = |on: Option<usize>| {
+            let state = |e: usize| if Some(e) == on { HOVER } else { 0 };
+            s[0].matches(&Page { dom: &dom, matcher: &matcher, parent: &parent, state: &state }, p)
+        };
+        assert!(!hovered(None) && hovered(Some(card)) && !hovered(Some(p)));
     }
 
     #[test]
@@ -688,6 +496,38 @@ mod tests {
         assert_eq!(rules[3].media, Some(Media(vec![])), "screens are light for now");
         assert!(rules[0].media.as_ref().unwrap().applies(600));
         assert!(!rules[0].media.as_ref().unwrap().applies(601));
+    }
+
+    #[test]
+    fn supports_asks_what_is_drawn() {
+        let on = |c: &str, page_styles| {
+            let mut rules = Vec::new();
+            let css = format!("@supports {c} {{ p {{ color: red }} }}");
+            parse_sheet_with(&css, &mut rules, Uses { states: false, page_styles });
+            !rules.is_empty()
+        };
+        for (c, web, mail) in [
+            ("(color: red)", true, true),
+            ("(display: grid)", true, false),
+            ("not (display: grid)", false, true),
+            ("(display:grid) and (width: calc(1px * 2))", true, false),
+            ("(position: sticky) or (display: flex)", true, false),
+            ("(position: sticky)", false, false),
+            ("(--a: b)", true, true),
+            ("(width: var(--a))", true, true),
+            ("(nothing: x)", false, false),
+            ("((color: red) and (not (color: nope)))", true, true),
+            ("selector(a:first-child) and (not selector(a:has(b)))", true, true),
+            ("(color: red) and (color: red) or (color: red)", false, false),
+            ("color: red", false, false),
+            ("(color: red) nonsense", false, false),
+        ] {
+            assert_eq!((on(c, true), on(c, false)), (web, mail), "{c}");
+        }
+        let rules = sheet("@supports(color:red){@media(max-width:9px){p{color:red}}} a{color:red}");
+        assert_eq!((rules.len(), rules[0].media.clone()), (2, Some(Media(vec![(0, 9)]))));
+        assert!(!on(&"(".repeat(9999), true));
+        assert!(!on(&format!("{}color:red{}", "(".repeat(999), ")".repeat(999)), true));
     }
 
     #[test]
@@ -713,7 +553,10 @@ mod tests {
         }
         let parent = |i: usize| parents[i];
         let a = (0..dom.nodes.len()).find(|&i| dom.tag(i).is_some_and(|t| &**t == "a")).unwrap();
-        let check = |sel: &str| parse_selector(sel, false).unwrap().matches(&dom, a, &parent, &|_| 0);
+        let check = |sel: &str| {
+            let page = Page { dom: &dom, matcher: &Matcher::default(), parent: &parent, state: &|_| 0 };
+            parse_selector(sel, false).unwrap().matches(&page, a)
+        };
         assert!(check(".x a"));
         assert!(check("div td > a#go[href]"));
         assert!(check("*"));

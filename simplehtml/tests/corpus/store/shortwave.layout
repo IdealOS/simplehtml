@@ -118,12 +118,12 @@ text 44,2612 16px "degesodapina"
 fill 24,2672 312x153 [255, 255, 255, 255]
 text 44,2712 20px "Siwaric"
 text 44,2753 16px "Sefifud"
-text 137,2753 16px "HEP-6.3-no-tatom"
+text 153,2753 16px "HEP-6.3-no-tatom"
 text 44,2791 16px "Kegidetuna"
-fill 139,2775 52x24 [232, 232, 237, 255]
-text 149,2790 13px "Vigop"
-fill 204,2775 85x24 [232, 232, 237, 255]
-text 214,2790 13px "KabigUdeme"
+fill 155,2775 52x24 [232, 232, 237, 255]
+text 165,2790 13px "Vigop"
+fill 219,2775 85x24 [232, 232, 237, 255]
+text 229,2790 13px "KabigUdeme"
 fill 44,2730 272x1 [232, 232, 237, 255]
 fill 44,2766 272x1 [232, 232, 237, 255]
 link 0 152,237 56x19 132,229 96x35
@@ -212,12 +212,12 @@ text 44,1672 16px "Non gimevico / covusohi degesodapina"
 fill 24,1731 552x153 [255, 255, 255, 255]
 text 44,1772 20px "Siwaric"
 text 44,1812 16px "Sefifud"
-text 219,1812 16px "HEP-6.3-no-tatom"
+text 249,1812 16px "HEP-6.3-no-tatom"
 text 44,1850 16px "Kegidetuna"
-fill 221,1834 52x24 [232, 232, 237, 255]
-text 231,1850 13px "Vigop"
-fill 286,1834 85x24 [232, 232, 237, 255]
-text 296,1850 13px "KabigUdeme"
+fill 251,1834 52x24 [232, 232, 237, 255]
+text 261,1850 13px "Vigop"
+fill 315,1834 85x24 [232, 232, 237, 255]
+text 325,1850 13px "KabigUdeme"
 fill 44,1789 512x1 [232, 232, 237, 255]
 fill 44,1826 512x1 [232, 232, 237, 255]
 link 0 176,136 56x19 156,128 96x35
@@ -298,12 +298,12 @@ text 90,1480 16px "Non gimevico / covusohi degesodapina"
 fill 70,1539 760x153 [255, 255, 255, 255]
 text 90,1580 20px "Siwaric"
 text 90,1620 16px "Sefifud"
-text 337,1620 16px "HEP-6.3-no-tatom"
+text 378,1620 16px "HEP-6.3-no-tatom"
 text 90,1658 16px "Kegidetuna"
-fill 339,1642 52x24 [232, 232, 237, 255]
-text 349,1658 13px "Vigop"
-fill 403,1642 85x24 [232, 232, 237, 255]
-text 413,1658 13px "KabigUdeme"
+fill 380,1642 52x24 [232, 232, 237, 255]
+text 390,1658 13px "Vigop"
+fill 444,1642 85x24 [232, 232, 237, 255]
+text 454,1658 13px "KabigUdeme"
 fill 90,1597 720x1 [232, 232, 237, 255]
 fill 90,1634 720x1 [232, 232, 237, 255]
 link 0 222,136 56x19 202,128 96x35

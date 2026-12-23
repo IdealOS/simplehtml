@@ -21,10 +21,10 @@ text 44,607 16px "Wih pukaw."
 fill 24,666 312x153 [255, 255, 255, 255]
 text 44,708 20px "Gusitaf"
 text 44,748 16px "Satipis"
-text 149,748 16px "HUD-2.3-ce-zimec"
+text 153,748 16px "HUD-2.3-ce-zimec"
 text 44,786 16px "Jovojujima"
-fill 151,770 66x24 [232, 232, 237, 255]
-text 161,785 13px "Laracup"
+fill 155,770 66x24 [232, 232, 237, 255]
+text 165,785 13px "Laracup"
 fill 44,724 272x1 [232, 232, 237, 255]
 fill 44,762 272x1 [232, 232, 237, 255]
 link 0 152,237 56x19 132,229 96x35
@@ -50,10 +50,10 @@ text 44,482 16px "Wih pukaw."
 fill 24,542 552x153 [255, 255, 255, 255]
 text 44,583 20px "Gusitaf"
 text 44,624 16px "Satipis"
-text 241,624 16px "HUD-2.3-ce-zimec"
+text 249,624 16px "HUD-2.3-ce-zimec"
 text 44,661 16px "Jovojujima"
-fill 243,645 66x24 [232, 232, 237, 255]
-text 253,660 13px "Laracup"
+fill 251,645 66x24 [232, 232, 237, 255]
+text 261,660 13px "Laracup"
 fill 44,600 512x1 [232, 232, 237, 255]
 fill 44,637 512x1 [232, 232, 237, 255]
 link 0 176,136 56x19 156,128 96x35
@@ -79,10 +79,10 @@ text 90,482 16px "Wih pukaw."
 fill 70,542 760x153 [255, 255, 255, 255]
 text 90,583 20px "Gusitaf"
 text 90,624 16px "Satipis"
-text 367,624 16px "HUD-2.3-ce-zimec"
+text 378,624 16px "HUD-2.3-ce-zimec"
 text 90,661 16px "Jovojujima"
-fill 369,645 66x24 [232, 232, 237, 255]
-text 379,660 13px "Laracup"
+fill 380,645 66x24 [232, 232, 237, 255]
+text 390,660 13px "Laracup"
 fill 90,600 720x1 [232, 232, 237, 255]
 fill 90,637 720x1 [232, 232, 237, 255]
 link 0 222,136 56x19 202,128 96x35

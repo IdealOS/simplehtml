@@ -934,3 +934,27 @@ fn a_box_cut_out_by_a_picture_isnt_a_solid_square() {
     assert_eq!(style_at(&doc, "x", 400).background, Rgba::TRANSPARENT);
     assert_eq!(style_at(&doc, "y", 400).background, Rgba([255, 0, 0, 255]), "one that only fades stays");
 }
+
+#[test]
+fn rules_for_what_isnt_in_the_page_take_no_width_bands() {
+    // Gmail puts a `<u>` before a message's body, and the message has rules
+    // for each phone that only match there.
+    let html = "<style>@media (min-width:320px) and (max-width:374px){u ~ div .m{width:320px}}\
+                @media (min-width:375px) and (max-width:413px){u ~ div .m{width:375px}}\
+                @media (max-width:600px){.m p{font-size:17px}}</style><div><div class=m><p>x</p></div></div>";
+    let doc = normalize(html);
+    assert_eq!(doc.bands, [0, 601]);
+    assert_eq!((style_at(&doc, "x", 500).font_size, style_at(&doc, "x", 700).font_size), (17.0, 16.0));
+}
+
+#[test]
+fn a_child_is_told_apart_by_its_place() {
+    let doc = normalize(
+        "<style>td:first-child{color:red} tr:nth-child(even) td{color:blue} td:not(.a) + td{color:lime}\
+         @supports (display:flex){td{color:#fff !important}}</style>\
+         <table><tr><td>1<td>2<tr><td>3<td>4<tr><td class=a>5<td>6</table>",
+    );
+    let red = |t| style_at(&doc, t, 500).color.0;
+    assert_eq!(["1", "2", "3"].map(red), [[255, 0, 0, 255], [0, 255, 0, 255], [0, 0, 255, 255]]);
+    assert_eq!(["4", "5", "6"].map(red), [[0, 255, 0, 255], [255, 0, 0, 255], [0, 0, 0, 255]]);
+}

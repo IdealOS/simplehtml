@@ -21,7 +21,7 @@ Document Block {size 14, Arial, margin [Px(16.0), Px(16.0), Px(16.0), Px(16.0)]}
           "08:15"
         Cell cell 1x1 TableCell {align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
           "2"
-      Row TableRow {border [0.0, 0.0, 1.0, 0.0]}
+      Row TableRow {bg #f6f5f4, border [0.0, 0.0, 1.0, 0.0]}
         Cell cell 1x1 TableCell {align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}
           "Hill line"
         Cell cell 1x1 TableCell {align Left, padding [Px(8.0), Px(8.0), Px(8.0), Px(8.0)], valign Middle}

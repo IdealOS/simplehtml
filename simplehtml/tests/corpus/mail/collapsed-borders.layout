@@ -1,5 +1,6 @@
 == 360px
 size 360x375
+fill 16,85 328x34 [246, 245, 244, 255]
 text 24,37 14px "Train"
 text 155,37 14px "Leaves"
 text 243,37 14px "Platform"
@@ -47,6 +48,7 @@ fill 82,322 3x37 [224, 27, 36, 255]
 border 16,322 226x37 [4.0, 4.0, 4.0, 4.0]
 == 600px
 size 600x375
+fill 16,85 568x34 [246, 245, 244, 255]
 text 24,37 14px "Train"
 text 250,37 14px "Leaves"
 text 403,37 14px "Platform"
@@ -94,6 +96,7 @@ fill 82,322 3x37 [224, 27, 36, 255]
 border 16,322 226x37 [4.0, 4.0, 4.0, 4.0]
 == 900px
 size 900x375
+fill 16,85 868x34 [246, 245, 244, 255]
 text 24,37 14px "Train"
 text 370,37 14px "Leaves"
 text 603,37 14px "Platform"

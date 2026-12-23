@@ -41,3 +41,4 @@ nowrap-phrases: pass
 values-calc: pass
 values-var: pass
 values-rem: pass
+selectors: pass

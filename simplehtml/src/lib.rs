@@ -18,6 +18,7 @@ pub mod layout;
 mod normalize;
 pub mod pictures;
 mod recent;
+mod selector;
 mod srcset;
 pub mod style;
 pub mod text;

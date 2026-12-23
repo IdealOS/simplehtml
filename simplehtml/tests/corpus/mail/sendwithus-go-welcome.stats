@@ -1,4 +1,4 @@
-normalize: 2028 allocations
+normalize: 2936 allocations
 
 == 360px
 fuel 190
@@ -50,16 +50,16 @@ paints 33
 
 == resized 600, 595, 590px
 fuel 109
-allocations 42
-boxes 2
-text_runs 0
+allocations 243
+boxes 27
+text_runs 26
 words 0
-intrinsic_hits 1
+intrinsic_hits 8
 intrinsic_misses 0
-aside_hits 0
+aside_hits 2
 aside_misses 0
-cells_reused 1
-table_passes 1
+cells_reused 0
+table_passes 7
 most_table_passes 1
-lines 0
+lines 26
 paints 33

@@ -139,12 +139,12 @@ text 68,2812 16px "•"
 fill 24,2871 312x153 [255, 255, 255, 255]
 text 44,2912 20px "Kevanut"
 text 44,2952 16px "Nifubur"
-text 149,2952 16px "CEJ-3.2-ze-lenes"
+text 153,2952 16px "CEJ-3.2-ze-lenes"
 text 44,2990 16px "Gehehenowi"
-fill 151,2974 66x24 [232, 232, 237, 255]
-text 161,2990 13px "Fuzoboj"
-fill 228,2974 46x24 [232, 232, 237, 255]
-text 238,2990 13px "Gano"
+fill 155,2974 66x24 [232, 232, 237, 255]
+text 165,2990 13px "Fuzoboj"
+fill 232,2974 46x24 [232, 232, 237, 255]
+text 242,2990 13px "Gano"
 fill 44,2929 272x1 [232, 232, 237, 255]
 fill 44,2966 272x1 [232, 232, 237, 255]
 link 0 152,291 56x19 132,283 96x35
@@ -259,12 +259,12 @@ text 68,1948 16px "•"
 fill 24,2007 552x153 [255, 255, 255, 255]
 text 44,2048 20px "Kevanut"
 text 44,2088 16px "Nifubur"
-text 241,2088 16px "CEJ-3.2-ze-lenes"
+text 249,2088 16px "CEJ-3.2-ze-lenes"
 text 44,2126 16px "Gehehenowi"
-fill 243,2110 66x24 [232, 232, 237, 255]
-text 253,2126 13px "Fuzoboj"
-fill 320,2110 46x24 [232, 232, 237, 255]
-text 330,2126 13px "Gano"
+fill 251,2110 66x24 [232, 232, 237, 255]
+text 261,2126 13px "Fuzoboj"
+fill 328,2110 46x24 [232, 232, 237, 255]
+text 338,2126 13px "Gano"
 fill 44,2065 512x1 [232, 232, 237, 255]
 fill 44,2102 512x1 [232, 232, 237, 255]
 link 0 176,171 56x19 156,163 96x35
@@ -372,12 +372,12 @@ text 114,1780 16px "•"
 fill 70,1839 760x153 [255, 255, 255, 255]
 text 90,1880 20px "Kevanut"
 text 90,1920 16px "Nifubur"
-text 367,1920 16px "CEJ-3.2-ze-lenes"
+text 378,1920 16px "CEJ-3.2-ze-lenes"
 text 90,1958 16px "Gehehenowi"
-fill 369,1942 66x24 [232, 232, 237, 255]
-text 379,1958 13px "Fuzoboj"
-fill 446,1942 46x24 [232, 232, 237, 255]
-text 456,1958 13px "Gano"
+fill 380,1942 66x24 [232, 232, 237, 255]
+text 390,1958 13px "Fuzoboj"
+fill 458,1942 46x24 [232, 232, 237, 255]
+text 468,1958 13px "Gano"
 fill 90,1897 720x1 [232, 232, 237, 255]
 fill 90,1934 720x1 [232, 232, 237, 255]
 link 0 222,171 56x19 202,163 96x35

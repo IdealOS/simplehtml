@@ -74,12 +74,12 @@ text 44,1828 16px "lehepos!"
 fill 24,1888 312x177 [255, 255, 255, 255]
 text 44,1928 20px "Bunavud"
 text 44,1969 16px "Fegesad"
-text 124,1969 16px "HUD-8.3+"
+text 153,1969 16px "HUD-8.3+"
 text 44,2019 16px "Sazipitise"
-fill 126,1991 66x24 [232, 232, 237, 255]
-text 136,2006 13px "Terasiv"
-fill 126,2015 124x24 [232, 232, 237, 255]
-text 136,2031 13px "RikasogOmunegavi"
+fill 155,1991 66x24 [232, 232, 237, 255]
+text 165,2006 13px "Terasiv"
+fill 155,2015 124x24 [232, 232, 237, 255]
+text 165,2031 13px "RikasogOmunegavi"
 fill 44,1946 272x1 [232, 232, 237, 255]
 fill 44,1982 272x1 [232, 232, 237, 255]
 link 0 152,237 56x19 132,229 96x35
@@ -138,12 +138,12 @@ text 44,1224 16px "hu tumi gezus gep 46 lehepos!"
 fill 24,1283 552x153 [255, 255, 255, 255]
 text 44,1324 20px "Bunavud"
 text 44,1364 16px "Fegesad"
-text 187,1364 16px "HUD-8.3+"
+text 249,1364 16px "HUD-8.3+"
 text 44,1402 16px "Sazipitise"
-fill 189,1386 66x24 [232, 232, 237, 255]
-text 199,1402 13px "Terasiv"
-fill 267,1386 124x24 [232, 232, 237, 255]
-text 277,1402 13px "RikasogOmunegavi"
+fill 251,1386 66x24 [232, 232, 237, 255]
+text 261,1402 13px "Terasiv"
+fill 328,1386 124x24 [232, 232, 237, 255]
+text 338,1402 13px "RikasogOmunegavi"
 fill 44,1341 512x1 [232, 232, 237, 255]
 fill 44,1378 512x1 [232, 232, 237, 255]
 link 0 176,136 56x19 156,128 96x35
@@ -194,12 +194,12 @@ text 90,1032 16px "T. puk tocesezahod hu tumi gezus gep 46 lehepos!"
 fill 70,1091 760x153 [255, 255, 255, 255]
 text 90,1132 20px "Bunavud"
 text 90,1172 16px "Fegesad"
-text 292,1172 16px "HUD-8.3+"
+text 378,1172 16px "HUD-8.3+"
 text 90,1210 16px "Sazipitise"
-fill 294,1194 66x24 [232, 232, 237, 255]
-text 304,1210 13px "Terasiv"
-fill 371,1194 124x24 [232, 232, 237, 255]
-text 381,1210 13px "RikasogOmunegavi"
+fill 380,1194 66x24 [232, 232, 237, 255]
+text 390,1210 13px "Terasiv"
+fill 458,1194 124x24 [232, 232, 237, 255]
+text 468,1210 13px "RikasogOmunegavi"
 fill 90,1149 720x1 [232, 232, 237, 255]
 fill 90,1186 720x1 [232, 232, 237, 255]
 link 0 222,136 56x19 202,128 96x35

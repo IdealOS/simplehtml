@@ -191,6 +191,16 @@ const ATTRIBUTES: [&str; 10] = [
 ];
 const ATTRIBUTE_VALUES: [&str; 10] =
     ["0", "1", "100%", "600", "-1", "99999", "center", "#ff0000", "2", "abc"];
+const PSEUDOS: [&str; 8] = [
+    ":first-child",
+    ":last-of-type",
+    ":nth-child(2n+1)",
+    ":nth-last-of-type(3)",
+    ":not(:first-child)",
+    ":where(:empty, [class~=a])",
+    ":only-child",
+    "[style*='a' i]",
+];
 const TEXTS: [&str; 10] = [
     "Hello",
     "a long line of words that will wrap at some width",
@@ -383,16 +393,30 @@ fn page(u: &mut Unstructured, web: bool) -> Result<String> {
         if media {
             out.push_str(&format!("@media (max-width: {}px) {{", u.int_in_range(0..=1200)?));
         }
-        let selector = match u.int_in_range(0..=3)? {
+        let selector = match u.int_in_range(0..=4)? {
             0 => format!(".{}", pick(u, &CLASSES)?),
             1 => pick(u, &["td", "table", "p", "img", "a"])?.to_string(),
             2 => format!(".{} {}", pick(u, &CLASSES)?, pick(u, &["td", "span", "p"])?),
+            3 => format!(
+                "{}{}{}{}",
+                pick(u, &["td", "*", "p", ":root", ":is(p, .a > td)", ""])?,
+                pick(u, &PSEUDOS)?,
+                pick(u, &[" ", " > ", " + ", " ~ "])?,
+                pick(u, &[".b", "*", ":not(.c, td)", ":nth-child(-n+3)"])?
+            ),
             _ => "*".to_string(),
         };
+        let supports = u.ratio(1, 8)?;
+        if supports {
+            out.push_str("@supports (display: grid) or (not (color: red)) {");
+        }
         out.push_str(&selector);
         out.push('{');
         declarations(u, web, &mut out)?;
         out.push('}');
+        if supports {
+            out.push('}');
+        }
         if media {
             out.push('}');
         }
