@@ -2875,10 +2875,20 @@ fn side_index(s: &str, rtl: bool) -> Option<usize> {
 /// `margin-` and `padding-inline-start` and `-end` are sides already
 /// ([`side_index`]).
 pub(crate) fn physical(name: &str, rtl: bool) -> Option<(String, Option<String>, bool)> {
-    if !name.contains("inline")
-        && !name.contains("block")
-        && !name.contains("-start-")
-        && !name.contains("-end-")
+    // Asked of every declaration, and nearly none is one: one pass over the
+    // name for `block`'s k, `inl`, `-sta` or `-end` settles most.
+    let b = name.as_bytes();
+    let maybe = (0..b.len()).any(|i| match b[i] {
+        b'k' => true,
+        b'i' => b[i + 1..].starts_with(b"nl"),
+        b'-' => b[i + 1..].starts_with(b"sta") || b[i + 1..].starts_with(b"end"),
+        _ => false,
+    });
+    if !maybe
+        || (!name.contains("inline")
+            && !name.contains("block")
+            && !name.contains("-start-")
+            && !name.contains("-end-"))
     {
         return None;
     }
