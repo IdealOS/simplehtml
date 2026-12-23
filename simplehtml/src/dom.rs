@@ -43,11 +43,16 @@ impl Dom {
         parse_document(sink, Default::default()).one(html)
     }
 
-    /// The element's local name, if `i` is an HTML element. Elements in other
-    /// namespaces (SVG, MathML) answer `None`.
+    /// The element's local name, if `i` is an HTML element, or the `svg`
+    /// element of a drawing in the page (which the page's styles reach, and
+    /// which may be kept as a picture). Other elements in other namespaces
+    /// (what's in a drawing, MathML) answer `None`.
     pub fn tag(&self, i: usize) -> Option<&LocalName> {
         match &self.nodes[i].data {
             Data::Element { name, .. } if name.ns == ns!(html) => Some(&name.local),
+            Data::Element { name, .. } if name.ns == ns!(svg) && name.local == local_name!("svg") => {
+                Some(&name.local)
+            }
             _ => None,
         }
     }

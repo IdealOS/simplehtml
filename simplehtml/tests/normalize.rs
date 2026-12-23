@@ -449,6 +449,65 @@ fn validate_refuses_trees_layout_couldnt_trust() {
 }
 
 #[test]
+fn a_drawing_in_a_page_is_kept_for_the_embedder_to_draw() {
+    use simplehtml::{Kind, normalize_web};
+    let html = "<style>.i { color: #ff0000; fill: currentColor; width: 20px } .big svg { fill: #00f }</style>\
+        <p><svg class=i id=a viewBox='0 0 24 24' width=1em height=1em onclick='x()' fill=black>\
+        <title>Star &amp; moon</title><path d='M0 0h24v24z' FILL=red /><script>alert(1)</script>\
+        <foreignObject><p>html</p></foreignObject><use xlink:href='#s'/><text>a < b</text></svg>\
+        <svg id=b width=40 viewBox='0 0 100 50' aria-label=Chart><rect width=100 height=50></svg>\
+        <svg id=c><circle r=5></svg></p>";
+    let web = Limits { inline_svg: 64 * 1024, ..Limits::of(Profile::Web) };
+    let doc = normalize_web(html, Some("https://a.example/"), &web);
+    doc.validate(&web).unwrap();
+    let pictures: Vec<_> = doc
+        .nodes
+        .iter()
+        .filter_map(|n| match &n.kind {
+            Kind::Image(i) => Some((i.src.clone(), i.alt.as_str(), i.width, i.height)),
+            _ => None,
+        })
+        .collect();
+    let markup = |i: usize| match &pictures[i].0 {
+        ImageSrc::Svg(m) => m.as_str(),
+        other => panic!("not a drawing: {other:?}"),
+    };
+    assert_eq!(pictures.len(), 3);
+    // Its size from its own attributes (1em of the paragraph's 16px), its label from its title.
+    assert_eq!((pictures[0].1, pictures[0].2, pictures[0].3), ("Star & moon", Some(16), Some(16)));
+    assert_eq!(
+        markup(0),
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" \
+         color=\"rgba(255,0,0,1)\" fill=\"currentColor\" width=\"16\" height=\"16\" class=\"i\" id=\"a\" \
+         viewBox=\"0 0 24 24\"><title>Star &amp; moon</title><path d=\"M0 0h24v24z\" fill=\"red\"></path>\
+         <use xlink:href=\"#s\"></use><text>a &lt; b</text></svg>"
+    );
+    // A missing side from the viewBox; its own fill where the page gives none.
+    assert_eq!((pictures[1].1, pictures[1].2, pictures[1].3), ("Chart", Some(40), Some(20)));
+    assert!(markup(1).contains("<rect width=\"100\" height=\"50\"></rect>") && !markup(1).contains("fill"));
+    // No size of its own: the embedder's to find.
+    assert_eq!((pictures[2].2, pictures[2].3), (None, None));
+    // Whatever was written, it's XML.
+    for i in 0..3 {
+        assert!(
+            !markup(i).contains("script") && !markup(i).contains("onclick") && !markup(i).contains("html")
+        );
+    }
+
+    // Past the room for them: a picture with no source, and its label.
+    let tight = Limits { inline_svg: markup(0).len() + 10, ..web };
+    let doc = normalize_web(html, None, &tight);
+    let kept =
+        doc.nodes.iter().filter(|n| matches!(&n.kind, Kind::Image(i) if matches!(i.src, ImageSrc::Svg(_))));
+    assert_eq!(kept.count(), 1);
+    // Not asked for, or in mail: its label alone, as before.
+    for doc in [normalize_web(html, None, &Limits::of(Profile::Web)), normalize_with(html, &web)] {
+        assert!(!doc.nodes.iter().any(|n| matches!(n.kind, Kind::Image(_))));
+        assert!(doc.nodes.iter().any(|n| matches!(&n.kind, Kind::Placeholder(l) if l == "Chart")));
+    }
+}
+
+#[test]
 fn hostile_documents_stay_within_the_limits() {
     let limits = Limits::default();
     let check = |html: &str| {

@@ -909,7 +909,7 @@ pub fn check_widths(
         l.fuel_used = 0;
         l
     };
-    doc.validate(&crate::Limits::of(doc.profile)).map_err(|e| format!("tree fails validation: {e}"))?;
+    doc.validate(&check_limits(doc)).map_err(|e| format!("tree fails validation: {e}"))?;
     let mut kept = Intrinsics::default();
     let measure = &mut FixedMeasure;
     for &width in widths {
@@ -946,8 +946,7 @@ pub fn check_widths(
                 crate::tree::State::Hover => d.set_state(Some(s.node), None),
                 crate::tree::State::Focus => d.set_state(None, Some(s.node)),
             }
-            d.validate(&crate::Limits::of(d.profile))
-                .map_err(|e| at(&format!("tree fails validation: {e}")))?;
+            d.validate(&check_limits(&d)).map_err(|e| at(&format!("tree fails validation: {e}")))?;
             let fresh = layout(&d, width, measure, image_size);
             fresh.check(&d).map_err(|e| at(&e))?;
             if fresh.boxes != base.boxes {
@@ -7012,6 +7011,12 @@ fn ratio_of(natural: Option<(f32, f32)>, img: &Image) -> Option<f32> {
         (Some(w), Some(h)) if w > 0 => Some(h as f32 / w as f32),
         _ => None,
     })
+}
+
+/// The limits a tree is checked against where its embedder's aren't known:
+/// its profile's, with whatever drawings the embedder asked for.
+fn check_limits(doc: &Doc) -> crate::Limits {
+    crate::Limits { inline_svg: usize::MAX, ..crate::Limits::of(doc.profile) }
 }
 
 #[cfg(test)]

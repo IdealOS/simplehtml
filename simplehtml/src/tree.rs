@@ -53,6 +53,10 @@ pub struct Limits {
     /// Device pixels per CSS pixel, for choosing a `srcset` candidate: 2 by
     /// default, so pictures stay sharp on a high-density screen.
     pub picture_scale: f32,
+    /// The most bytes of drawings in the page (`<svg>`) kept as markup for
+    /// the embedder to draw ([`ImageSrc::Svg`]), in a page that isn't
+    /// untrusted. None by default: a drawing is then shown as its label.
+    pub inline_svg: usize,
 }
 
 /// Whose content a document is, which decides what normalizing keeps and the
@@ -142,6 +146,7 @@ impl Default for Limits {
             image_schemes: &[],
             picture_width: 800,
             picture_scale: 2.0,
+            inline_svg: 0,
         }
     }
 }
@@ -585,6 +590,10 @@ pub enum ImageSrc {
     },
     /// A path relative to the document (help pages).
     Relative(String),
+    /// A drawing in the page, as an SVG document for the embedder to draw
+    /// (see [`Limits::inline_svg`]). simplehtml draws none itself: an
+    /// embedder that doesn't either shows the picture's label.
+    Svg(String),
     /// No source, or one that isn't kept: nothing to fetch.
     None,
 }
@@ -1074,7 +1083,7 @@ impl Doc {
         }
         let mut parent = vec![u32::MAX; self.nodes.len()];
         let mut depth = vec![0usize; self.nodes.len()];
-        let (mut text, mut cells) = (0usize, 0usize);
+        let (mut text, mut cells, mut drawings) = (0usize, 0usize, 0usize);
         for (i, n) in self.nodes.iter().enumerate() {
             if i > 0 && parent[i] == u32::MAX {
                 return Err(format!("node {i} has no parent"));
@@ -1101,6 +1110,7 @@ impl Doc {
             }
             match &n.kind {
                 Kind::Text(t) | Kind::Placeholder(t) => text += t.len(),
+                Kind::Image(Image { src: ImageSrc::Svg(markup), .. }) => drawings += markup.len(),
                 Kind::Cell { colspan, rowspan } => {
                     cells += 1;
                     if *colspan == 0 || *rowspan == 0 || *colspan > limits.span || *rowspan > limits.span {
@@ -1124,7 +1134,7 @@ impl Doc {
                 depth[c] = depth[i] + 1;
             }
         }
-        if text > limits.text_bytes || cells > limits.cells {
+        if text > limits.text_bytes || cells > limits.cells || drawings > limits.inline_svg {
             return Err("too much content".into());
         }
         Ok(())

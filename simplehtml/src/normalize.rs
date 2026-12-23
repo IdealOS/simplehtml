@@ -512,6 +512,8 @@ struct Builder<'a> {
     /// The document's profile, and whether what's being built is untrusted
     /// content in a first-party document (inside a `data-untrusted` element).
     profile: Profile,
+    /// The bytes of drawings kept so far ([`Limits::inline_svg`]).
+    svg_bytes: std::cell::Cell<usize>,
     untrusted: bool,
     /// While styles for a state are worked out ([`Self::state_styles`]):
     /// the elements hovered and the one focused, as DOM indices.
@@ -586,6 +588,7 @@ impl<'a> Builder<'a> {
             counting: None,
             base: None,
             profile: Profile::Untrusted,
+            svg_bytes: std::cell::Cell::new(0),
             untrusted: false,
             hovered: std::cell::RefCell::new(Vec::new()),
             focused: std::cell::Cell::new(None),
@@ -946,6 +949,17 @@ impl<'a> Builder<'a> {
             }
             "select" | "textarea" | "input" | "map" | "dialog" | "frameset" | "frame" => {
                 self.dropped(|| Dropped::Element(tag.to_string()));
+                return;
+            }
+            // A drawing: kept as a picture for the embedder to draw, where it
+            // asks for them; otherwise shown as its label, as MathML is.
+            "svg" if self.limits.inline_svg == 0 || self.profile == Profile::Untrusted || self.untrusted => {
+                self.dropped(|| Dropped::Element("svg".to_string()));
+                if let Some(label) = dom.attr(i, "aria-label").map(short).filter(|l| !l.is_empty())
+                    && let Some(id) = self.placeholder(label, parent)
+                {
+                    out.push(id);
+                }
                 return;
             }
             "iframe" | "embed" => {
@@ -1409,6 +1423,37 @@ impl<'a> Builder<'a> {
                 open: false,
                 manual: dom.attr(i, "popover").is_some_and(|v| v.trim().eq_ignore_ascii_case("manual")),
             },
+            "svg" => {
+                use crate::style::SvgFill;
+                let size = crate::svg::size(dom, i, style.font_size);
+                let fill = style.fill().map(|f| match f {
+                    SvgFill::Current => "currentColor".to_string(),
+                    SvgFill::None => "none".to_string(),
+                    SvgFill::Color(crate::Rgba([r, g, b, a])) => {
+                        format!("rgba({r},{g},{b},{})", f32::from(a) / 255.0)
+                    }
+                });
+                // What doesn't fit in the room left is a picture with no source: its label.
+                let room = self.limits.inline_svg.saturating_sub(self.svg_bytes.get());
+                let src = match crate::svg::markup(dom, i, style.color, fill.as_deref(), size, room) {
+                    Some(markup) => {
+                        self.svg_bytes.set(self.svg_bytes.get() + markup.len());
+                        ImageSrc::Svg(markup)
+                    }
+                    None => ImageSrc::None,
+                };
+                let label = dom
+                    .attr(i, "aria-label")
+                    .map(short)
+                    .or_else(|| crate::svg::title(dom, i).map(|t| short(&t)));
+                Kind::Image(Image {
+                    src,
+                    alt: label.unwrap_or_default(),
+                    width: size.map(|s| s.0),
+                    height: size.map(|s| s.1),
+                    background: false,
+                })
+            }
             "img" => {
                 let width = dom.attr(i, "width").and_then(attr_px);
                 let height = dom.attr(i, "height").and_then(attr_px);
@@ -1477,7 +1522,7 @@ impl<'a> Builder<'a> {
                 _ => Role::ColumnHeader,
             },
             "caption" => Role::Caption,
-            "img" => Role::Image,
+            "img" | "svg" => Role::Image,
             "blockquote" => Role::Blockquote,
             "pre" | "code" | "kbd" | "samp" => Role::Code,
             "hr" => Role::Separator,
