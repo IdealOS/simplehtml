@@ -15,6 +15,8 @@ use crate::{Images, View};
 /// What an image with no picture draws: a faint box, with a faint edge.
 const IMAGE_FILL: Rgba = Rgba([128, 128, 128, 24]);
 const IMAGE_EDGE: Rgba = Rgba([128, 128, 128, 64]);
+/// A missing picture thinner than this, in CSS pixels, draws nothing.
+const SPACER: f32 = 3.0;
 /// Most dashes one line or border side is cut into; past that it's solid.
 const MOST_DASHES: f32 = 4096.0;
 
@@ -614,6 +616,8 @@ impl<'a, 'b> Canvas<'a, 'b> {
                         let clip = (self.area(*clip), &radius.scaled(self.scale));
                         self.picture(p, a, clip, [false; 2], *opacity)
                     }
+                    // One this thin is a spacer: a box would be only a line.
+                    None if rect.w.min(rect.h) < SPACER => {}
                     None => self.placeholder(a),
                 }
             }

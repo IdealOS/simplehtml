@@ -847,3 +847,19 @@ fn shared_cascades_keep_elements_that_differ_apart() {
     let y = parent_of(&doc, find_text(&doc, "y"));
     assert_ne!(doc.style(x, 0).color, doc.style(y, 0).color);
 }
+
+/// A page with more breakpoints than mail may have: a web page keeps them, and
+/// one taken as untrusted keeps what untrusted pages may.
+#[test]
+fn a_web_page_keeps_more_width_bands() {
+    let rules: String =
+        (1..=12).map(|i| format!("@media (min-width: {}px) {{ p {{ width: {i}px }} }}", i * 100)).collect();
+    let html = format!("<style>{rules}</style><p>x</p>");
+    let limits = Limits::of(simplehtml::Profile::Web);
+    let mut doc = simplehtml::normalize_web(&html, None, &limits);
+    assert_eq!(doc.bands.len(), 13);
+    doc.validate(&limits).unwrap();
+    doc.demote();
+    doc.validate(&Limits::default()).unwrap();
+    assert_eq!(normalize_with(&html, &Limits::default()).bands.len(), 4);
+}

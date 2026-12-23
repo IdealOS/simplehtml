@@ -108,6 +108,7 @@ says everywhere else.
 | Type, class, id, descendant and child selectors | Yes | Yes | |
 | Attribute selectors | Partly | Partly | `[a]` and `[a=b]` only |
 | `:hover`, `:focus`, `:focus-visible` | No | Partly | They change how a box is painted, not its layout |
+| `:link`, `:any-link` | Yes | Yes | `:visited` never matches, by design: a page can't learn where its reader has been |
 | Other pseudo-classes, `+`, `~` | No | No | Such as `:first-child`, `:not()` and `:has()` |
 | `::before`, `::after` | No | No | |
 | `@media` | Partly | Partly | `min-width` and `max-width`. Rules for dark mode aren't used |

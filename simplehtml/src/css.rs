@@ -5,7 +5,9 @@
 //! Selectors: type, `*`, `.class`, `#id`, `[attr]` and `[attr=value]`,
 //! combined with descendant (` `) and child (`>`) combinators, and the
 //! states `:hover` and `:focus` (`:focus-visible` is taken as `:focus`),
-//! which only first-party pages use. A selector with anything else (other
+//! which only first-party pages use. `:link` and `:any-link` are taken as
+//! `[href]`; `:visited` never matches, as no page may learn where its reader
+//! has been. A selector with anything else (other
 //! pseudo-classes, sibling combinators) can never match here, so it is
 //! dropped, and a rule left with no selectors is dropped.
 //! Mistakes leave out only what they're in, as CSS's error recovery does.
@@ -363,18 +365,20 @@ fn parse_selector(text: &str, states: bool) -> Option<Selector> {
                 current.tag = Some(take_ident(text, &mut chars).to_ascii_lowercase());
                 has_current = true;
             }
-            ':' if states => {
+            ':' => {
                 chars.next();
                 // `::` starts a pseudo-element, which never matches.
                 let name = take_ident(text, &mut chars);
                 let is = |n: &str| name.eq_ignore_ascii_case(n);
-                current.states |= if is("hover") {
-                    HOVER
-                } else if is("focus") || is("focus-visible") {
-                    FOCUS
+                if is("link") || is("any-link") {
+                    current.attrs.push(("href".to_string(), None));
+                } else if states && is("hover") {
+                    current.states |= HOVER;
+                } else if states && (is("focus") || is("focus-visible")) {
+                    current.states |= FOCUS;
                 } else {
                     return None;
-                };
+                }
                 has_current = true;
             }
             // Other pseudo-classes, pseudo-elements, `+`, `~` and anything else.
@@ -595,6 +599,22 @@ mod tests {
         assert_eq!(rules.len(), 1, "only the rule with a usable selector stays");
         assert_eq!(rules[0].selectors.len(), 1);
         assert_eq!(rules[0].selectors[0].parts[0].1.tag.as_deref(), Some("p"));
+    }
+
+    #[test]
+    fn link_matches_what_has_an_address() {
+        let rules =
+            sheet("a:link, .x :any-link { color: red } a:visited, a::link, a:link(x) { color: blue }");
+        assert_eq!(rules.len(), 1);
+        let s = &rules[0].selectors;
+        assert_eq!((s[0].specificity(), s[1].specificity()), (101, 200), "it counts as a class does");
+        let dom = Dom::parse("<a id=to href=x>x</a><a id=no>x</a>");
+        let parent = |n: usize| dom.nodes[n].parent;
+        let matches = |id: &str| {
+            let el = dom.descendants(crate::dom::DOCUMENT).find(|&i| dom.attr(i, "id") == Some(id)).unwrap();
+            s[0].matches(&dom, el, &parent, &|_| 0)
+        };
+        assert!(matches("to") && !matches("no"));
     }
 
     #[test]
