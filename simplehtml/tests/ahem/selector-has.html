@@ -1,0 +1,19 @@
+<!DOCTYPE html><!-- first-party --><html><head><style>body{font-size:16px;line-height:20px;margin:8px}.c{width:300px;margin-bottom:4px}.c div,.c p{height:10px;margin:0}
+.c:has(> .pic){padding-left:40px}
+.c:has(.deep){width:200px}
+.c:has(+ .c .pic){margin-bottom:12px}
+.c .row:has(~ .last){margin-left:5px}
+.c:not(:has(*)){height:22px}
+.c:has(.pic, .none) .row{height:14px}
+body:has(#z.c) #a{margin-top:3px}
+.c:has(> .row + .row) > .row:first-child{height:18px}
+ul:has(li:nth-child(3)){width:120px;padding:0;margin:0} ul li{display:block;height:8px}
+</style></head><body>
+<div id="a" class="c"><div id="a1" class="pic"></div><div id="a2" class="row"></div></div>
+<div id="b" class="c"><div id="b1" class="row"><div id="b2" class="deep"></div></div><div id="b3" class="row"></div><p id="b4" class="last"></p></div>
+<div id="d" class="c"></div>
+<div id="e" class="c"><div id="e1" class="row"></div></div>
+<div id="f" class="c"><div><div id="f1" class="pic"></div></div></div>
+<ul id="g"><li id="g1"></li><li></li><li></li></ul><ul id="h"><li id="h1"></li><li></li></ul>
+<div id="z" class="c"><div id="z1" class="row"></div><div id="z2" class="row"></div></div>
+</body></html>

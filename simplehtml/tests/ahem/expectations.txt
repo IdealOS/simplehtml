@@ -17,6 +17,7 @@ line-height-normal: pass
 lists: pass
 margin-collapse: pass
 media-query: pass
+selector-has: pass
 table-align: pass
 table-auto: pass
 table-collapse: pass

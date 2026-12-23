@@ -680,7 +680,7 @@ mod tests {
             ("(width: var(--a))", true, true),
             ("(nothing: x)", false, false),
             ("((color: red) and (not (color: nope)))", true, true),
-            ("selector(a:first-child) and (not selector(a:has(b)))", true, true),
+            ("selector(a:first-child) and (not selector(a:dir(rtl)))", true, true),
             ("(color: red) and (color: red) or (color: red)", false, false),
             ("color: red", false, false),
             ("(color: red) nonsense", false, false),

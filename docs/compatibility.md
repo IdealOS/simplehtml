@@ -111,7 +111,8 @@ says everywhere else.
 | `:not()`, `:is()`, `:where()` | Yes | Yes | |
 | `:hover`, `:focus`, `:focus-visible` | No | Partly | They change how a box is painted, not its layout. In `:not()` and its like no element is ever in one |
 | `:link`, `:any-link` | Yes | Yes | `:visited` never matches, by design: a page can't learn where its reader has been |
-| Other pseudo-classes | No | No | Such as `:has()`. `:checked` and `:disabled` go by the attribute |
+| `:has()` | Yes | Yes | With `>`, `+` and `~` at its start. Not with `:hover` or `:focus` in it |
+| Other pseudo-classes | No | No | `:checked` and `:disabled` go by the attribute |
 | `::before`, `::after` | No | No | |
 | `@media` | Partly | Partly | `min-width`, `max-width` and ranges (`width >= 40em`), with `calc()`. Rules for dark mode aren't used |
 | `@supports` | Yes | Yes | It answers for simplehtml, so a page's plainer rules are used where there are some |
