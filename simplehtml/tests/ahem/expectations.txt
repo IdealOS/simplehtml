@@ -3,6 +3,7 @@
 block-flow: pass
 blocks-misc: pass
 box-model: pass
+css-nesting: pass
 details: pass
 details-marker: pass
 display-contents: pass

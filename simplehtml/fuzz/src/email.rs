@@ -422,6 +422,18 @@ fn page(u: &mut Unstructured, web: bool) -> Result<String> {
         out.push_str(&selector);
         out.push('{');
         declarations(u, web, &mut out)?;
+        // A rule nested in it, some with a condition round it.
+        if u.ratio(1, 6)? {
+            let nested = pick(u, &["&.a", "> .b", ".c &", "p, & + div", "&:not(.d) td", ":is(&, .a) > *"])?;
+            let media = u.ratio(1, 3)?;
+            if media {
+                out.push_str(";@media (max-width: 500px) {margin:1px;");
+            }
+            out.push_str(&format!(";{nested}{{"));
+            declarations(u, web, &mut out)?;
+            out.push_str(if media { "}}" } else { "}" });
+            declarations(u, web, &mut out)?;
+        }
         out.push('}');
         if supports {
             out.push('}');
