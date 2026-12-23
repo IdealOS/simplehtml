@@ -140,9 +140,10 @@ const VALUES: [&str; 58] = [
     "inherit",
 ];
 /// What a web page is laid out with besides, each with values it takes.
-const WEB: [(&str, &[&str]); 29] = [
+const WEB: [(&str, &[&str]); 30] = [
     ("display", &["flex", "grid", "inline-flex", "inline-grid", "block", "none", "contents"]),
     ("position", &["relative", "absolute", "static", "fixed", "sticky", "inherit"]),
+    ("z-index", &["1", "-1", "auto", "99999999999", "2", "0", "inherit"]),
     ("top", &["0", "100%", "-20px", "auto", "1e9px"]),
     ("right", &["0", "50%", "-99999px", "auto"]),
     ("bottom", &["0", "100%", "10px", "auto"]),

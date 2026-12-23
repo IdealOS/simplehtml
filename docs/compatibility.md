@@ -68,7 +68,8 @@ says everywhere else.
 | Flexbox | No | Partly | Not `order`, `align-content`, baseline alignment, wrapped columns or `wrap-reverse`. `inline-flex` is an inline block |
 | Grid | No | Partly | With `grid-template-areas`, `grid-template`, `grid-area` and named lines (`[name]`, outside `repeat()`). Not `order`, `dense`, column flow or subgrids |
 | `display: contents` | No | Partly | In a flex or grid container, its children are the container's items. Elsewhere it's an inline |
-| `position: relative`, `absolute` | No | Yes | `z-index` isn't read |
+| `position: relative`, `absolute` | No | Yes | |
+| `z-index` | No | Yes | On positioned boxes. One with a `z-index` keeps those inside it together. One under zero inside such a box is drawn over the box's content, not under it |
 | `position: fixed`, `sticky` | No | No | `fixed` is left out by design |
 | `aspect-ratio`, `object-fit` | No | Yes | |
 | Multiple columns | No | No | |

@@ -194,6 +194,10 @@ pub struct Extras {
     /// `position`, unless it's `static`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub position: Option<Position>,
+    /// `z-index`, unless it's `auto`: where a positioned box is drawn among
+    /// the others, and what keeps those inside it together.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+    pub z_index: Option<i32>,
     /// `top`, `right`, `bottom` and `left` (`inset`), unless all are `auto`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub inset: Option<[Length; 4]>,
@@ -1755,6 +1759,12 @@ impl Style {
                 self.extras().position = p;
             }
         }
+        if name == "z-index" {
+            let z = from.z_index();
+            if z.is_some() || self.extras.is_some() {
+                self.extras().z_index = z;
+            }
+        }
         if matches!(name, "top" | "right" | "bottom" | "left" | "inset") {
             let mut inset = self.inset();
             for (i, side) in ["top", "right", "bottom", "left"].iter().enumerate() {
@@ -1818,6 +1828,11 @@ impl Style {
     /// Its `position`, unless it's `static`.
     pub fn position(&self) -> Option<Position> {
         self.extras.as_ref().and_then(|x| x.position)
+    }
+
+    /// `z-index`, unless it's `auto`.
+    pub fn z_index(&self) -> Option<i32> {
+        self.extras.as_ref().and_then(|x| x.z_index)
     }
 
     /// Whether it's a grid container (`display: grid`).
@@ -2433,6 +2448,19 @@ impl Style {
                     self.extras().position = p;
                 }
             }
+            "z-index" => {
+                // Whole numbers only; far more than any page has layers.
+                let z = match lower {
+                    "auto" => None,
+                    _ => match lower.parse::<i32>() {
+                        Ok(z) => Some(z.clamp(-MAX_Z_INDEX, MAX_Z_INDEX)),
+                        Err(_) => return,
+                    },
+                };
+                if z.is_some() || self.extras.is_some() {
+                    self.extras().z_index = z;
+                }
+            }
             "top" | "right" | "bottom" | "left" | "inset" => {
                 let mut inset = self.inset();
                 if name == "inset" {
@@ -2756,6 +2784,9 @@ const PROPERTIES: &[&str] = &[
     "box-sizing",
     "direction",
 ];
+
+/// The furthest a `z-index` goes, either way.
+pub const MAX_Z_INDEX: i32 = 1_000_000;
 
 /// Properties [`Style::apply`] doesn't read whose values a census counts too
 /// ([`crate::Dropped::UnreadValue`]): positioning, so the census shows how

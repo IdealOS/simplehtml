@@ -619,6 +619,57 @@ fn positions_and_offsets_parse_in_first_party_pages() {
 }
 
 #[test]
+fn positioned_boxes_are_drawn_by_z_index() {
+    // Each box is a colour: the order the colours are drawn in.
+    let drawn = |html: &str| -> String {
+        let (_, l) = first_party(html, 300.0);
+        let name = |c: Rgba| match c.0 {
+            [255, 0, 0, _] => "r",
+            [0, 128, 0, _] => "g",
+            [0, 0, 255, _] => "b",
+            [255, 255, 0, _] => "y",
+            [128, 128, 128, _] => "flow",
+            _ => "?",
+        };
+        let fills = l.paints.iter().filter_map(|p| match p {
+            Paint::Fill { color, .. } => Some(name(*color)),
+            _ => None,
+        });
+        fills.collect::<Vec<_>>().join(" ")
+    };
+    let abs = |color: &str, more: &str, inside: &str| {
+        format!(
+            "<div style='position:absolute;top:0;left:0;width:9px;height:9px;background:{color};{more}'>{inside}</div>"
+        )
+    };
+    let flow = "<div style='height:5px;background:gray'></div>";
+    let page = |boxes: &[String]| format!("{}{flow}", boxes.concat());
+    // In page order with none, or the same.
+    assert_eq!(drawn(&page(&[abs("red", "", ""), abs("green", "", "")])), "flow r g");
+    assert_eq!(drawn(&page(&[abs("red", "z-index:3", ""), abs("green", "z-index:3", "")])), "flow r g");
+    // The higher over the lower, wherever they are in the page; none is 0.
+    assert_eq!(
+        drawn(&page(&[abs("red", "z-index:2", ""), abs("green", "z-index:1", ""), abs("blue", "", "")])),
+        "flow b g r"
+    );
+    // Under zero: under what's in the flow, too.
+    assert_eq!(drawn(&page(&[abs("red", "", ""), abs("green", "z-index:-1", "")])), "g flow r");
+    // One with a z-index keeps what's in it together: yellow's 99 is inside red's 1, under green's 2.
+    let inner = abs("yellow", "z-index:99", "");
+    assert_eq!(drawn(&page(&[abs("red", "z-index:1", &inner), abs("green", "z-index:2", "")])), "flow r y g");
+    // One without doesn't: yellow's 99 is over green's 2.
+    assert_eq!(drawn(&page(&[abs("red", "", &inner), abs("green", "z-index:2", "")])), "flow r g y");
+    // Nonsense changes nothing, and `auto` takes one away.
+    assert_eq!(
+        drawn(&page(&[abs("red", "z-index:5;z-index:1.5", ""), abs("green", "z-index:5;z-index:auto", "")])),
+        "flow g r"
+    );
+    // Not for a box that isn't positioned.
+    let plain = "<div style='height:5px;background:blue;z-index:-1'></div>";
+    assert_eq!(drawn(&format!("{flow}{plain}")), "flow b");
+}
+
+#[test]
 fn untrusted_documents_and_content_are_not_positioned() {
     let html = "<div style='position: absolute; top: 50px; left: 50px; width: 10px; height: 10px'></div>";
     let l = layout(&normalize(html), 300.0, &mut Fixed, &|_| None);

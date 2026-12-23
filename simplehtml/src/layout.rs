@@ -1249,8 +1249,9 @@ pub fn layout_until(
         // Positioned boxes over the flow, and the top layer over them: each
         // part lifted on its own.
         let top = sink.paints.split_off(flow_end);
-        sink.paints = lift_positioned(std::mem::take(&mut sink.paints));
-        sink.paints.extend(lift_positioned(top));
+        let z = |n: NodeId| e.style(n).z_index();
+        sink.paints = lift_positioned(std::mem::take(&mut sink.paints), &z);
+        sink.paints.extend(lift_positioned(top, &z));
     }
     e.keep(kept);
     // Negative margins can pull the content up past the top, but a page is
@@ -1387,16 +1388,25 @@ fn layer_marker(open: Option<NodeId>) -> Paint {
     Paint::Clip { rect: Rect { x: f32::NAN, y: f32::NAN, w, h } }
 }
 
-/// The paints in the order a browser draws a page with positioned boxes
-/// (`z-index` aside): what's in no positioned box first, then each positioned
-/// box's own, without those of the positioned boxes inside it, in page
-/// order, each cut to the clips it was inside. Takes out the
-/// [`layer_marker`]s.
-fn lift_positioned(paints: Vec<Paint>) -> Vec<Paint> {
+/// The paints in the order a browser draws a page with positioned boxes:
+/// what's in no positioned box, then each positioned box's own, without
+/// those of the positioned boxes inside it, each cut to the clips it was
+/// inside. Boxes go by `z-index` (`z` gives a node's), then in page order;
+/// one with a `z-index` keeps those inside it together, at its place (a
+/// stacking context). Those under zero that are in none are drawn before
+/// the rest; inside one, they're drawn over its own content, not under it.
+/// Takes out the [`layer_marker`]s.
+fn lift_positioned(paints: Vec<Paint>, z: &dyn Fn(NodeId) -> Option<i32>) -> Vec<Paint> {
     struct Layer {
         node: NodeId,
         clips: Vec<Rect>,
         paints: Vec<Paint>,
+        /// Where it's drawn: its stacking contexts from the outermost in,
+        /// each by (`z-index`, node), and then itself.
+        order: Vec<(i32, NodeId)>,
+        /// The stacking context what's inside it belongs to: itself, if it
+        /// has a `z-index`.
+        context: Vec<(i32, NodeId)>,
     }
     let mut flow = Vec::with_capacity(paints.len());
     let mut layers: Vec<Layer> = Vec::new();
@@ -1407,7 +1417,18 @@ fn lift_positioned(paints: Vec<Paint>) -> Vec<Paint> {
             && rect.x.is_nan()
         {
             if rect.h == 0.0 {
-                layers.push(Layer { node: rect.w.to_bits(), clips: clips.clone(), paints: Vec::new() });
+                let node = rect.w.to_bits();
+                let own = z(node);
+                let mut order = open.last().map(|&l| layers[l].context.clone()).unwrap_or_default();
+                let context = if own.is_some() {
+                    order.push((own.unwrap_or(0), node));
+                    order.clone()
+                } else {
+                    let context = order.clone();
+                    order.push((0, node));
+                    context
+                };
+                layers.push(Layer { node, clips: clips.clone(), paints: Vec::new(), order, context });
                 open.push(layers.len() - 1);
             } else {
                 open.pop();
@@ -1427,13 +1448,25 @@ fn lift_positioned(paints: Vec<Paint>) -> Vec<Paint> {
         }
     }
     // Page order is node order; the sort keeps a node's layers in order.
-    layers.sort_by_key(|l| l.node);
-    for l in layers.into_iter().filter(|l| !l.paints.is_empty()) {
-        flow.extend(l.clips.iter().map(|&rect| Paint::Clip { rect }));
-        flow.extend(l.paints);
-        flow.extend(std::iter::repeat_n(Paint::EndClip, l.clips.len()));
+    layers.sort_by(|a, b| a.order.cmp(&b.order).then(a.node.cmp(&b.node)));
+    let under = layers.iter().take_while(|l| l.order[0].0 < 0).count();
+    let mut out = Vec::with_capacity(flow.len());
+    let put = |out: &mut Vec<Paint>, l: Layer| {
+        if !l.paints.is_empty() {
+            out.extend(l.clips.iter().map(|&rect| Paint::Clip { rect }));
+            out.extend(l.paints);
+            out.extend(std::iter::repeat_n(Paint::EndClip, l.clips.len()));
+        }
+    };
+    let mut layers = layers.into_iter();
+    for l in layers.by_ref().take(under) {
+        put(&mut out, l);
     }
-    flow
+    out.append(&mut flow);
+    for l in layers {
+        put(&mut out, l);
+    }
+    out
 }
 
 /// The boxes as a map: around all of a node's, unless a later one replaces
