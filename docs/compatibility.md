@@ -98,7 +98,7 @@ says everywhere else.
 | `box-shadow` | No | Yes | |
 | `opacity` | Yes | Yes | |
 | `outline`, `text-shadow` | No | No | |
-| Transforms, filters, `clip-path` | No | No | |
+| Transforms, filters, `clip-path`, masks | No | No | A web or first-party box masked by a picture (an icon) has no background, rather than a solid one |
 | Animations and transitions | No | No | By design |
 
 ### Selectors, rules and values
@@ -116,7 +116,7 @@ says everywhere else.
 | `@supports`, `@layer`, `@container`, `@import`, nested rules | No | No | |
 | `px`, `pt`, `em`, `rem`, `%` and other fixed units | Yes | Yes | |
 | `vw`, `vh` and their kin | Partly | Partly | `vw` is worked out for each of the page's width bands, from the narrowest view in it, so it changes in steps. In a width it's a share of the containing block. `vh` takes the view as 800 px high, and a `height` or `max-height` with one isn't read, as nothing scrolls inside a page |
-| `var()` and custom properties | Yes | Yes | In style sheets and `style` attributes. Not `@property` |
+| `var()` and custom properties | Yes | Yes | In style sheets and `style` attributes. Not `@property`. A declaration that uses one the page declares nowhere isn't read, as its sheet may be missing |
 | `calc()`, `min()`, `max()`, `clamp()` | Partly | Partly | Anywhere a length or a number goes, but not in colours. Not comparing two different percentages with lengths added, nor `round()`, `sin()` and the like. `env()` is 0 |
 
 To see which of these a set of pages loses, run

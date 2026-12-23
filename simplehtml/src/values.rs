@@ -127,6 +127,17 @@ pub fn with_vars(value: &str, vars: &Vars, budget: &mut usize) -> Option<String>
     substitute(value, &mut |n| vars.get(n), budget, 0)
 }
 
+/// The names of the custom properties `value`'s `var()`s ask for.
+pub fn var_names(value: &str) -> impl Iterator<Item = &str> {
+    let mut rest = value;
+    std::iter::from_fn(move || {
+        let inner = &rest[find_var(rest)? + 4..];
+        rest = inner;
+        let end = inner.find([',', ')']).unwrap_or(inner.len());
+        Some(inner[..end].trim())
+    })
+}
+
 fn substitute(
     value: &str,
     get: &mut dyn FnMut(&str) -> Option<Rc<str>>,

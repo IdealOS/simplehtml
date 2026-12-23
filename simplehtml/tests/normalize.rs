@@ -876,7 +876,7 @@ fn custom_properties_are_inherited_and_change_with_the_width() {
         "<style>:root{--ink:#010203;--gap:4px;--both:var(--gap) 8px}\
          .in{--ink:red;color:var(--ink)} p{color:var(--ink);padding:var(--both)}\
          .bad{color:blue;color:var(--nothing);margin:7px;margin:var(--ink)}\
-         .big{font-size:var(--big, 30px)} \
+         .big{font-size:var(--big, 30px)} .other{--nothing:1px} \
          @media (min-width:600px){:root{--ink:lime}}</style>\
          <p>one</p><div class=in>two<p>three</p></div><p style='--ink:#fff'>four</p>\
          <div class=in><div class=bad>five</div></div><p class=big>six</p>",
@@ -891,6 +891,10 @@ fn custom_properties_are_inherited_and_change_with_the_width() {
     assert_eq!(color("five", 400), Rgba([255, 0, 0, 255]));
     assert_eq!(style_at(&doc, "five", 400).margin[0], Length::Px(7.0));
     assert_eq!(style_at(&doc, "six", 400).font_size, 30.0);
+    // One the page declares nowhere is in a sheet that didn't come.
+    let doc =
+        normalize("<style>a{color:var(--link);margin:0 var(--gap)}</style><a href='https://x.example'>x</a>");
+    assert_eq!(style_at(&doc, "x", 400).color, Rgba([0, 0, 0xee, 255]));
     doc.validate(&Limits::default()).unwrap();
 }
 
@@ -920,4 +924,13 @@ fn a_calc_length_survives_being_stored() {
     let back: Doc = serde_json::from_str(&serde_json::to_string(&doc).unwrap()).unwrap();
     back.validate(&Limits::default()).unwrap();
     assert_eq!(style_at(&back, "x", 400), style_at(&doc, "x", 400));
+}
+
+#[test]
+fn a_box_cut_out_by_a_picture_isnt_a_solid_square() {
+    let html = "<style>i{display:block;background:#000;-webkit-mask-image:url(https://x.example/i.svg)}\
+                b{background:red;mask-image:linear-gradient(#000,transparent)}</style><i>x</i><b>y</b>";
+    let doc = simplehtml::normalize_web(html, None, &Limits::of(simplehtml::Profile::Web));
+    assert_eq!(style_at(&doc, "x", 400).background, Rgba::TRANSPARENT);
+    assert_eq!(style_at(&doc, "y", 400).background, Rgba([255, 0, 0, 255]), "one that only fades stays");
 }

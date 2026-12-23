@@ -423,6 +423,8 @@ struct Builder<'a> {
     next_vars: std::cell::Cell<u32>,
     /// Bytes of values `var()`s may still be put in.
     var_budget: std::cell::Cell<usize>,
+    /// The custom properties the page's rules declare anywhere.
+    declared_vars: std::collections::HashSet<String>,
     /// The root element's font size in each band, if it isn't 16 px in all.
     root_sizes: Vec<f32>,
     rules: Vec<Rule>,
@@ -507,6 +509,8 @@ impl<'a> Builder<'a> {
                 index.bucket(s).push((ri, si, s.ancestor_bits()));
             }
         }
+        let declared = rules.iter().flat_map(|r| &r.decls).map(|d| &d.name);
+        let declared_vars = declared.filter(|n| n.starts_with("--")).cloned().collect();
         Builder {
             dom,
             rules,
@@ -525,6 +529,7 @@ impl<'a> Builder<'a> {
             computed_vars: std::cell::RefCell::default(),
             next_vars: std::cell::Cell::new(1),
             var_budget: std::cell::Cell::new(values::VAR_BUDGET),
+            declared_vars,
             root_sizes: Vec::new(),
             nodes: Vec::new(),
             styles: Vec::new(),
@@ -1718,6 +1723,9 @@ impl<'a> Builder<'a> {
                     }
                 }
                 let mut picture = None;
+                // A picture for a mask, which isn't drawn: neither is the box
+                // it cuts an icon out of, which would be a solid square.
+                let mut masked = false;
                 for d in decls.iter().filter(applies).filter(|d| !sizes(d)) {
                     let v = match self.ready(d, band, vars.as_deref(), share) {
                         Ready::Value(v) => v,
@@ -1731,11 +1739,18 @@ impl<'a> Builder<'a> {
                     if let Some(u) = style::background_url(&d.name, &v) {
                         picture = u.map(str::to_string);
                     }
+                    if page_styles && matches!(d.name.trim_start_matches("-webkit-"), "mask" | "mask-image") {
+                        masked = v.contains("url(");
+                    }
                     if d.name == "text-align"
                         && let Some(l) = legacy_text_align(&v)
                     {
                         legacy = l;
                     }
+                }
+                if masked {
+                    s.apply_first_party("background", "none", p.font_size);
+                    picture = None;
                 }
                 if tag == "table" && legacy {
                     // Blink: tables never take `-webkit-center` and its kin
@@ -1829,7 +1844,13 @@ impl<'a> Builder<'a> {
             let vars = vars.and_then(|v| v.bands.get(band)).map_or(&none, |v| v);
             let made = values::with_vars(&value, vars, &mut budget);
             self.var_budget.set(budget);
-            let Some(made) = made else { return Ready::Invalid };
+            let Some(made) = made else {
+                // One the page never declares is from a sheet that isn't here
+                // (one that didn't come, or an `@import`): a browser would
+                // have it, so what was there before stays.
+                let here = |name: &str| self.declared_vars.contains(name);
+                return if values::var_names(&d.value).all(here) { Ready::Invalid } else { Ready::Unread };
+            };
             needs = Needs::of(&made);
             value = Cow::Owned(made);
         }
