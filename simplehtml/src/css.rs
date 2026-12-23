@@ -9,7 +9,7 @@
 
 use crate::selector::{Selector, parse_selector};
 use crate::style;
-use crate::values::Needs;
+use crate::values::{self, Needs, Sum};
 
 /// One declaration: `name: value [!important]`, the name lower case.
 #[derive(Clone, Debug, PartialEq)]
@@ -40,10 +40,77 @@ pub struct Rule {
     pub decls: Vec<Decl>,
     /// `None` outside any `@media`.
     pub media: Option<Media>,
+    /// The place of its `@layer` among the page's (see [`Layers`]):
+    /// [`UNLAYERED`] in none. A rule in a later one wins, whatever its selector.
+    pub layer: u32,
 }
 
-/// The most rules kept from one document's sheets, and the most selectors in a rule.
+/// A rule in no `@layer`, which beats those in one.
+pub const UNLAYERED: u32 = u32::MAX;
+
+/// The most cascade layers a page may name.
+const MAX_LAYERS: usize = 1000;
+
+/// A page's cascade layers, in the order its sheets name them.
+#[derive(Debug, Default)]
+pub struct Layers {
+    /// Each one's name, with the layer it's in (as an index here).
+    names: Vec<(Option<u32>, String)>,
+}
+
+impl Layers {
+    /// The layer `name` (`a.b` is `b` in `a`) in `within`; one with no name
+    /// is always a new one.
+    fn find(&mut self, within: Option<u32>, name: &str) -> Option<u32> {
+        let mut at = within;
+        for part in name.split('.').map(str::trim) {
+            let found = (self.names.iter()).position(|(w, n)| *w == at && n == part && !part.is_empty());
+            let i = match found {
+                Some(i) => i,
+                None if self.names.len() < MAX_LAYERS => {
+                    self.names.push((at, part.to_string()));
+                    self.names.len() - 1
+                }
+                None => return None,
+            };
+            at = Some(i as u32);
+        }
+        at
+    }
+
+    /// Gives each rule its layer's place in the cascade: a layer comes after
+    /// those named before it, and after the layers in it.
+    pub fn rank(&self, rules: &mut [Rule]) {
+        if self.names.is_empty() {
+            return;
+        }
+        let path = |i: usize| {
+            let mut path = vec![UNLAYERED, i as u32];
+            let mut at = self.names[i].0;
+            while let Some(w) = at {
+                path.push(w);
+                at = self.names[w as usize].0;
+            }
+            path.reverse();
+            path
+        };
+        let mut order: Vec<(Vec<u32>, usize)> = (0..self.names.len()).map(|i| (path(i), i)).collect();
+        order.sort_unstable();
+        let mut ranks = vec![0; order.len()];
+        for (rank, (_, i)) in order.into_iter().enumerate() {
+            ranks[i] = rank as u32;
+        }
+        for r in rules {
+            r.layer = ranks.get(r.layer as usize).copied().unwrap_or(UNLAYERED);
+        }
+    }
+}
+
+/// The most rules kept from one document's sheets: a mail's, and a page's
+/// that may be laid out as web pages are, whose sheets are far longer.
 const MAX_RULES: usize = 4000;
+const MAX_PAGE_RULES: usize = 20_000;
+/// The most selectors in a rule.
 const MAX_SELECTORS: usize = 64;
 /// What a page's rules may use.
 #[derive(Clone, Copy, Debug, Default)]
@@ -58,24 +125,34 @@ pub struct Uses {
 /// Parses a style sheet of a page that's neither first-party nor a web page.
 #[cfg(test)]
 pub fn parse_sheet(css: &str, rules: &mut Vec<Rule>) {
-    parse_sheet_with(css, rules, Uses::default());
+    parse_sheet_with(css, rules, &mut Layers::default(), Uses::default());
 }
 
 /// Parses a style sheet.
-pub fn parse_sheet_with(css: &str, rules: &mut Vec<Rule>, uses: Uses) {
+pub fn parse_sheet_with(css: &str, rules: &mut Vec<Rule>, layers: &mut Layers, uses: Uses) {
     let css = strip_comments(css);
-    parse_rules(&css, None, rules, uses, 0);
+    parse_rules(&css, At { media: None, layer: None, depth: 0 }, rules, layers, uses);
 }
 
-/// How deep `@media` and `@supports` go in one another, and `@supports`'
+/// The at-rules round a rule.
+#[derive(Clone, Copy)]
+struct At<'m> {
+    /// The condition of the `@media` it's in.
+    media: Option<&'m Media>,
+    /// The `@layer` it's in.
+    layer: Option<u32>,
+    depth: usize,
+}
+
+/// How deep `@media`, `@supports` and `@layer` go in one another, and `@supports`'
 /// brackets.
 const MAX_NESTING: usize = 32;
 
-/// `media` is the condition of an enclosing `@media`.
-fn parse_rules(css: &str, media: Option<&Media>, rules: &mut Vec<Rule>, uses: Uses, depth: usize) {
-    if depth > MAX_NESTING {
+fn parse_rules(css: &str, at: At, rules: &mut Vec<Rule>, layers: &mut Layers, uses: Uses) {
+    if at.depth > MAX_NESTING {
         return;
     }
+    let max_rules = if uses.page_styles { MAX_PAGE_RULES } else { MAX_RULES };
     let mut rest = css;
     loop {
         rest = rest.trim_start_matches(|c: char| c.is_whitespace() || c == ';');
@@ -84,13 +161,19 @@ fn parse_rules(css: &str, media: Option<&Media>, rules: &mut Vec<Rule>, uses: Us
             rest = r;
             continue;
         }
-        if rest.is_empty() || rules.len() >= MAX_RULES {
+        if rest.is_empty() || rules.len() >= max_rules {
             return;
         }
         let Some(open) = find_outside(rest, |c| c == '{' || c == ';') else { return };
         let prelude = rest[..open].trim();
         if rest.as_bytes()[open] == b';' {
-            // An at-rule with no block (`@import`, `@charset`): skipped.
+            // An at-rule with no block: `@layer a, b` puts layers in order,
+            // and others (`@import`, `@charset`) are skipped.
+            if let Some(names) = prelude.strip_prefix("@layer") {
+                for name in names.split(',').filter(|n| !n.trim().is_empty()) {
+                    layers.find(at.layer, name);
+                }
+            }
             rest = &rest[open + 1..];
             continue;
         }
@@ -99,20 +182,25 @@ fn parse_rules(css: &str, media: Option<&Media>, rules: &mut Vec<Rule>, uses: Us
         let body = &rest[body_start..close.max(body_start)];
         rest = rest.get(close + 1..).unwrap_or("");
 
-        if let Some(at) = prelude.strip_prefix('@') {
+        if let Some(rule) = prelude.strip_prefix('@') {
             // `@supports(` and `@media(` need no space.
-            let end = at.find(|c: char| c.is_whitespace() || c == '(').unwrap_or(at.len());
-            let (keyword, condition) = at.split_at(end);
+            let end = rule.find(|c: char| c.is_whitespace() || c == '(').unwrap_or(rule.len());
+            let (keyword, condition) = rule.split_at(end);
+            let inside = At { depth: at.depth + 1, ..at };
             if keyword.eq_ignore_ascii_case("media") {
                 let inner = parse_media(condition);
                 // Nested @media: the inner condition within the outer one.
-                let both = match media {
+                let both = match at.media {
                     Some(outer) => intersect(outer, &inner),
                     None => inner,
                 };
-                parse_rules(body, Some(&both), rules, uses, depth + 1);
+                parse_rules(body, At { media: Some(&both), ..inside }, rules, layers, uses);
             } else if keyword.eq_ignore_ascii_case("supports") && supports(condition, uses, 0) == Some(true) {
-                parse_rules(body, media, rules, uses, depth + 1);
+                parse_rules(body, inside, rules, layers, uses);
+            } else if keyword.eq_ignore_ascii_case("layer")
+                && let Some(layer) = layers.find(at.layer, condition)
+            {
+                parse_rules(body, At { layer: Some(layer), ..inside }, rules, layers, uses);
             }
             // Other at-rules (@font-face, @keyframes, @page) are skipped.
             continue;
@@ -127,7 +215,8 @@ fn parse_rules(css: &str, media: Option<&Media>, rules: &mut Vec<Rule>, uses: Us
         }
         let decls = parse_decls(body);
         if !decls.is_empty() {
-            rules.push(Rule { selectors, decls, media: media.cloned() });
+            let layer = at.layer.unwrap_or(UNLAYERED);
+            rules.push(Rule { selectors, decls, media: at.media.cloned(), layer });
         }
     }
 }
@@ -242,9 +331,14 @@ fn parse_query(q: &str) -> Option<(u32, u32)> {
             break;
         }
         if let Some(r) = rest.strip_prefix('(') {
-            let close = r.find(')')?;
+            let close = closing_paren(r)?;
             let feature = &r[..close];
             rest = &r[close + 1..];
+            if feature.contains(['<', '>']) {
+                let (l, h) = width_range(feature)?;
+                (lo, hi) = (lo.max(l), hi.min(h));
+                continue;
+            }
             let (name, value) = feature.split_once(':').map(|(n, v)| (n.trim(), v.trim()))?;
             match name {
                 "max-width" | "max-device-width" => hi = hi.min(px(value)?),
@@ -266,8 +360,37 @@ fn parse_query(q: &str) -> Option<(u32, u32)> {
     (lo <= hi).then_some((lo, hi))
 }
 
+/// The widths of `width >= 40em`, `40em <= width` or `20em < width <= 40em`.
+fn width_range(feature: &str) -> Option<(u32, u32)> {
+    let (mut lo, mut hi) = Media::ALL;
+    let mut sides = feature.split(['<', '>']);
+    let ends: Vec<&str> = sides.by_ref().take(4).map(|s| s.trim_start_matches('=').trim()).collect();
+    let mut at = 0;
+    for pair in ends.windows(2) {
+        at += feature[at..].find(['<', '>'])?;
+        let less = feature.as_bytes()[at] == b'<';
+        at += 1;
+        let or_equal = feature[at..].starts_with('=');
+        let (value, below) = match (pair[0], pair[1]) {
+            ("width", v) => (px(v)?, less),
+            (v, "width") => (px(v)?, !less),
+            _ => return None,
+        };
+        if below {
+            hi = hi.min(if or_equal { value } else { value.checked_sub(1)? });
+        } else {
+            lo = lo.max(if or_equal { value } else { value + 1 });
+        }
+    }
+    (ends.len() < 4).then_some((lo, hi))
+}
+
 /// A width in a media feature, as whole CSS pixels (`em` taken as 16 px).
 fn px(value: &str) -> Option<u32> {
+    if value.ends_with(')') {
+        let Sum::Length(c) = values::calc(value, &|v| px(v).map(|v| v as f32))? else { return None };
+        return (c.percent == 0.0).then(|| c.of(0.0).clamp(0.0, 100_000.0) as u32);
+    }
     let (num, unit) = split_number(value)?;
     let px = match unit {
         "px" | "" => num,
@@ -454,6 +577,7 @@ mod tests {
         parse_sheet_with(
             ".card:hover .title, a:focus-visible, button:hover:focus { color: red }",
             &mut rules,
+            &mut Layers::default(),
             Uses { states: true, page_styles: true },
         );
         let mut without = Vec::new();
@@ -499,11 +623,45 @@ mod tests {
     }
 
     #[test]
+    fn media_takes_ranges_and_sums() {
+        let of = |q: &str| parse_media(q).0;
+        assert_eq!(of("(max-width: calc(1120px - 1px))"), [(0, 1119)]);
+        assert_eq!(of("screen and (width >= 40em)"), [(640, u32::MAX)]);
+        assert_eq!(of("(100px < width <= 200px)"), [(101, 200)]);
+        assert_eq!(of("(200px > width)"), [(0, 199)]);
+        for bad in [
+            "(width >= )",
+            "(height > 1px)",
+            "(1px < 2px)",
+            "(1px<width<2px<width)",
+            "(max-width: calc(50% - 1px))",
+        ] {
+            assert_eq!(of(bad), [], "{bad}");
+        }
+    }
+
+    #[test]
+    fn layers_come_in_the_order_they_are_named() {
+        let mut rules = Vec::new();
+        let mut layers = Layers::default();
+        let css = "@layer a, b; @layer b { p { color: red } } @layer a { p { color: red } @layer c { p { color: red } } }";
+        parse_sheet_with(css, &mut rules, &mut layers, Uses::default());
+        parse_sheet_with(
+            "p { color: red } @layer a.c { p { color: red } }",
+            &mut rules,
+            &mut layers,
+            Uses::default(),
+        );
+        layers.rank(&mut rules);
+        assert_eq!(rules.iter().map(|r| r.layer).collect::<Vec<_>>(), [2, 1, 0, UNLAYERED, 0]);
+    }
+
+    #[test]
     fn supports_asks_what_is_drawn() {
         let on = |c: &str, page_styles| {
             let mut rules = Vec::new();
             let css = format!("@supports {c} {{ p {{ color: red }} }}");
-            parse_sheet_with(&css, &mut rules, Uses { states: false, page_styles });
+            parse_sheet_with(&css, &mut rules, &mut Layers::default(), Uses { states: false, page_styles });
             !rules.is_empty()
         };
         for (c, web, mail) in [

@@ -13,6 +13,14 @@ div:empty{height:15px}
 @supports not (display:grid){.grid>*{float:left;width:10px}}
 @supports (display:-not-a-thing){.grid{width:1px}}
 @supports selector(:not(a)) and (width:calc(1px + 1px)){@media (min-width:100px){.last{width:calc(50% + 1px)}}}
+@layer one,two;
+@layer two{#s{width:50px}.t{width:120px!important}}
+@layer one{#s{width:60px;height:32px}.t{width:140px!important}@layer in{#s{height:44px;margin-top:6px}}}
+@layer{.u{width:33px}}
+.s{padding-left:9px}.t{width:10px!important}.u{width:44px}
+@layer two{.s{padding-left:30px;width:70px}}
+@media (max-width:calc(3000px - 1px)){.v{width:31px}}
+@media (width>=100px){.v{height:32px}}@media (100px<=width<3000px){.v{padding-left:3px}}
 </style></head><body>
 <ul id="a"><li id="b">One</li><li id="c">Two</li><li id="d">Three</li></ul>
 <h2 id="e">Heading</h2><p id="f">Words</p><p id="g">Words</p><h3 id="h">Smaller</h3><p id="i">Words</p>
@@ -20,4 +28,5 @@ div:empty{height:15px}
 <div id="m"></div><div id="n" class="not-hovered">Words</div>
 <div id="o" class="grid"><span id="p">A</span><span id="q">B</span></div>
 <div id="r" class="last">Words</div>
+<div id="s" class="s">A</div><div class="t" id="t">B</div><div class="u" id="u">C</div><div class="v" id="v">D</div>
 </body></html>

@@ -225,6 +225,7 @@ fn legacy_text_align(v: &str) -> Option<bool> {
 /// document, not those in untrusted content (`data-untrusted`): its sheets
 /// would style the page around it.
 fn collect_sheets(dom: &Dom, root: usize, profile: Profile, rules: &mut Vec<Rule>) {
+    let mut layers = css::Layers::default();
     for i in dom.descendants(root) {
         if dom.is_element(i, local_name!("style"))
             && !(profile == Profile::FirstParty && in_untrusted(dom, i))
@@ -235,9 +236,10 @@ fn collect_sheets(dom: &Dom, root: usize, profile: Profile, rules: &mut Vec<Rule
             // focus: in others, `:hover` and `:focus` can never match.
             let uses =
                 css::Uses { states: profile == Profile::FirstParty, page_styles: profile.page_styles() };
-            css::parse_sheet_with(&text, rules, uses);
+            css::parse_sheet_with(&text, rules, &mut layers, uses);
         }
     }
+    layers.rank(rules);
 }
 
 /// Whether element `i` is in a `data-untrusted` element.
@@ -306,6 +308,9 @@ fn names_of(dom: &Dom) -> std::collections::HashSet<(u8, &str)> {
 struct Declared<'r> {
     origin: Origin,
     important: bool,
+    /// Its rule's `@layer`, as the cascade orders them: the other way round
+    /// for an important one.
+    layer: u32,
     specificity: u32,
     /// The rule's place among the sheets' rules.
     order: usize,
@@ -1645,6 +1650,7 @@ impl<'a> Builder<'a> {
             Declared {
                 origin,
                 important: false,
+                layer: css::UNLAYERED,
                 specificity: 0,
                 order: 0,
                 name,
@@ -1668,6 +1674,7 @@ impl<'a> Builder<'a> {
                 decls.push(Declared {
                     origin: Origin::Sheet,
                     important: d.important,
+                    layer: if d.important { css::UNLAYERED - rule.layer } else { rule.layer },
                     specificity: spec,
                     order: ri,
                     name: Cow::Borrowed(&d.name),
@@ -1687,9 +1694,9 @@ impl<'a> Builder<'a> {
             }
         }
         // The cascade: importance, then origin (an important inline declaration
-        // beats an important rule), then specificity, then order. The sort is
+        // beats an important rule), then layer, specificity and order. The sort is
         // stable, so declarations in one place keep the order they were written in.
-        decls.sort_by_key(|d| (d.important, d.origin, d.specificity, d.order));
+        decls.sort_by_key(|d| (d.important, d.origin, d.layer, d.specificity, d.order));
         if dom.quirks {
             for d in decls.iter_mut().filter(|d| d.name == "font-size") {
                 if let Some(px) = unitless_length(&d.value) {
