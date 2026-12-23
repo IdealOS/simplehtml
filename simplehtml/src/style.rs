@@ -1915,13 +1915,16 @@ impl Style {
     /// `em` in `font-size` and for percentages of it. Unknown properties and
     /// values that don't parse change nothing.
     pub fn apply(&mut self, name: &str, value: &str, parent_size: f32) {
+        self.apply_as(name, value, parent_size, false);
+    }
+
+    /// [`Self::apply`], for a first-party or web page if `first_party`: a
+    /// logical property then sets what such a page may (`inset-inline`).
+    fn apply_as(&mut self, name: &str, value: &str, parent_size: f32, first_party: bool) {
         let v = value.trim();
         let lower = v.to_ascii_lowercase();
         let lower = lower.as_str();
         if matches!(lower, "inherit" | "initial" | "unset" | "revert") {
-            return;
-        }
-        if self.apply_logical(name, v, parent_size, false) {
             return;
         }
         let size = self.font_size;
@@ -2188,7 +2191,13 @@ impl Style {
                 },
             ),
             "direction" => self.rtl = lower == "rtl",
-            _ => self.apply_side(name, lower, v, size),
+            // A side's property, or else a logical one: looked for last,
+            // so the usual properties don't pay for the search.
+            _ => {
+                if !self.apply_side(name, lower, v, size) {
+                    self.apply_logical(name, v, parent_size, first_party);
+                }
+            }
         }
     }
 
@@ -2198,9 +2207,6 @@ impl Style {
         let lower = value.trim().to_ascii_lowercase();
         let lower = lower.as_str();
         if matches!(lower, "inherit" | "initial" | "unset" | "revert") {
-            return;
-        }
-        if self.apply_logical(name, value.trim(), parent_size, true) {
             return;
         }
         let size = self.font_size;
@@ -2520,7 +2526,7 @@ impl Style {
                     }
                 }
             }
-            _ => self.apply(name, value, parent_size),
+            _ => self.apply_as(name, value, parent_size, true),
         }
     }
 
@@ -2673,20 +2679,23 @@ impl Style {
     }
 
     /// The per-side longhands: `margin-top`, `border-left-color`, ...
-    fn apply_side(&mut self, name: &str, lower: &str, original: &str, size: f32) {
+    /// A side's margin, padding or border; false if `name` isn't one.
+    fn apply_side(&mut self, name: &str, lower: &str, original: &str, size: f32) -> bool {
         let rtl = self.rtl;
         let side = |s: &str| side_index(s, rtl);
         if let Some(rest) = name.strip_prefix("margin-") {
-            if let (Some(i), Some(l)) = (side(rest), length(lower, size)) {
+            let Some(i) = side(rest) else { return false };
+            if let Some(l) = length(lower, size) {
                 self.margin[i] = l;
             }
         } else if let Some(rest) = name.strip_prefix("padding-") {
-            if let (Some(i), Some(l)) = (side(rest), length(lower, size)) {
+            let Some(i) = side(rest) else { return false };
+            if let Some(l) = length(lower, size) {
                 self.padding[i] = nonnegative(l);
             }
         } else if let Some(rest) = name.strip_prefix("border-") {
             let (s, part) = rest.split_once('-').unwrap_or((rest, ""));
-            let Some(i) = side(s) else { return };
+            let Some(i) = side(s) else { return false };
             match part {
                 "" => {
                     if let Some(b) = border(lower, size) {
@@ -2702,7 +2711,10 @@ impl Style {
                 }
                 _ => {}
             }
+        } else {
+            return false;
         }
+        true
     }
 
     /// `font: [style] [weight] size[/line-height] family`.
