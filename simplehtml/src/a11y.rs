@@ -69,7 +69,7 @@ pub fn tree(doc: &Doc, layout: &Layout) -> Vec<A11yNode> {
             Kind::Details { .. } => Some(Role::Group),
             Kind::Dialog { .. } => Some(Role::Dialog),
             _ => match n.role {
-                Role::Generic | Role::Presentation | Role::LayoutTable => None,
+                Role::Generic | Role::Generated | Role::Presentation | Role::LayoutTable => None,
                 r => Some(r),
             },
         };

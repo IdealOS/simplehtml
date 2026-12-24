@@ -236,7 +236,16 @@ pub fn compared(dir: &Path, name: &str) -> (Result<(), Vec<String>>, Score) {
             None => errors.push(format!("#{id} has no box, Chrome's is {}", fmt(*chrome))),
         }
     }
-    let ours = text_lines(&doc, &l);
+    // Chrome's script reads the page's own text nodes, not what `::before`
+    // and `::after` make.
+    let generated: Vec<u32> = doc
+        .nodes
+        .iter()
+        .filter(|n| n.role == simplehtml::Role::Generated)
+        .flat_map(|n| n.children.iter().copied())
+        .collect();
+    let mut ours = text_lines(&doc, &l);
+    ours.retain(|(node, _)| !generated.contains(node));
     if ours.len() != reference.texts.len() {
         errors.push(format!("{} text nodes drawn, Chrome {}", ours.len(), reference.texts.len()));
     }

@@ -1019,6 +1019,9 @@ pub struct Intrinsics {
     /// Whether the page has a dialog or popover (they stay so as commands
     /// open and close them).
     layers: bool,
+    /// Whether any style on the page makes a flex or grid container. Most
+    /// mail has none, and then no box is asked whether it's an item.
+    items: bool,
     /// Blocks' pieces' bidi levels (see [`Engine::block_levels`]), for this
     /// band.
     bidi_levels: FxHashMap<NodeId, ((usize, usize), Vec<u8>)>,
@@ -1604,6 +1607,9 @@ struct Engine<'a> {
     /// A first-party page with a dialog or popover: most have none, and skip
     /// looking for them.
     layers: bool,
+    /// Whether any style on the page makes a flex or grid container. Most
+    /// mail has none, and then no box is asked whether it's an item.
+    items: bool,
     rtl_nodes: Vec<bool>,
     bidi_levels: FxHashMap<NodeId, ((usize, usize), Vec<u8>)>,
     fuel: u64,
@@ -2271,6 +2277,7 @@ impl<'a> Engine<'a> {
             kept.text_bytes = 0;
             kept.rtl_nodes.clear();
             kept.layers = false;
+            kept.items = doc.styles.iter().any(|s| s.display == Display::Flex || s.is_grid());
             for (i, n) in doc.nodes.iter().enumerate() {
                 kept.layers |= matches!(n.kind, Kind::Dialog { .. } | Kind::Popover { .. });
                 for &c in &n.children {
@@ -2332,6 +2339,7 @@ impl<'a> Engine<'a> {
             text_bytes: bytes,
             bidi,
             layers: kept.layers && doc.profile == crate::Profile::FirstParty,
+            items: kept.items,
             rtl_nodes,
             bidi_levels,
             out_of_fuel: false,
@@ -2861,6 +2869,18 @@ impl<'a> Engine<'a> {
             )
             || self.style(id).is_grid()
             || matches!(self.node(id).kind, Kind::Image(_) | Kind::Placeholder(_))
+            || self.is_item(id)
+    }
+
+    /// Whether `id` is a flex or grid item: a formatting context of its own,
+    /// so floats in one item don't reach the next.
+    fn is_item(&self, id: NodeId) -> bool {
+        if !self.items {
+            return false;
+        }
+        // A parent is an element, so its style's `display` is its own.
+        let parent = self.style(self.parents[id as usize]);
+        id != 0 && (parent.display == Display::Flex || parent.is_grid())
     }
 
     fn is_table_part(&self, id: NodeId) -> bool {

@@ -55,7 +55,7 @@ says everywhere else.
 | `<video>`, `<audio>`, `<iframe>` | Partly | Partly | A card that links to it |
 | SVG in the page | Partly | Partly | simplehtml draws none. A web or first-party page's drawing is kept as a picture for the embedder to draw, where it asks (`Limits::inline_svg`): an SVG document with the text colour for `currentColor`, the `fill` the page's styles give its `svg` element, and its size. Otherwise only its `aria-label` is shown |
 | MathML, image maps | No | No | |
-| JavaScript, `<canvas>` | No | No | By design. A canvas shows its fallback content |
+| JavaScript, `<canvas>` | No | No | By design. A canvas shows its fallback content, and `<noscript>` its content |
 
 ### Layout
 
@@ -115,7 +115,7 @@ says everywhere else.
 | `:link`, `:any-link` | Yes | Yes | `:visited` never matches, by design: a page can't learn where its reader has been |
 | `:has()` | Yes | Yes | With `>`, `+` and `~` at its start. Not with `:hover` or `:focus` in it |
 | Other pseudo-classes | No | No | `:checked` and `:disabled` go by the attribute |
-| `::before`, `::after` | No | No | |
+| `::before`, `::after` | No | Partly | With `content` that's text: strings and `attr()`. A picture or a counter in it adds nothing, and neither do an icon font's private-use letters. Not on pictures or line breaks, and not `::marker` or the others. `:hover` doesn't restyle them |
 | `@media` | Partly | Partly | `min-width`, `max-width` and ranges (`width >= 40em`), with `calc()`. Rules for dark mode aren't used |
 | `@supports` | Yes | Yes | It answers for simplehtml, so a page's plainer rules are used where there are some |
 | `@layer` | Yes | Yes | Not `@import`'s |

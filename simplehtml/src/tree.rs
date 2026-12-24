@@ -605,6 +605,9 @@ pub enum Role {
     /// No role of its own: read as its contents.
     #[default]
     Generic,
+    /// A box its element's styles made (`::before` or `::after`), not one
+    /// in the page: read as its text.
+    Generated,
     /// The whole document (the root).
     Document,
     /// A paragraph (`<p>`).

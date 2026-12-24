@@ -7,7 +7,8 @@ use std::cell::{Ref, RefCell};
 
 use html5ever::interface::{ElementFlags, NodeOrText, QuirksMode, TreeSink};
 use html5ever::tendril::{StrTendril, TendrilSink};
-use html5ever::{Attribute, LocalName, QualName, local_name, ns, parse_document};
+use html5ever::tree_builder::TreeBuilderOpts;
+use html5ever::{Attribute, LocalName, ParseOpts, QualName, local_name, ns, parse_document};
 
 pub struct Dom {
     pub nodes: Vec<DomNode>,
@@ -40,7 +41,10 @@ impl Dom {
     pub fn parse(html: &str) -> Dom {
         let sink =
             Sink { dom: RefCell::new(Dom { nodes: vec![DomNode::new(Data::Document)], quirks: false }) };
-        parse_document(sink, Default::default()).one(html)
+        // No script ever runs here, so `<noscript>` holds markup, as it does in a
+        // browser with scripting off, not text.
+        let tree_builder = TreeBuilderOpts { scripting_enabled: false, ..Default::default() };
+        parse_document(sink, ParseOpts { tree_builder, ..Default::default() }).one(html)
     }
 
     /// The element's local name, if `i` is an HTML element, or the `svg`

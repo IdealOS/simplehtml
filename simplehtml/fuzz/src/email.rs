@@ -431,7 +431,25 @@ fn page(u: &mut Unstructured, web: bool) -> Result<String> {
             out.push_str("@supports (display: grid) or (not (color: red)) {");
         }
         out.push_str(&selector);
+        // A box the rule makes, first or last in what it matches.
+        let generated = u.ratio(1, 5)?;
+        if generated {
+            out.push_str(pick(u, &["::before", "::after", ":after", "::marker"])?);
+        }
         out.push('{');
+        if generated {
+            let content = [
+                "\"x\"",
+                "''",
+                "\"\\a0 \\b7 \" attr(class) 'y'",
+                "none",
+                "counter(n) \"z\"",
+                "\"\\110000\\0 \\",
+                "attr(",
+                "url(x.png) / \"alt\"",
+            ];
+            out.push_str(&format!("content:{};", pick(u, &content)?));
+        }
         declarations(u, web, &mut out)?;
         // A rule nested in it, some with a condition round it.
         if u.ratio(1, 6)? {
