@@ -377,6 +377,9 @@ pub enum Paint {
         rect: Rect,
         /// Whether it repeats across, and down.
         repeat: [bool; 2],
+        /// For a mask's picture: the colour to draw, as opaque at each point
+        /// as the picture is there, in place of the picture's own colours.
+        tint: Option<Rgba>,
         /// The picture node.
         node: NodeId,
         /// How opaque to draw it, from 0 to 1.
@@ -833,8 +836,9 @@ impl Layout {
                     format!("text {x:.0},{y:.0} {:.0}px {text:?}", font.size)
                 }
                 Paint::Image { rect, node, .. } => format!("image {} node {node}", r(rect)),
-                Paint::Background { clip, rect, repeat, node, .. } => {
-                    format!("background {} in {} {repeat:?} node {node}", r(rect), r(clip))
+                Paint::Background { clip, rect, repeat, tint, node, .. } => {
+                    let tint = tint.map(|t| format!(" as a mask for {:?}", t.0)).unwrap_or_default();
+                    format!("background {} in {} {repeat:?} node {node}{tint}", r(rect), r(clip))
                 }
                 Paint::Shadow { rect, offset, blur, spread, color, inset, .. } => format!(
                     "shadow{} {} offset {:.0},{:.0} blur {blur:.0} spread {spread:.0} {:?}",
@@ -3668,7 +3672,16 @@ impl<'a> Engine<'a> {
             h: th,
         };
         let radius = corner_radii(&s.border_radius, rect);
-        Paint::Background { clip: rect, rect: placed, radius, repeat: s.background_repeat, node: b, opacity }
+        let tint = s.extras.as_ref().and_then(|e| e.mask);
+        Paint::Background {
+            clip: rect,
+            rect: placed,
+            radius,
+            repeat: s.background_repeat,
+            tint,
+            node: b,
+            opacity,
+        }
     }
 
     /// A list item's marker, outside its box (`left` to `right`): to the

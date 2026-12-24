@@ -28,7 +28,11 @@ const BLOCKS: [&str; 16] = [
 const INLINES: [&str; 12] = ["span", "a", "b", "i", "font", "sup", "sub", "code", "br", "img", "u", "small"];
 const CLASSES: [&str; 4] = ["a", "b", "c", "d"];
 
-const PROPERTIES: [&str; 55] = [
+const PROPERTIES: [&str; 59] = [
+    "mask-image",
+    "mask-size",
+    "-webkit-mask",
+    "mask-repeat",
     "--a",
     "--b",
     "display",

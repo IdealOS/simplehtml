@@ -621,9 +621,12 @@ impl<'a, 'b> Canvas<'a, 'b> {
                     None => self.placeholder(a),
                 }
             }
-            Paint::Background { clip, rect, radius, repeat, node, opacity } => {
+            Paint::Background { clip, rect, radius, repeat, tint, node, opacity } => {
                 if let Some(p) = images.picture(*node) {
                     let clip = (self.area(*clip), &radius.scaled(self.scale));
+                    // A mask: its colour, as opaque as the picture is.
+                    let tinted = tint.and_then(|t| tinted(p, t));
+                    let p = tinted.as_ref().map_or(p, |t| t.as_ref());
                     self.picture(p, self.area(*rect), clip, *repeat, *opacity);
                 }
             }
@@ -738,5 +741,38 @@ fn box_pass(src: &[u8], dst: &mut [u8], step: usize, r: usize) {
         dst[i * step] = ((sum + width / 2) / width) as u8;
         sum += at(i as isize + r as isize + 1);
         sum -= at(i as isize - r as isize);
+    }
+}
+
+/// `picture` with every pixel `tint`, as opaque as that pixel was (times
+/// the tint's own alpha): what a `mask-image` shows of a box's colour.
+fn tinted(picture: tiny_skia::PixmapRef, tint: simplehtml::Rgba) -> Option<tiny_skia::Pixmap> {
+    let mut out = tiny_skia::Pixmap::new(picture.width(), picture.height())?;
+    let [r, g, b, a] = tint.0.map(u32::from);
+    for (to, from) in out.pixels_mut().iter_mut().zip(picture.pixels()) {
+        let alpha = u32::from(from.alpha()) * a / 255;
+        let part = |c: u32| (c * alpha / 255) as u8;
+        *to = tiny_skia::PremultipliedColorU8::from_rgba(part(r), part(g), part(b), alpha as u8)?;
+    }
+    Some(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_mask_takes_the_tint_and_keeps_its_own_alpha() {
+        let mut mask = tiny_skia::Pixmap::new(3, 1).unwrap();
+        let px = |r, g, b, a| tiny_skia::ColorU8::from_rgba(r, g, b, a).premultiply();
+        mask.pixels_mut().copy_from_slice(&[px(255, 0, 0, 255), px(0, 255, 0, 128), px(0, 0, 255, 0)]);
+        let out = tinted(mask.as_ref(), simplehtml::Rgba([0x33, 0x66, 0xcc, 255])).unwrap();
+        let got: Vec<_> = out.pixels().iter().map(|p| [p.red(), p.green(), p.blue(), p.alpha()]).collect();
+        // Premultiplied: the tint at full, at half, and nothing.
+        assert_eq!(got, [[0x33, 0x66, 0xcc, 255], [0x19, 0x33, 0x66, 128], [0, 0, 0, 0]]);
+        // A tint that's half see-through halves it again.
+        let out = tinted(mask.as_ref(), simplehtml::Rgba([255, 255, 255, 128])).unwrap();
+        assert_eq!(out.pixels()[0].alpha(), 128);
+        assert_eq!(out.pixels()[1].alpha(), 64);
     }
 }

@@ -19,7 +19,9 @@ pub fn dark_paint(paint: &Paint) -> Paint {
         Paint::Text { color, .. } => *color = dark_text(*color),
         // A shadow darkens what's under it in either theme.
         Paint::Shadow { .. } | Paint::Gradient { .. } => {}
-        Paint::Image { .. } | Paint::Background { .. } | Paint::Clip { .. } | Paint::EndClip => {}
+        // A mask's colour is an icon's: drawn as text is.
+        Paint::Background { tint, .. } => *tint = tint.map(dark_text),
+        Paint::Image { .. } | Paint::Clip { .. } | Paint::EndClip => {}
     }
     p
 }

@@ -101,7 +101,8 @@ says everywhere else.
 | `box-shadow` | No | Yes | |
 | `opacity` | Yes | Yes | |
 | `outline`, `text-shadow` | No | No | |
-| Transforms, filters, `clip-path`, masks | No | No | A web or first-party box masked by a picture (an icon) has no background, rather than a solid one |
+| `mask-image`, `mask-size`, `mask-position`, `mask-repeat`, `mask` | No | Yes | For icons: a box with a background colour and a picture as its mask is drawn as that picture's shape in that colour (the first layer, by its alpha; a dark one turns light in a dark theme). What's in the box, and its border, aren't cut. One with a background picture or gradient of its own, or no colour, shows no background, rather than a solid one. `-webkit-` names too. `@supports` says yes |
+| Transforms, filters, `clip-path` | No | No | |
 | Animations and transitions | No | No | By design |
 
 ### Selectors, rules and values

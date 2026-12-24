@@ -212,9 +212,9 @@ corpus/store/calculator                            147.7      33.5      30.4    
 corpus/store/flatseal                              115.4      27.1      14.8       3.2       7.4
 corpus/store/foliate                               156.9      36.9      28.7       6.9      14.8
 corpus/store/fractal                               150.7      34.4      37.3       7.3      26.2
-corpus/store/front                                 152.9      37.2      24.5      10.9      12.0
-corpus/store/front-badges                          160.6      38.0      30.8       9.8      23.4
-corpus/store/front-grid                            162.3      38.5      34.6      12.5      25.6
+corpus/store/front                                 153.0      37.3      24.5      10.9      12.0
+corpus/store/front-badges                          160.7      38.1      30.8       9.8      23.4
+corpus/store/front-grid                            162.5      38.6      34.6      12.5      25.6
 corpus/store/install-dialog                         80.9      18.2       8.8       1.9       4.0
 corpus/store/listing-hosts                         240.1      67.0      49.1      13.9      32.6
 corpus/store/loupe                                 140.9      31.5      24.9       6.5      12.5

@@ -995,6 +995,58 @@ fn a_box_cut_out_by_a_picture_isnt_a_solid_square() {
 }
 
 #[test]
+fn a_mask_is_kept_as_a_picture_tinted_with_the_boxs_colour() {
+    use simplehtml::style::{BackgroundSize, Length};
+    use simplehtml::{ImageSrc, Kind};
+    let web = Limits::of(simplehtml::Profile::Web);
+    let page = |css: &str| simplehtml::normalize_web(&format!("<style>{css}</style><i>x</i>"), None, &web);
+    // Wikipedia's icons: a colour, and a picture to cut it to.
+    let doc = page(
+        "i{display:block;background-color:#36c;-webkit-mask-image:url(https://x.example/old.svg);\
+         mask-image:url(https://x.example/i.svg);mask-size:16px;mask-position:center;mask-repeat:no-repeat}",
+    );
+    let s = style_at(&doc, "x", 400);
+    assert_eq!(s.extras.as_ref().and_then(|e| e.mask), Some(Rgba([0x33, 0x66, 0xcc, 255])));
+    assert_eq!(s.background, Rgba::TRANSPARENT, "no fill: only the picture's shape shows");
+    assert!(s.background_image);
+    assert_eq!(s.background_size, BackgroundSize::Size(Length::Px(16.0), Length::Auto));
+    assert_eq!(s.background_position, [Length::Percent(50.0); 2]);
+    assert_eq!(s.background_repeat, [false, false]);
+    let picture = doc.nodes.iter().find_map(|n| match &n.kind {
+        Kind::Image(i) if i.background => Some(i.src.clone()),
+        _ => None,
+    });
+    assert_eq!(picture, Some(ImageSrc::Remote("https://x.example/i.svg".into())), "the last one given");
+
+    // The shorthand, with what a background's hasn't.
+    let doc = page(
+        "i{display:block;background:#000;mask:url(https://x.example/i.png) center / contain no-repeat alpha}",
+    );
+    let s = style_at(&doc, "x", 400);
+    assert_eq!(s.extras.as_ref().and_then(|e| e.mask), Some(Rgba([0, 0, 0, 255])));
+    assert_eq!((s.background_size, s.background_repeat), (BackgroundSize::Contain, [false, false]));
+
+    // Nothing to tint, or a picture of its own to cut: nothing shows.
+    for css in [
+        "i{display:block;mask-image:url(https://x.example/i.svg)}",
+        "i{display:block;background:url(https://x.example/photo.jpg);mask-image:url(https://x.example/i.svg)}",
+        "i{display:block;background:linear-gradient(red,blue);mask-image:url(https://x.example/i.svg)}",
+    ] {
+        let doc = page(css);
+        let s = style_at(&doc, "x", 400);
+        assert_eq!((s.extras.as_ref().and_then(|e| e.mask), s.background_image), (None, false), "{css}");
+        assert_eq!(s.background, Rgba::TRANSPARENT, "{css}");
+    }
+
+    // Mail has no masks: its box is as it was.
+    let doc = normalize(
+        "<style>i{display:block;background:#000;mask-image:url(https://x.example/i.svg)}</style><i>x</i>",
+    );
+    let s = style_at(&doc, "x", 400);
+    assert_eq!((s.background, s.background_image, s.extras.is_none()), (Rgba([0, 0, 0, 255]), false, true));
+}
+
+#[test]
 fn rules_for_what_isnt_in_the_page_take_no_width_bands() {
     // Gmail puts a `<u>` before a message's body, and the message has rules
     // for each phone that only match there.
