@@ -48,3 +48,4 @@ values-calc: pass
 values-var: pass
 values-rem: pass
 selectors: pass
+generated-content: pass

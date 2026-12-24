@@ -18,7 +18,7 @@ use html5ever::{LocalName, local_name};
 
 use crate::css::{self, Media, Rule};
 use crate::dom::{DOCUMENT, Data, Dom};
-use crate::selector::{self, Matcher, Page, Selector};
+use crate::selector::{self, Matcher, Page, PseudoElement, Selector};
 use crate::srcset;
 use crate::style::{self, Display, Length, Style, TextAlign, WhiteSpace};
 use crate::tree::{
@@ -460,6 +460,8 @@ struct Builder<'a> {
     rules: Vec<Rule>,
     /// Rules by the key of their selectors' last compounds.
     index: RuleIndex,
+    /// Likewise, those for `::before` and `::after`.
+    generated: RuleIndex,
     /// For each DOM node whose ancestors' bits have been worked out (see
     /// [`selector::key_bit`]), those bits: an element's are its parent's and the
     /// parent's own, so each is worked out once, not by walking every
@@ -537,8 +539,10 @@ const MAX_STATE_TRIGGERS: usize = 2_000;
 impl<'a> Builder<'a> {
     fn new(dom: &'a Dom, rules: Vec<Rule>, bands: Vec<u32>, limits: &'a Limits) -> Builder<'a> {
         let mut index = RuleIndex::default();
+        let mut generated = RuleIndex::default();
         for (ri, r) in rules.iter().enumerate() {
             for (si, s) in r.selectors.iter().enumerate() {
+                let index = if s.pseudo.is_some() { &mut generated } else { &mut index };
                 index.bucket(s).push((ri, si, s.ancestor_bits()));
             }
         }
@@ -548,6 +552,7 @@ impl<'a> Builder<'a> {
             dom,
             rules,
             index,
+            generated,
             above: std::cell::RefCell::new(vec![None; dom.nodes.len()]),
             shared: std::cell::RefCell::new(FxHashMap::default()),
             computed_shared: std::cell::Cell::new(None),
@@ -964,6 +969,17 @@ impl<'a> Builder<'a> {
             }
             "iframe" | "embed" => {
                 self.dropped(|| Dropped::Element(tag.to_string()));
+                // One made not to be seen (a tracker's, in `<noscript>`) gets no card.
+                let unseen =
+                    ["width", "height"].iter().any(|a| dom.attr(i, a).is_some_and(|v| v.trim() == "0"))
+                        || dom.attr(i, "style").is_some_and(|style| {
+                            css::parse_decls(style)
+                                .iter()
+                                .any(|d| d.name == "display" && d.value.trim() == "none")
+                        });
+                if unseen {
+                    return;
+                }
                 let src = dom.attr(i, "src").map(str::to_owned);
                 if let Some(id) =
                     self.media_card(MediaKind::Embed, src.as_deref(), dom.attr(i, "title"), parent)
@@ -1122,7 +1138,12 @@ impl<'a> Builder<'a> {
             let mut children = Vec::new();
             self.legacy_align.push(legacy);
             let above = std::mem::replace(&mut self.vars, vars);
+            let before = self.generated(i, PseudoElement::Before, &styles, set, depth + 1);
+            children.extend(before);
             self.children_into(i, &styles, set, depth + 1, &mut children);
+            if let Some(after) = self.generated(i, PseudoElement::After, &styles, set, depth + 1) {
+                children.push(after);
+            }
             self.legacy_align.pop();
             self.vars = above;
             self.tidy_whitespace(&styles, &mut children);
@@ -1137,6 +1158,89 @@ impl<'a> Builder<'a> {
         self.form = outer_form;
         self.untrusted = was_untrusted;
         out.push(id);
+    }
+
+    /// Element `i`'s `::before` or `::after` box, if its styles give it one
+    /// with `content` that's text: an element of its own, first or last in
+    /// `i`, holding that text. In a page's own content only, as flexbox is.
+    fn generated(
+        &mut self,
+        i: usize,
+        which: PseudoElement,
+        parent: &[Style],
+        parent_set: u16,
+        depth: usize,
+    ) -> Option<NodeId> {
+        let dom = self.dom;
+        if self.profile == Profile::Untrusted || self.untrusted || self.truncated {
+            return None;
+        }
+        let index = &self.generated;
+        if index.all.is_empty() && index.tags.is_empty() && index.ids.is_empty() && index.classes.is_empty() {
+            return None;
+        }
+        // Its `content` in each band: the cascade's winner among the rules
+        // for it that apply there.
+        let texts: Vec<Option<String>> = {
+            let parent_of = |n: usize| dom.nodes[n].parent;
+            let matched = self.matching(i, Some(which), &parent_of);
+            if matched.is_empty() {
+                return None;
+            }
+            let mut contents: Vec<_> = matched
+                .iter()
+                .flat_map(|&(ri, rule, spec)| {
+                    rule.decls.iter().filter(|d| d.name == "content").map(move |d| {
+                        let layer = if d.important { css::UNLAYERED - rule.layer } else { rule.layer };
+                        ((d.important, layer, spec, ri), rule.media.as_ref(), &d.value)
+                    })
+                })
+                .collect();
+            contents.sort_by_key(|c| c.0);
+            self.bands
+                .iter()
+                .map(|&width| {
+                    let won = contents.iter().rfind(|c| c.1.is_none_or(|m| m.applies(width)))?;
+                    content_text(won.2, &|name| dom.attr(i, name).map(short))
+                })
+                .collect()
+        };
+        // One text for every width: the widest's. Where a band has none, the
+        // box isn't shown. Without an icon font's private-use letters, which
+        // no font here has: they'd draw as empty squares.
+        let mut text = texts.iter().rev().flatten().next()?.clone();
+        text.retain(|c| !matches!(c, '\u{e000}'..='\u{f8ff}' | '\u{f0000}'..='\u{10ffff}'));
+        if depth + 2 > self.limits.depth {
+            return None;
+        }
+        let mut styles = self.compute_as(i, Some(which), parent, Some(parent_set)).to_vec();
+        self.computed_shared.take();
+        self.computed_background.take();
+        for (s, t) in styles.iter_mut().zip(&texts) {
+            if t.is_none() {
+                s.display = Display::None;
+            }
+        }
+        if styles.iter().all(|s| s.display == Display::None) {
+            return None;
+        }
+        let set = self.intern(&styles);
+        let id = self.push(Node {
+            kind: Kind::Element,
+            role: Role::Generated,
+            style: set,
+            children: Vec::new(),
+            link: None,
+            anchor: None,
+            label: None,
+            title: None,
+            a11y_hidden: false,
+            untrusted: false,
+        });
+        if let Some(t) = self.text(&text, &styles, set) {
+            self.nodes[id as usize].children = vec![t];
+        }
+        Some(id)
     }
 
     /// Whether this is a first-party page's own content, in a form.
@@ -1639,13 +1743,28 @@ impl<'a> Builder<'a> {
     /// The element's computed style in each band, under a parent styled
     /// `parent`: style set `parent_set`, if it's known.
     fn compute(&self, i: usize, parent: &[Style], parent_set: Option<u16>) -> Rc<[Style]> {
+        self.compute_as(i, None, parent, parent_set)
+    }
+
+    /// The styles of element `i`, or of its `::before` or `::after` box
+    /// (whose parent is the element).
+    fn compute_as(
+        &self,
+        i: usize,
+        generated: Option<PseudoElement>,
+        parent: &[Style],
+        parent_set: Option<u16>,
+    ) -> Rc<[Style]> {
         let dom = self.dom;
-        let tag: &str = dom.tag(i).map_or("", |t| t);
+        let tag: &str = match generated {
+            Some(_) => "",
+            None => dom.tag(i).map_or("", |t| t),
+        };
         // Everything the styles depend on but the parent's: what a cascade
         // that's been worked out before can be found again by.
-        let attributes = self.attribute_decls(i, tag);
+        let attributes = if generated.is_some() { Vec::new() } else { self.attribute_decls(i, tag) };
         let parent_of = |n: usize| dom.nodes[n].parent;
-        let matched = self.matching(i, &parent_of);
+        let matched = self.matching(i, generated, &parent_of);
         // A first-party page's own elements get flexbox and the like, and so
         // do a web page's; untrusted content in a first-party page (a web
         // page can't mark any), and untrusted documents, don't.
@@ -1657,13 +1776,18 @@ impl<'a> Builder<'a> {
         let buttons = tag == "button" && self.own_content();
         // Checkboxes and radios are small squares; other inputs are fields.
         let check = tag == "input"
+            && generated.is_none()
             && dom
                 .attr(i, "type")
                 .is_some_and(|t| matches!(t.trim().to_ascii_lowercase().as_str(), "checkbox" | "radio"));
         // The tag, or what the browser's own sheet styles the element as.
-        let ua = if check { "input:check" } else { tag };
+        let ua = match generated {
+            Some(which) => which.name(),
+            None if check => "input:check",
+            None => tag,
+        };
         let parent_legacy = self.legacy_align.last().copied().unwrap_or(0);
-        let inline = dom.attr(i, "style");
+        let inline = if generated.is_some() { None } else { dom.attr(i, "style") };
         let parent_vars = self.vars.clone();
         // The census counts every element's declarations, so it works each
         // out. Past the style limit, unequal styles share a set.
@@ -1993,24 +2117,30 @@ impl<'a> Builder<'a> {
 
     /// The rules with a selector matching `i`: (rule index, rule, the highest
     /// specificity among its matching selectors).
-    fn matching(&self, i: usize, parent: &dyn Fn(usize) -> Option<usize>) -> Vec<(usize, &Rule, u32)> {
+    fn matching(
+        &self,
+        i: usize,
+        generated: Option<PseudoElement>,
+        parent: &dyn Fn(usize) -> Option<usize>,
+    ) -> Vec<(usize, &Rule, u32)> {
         let dom = self.dom;
+        let index = if generated.is_some() { &self.generated } else { &self.index };
         // Candidate rules, in the order the keys were always looked up in:
         // `*`, the tag, the id, then each class.
         let mut lists: Vec<&[(usize, usize, u64)]> = Vec::with_capacity(8);
-        lists.push(&self.index.all);
+        lists.push(&index.all);
         if let Some(t) = dom.tag(i) {
-            lists.push(self.index.tags.get(&**t).map_or(&[], Vec::as_slice));
+            lists.push(index.tags.get(&**t).map_or(&[], Vec::as_slice));
         }
         if let Some(id) = dom.attr(i, "id") {
-            lists.push(self.index.ids.get(id).map_or(&[], Vec::as_slice));
+            lists.push(index.ids.get(id).map_or(&[], Vec::as_slice));
         }
         if let Some(classes) = dom.attr(i, "class") {
             lists.extend(
                 classes
                     .split_ascii_whitespace()
                     .take(32)
-                    .map(|c| self.index.classes.get(c).map_or(&[][..], Vec::as_slice)),
+                    .map(|c| index.classes.get(c).map_or(&[][..], Vec::as_slice)),
             );
         }
         let above = self.ancestor_bits(i, parent);
@@ -2033,6 +2163,9 @@ impl<'a> Builder<'a> {
                 }
                 self.budget.set(left - 1);
                 let sel = &self.rules[ri].selectors[si];
+                if sel.pseudo != generated {
+                    continue;
+                }
                 if sel.matches(&page, i) {
                     best.push((ri, sel.specificity()));
                 }
@@ -2437,6 +2570,79 @@ impl RuleIndex {
             &mut self.all
         }
     }
+}
+
+/// The text a `content` value gives: its strings and `attr()`s, joined.
+/// `None` for `none` and `normal`, which make no box.
+fn content_text(value: &str, attr: &dyn Fn(&str) -> Option<String>) -> Option<String> {
+    // After a `/` comes text for screen readers only.
+    let value = css::split_outside(value, '/').first()?.trim();
+    let mut out = String::new();
+    let mut rest = value;
+    if rest.is_empty() || rest.eq_ignore_ascii_case("none") || rest.eq_ignore_ascii_case("normal") {
+        return None;
+    }
+    while !rest.is_empty() {
+        let first = rest.chars().next()?;
+        if first == '"' || first == '\'' {
+            let mut chars = rest[1..].char_indices();
+            let mut end = None;
+            while let Some((at, c)) = chars.next() {
+                match c {
+                    c if c == first => {
+                        end = Some(at);
+                        break;
+                    }
+                    '\\' => {
+                        // An escape: up to six hex digits and one space after
+                        // them, or the character itself.
+                        let mut code = 0u32;
+                        let mut digits = 0;
+                        let mut ahead = chars.clone();
+                        while digits < 6
+                            && let Some((_, h)) = ahead.next()
+                            && let Some(d) = h.to_digit(16)
+                        {
+                            code = code * 16 + d;
+                            digits += 1;
+                            chars.next();
+                        }
+                        if digits > 0 {
+                            let mut ahead = chars.clone();
+                            if ahead.next().is_some_and(|(_, c)| c == ' ') {
+                                chars.next();
+                            }
+                            out.push(char::from_u32(code).filter(|&c| c != '\0').unwrap_or('\u{fffd}'));
+                        } else if let Some((_, c)) = chars.next()
+                            && c != '\n'
+                        {
+                            out.push(c);
+                        }
+                    }
+                    c => out.push(c),
+                }
+            }
+            rest = rest[1 + end? + 1..].trim_start();
+        } else if let Some(inside) = rest.strip_prefix("attr(") {
+            let close = inside.find(')')?;
+            let name = inside[..close].split(',').next()?.trim().to_ascii_lowercase();
+            out.push_str(&attr(&name).unwrap_or_default());
+            rest = inside[close + 1..].trim_start();
+        } else {
+            // What isn't text (a picture, a counter, quotes) adds none, but
+            // the box is still made, as in a browser.
+            let word = rest.find(|c: char| c.is_whitespace() || c == '(').unwrap_or(rest.len());
+            let end = match rest[word..].starts_with('(') {
+                true => word + css::closing_paren(&rest[word + 1..])? + 2,
+                false => word,
+            };
+            if end == 0 {
+                return None;
+            }
+            rest = rest[end..].trim_start();
+        }
+    }
+    Some(out)
 }
 
 /// The browser's own style sheet, as declarations for each element.

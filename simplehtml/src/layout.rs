@@ -2861,6 +2861,14 @@ impl<'a> Engine<'a> {
             )
             || self.style(id).is_grid()
             || matches!(self.node(id).kind, Kind::Image(_) | Kind::Placeholder(_))
+            || self.is_item(id)
+    }
+
+    /// Whether `id` is a flex or grid item: a formatting context of its own,
+    /// so floats in one item don't reach the next.
+    fn is_item(&self, id: NodeId) -> bool {
+        let parent = self.parents.get(id as usize).copied().filter(|&p| p != id);
+        parent.is_some_and(|p| self.display(p) == Display::Flex || self.style(p).is_grid())
     }
 
     fn is_table_part(&self, id: NodeId) -> bool {

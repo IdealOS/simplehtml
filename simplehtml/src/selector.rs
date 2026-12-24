@@ -29,6 +29,26 @@ use crate::dom::{DOCUMENT, Data, Dom};
 #[derive(Clone, Debug, PartialEq)]
 pub struct Selector {
     pub parts: Vec<(Combinator, Compound)>,
+    /// The generated box of the element it matches that it styles, if it ends
+    /// in `::before` or `::after`.
+    pub pseudo: Option<PseudoElement>,
+}
+
+/// `::before` or `::after`: a box an element's styles make, first or last in it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum PseudoElement {
+    Before,
+    After,
+}
+
+impl PseudoElement {
+    /// What the browser's sheet and the cascade know it by.
+    pub fn name(self) -> &'static str {
+        match self {
+            PseudoElement::Before => "::before",
+            PseudoElement::After => "::after",
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -294,6 +314,7 @@ impl Selector {
     /// Specificity as one number that orders as CSS's (ids, classes, types) does.
     pub fn specificity(&self) -> u32 {
         let [a, b, c] = self.counts();
+        let c = c + self.pseudo.is_some() as u32;
         a.min(99) * 10_000 + b.min(99) * 100 + c.min(99)
     }
 
@@ -505,6 +526,7 @@ fn parse(text: &str, states: bool, depth: usize, room: &mut usize) -> Result<Sel
     let mut has_current = false;
     // Read to the end all the same: it may not be valid.
     let mut never = false;
+    let mut pseudo = None;
     while let Some(&(i, c)) = chars.peek() {
         if !has_current && !c.is_whitespace() && !matches!(c, '>' | '+' | '~') {
             *room = room.checked_sub(1).ok_or(Unread)?;
@@ -566,8 +588,27 @@ fn parse(text: &str, states: bool, depth: usize, room: &mut usize) -> Result<Sel
             }
             ':' => {
                 chars.next();
-                // `::` starts a pseudo-element, which never matches.
+                // `::` starts a pseudo-element: `::before` and `::after` (with
+                // one colon too, as they were first written) are kept, last in
+                // a whole selector. Any other never matches.
+                let double = chars.next_if(|&(_, c)| c == ':').is_some();
                 let name = take_ident(text, &mut chars).to_ascii_lowercase();
+                let generated = match name.as_str() {
+                    "before" => Some(PseudoElement::Before),
+                    "after" => Some(PseudoElement::After),
+                    _ => None,
+                };
+                if let Some(which) = generated {
+                    if depth > 0 || chars.peek().is_some() {
+                        return Err(Unread);
+                    }
+                    pseudo = Some(which);
+                    has_current = true;
+                    continue;
+                }
+                if double {
+                    return Err(Unread);
+                }
                 let inside = match chars.peek() {
                     Some(&(open, '(')) => {
                         let inner = &text[open + 1..];
@@ -602,7 +643,7 @@ fn parse(text: &str, states: bool, depth: usize, room: &mut usize) -> Result<Sel
                         let of_type = name == "only-of-type";
                         let last =
                             Compound { pseudos: vec![nth(0, 1, true, of_type)], ..Compound::default() };
-                        let last = Selector { parts: vec![(Combinator::Descendant, last)] };
+                        let last = Selector { parts: vec![(Combinator::Descendant, last)], pseudo: None };
                         current.pseudos.push(nth(0, 1, false, of_type));
                         current.pseudos.push(Pseudo::Where(vec![last]));
                     }
@@ -676,7 +717,7 @@ fn parse(text: &str, states: bool, depth: usize, room: &mut usize) -> Result<Sel
     if parts.is_empty() || parts.len() > MAX_COMPOUNDS {
         return Err(Unread);
     }
-    if never { Err(Unmatched::Never) } else { Ok(Selector { parts }) }
+    if never { Err(Unmatched::Never) } else { Ok(Selector { parts, pseudo }) }
 }
 
 fn take_ident<'a>(text: &'a str, chars: &mut std::iter::Peekable<std::str::CharIndices<'a>>) -> &'a str {
@@ -883,6 +924,25 @@ mod tests {
             assert_eq!(ids(LIST, selector), want, "{selector}");
         }
         assert!(parse_selector("[a=b c]", false).is_err() && parse_selector("[=b]", false).is_err());
+    }
+
+    #[test]
+    fn before_and_after_are_read_last_in_a_selector() {
+        let of = |s: &str| parse_selector(s, false);
+        let before = of("li.a::before").unwrap();
+        assert_eq!(before.pseudo, Some(PseudoElement::Before));
+        assert_eq!(before.parts.len(), 1);
+        assert_eq!(before.specificity(), 102, "a pseudo-element counts as a type");
+        // With one colon, as CSS 2 wrote them, and alone: any element's.
+        assert_eq!(of("p:after").unwrap().pseudo, Some(PseudoElement::After));
+        assert_eq!(of("::After").unwrap().pseudo, Some(PseudoElement::After));
+        assert_eq!(of("p").unwrap().pseudo, None);
+        // Not before something else, not in `:is()`, and no other.
+        assert_eq!(of("p::before:hover"), Err(Unmatched::Unread));
+        assert_eq!(of("p::before b"), Err(Unmatched::Unread));
+        assert_eq!(of("p::marker"), Err(Unmatched::Unread));
+        assert_eq!(of("p::first-line"), Err(Unmatched::Unread));
+        assert!(of("div:is(p::before)").is_err());
     }
 
     #[test]

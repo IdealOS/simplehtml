@@ -724,7 +724,7 @@ mod tests {
     #[test]
     fn selectors_that_cant_match_here_are_dropped_not_the_rule() {
         let rules = sheet(
-            "a:visited, p { color: red } u || .body { x: y } p::before { content: 'x' } a:hover::after { x: y }",
+            "a:visited, p { color: red } u || .body { x: y } p::marker { content: 'x' } p::before:hover { x: y } a:hover::after { x: y }",
         );
         assert_eq!(rules.len(), 1, "only the rule with a usable selector stays");
         assert_eq!(rules[0].selectors.len(), 1);

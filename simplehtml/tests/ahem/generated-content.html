@@ -1,0 +1,22 @@
+<!DOCTYPE html><!-- first-party --><html><head><style>body{margin:0;font-size:10px;line-height:20px} .w{width:300px;margin-bottom:8px}
+ul{margin:0;padding:0} .h li{display:inline}
+.h li::after{content:"\a0 · ";font-weight:bold}
+.h li:last-child::after{content:none}
+.q:before{content:"ab"} .q::after{content:" " attr(data-x) "!"}
+.cf::after{content:"";display:block;clear:both}
+.fl{float:left;width:40px;height:50px}
+.bar::before{content:"";display:block;width:60px;height:6px}
+.none::before{content:normal;display:block;height:30px} .img::after{content:url(x.png);display:block;height:30px}
+.big::after{content:"zz";font-size:20px}
+.row{display:flex;width:300px} .row>div{flex:1 1 50%}
+@media (max-width:100px){.h li::after{content:"------"}}
+</style></head><body>
+<div id="a" class="w"><ul class="h"><li id="a1">One</li><li id="a2">two</li><li id="a3">three</li></ul></div>
+<div id="b" class="w"><span id="b1" class="q" data-x="xyz">mid</span></div>
+<div id="c" class="w cf"><div id="c1" class="fl"></div>text</div>
+<div id="d" class="w bar">under</div>
+<div id="e" class="w none">plain</div>
+<div id="f" class="w img">plain</div>
+<div id="g" class="w"><span id="g1" class="big">s</span></div>
+<div id="r" class="row"><div id="r1"><div id="r2" class="cf">left</div><div id="r3">next</div></div><div id="r4"><div id="r5" class="cf"><div class="fl" style="float:right"></div>right</div><div id="r6">next</div></div></div>
+</body></html>

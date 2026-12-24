@@ -1017,3 +1017,72 @@ fn a_child_is_told_apart_by_its_place() {
     assert_eq!(["1", "2", "3"].map(red), [[255, 0, 0, 255], [0, 255, 0, 255], [0, 0, 255, 255]]);
     assert_eq!(["4", "5", "6"].map(red), [[0, 255, 0, 255], [255, 0, 0, 255], [0, 0, 0, 255]]);
 }
+
+#[test]
+fn noscript_holds_markup_since_no_script_runs() {
+    let doc =
+        normalize("<p>a</p><noscript><img src='https://x.example/a.png' alt='pic'><b>bold</b></noscript>");
+    assert_eq!(texts(&doc), "a|bold", "its tags are read, not shown as text");
+    assert_eq!(image_srcs(&doc), [ImageSrc::Remote("https://x.example/a.png".into())]);
+    // A tracker's frame in it, made not to be seen, gets no card.
+    let doc = normalize(
+        "<noscript><iframe src='https://t.example/ns.html' height='0' width='0'></iframe>\
+         <iframe src='https://t.example/b' style='display:none;visibility:hidden'></iframe></noscript><p>a</p>",
+    );
+    assert!(doc.nodes.iter().all(|n| !matches!(n.kind, Kind::Placeholder(_))));
+}
+
+#[test]
+fn before_and_after_make_boxes_with_their_text() {
+    use simplehtml::normalize_web;
+    let web = Limits::of(Profile::Web);
+    let page = |css: &str, body: &str| normalize_web(&format!("<style>{css}</style>{body}"), None, &web);
+    // Wikipedia's rows of links: a dot after each but the last.
+    let css = r#"li::after{content:"\a0 · ";font-weight:bold} li:last-child::after{content:none}"#;
+    let doc = page(css, "<ul><li>One</li><li>two</li></ul>");
+    assert_eq!(texts(&doc), "One|\u{a0}· |two");
+    let dot = parent_of(&doc, find_text(&doc, "·"));
+    assert_eq!(doc.nodes[dot as usize].role, Role::Generated);
+    assert_eq!(doc.style(dot, 0).font_weight, 700, "it takes the rule's own styles");
+    assert_eq!(doc.nodes[parent_of(&doc, dot) as usize].children.last(), Some(&dot), "last in its element");
+
+    // Before comes first; `attr()` and strings join; one colon is read too.
+    let doc = page(
+        r#"b::before{content:"<" attr(title) '> '} b:after{content:"\21 " "\"";}"#,
+        "<b title='T'>x</b>",
+    );
+    assert_eq!(texts(&doc), "<T> |x|!\"");
+
+    // No box without `content`, for `none` or `normal`, or in a picture.
+    let doc = page(
+        "p::before{color:red} i::before{content:none} u::after{content:normal} img::after{content:'no'}",
+        "<p>a</p><i>b</i><u>c</u><img src='https://x.example/a.png'>",
+    );
+    assert_eq!(texts(&doc), "a|b|c");
+    assert!(doc.nodes.iter().all(|n| n.role != Role::Generated));
+
+    // An empty string makes a box with no text (a float clearer), and so does
+    // content that isn't text.
+    let doc = page(
+        "div::after{content:'';display:block} p::before{content:counter(n) url(x.png)}",
+        "<div>a</div><p>b</p>",
+    );
+    assert_eq!(texts(&doc), "a|b");
+    assert_eq!(doc.nodes.iter().filter(|n| n.role == Role::Generated).count(), 2);
+
+    // The more specific rule's content wins, and an important one over it.
+    let doc = page(
+        "#a::after{content:'id'} p::after{content:'tag'} p::before{content:'imp' !important} #a::before{content:'no'}",
+        "<p id=a>x</p>",
+    );
+    assert_eq!(texts(&doc), "imp|x|id");
+
+    // An icon font's letters are left out: no font here has them.
+    let doc = page(r#"i::before{content:"\f101"} b::before{content:"\e900 ok"}"#, "<i>a</i><b>c</b>");
+    assert_eq!(texts(&doc), "a|ok|c");
+
+    // Not in email: mail programs take them out.
+    let doc = normalize("<style>p::after{content:'no'}</style><p>mail</p>");
+    assert_eq!(texts(&doc), "mail");
+    doc.validate(&Limits::default()).unwrap();
+}
