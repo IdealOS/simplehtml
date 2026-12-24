@@ -1,5 +1,5 @@
 == 360px
-size 360x9774
+size 360x9726
 text 8,30 16px "8 cub jefa"
 text 8,85 32px "Mobapulecado gif Luvo"
 text 8,124 32px "Higuwefi Hikecibolot"
@@ -216,15 +216,15 @@ text 8,5037 24px "DEGE"
 text 8,5079 16px "Cakuhuhulabep Gucad Hipamef"
 fill 8,5081 216x1 [0, 0, 238, 255]
 image 48,5100 1536x853 node 145
-text 8,6004 16px "Gucad Hipamef Kugozasi nuc Dipefupadu"
-fill 8,6006 296x1 [0, 0, 238, 255]
-image 48,6025 1024x1536 node 155
-text 8,7612 16px "Gucad Hipamef Kugozasi Habikub"
-fill 8,7614 240x1 [0, 0, 238, 255]
-image 48,7633 1536x1024 node 165
-text 8,8708 16px "Bihene Vo Gucad"
-fill 8,8710 120x1 [0, 0, 238, 255]
-image 48,8729 1536x1024 node 175
+text 8,5988 16px "Gucad Hipamef Kugozasi nuc Dipefupadu"
+fill 8,5990 296x1 [0, 0, 238, 255]
+image 48,6009 1024x1536 node 155
+text 8,7580 16px "Gucad Hipamef Kugozasi Habikub"
+fill 8,7582 240x1 [0, 0, 238, 255]
+image 48,7601 1536x1024 node 165
+text 8,8660 16px "Bihene Vo Gucad"
+fill 8,8662 120x1 [0, 0, 238, 255]
+image 48,8681 1536x1024 node 175
 link 0 48,720 192x27
 link 1 120,1009 64x19 184,1009 8x19 192,1009 24x19 216,1009 8x19 224,1009 8x19
 link 2 8,1086 64x19 72,1086 8x19 80,1086 64x19
@@ -238,11 +238,11 @@ link 9 8,4534 328x19 8,4553 64x19
 link 14 48,4893 24x19 72,4893 8x19 80,4893 64x19
 link 9 48,4913 104x19 152,4913 8x19 160,4913 40x19 200,4913 8x19 208,4913 56x19 264,4913 8x19 272,4913 40x19
 link 9 8,5065 344x893
-link 14 8,5990 344x1576
-link 15 8,7598 344x1064
-link 16 8,8694 344x1064
+link 14 8,5974 344x1576
+link 15 8,7566 344x1064
+link 16 8,8646 344x1064
 == 600px
-size 600x8458
+size 600x8410
 text 8,30 16px "8 cub jefa"
 text 8,85 32px "Mobapulecado gif Luvo Higuwefi"
 text 8,124 32px "Hikecibolot Derotado (nuc"
@@ -395,15 +395,15 @@ text 8,3722 24px "Hetodeho Jona Tohele Kanu DEGE"
 text 8,3764 16px "Cakuhuhulabep Gucad Hipamef"
 fill 8,3766 216x1 [0, 0, 238, 255]
 image 48,3785 1536x853 node 145
-text 8,4689 16px "Gucad Hipamef Kugozasi nuc Dipefupadu"
-fill 8,4691 296x1 [0, 0, 238, 255]
-image 48,4710 1024x1536 node 155
-text 8,6297 16px "Gucad Hipamef Kugozasi Habikub"
-fill 8,6299 240x1 [0, 0, 238, 255]
-image 48,6318 1536x1024 node 165
-text 8,7393 16px "Bihene Vo Gucad"
-fill 8,7395 120x1 [0, 0, 238, 255]
-image 48,7414 1536x1024 node 175
+text 8,4673 16px "Gucad Hipamef Kugozasi nuc Dipefupadu"
+fill 8,4675 296x1 [0, 0, 238, 255]
+image 48,4694 1024x1536 node 155
+text 8,6265 16px "Gucad Hipamef Kugozasi Habikub"
+fill 8,6267 240x1 [0, 0, 238, 255]
+image 48,6286 1536x1024 node 165
+text 8,7345 16px "Bihene Vo Gucad"
+fill 8,7347 120x1 [0, 0, 238, 255]
+image 48,7366 1536x1024 node 175
 link 0 48,508 192x27
 link 1 16,702 64x19 80,702 8x19 88,702 24x19 112,702 8x19 120,702 8x19
 link 2 32,740 64x19 96,740 8x19 104,740 64x19
@@ -417,11 +417,11 @@ link 9 8,3267 392x19
 link 14 48,3607 24x19 72,3607 8x19 80,3607 64x19
 link 9 48,3626 104x19 152,3626 8x19 160,3626 40x19 200,3626 8x19 208,3626 56x19 264,3626 8x19 272,3626 40x19
 link 9 8,3749 584x893
-link 14 8,4674 584x1576
-link 15 8,6282 584x1064
-link 16 8,7378 584x1064
+link 14 8,4658 584x1576
+link 15 8,6250 584x1064
+link 16 8,7330 584x1064
 == 900px
-size 900x7863
+size 900x7815
 text 8,30 16px "8 cub jefa"
 text 8,85 32px "Mobapulecado gif Luvo Higuwefi Hikecibolot Derotado"
 text 8,124 32px "(nuc Wuzicogigi)"
@@ -544,15 +544,15 @@ text 8,3127 24px "Hetodeho Jona Tohele Kanu DEGE"
 text 8,3169 16px "Cakuhuhulabep Gucad Hipamef"
 fill 8,3170 216x1 [0, 0, 238, 255]
 image 48,3189 1536x853 node 145
-text 8,4094 16px "Gucad Hipamef Kugozasi nuc Dipefupadu"
-fill 8,4095 296x1 [0, 0, 238, 255]
-image 48,4114 1024x1536 node 155
-text 8,5702 16px "Gucad Hipamef Kugozasi Habikub"
-fill 8,5703 240x1 [0, 0, 238, 255]
-image 48,5722 1536x1024 node 165
-text 8,6798 16px "Bihene Vo Gucad"
-fill 8,6799 120x1 [0, 0, 238, 255]
-image 48,6818 1536x1024 node 175
+text 8,4078 16px "Gucad Hipamef Kugozasi nuc Dipefupadu"
+fill 8,4079 296x1 [0, 0, 238, 255]
+image 48,4098 1024x1536 node 155
+text 8,5670 16px "Gucad Hipamef Kugozasi Habikub"
+fill 8,5671 240x1 [0, 0, 238, 255]
+image 48,5690 1536x1024 node 165
+text 8,6750 16px "Bihene Vo Gucad"
+fill 8,6751 120x1 [0, 0, 238, 255]
+image 48,6770 1536x1024 node 175
 link 0 48,412 192x27
 link 1 816,548 64x19 8,568 24x19 32,568 8x19 40,568 8x19
 link 2 272,587 64x19 336,587 8x19 344,587 64x19
@@ -566,6 +566,6 @@ link 9 8,2672 392x19
 link 14 48,3012 24x19 72,3012 8x19 80,3012 64x19
 link 9 48,3031 104x19 152,3031 8x19 160,3031 40x19 200,3031 8x19 208,3031 56x19 264,3031 8x19 272,3031 40x19
 link 9 8,3154 884x893
-link 14 8,4079 884x1576
-link 15 8,5687 884x1064
-link 16 8,6783 884x1064
+link 14 8,4063 884x1576
+link 15 8,5655 884x1064
+link 16 8,6735 884x1064

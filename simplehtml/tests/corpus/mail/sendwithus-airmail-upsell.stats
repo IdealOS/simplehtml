@@ -2,11 +2,11 @@ normalize: 3241 allocations
 
 == 360px
 fuel 161
-allocations 431
+allocations 432
 boxes 47
 text_runs 34
 words 90
-intrinsic_hits 9
+intrinsic_hits 10
 intrinsic_misses 40
 aside_hits 2
 aside_misses 2
@@ -18,11 +18,11 @@ paints 33
 
 == 600px
 fuel 161
-allocations 431
+allocations 432
 boxes 47
 text_runs 34
 words 90
-intrinsic_hits 9
+intrinsic_hits 10
 intrinsic_misses 40
 aside_hits 2
 aside_misses 2
@@ -34,11 +34,11 @@ paints 33
 
 == 900px
 fuel 161
-allocations 431
+allocations 432
 boxes 47
 text_runs 34
 words 90
-intrinsic_hits 9
+intrinsic_hits 10
 intrinsic_misses 40
 aside_hits 2
 aside_misses 2

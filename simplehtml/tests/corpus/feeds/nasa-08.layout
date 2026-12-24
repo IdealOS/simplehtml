@@ -1,5 +1,5 @@
 == 360px
-size 360x8416
+size 360x8144
 image 48,16 1920x1080 node 6
 text 8,1131 16px "Celugin jiledawabosus (zag) raw wagigumejap"
 text 8,1150 16px "(bolido) hukanenu jah Kohew Colagov codo"
@@ -210,52 +210,52 @@ text 8,6322 19px "Puwas los Vakomo"
 image 8,6347 108x19 node 94
 text 8,6412 24px "Riwor Copefaz"
 text 8,6454 16px "Rewidi Venijet Japawa"
-text 8,6516 24px "Dubelis Gihu"
-image 48,6559 300x200 node 117
-text 8,6826 16px "2 der muvu"
-fill 8,6828 80x1 [0, 0, 238, 255]
-text 8,6867 19px "Fomovim jah Wudide Zazit na los"
-fill 8,6869 290x1 [0, 0, 238, 255]
-text 8,6889 19px "Terize\u{a0}"
-fill 8,6891 66x1 [0, 0, 238, 255]
-text 8,6928 16px "SULU fimitediha nuc kakubilosevuc lac welo-"
-fill 8,6930 344x1 [0, 0, 238, 255]
-text 8,6947 16px "mafikeriwa jecafun fe jujonaz tahi momi"
-fill 8,6949 312x1 [0, 0, 238, 255]
-text 8,6966 16px "wonanemal gunu raw mahiheh…"
-fill 8,6968 216x1 [0, 0, 238, 255]
-text 8,7040 16px "Retugos"
-fill 8,7042 56x1 [0, 0, 238, 255]
-text 8,7097 16px "74 lakos tiz"
-fill 8,7099 96x1 [0, 0, 238, 255]
-image 48,7166 288x300 node 151
-text 8,7533 16px "0 der muvu"
-fill 8,7535 80x1 [0, 0, 238, 255]
-text 8,7574 19px "Fidehuma 0549 Wonanemal Dazufab"
-fill 8,7576 290x1 [0, 0, 238, 255]
-text 8,7612 16px "Wuke cokopunil ve va cigo ku los jezafadu"
-fill 8,7614 328x1 [0, 0, 238, 255]
-text 8,7632 16px "co los wonanemal renaf raw nig fi…"
-fill 8,7634 272x1 [0, 0, 238, 255]
-text 8,7705 16px "Retugos"
-fill 8,7707 56x1 [0, 0, 238, 255]
-text 8,7763 16px "4 wit tiz"
-fill 8,7765 72x1 [0, 0, 238, 255]
-image 48,7832 300x200 node 185
-text 8,8099 16px "6 der muvu"
-fill 8,8101 80x1 [0, 0, 238, 255]
-text 8,8139 19px "Nolosazu Cevuz los Vamec Zuhos Bawoc"
-fill 8,8141 337x1 [0, 0, 238, 255]
-text 8,8178 16px "Lit wodame co tisuzer Cihozidi tome ligipe"
-fill 8,8180 336x1 [0, 0, 238, 255]
-text 8,8197 16px "Hesubaj’b zebo-culideni bawoc va zefaci"
-fill 8,8199 312x1 [0, 0, 238, 255]
-text 8,8216 16px "dafileg."
-fill 8,8218 64x1 [0, 0, 238, 255]
-text 8,8290 16px "Retugos"
-fill 8,8292 56x1 [0, 0, 238, 255]
-text 8,8348 16px "0 dogu tiz"
-fill 8,8350 80x1 [0, 0, 238, 255]
+text 8,6500 24px "Dubelis Gihu"
+image 48,6527 300x200 node 117
+text 8,6762 16px "2 der muvu"
+fill 8,6764 80x1 [0, 0, 238, 255]
+text 8,6803 19px "Fomovim jah Wudide Zazit na los"
+fill 8,6805 290x1 [0, 0, 238, 255]
+text 8,6825 19px "Terize\u{a0}"
+fill 8,6827 66x1 [0, 0, 238, 255]
+text 8,6864 16px "SULU fimitediha nuc kakubilosevuc lac welo-"
+fill 8,6866 344x1 [0, 0, 238, 255]
+text 8,6883 16px "mafikeriwa jecafun fe jujonaz tahi momi"
+fill 8,6885 312x1 [0, 0, 238, 255]
+text 8,6902 16px "wonanemal gunu raw mahiheh…"
+fill 8,6904 216x1 [0, 0, 238, 255]
+text 8,6976 16px "Retugos"
+fill 8,6978 56x1 [0, 0, 238, 255]
+text 8,7033 16px "74 lakos tiz"
+fill 8,7035 96x1 [0, 0, 238, 255]
+image 48,7054 288x300 node 151
+text 8,7389 16px "0 der muvu"
+fill 8,7391 80x1 [0, 0, 238, 255]
+text 8,7430 19px "Fidehuma 0549 Wonanemal Dazufab"
+fill 8,7432 290x1 [0, 0, 238, 255]
+text 8,7468 16px "Wuke cokopunil ve va cigo ku los jezafadu"
+fill 8,7470 328x1 [0, 0, 238, 255]
+text 8,7488 16px "co los wonanemal renaf raw nig fi…"
+fill 8,7490 272x1 [0, 0, 238, 255]
+text 8,7561 16px "Retugos"
+fill 8,7563 56x1 [0, 0, 238, 255]
+text 8,7619 16px "4 wit tiz"
+fill 8,7621 72x1 [0, 0, 238, 255]
+image 48,7640 300x200 node 185
+text 8,7875 16px "6 der muvu"
+fill 8,7877 80x1 [0, 0, 238, 255]
+text 8,7915 19px "Nolosazu Cevuz los Vamec Zuhos Bawoc"
+fill 8,7917 337x1 [0, 0, 238, 255]
+text 8,7954 16px "Lit wodame co tisuzer Cihozidi tome ligipe"
+fill 8,7956 336x1 [0, 0, 238, 255]
+text 8,7973 16px "Hesubaj’b zebo-culideni bawoc va zefaci"
+fill 8,7975 312x1 [0, 0, 238, 255]
+text 8,7992 16px "dafileg."
+fill 8,7994 64x1 [0, 0, 238, 255]
+text 8,8066 16px "Retugos"
+fill 8,8068 56x1 [0, 0, 238, 255]
+text 8,8124 16px "0 dogu tiz"
+fill 8,8126 80x1 [0, 0, 238, 255]
 link 0 48,16 1920x1080
 link 1 280,2310 48x19 328,2310 8x19 336,2310 16x19 8,2330 32x19
 link 2 8,2406 48x19 56,2406 8x19 64,2406 24x19 88,2406 8x19 96,2406 40x19
@@ -264,11 +264,11 @@ link 4 48,3113 2048x1186
 link 5 144,4944 72x19 216,4944 8x19 224,4944 96x19
 link 6 72,5288 48x19 120,5288 8x19 128,5288 40x19
 link 7 128,6248 72x19 200,6248 8x19 208,6248 40x19
-link 8 8,6559 344x237 8,6812 344x306
-link 9 8,7166 344x337 8,7519 344x265
-link 10 8,7832 344x237 8,8084 344x284
+link 8 8,6527 344x205 8,6748 344x290
+link 9 8,7054 344x305 8,7375 344x249
+link 10 8,7640 344x205 8,7860 344x268
 == 600px
-size 600x6916
+size 600x6644
 image 48,16 1920x1080 node 6
 text 8,1131 16px "Celugin jiledawabosus (zag) raw wagigumejap (bolido) hukanenu jah Kohew"
 text 8,1150 16px "Colagov codo Fidehuma 0549 labudif Pevofapi 7040. SULU fimitediha wemirar"
@@ -405,46 +405,46 @@ text 8,4882 19px "Puwas los Vakomo"
 image 8,4907 108x19 node 94
 text 8,4972 24px "Riwor Copefaz"
 text 8,5014 16px "Rewidi Venijet Japawa"
-text 8,5076 24px "Dubelis Gihu"
-image 48,5119 300x200 node 117
-text 8,5386 16px "2 der muvu"
-fill 8,5388 80x1 [0, 0, 238, 255]
-text 8,5427 19px "Fomovim jah Wudide Zazit na los Terize\u{a0}"
-fill 8,5429 365x1 [0, 0, 238, 255]
-text 8,5465 16px "SULU fimitediha nuc kakubilosevuc lac welo-mafikeriwa jecafun fe jujonaz"
-fill 8,5467 576x1 [0, 0, 238, 255]
-text 8,5484 16px "tahi momi wonanemal gunu raw mahiheh…"
-fill 8,5486 296x1 [0, 0, 238, 255]
-text 8,5558 16px "Retugos"
-fill 8,5560 56x1 [0, 0, 238, 255]
-text 8,5616 16px "74 lakos tiz"
-fill 8,5618 96x1 [0, 0, 238, 255]
-image 48,5684 288x300 node 151
-text 8,6052 16px "0 der muvu"
-fill 8,6054 80x1 [0, 0, 238, 255]
-text 8,6092 19px "Fidehuma 0549 Wonanemal Dazufab"
-fill 8,6094 290x1 [0, 0, 238, 255]
-text 8,6131 16px "Wuke cokopunil ve va cigo ku los jezafadu co los wonanemal renaf raw nig"
-fill 8,6133 576x1 [0, 0, 238, 255]
-text 8,6150 16px "fi…"
-fill 8,6152 24x1 [0, 0, 238, 255]
-text 8,6224 16px "Retugos"
-fill 8,6226 56x1 [0, 0, 238, 255]
-text 8,6281 16px "4 wit tiz"
-fill 8,6283 72x1 [0, 0, 238, 255]
-image 48,6350 300x200 node 185
-text 8,6617 16px "6 der muvu"
-fill 8,6619 80x1 [0, 0, 238, 255]
-text 8,6658 19px "Nolosazu Cevuz los Vamec Zuhos Bawoc"
-fill 8,6660 337x1 [0, 0, 238, 255]
-text 8,6696 16px "Lit wodame co tisuzer Cihozidi tome ligipe Hesubaj’b zebo-culideni bawoc"
-fill 8,6698 576x1 [0, 0, 238, 255]
-text 8,6716 16px "va zefaci dafileg."
-fill 8,6717 144x1 [0, 0, 238, 255]
-text 8,6789 16px "Retugos"
-fill 8,6791 56x1 [0, 0, 238, 255]
-text 8,6847 16px "0 dogu tiz"
-fill 8,6849 80x1 [0, 0, 238, 255]
+text 8,5060 24px "Dubelis Gihu"
+image 48,5087 300x200 node 117
+text 8,5322 16px "2 der muvu"
+fill 8,5324 80x1 [0, 0, 238, 255]
+text 8,5363 19px "Fomovim jah Wudide Zazit na los Terize\u{a0}"
+fill 8,5365 365x1 [0, 0, 238, 255]
+text 8,5401 16px "SULU fimitediha nuc kakubilosevuc lac welo-mafikeriwa jecafun fe jujonaz"
+fill 8,5403 576x1 [0, 0, 238, 255]
+text 8,5420 16px "tahi momi wonanemal gunu raw mahiheh…"
+fill 8,5422 296x1 [0, 0, 238, 255]
+text 8,5494 16px "Retugos"
+fill 8,5496 56x1 [0, 0, 238, 255]
+text 8,5552 16px "74 lakos tiz"
+fill 8,5554 96x1 [0, 0, 238, 255]
+image 48,5572 288x300 node 151
+text 8,5908 16px "0 der muvu"
+fill 8,5910 80x1 [0, 0, 238, 255]
+text 8,5948 19px "Fidehuma 0549 Wonanemal Dazufab"
+fill 8,5950 290x1 [0, 0, 238, 255]
+text 8,5987 16px "Wuke cokopunil ve va cigo ku los jezafadu co los wonanemal renaf raw nig"
+fill 8,5989 576x1 [0, 0, 238, 255]
+text 8,6006 16px "fi…"
+fill 8,6008 24x1 [0, 0, 238, 255]
+text 8,6080 16px "Retugos"
+fill 8,6082 56x1 [0, 0, 238, 255]
+text 8,6137 16px "4 wit tiz"
+fill 8,6139 72x1 [0, 0, 238, 255]
+image 48,6158 300x200 node 185
+text 8,6393 16px "6 der muvu"
+fill 8,6395 80x1 [0, 0, 238, 255]
+text 8,6434 19px "Nolosazu Cevuz los Vamec Zuhos Bawoc"
+fill 8,6436 337x1 [0, 0, 238, 255]
+text 8,6472 16px "Lit wodame co tisuzer Cihozidi tome ligipe Hesubaj’b zebo-culideni bawoc"
+fill 8,6474 576x1 [0, 0, 238, 255]
+text 8,6492 16px "va zefaci dafileg."
+fill 8,6493 144x1 [0, 0, 238, 255]
+text 8,6565 16px "Retugos"
+fill 8,6567 56x1 [0, 0, 238, 255]
+text 8,6623 16px "0 dogu tiz"
+fill 8,6625 80x1 [0, 0, 238, 255]
 link 0 48,16 1920x1080
 link 1 280,1869 48x19 328,1869 8x19 336,1869 16x19 352,1869 8x19 360,1869 32x19
 link 2 512,1907 48x19 560,1907 8x19 568,1907 24x19 8,1926 40x19
@@ -453,11 +453,11 @@ link 4 48,2345 2048x1186
 link 5 8,3964 72x19 80,3964 8x19 88,3964 96x19
 link 6 72,4194 48x19 120,4194 8x19 128,4194 40x19
 link 7 128,4808 72x19 200,4808 8x19 208,4808 40x19
-link 8 8,5119 584x237 8,5372 584x265
-link 9 8,5684 584x337 8,6037 584x265
-link 10 8,6350 584x237 8,6603 584x265
+link 8 8,5087 584x205 8,5308 584x249
+link 9 8,5572 584x305 8,5893 584x249
+link 10 8,6158 584x205 8,6379 584x249
 == 900px
-size 900x6205
+size 900x5933
 image 48,16 1920x1080 node 6
 text 8,1131 16px "Celugin jiledawabosus (zag) raw wagigumejap (bolido) hukanenu jah Kohew Colagov codo Fidehuma 0549 labudif"
 text 8,1150 16px "Pevofapi 7040. SULU fimitediha wemirar los muki na Fidehuma 0549 gola B3B mahafac 3 negucogeni lisi. Rerulo"
@@ -561,40 +561,40 @@ text 8,4229 19px "Puwas los Vakomo"
 image 8,4254 108x19 node 94
 text 8,4319 24px "Riwor Copefaz"
 text 8,4361 16px "Rewidi Venijet Japawa"
-text 8,4423 24px "Dubelis Gihu"
-image 48,4466 300x200 node 117
-text 8,4733 16px "2 der muvu"
-fill 8,4735 80x1 [0, 0, 238, 255]
-text 8,4774 19px "Fomovim jah Wudide Zazit na los Terize\u{a0}"
-fill 8,4776 365x1 [0, 0, 238, 255]
-text 8,4812 16px "SULU fimitediha nuc kakubilosevuc lac welo-mafikeriwa jecafun fe jujonaz tahi momi wonanemal gunu raw mahiheh…"
-fill 8,4814 880x1 [0, 0, 238, 255]
-text 8,4886 16px "Retugos"
-fill 8,4888 56x1 [0, 0, 238, 255]
-text 8,4944 16px "74 lakos tiz"
-fill 8,4946 96x1 [0, 0, 238, 255]
-image 48,5012 288x300 node 151
-text 8,5380 16px "0 der muvu"
-fill 8,5382 80x1 [0, 0, 238, 255]
-text 8,5420 19px "Fidehuma 0549 Wonanemal Dazufab"
-fill 8,5422 290x1 [0, 0, 238, 255]
-text 8,5459 16px "Wuke cokopunil ve va cigo ku los jezafadu co los wonanemal renaf raw nig fi…"
-fill 8,5461 608x1 [0, 0, 238, 255]
-text 8,5532 16px "Retugos"
-fill 8,5534 56x1 [0, 0, 238, 255]
-text 8,5590 16px "4 wit tiz"
-fill 8,5592 72x1 [0, 0, 238, 255]
-image 48,5659 300x200 node 185
-text 8,5926 16px "6 der muvu"
-fill 8,5928 80x1 [0, 0, 238, 255]
-text 8,5966 19px "Nolosazu Cevuz los Vamec Zuhos Bawoc"
-fill 8,5969 337x1 [0, 0, 238, 255]
-text 8,6005 16px "Lit wodame co tisuzer Cihozidi tome ligipe Hesubaj’b zebo-culideni bawoc va zefaci dafileg."
-fill 8,6007 728x1 [0, 0, 238, 255]
-text 8,6079 16px "Retugos"
-fill 8,6081 56x1 [0, 0, 238, 255]
-text 8,6136 16px "0 dogu tiz"
-fill 8,6138 80x1 [0, 0, 238, 255]
+text 8,4407 24px "Dubelis Gihu"
+image 48,4434 300x200 node 117
+text 8,4669 16px "2 der muvu"
+fill 8,4671 80x1 [0, 0, 238, 255]
+text 8,4710 19px "Fomovim jah Wudide Zazit na los Terize\u{a0}"
+fill 8,4712 365x1 [0, 0, 238, 255]
+text 8,4748 16px "SULU fimitediha nuc kakubilosevuc lac welo-mafikeriwa jecafun fe jujonaz tahi momi wonanemal gunu raw mahiheh…"
+fill 8,4750 880x1 [0, 0, 238, 255]
+text 8,4822 16px "Retugos"
+fill 8,4824 56x1 [0, 0, 238, 255]
+text 8,4880 16px "74 lakos tiz"
+fill 8,4882 96x1 [0, 0, 238, 255]
+image 48,4900 288x300 node 151
+text 8,5236 16px "0 der muvu"
+fill 8,5238 80x1 [0, 0, 238, 255]
+text 8,5276 19px "Fidehuma 0549 Wonanemal Dazufab"
+fill 8,5278 290x1 [0, 0, 238, 255]
+text 8,5315 16px "Wuke cokopunil ve va cigo ku los jezafadu co los wonanemal renaf raw nig fi…"
+fill 8,5317 608x1 [0, 0, 238, 255]
+text 8,5388 16px "Retugos"
+fill 8,5390 56x1 [0, 0, 238, 255]
+text 8,5446 16px "4 wit tiz"
+fill 8,5448 72x1 [0, 0, 238, 255]
+image 48,5467 300x200 node 185
+text 8,5702 16px "6 der muvu"
+fill 8,5704 80x1 [0, 0, 238, 255]
+text 8,5742 19px "Nolosazu Cevuz los Vamec Zuhos Bawoc"
+fill 8,5745 337x1 [0, 0, 238, 255]
+text 8,5781 16px "Lit wodame co tisuzer Cihozidi tome ligipe Hesubaj’b zebo-culideni bawoc va zefaci dafileg."
+fill 8,5783 728x1 [0, 0, 238, 255]
+text 8,5855 16px "Retugos"
+fill 8,5857 56x1 [0, 0, 238, 255]
+text 8,5912 16px "0 dogu tiz"
+fill 8,5914 80x1 [0, 0, 238, 255]
 link 0 48,16 1920x1080
 link 1 280,1638 48x19 328,1638 8x19 336,1638 16x19 352,1638 8x19 360,1638 32x19
 link 2 768,1658 48x19 816,1658 8x19 824,1658 24x19 8,1677 40x19
@@ -603,6 +603,6 @@ link 4 48,1999 2048x1186
 link 5 232,3504 72x19 304,3504 8x19 312,3504 96x19
 link 6 72,3695 48x19 120,3695 8x19 128,3695 40x19
 link 7 128,4155 72x19 200,4155 8x19 208,4155 40x19
-link 8 8,4466 884x237 8,4719 884x246
-link 9 8,5012 884x337 8,5365 884x246
-link 10 8,5659 884x237 8,5912 884x246
+link 8 8,4434 884x205 8,4655 884x230
+link 9 8,4900 884x305 8,5221 884x230
+link 10 8,5467 884x205 8,5688 884x230

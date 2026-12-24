@@ -1009,6 +1009,10 @@ pub struct Intrinsics {
     /// Each node's parent, and the bytes of text in the page: they depend on
     /// the page alone, so they're worked out in its first layout.
     parents: Vec<NodeId>,
+    /// Which nodes have nothing in them that makes a line: text that's only
+    /// spaces, and elements with only such in them. Few do, and only they
+    /// are asked whether margins collapse through or past them.
+    hollow: Vec<bool>,
     text_bytes: usize,
     /// Which of the page's text nodes have right-to-left text (see
     /// [`has_rtl`]), and whether any do.
@@ -1235,7 +1239,9 @@ pub fn layout_until(
     // every paint.
     let top = e.collapsed_top(0, width);
     let laid = e.block_box(0, left, top, w, 1.0);
-    let margins = top + e.collapsed_bottom(0, width);
+    // With nothing in the page, its margins are one.
+    let margins =
+        if e.through_margin(0, width, 0).is_some() { 0.0 } else { top + e.collapsed_bottom(0, width) };
     // The open dialogs and popovers, over the rest.
     let flow_end = e.sink.paints.len();
     // The hosts with boxes of their own (one shown inline has none).
@@ -1579,6 +1585,7 @@ struct Engine<'a> {
     /// See [`Intrinsics`]'s list of the same name.
     breaks: Vec<usize>,
     parents: Vec<NodeId>,
+    hollow: Vec<bool>,
     /// Each node's style in this band, as its index in [`Doc::styles`].
     styles: Vec<u16>,
     /// Table cells and inline-blocks as laid out before (see [`Intrinsics`]).
@@ -2271,9 +2278,21 @@ impl<'a> Engine<'a> {
         let mut runs = std::mem::take(&mut kept.runs);
         runs.at.resize(doc.nodes.len(), None);
         let mut parents = std::mem::take(&mut kept.parents);
+        let mut hollow = std::mem::take(&mut kept.hollow);
         if parents.len() != doc.nodes.len() {
             parents.clear();
             parents.resize(doc.nodes.len(), 0);
+            hollow.clear();
+            hollow.resize(doc.nodes.len(), false);
+            // Children come after their parents, so from the end each is
+            // known before what it's in (one that isn't stays false).
+            for (i, n) in doc.nodes.iter().enumerate().rev() {
+                hollow[i] = match &n.kind {
+                    Kind::Text(t) => t.bytes().all(|b| matches!(b, b' ' | b'\t' | b'\n' | b'\r' | 0x0c)),
+                    Kind::Element => n.children.iter().all(|&c| hollow.get(c as usize) == Some(&true)),
+                    _ => false,
+                };
+            }
             kept.text_bytes = 0;
             kept.rtl_nodes.clear();
             kept.layers = false;
@@ -2327,6 +2346,7 @@ impl<'a> Engine<'a> {
             fonts: std::mem::take(&mut kept.fonts),
             breaks: std::mem::take(&mut kept.breaks),
             parents,
+            hollow,
             styles,
             cells: std::mem::take(&mut kept.cells),
             asides: std::mem::take(&mut kept.asides),
@@ -2454,6 +2474,7 @@ impl<'a> Engine<'a> {
         kept.fonts = std::mem::take(&mut self.fonts);
         kept.breaks = std::mem::take(&mut self.breaks);
         kept.parents = std::mem::take(&mut self.parents);
+        kept.hollow = std::mem::take(&mut self.hollow);
         kept.rtl_nodes = std::mem::take(&mut self.rtl_nodes);
         kept.bidi_levels = std::mem::take(&mut self.bidi_levels);
         kept.styles = std::mem::take(&mut self.styles);
@@ -2766,7 +2787,13 @@ impl<'a> Engine<'a> {
     fn flow_end(&self, id: NodeId, last: bool) -> Option<(NodeId, bool)> {
         let (mut id, mut depth) = (id, 0);
         loop {
-            let c = if last { self.shown(id).next_back() } else { self.shown(id).next() }?;
+            // An inline with nothing in it makes no line, so it isn't between
+            // a margin and the next.
+            let c = if last {
+                self.shown(id).rev().find(|&c| !self.vanishes(c, 0))
+            } else {
+                self.shown(id).find(|&c| !self.vanishes(c, 0))
+            }?;
             if self.is_block(c) {
                 return Some((c, true));
             }
@@ -2776,6 +2803,31 @@ impl<'a> Engine<'a> {
                 continue;
             }
             return Some((c, false));
+        }
+    }
+
+    /// Whether inline `id` makes no line box: text that's only spaces a line
+    /// would drop, or an inline box with no edges and nothing in it but such
+    /// (CSS 2.1 9.4.2). Margins collapse past it.
+    fn vanishes(&self, id: NodeId, depth: u32) -> bool {
+        if !self.hollow[id as usize] {
+            return false;
+        }
+        let s = self.style(id);
+        match &self.node(id).kind {
+            // Spaces only: a no-break space would hold a line open.
+            Kind::Text(_) => wraps_in(s),
+            Kind::Element if s.display == Display::Inline && depth < MAX_DEPTH => {
+                s.float == Side::None
+                    && px(s.padding[1], 0.0) == 0.0
+                    && px(s.padding[3], 0.0) == 0.0
+                    && s.border[1].used_width() == 0.0
+                    && s.border[3].used_width() == 0.0
+                    && px(s.margin[1], 0.0) == 0.0
+                    && px(s.margin[3], 0.0) == 0.0
+                    && self.shown(id).all(|c| self.vanishes(c, depth + 1))
+            }
+            _ => false,
         }
     }
 
@@ -2820,12 +2872,66 @@ impl<'a> Engine<'a> {
         {
             return own;
         }
-        match self.flow_end(id, false) {
-            Some((c, true)) if !self.is_table_part(c) => {
-                collapse(own, self.collapsed_top_at(c, cw, depth + 1))
+        let c = match self.flow_end(id, false) {
+            Some((c, true)) if !self.is_table_part(c) => c,
+            _ => return own,
+        };
+        let Some(through) = self.through_margin(c, cw, depth + 1) else {
+            return collapse(own, self.collapsed_top_at(c, cw, depth + 1));
+        };
+        // A first child with nothing in it lets margins through: its own
+        // join this one, with those of what follows, as far as the first
+        // box that has something.
+        let mut m = collapse(own, through);
+        for k in self.shown(id).skip_while(|&k| k != c).skip(1) {
+            if self.vanishes(k, 0) {
+                continue;
             }
-            _ => own,
+            if let Some(t) = self.through_margin(k, cw, depth + 1) {
+                m = collapse(m, t);
+                continue;
+            }
+            if self.is_block(k) && !self.is_table_part(k) && !self.is_float(k) {
+                m = collapse(m, self.collapsed_top_at(k, cw, depth + 1));
+            }
+            break;
         }
+        m
+    }
+
+    /// A block's margins as one, with those of what's in it, if its top
+    /// and bottom margins touch (CSS 2.1 8.3.1): it has no height, border
+    /// or padding of its own, and nothing in it but blocks like it. Then
+    /// that one margin collapses with those on either side of the block.
+    /// Each box in it is looked at once.
+    fn through_margin(&self, id: NodeId, cw: f32, depth: u32) -> Option<f32> {
+        if !self.hollow[id as usize]
+            || !matches!(self.node(id).kind, Kind::Element)
+            || self.display(id) != Display::Block
+        {
+            return None;
+        }
+        let s = self.style(id);
+        if s.height != Length::Auto
+            || s.clear != Side::None
+            || s.float != Side::None
+            || s.border[0].used_width() > 0.0
+            || s.border[2].used_width() > 0.0
+            || px(s.padding[0], cw) > 0.0
+            || px(s.padding[2], cw) > 0.0
+            || height_limits(s, 0.0).0 > 0.0
+            || depth >= MAX_DEPTH
+            || self.is_bfc(id)
+        {
+            return None;
+        }
+        let mut m = collapse(px(s.margin[0], cw), px(s.margin[2], cw));
+        for c in self.shown(id) {
+            if !self.vanishes(c, 0) {
+                m = collapse(m, self.through_margin(c, cw, depth + 1)?);
+            }
+        }
+        Some(m)
     }
 
     fn collapsed_bottom(&self, id: NodeId, cw: f32) -> f32 {
@@ -2844,12 +2950,29 @@ impl<'a> Engine<'a> {
         {
             return own;
         }
-        match self.flow_end(id, true) {
-            Some((c, true)) if !self.is_table_part(c) => {
-                collapse(own, self.collapsed_bottom_at(c, cw, depth + 1))
+        let c = match self.flow_end(id, true) {
+            Some((c, true)) if !self.is_table_part(c) => c,
+            _ => return own,
+        };
+        let Some(through) = self.through_margin(c, cw, depth + 1) else {
+            return collapse(own, self.collapsed_bottom_at(c, cw, depth + 1));
+        };
+        // As for the top, from the end.
+        let mut m = collapse(own, through);
+        for k in self.shown(id).rev().skip_while(|&k| k != c).skip(1) {
+            if self.vanishes(k, 0) {
+                continue;
             }
-            _ => own,
+            if let Some(t) = self.through_margin(k, cw, depth + 1) {
+                m = collapse(m, t);
+                continue;
+            }
+            if self.is_block(k) && !self.is_table_part(k) && !self.is_float(k) {
+                m = collapse(m, self.collapsed_bottom_at(k, cw, depth + 1));
+            }
+            break;
         }
+        m
     }
 
     /// Boxes whose margins never collapse with their children's. The root
@@ -3646,6 +3769,9 @@ impl<'a> Engine<'a> {
         // next: worked out only once something does, or the container ends
         // without letting it through.
         let mut pending: Option<NodeId> = None;
+        // The margins of blocks with nothing in them, which collapse through
+        // them (and with `pending`'s) into what comes next.
+        let mut carry = 0.0f32;
         let mut first = true;
         let mut out = Laid::default();
         let mut i = 0;
@@ -3668,7 +3794,10 @@ impl<'a> Engine<'a> {
                             Flow::Block(c, _) | Flow::Inline(c, _) => *c,
                         })
                         .collect();
-                    cursor += pending.take().map_or(0.0, |p| self.collapsed_bottom(p, w));
+                    cursor += collapse(
+                        pending.take().map_or(0.0, |p| self.collapsed_bottom(p, w)),
+                        std::mem::take(&mut carry),
+                    );
                     let laid = self.table_from(container, Some(&parts), x, cursor, w, opacity);
                     out.first_baseline = out.first_baseline.or(laid.first_baseline);
                     cursor += laid.height;
@@ -3678,17 +3807,21 @@ impl<'a> Engine<'a> {
                 Flow::Block(c, blink) if self.is_float(c) && self.floats.len() < MAX_FLOATS => {
                     // Floats above this are done with: nothing below is beside them.
                     self.floats.retain(|f| f.bottom > cursor);
-                    let at = cursor + pending.map_or(0.0, |p| self.collapsed_bottom(p, w));
+                    let at = cursor + collapse(pending.map_or(0.0, |p| self.collapsed_bottom(p, w)), carry);
                     self.place_float(c, blink, x, at, w, opacity);
                     i += 1;
                 }
                 Flow::Block(c, blink) => {
                     // A first child's top margin shows outside, where the
                     // container lets it through: then it isn't needed here.
-                    let m = if first && through_top {
+                    let outside = first && through_top;
+                    let m = if outside {
                         0.0
                     } else {
-                        let before = pending.take().map_or(0.0, |p| self.collapsed_bottom(p, w));
+                        let before = collapse(
+                            pending.take().map_or(0.0, |p| self.collapsed_bottom(p, w)),
+                            std::mem::take(&mut carry),
+                        );
                         collapse(before, self.collapsed_top(c, w))
                     };
                     let mut at = cursor + m;
@@ -3726,17 +3859,43 @@ impl<'a> Engine<'a> {
                     }
                     out.first_baseline = out.first_baseline.or(laid.first_baseline);
                     out.last_baseline = laid.last_baseline.or(out.last_baseline);
+                    i += 1;
+                    if laid.height == 0.0
+                        && let Some(through) = self.through_margin(c, w, 0)
+                    {
+                        // Nothing in it: its margins are one with those
+                        // round it, and what follows starts where it did.
+                        // Where they show outside the container, the
+                        // container's own margin has them already.
+                        if !outside {
+                            carry = collapse(m, through);
+                        }
+                        continue;
+                    }
                     cursor = at + laid.height;
                     pending = Some(c);
                     first = false;
-                    i += 1;
                 }
                 Flow::Inline(..) => {
                     let start = i;
                     while i < flow.len() && matches!(flow[i], Flow::Inline(..)) {
                         i += 1;
                     }
-                    cursor += pending.take().map_or(0.0, |p| self.collapsed_bottom(p, w));
+                    // Inlines that make no line aren't between the margins
+                    // either side of them, which stay waiting.
+                    if flow[start..i].iter().all(|f| matches!(f, Flow::Inline(c, _) if self.vanishes(*c, 0)))
+                    {
+                        // Laid out all the same, where it would be were it
+                        // a line: a link may go to it.
+                        let at =
+                            cursor + collapse(pending.map_or(0.0, |p| self.collapsed_bottom(p, w)), carry);
+                        self.inline_run(container, &flow[start..i], x, at, w, first, opacity);
+                        continue;
+                    }
+                    cursor += collapse(
+                        pending.take().map_or(0.0, |p| self.collapsed_bottom(p, w)),
+                        std::mem::take(&mut carry),
+                    );
                     let laid = self.inline_run(container, &flow[start..i], x, cursor, w, first, opacity);
                     if laid.height > 0.0 {
                         out.first_baseline = out.first_baseline.or(laid.first_baseline);
@@ -3747,8 +3906,8 @@ impl<'a> Engine<'a> {
                 }
             }
         }
-        if !through_bottom && let Some(p) = pending {
-            cursor += self.collapsed_bottom(p, w);
+        if !through_bottom {
+            cursor += collapse(pending.map_or(0.0, |p| self.collapsed_bottom(p, w)), carry);
         }
         if let Some(outer) = outer_floats {
             cursor = self.floats.iter().map(|f| f.bottom).fold(cursor, f32::max);
@@ -5833,10 +5992,10 @@ impl<'a> Engine<'a> {
                     word += width;
                     line += width;
                 }
-                Piece::Atomic { width, .. } => {
+                Piece::Atomic { node, width, .. } => {
                     min = min.max(word - opening);
                     word = std::mem::take(&mut opening) + width;
-                    line += width;
+                    line += width + self.atom_slack(*node);
                     boxed = true;
                 }
                 Piece::Break => {
@@ -5848,6 +6007,27 @@ impl<'a> Engine<'a> {
             }
         }
         (min.max(word), max.max(line))
+    }
+
+    /// How much wider inline block `id` is with all the room it could use
+    /// than with none, which is how its piece was measured: on a line as
+    /// long as can be, it's as wide as what's in it, unwrapped.
+    fn atom_slack(&mut self, id: NodeId) -> f32 {
+        let s = self.style(id);
+        if s.display != Display::InlineBlock
+            || s.width != Length::Auto
+            || !matches!(self.node(id).kind, Kind::Element)
+        {
+            return 0.0;
+        }
+        let (min, max) = self.intrinsic_of(id);
+        let edges = self.h_padding_border(s, 0.0);
+        let limited = |w: f32| {
+            let w =
+                if let Length::Px(_) = s.max_width { w.min(sized(s, s.max_width, 0.0, edges)) } else { w };
+            if let Length::Px(_) = s.min_width { w.max(sized(s, s.min_width, 0.0, edges)) } else { w }
+        };
+        (limited(max + edges) - limited(min + edges)).max(0.0)
     }
 
     /// How wide the parts of `word`, in text node `node`, are between the
@@ -5881,11 +6061,12 @@ impl<'a> Engine<'a> {
     fn contribution(&mut self, id: NodeId) -> (f32, f32) {
         let s = self.style(id);
         let pb = self.h_edges(id, 0.0);
-        let edges = pb + px(s.margin[1], 0.0).max(0.0) + px(s.margin[3], 0.0).max(0.0);
+        // Negative margins take room away, as far as none at all.
+        let edges = pb + px(s.margin[1], 0.0) + px(s.margin[3], 0.0);
         if let Length::Px(_) = s.width {
             let w = content_size(s, s.width, 0.0, pb);
             let min = if self.display(id) == Display::Table { self.intrinsic_of(id).0.max(w) } else { w };
-            return (min + edges, min.max(w) + edges);
+            return ((min + edges).max(0.0), (min.max(w) + edges).max(0.0));
         }
         let (min, max) = match &self.node(id).kind {
             Kind::Image(img) => {
@@ -5895,10 +6076,10 @@ impl<'a> Engine<'a> {
             }
             _ => self.intrinsic_of(id),
         };
-        let mut v = (min + edges, max + edges);
+        let mut v = ((min + edges).max(0.0), (max + edges).max(0.0));
         if let Length::Px(_) = s.max_width {
             let m = content_size(s, s.max_width, 0.0, pb);
-            v.1 = v.1.min(m + edges).max(v.0);
+            v.1 = v.1.min((m + edges).max(0.0)).max(v.0);
         }
         v
     }

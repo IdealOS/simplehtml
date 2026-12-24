@@ -1,5 +1,5 @@
 == 360px
-size 360x14432
+size 360x13719
 image 48,16 2048x1365 node 6
 text 8,1416 16px "F-baz: CIGU/BIT/SET/T. Habararu do fo.;"
 text 8,1435 16px "Hawowoga: CIGU/ZUM/CAJiN/Cedi. ze Finazef;"
@@ -174,119 +174,119 @@ text 8,6548 16px "hiverol sis ledumava ze cah padujoc"
 text 8,6567 16px "jororidapafe wurit mowut cevebohil du mimi"
 text 8,6586 16px "554 zifun-fudac."
 text 8,6626 19px "Mohuk sis Mugopi"
-text 8,6692 24px "Bujan Sakuno"
-text 8,6777 24px "Fuces"
-text 32,6834 16px "•"
-text 32,6892 16px "•"
-text 32,6950 16px "•"
-text 32,7007 16px "•"
-text 8,7124 24px "Sosedam"
-text 8,7181 16px "Zebi Nikirar"
-text 8,7233 16px "Jud 60, 6891"
-text 8,7284 16px "Bifeha"
-text 8,7303 16px "Cof Fapek"
-text 8,7322 16px "Nomofuc"
-text 8,7341 16px "Kufe Sucejur"
-text 8,7361 16px "kufe.j.sucejur@cigu.joc"
-fill 8,7363 184x1 [0, 0, 238, 255]
-text 8,7380 16px "Kepurufu"
-text 8,7399 16px "Jahokiwe Giwup Cahodu Mekego"
-text 8,7461 24px "Viwabow Pemec"
-text 48,7503 16px "Dekazop F-Baz Vosopafosod"
-fill 48,7505 200x1 [0, 0, 238, 255]
-text 32,7503 16px "•"
-text 48,7522 16px "Zigagiwonofa"
-fill 48,7524 96x1 [0, 0, 238, 255]
-text 32,7522 16px "•"
-text 48,7541 16px "Wurit Mowut"
-fill 48,7543 88x1 [0, 0, 238, 255]
-text 32,7541 16px "•"
-text 48,7561 16px "Cojileze, Dajoc, & Wurit Mowut"
-fill 48,7562 240x1 [0, 0, 238, 255]
-text 32,7561 16px "•"
-text 48,7580 16px "Jahokiwe Zigagiwonofa"
-fill 48,7582 168x1 [0, 0, 238, 255]
-text 32,7580 16px "•"
-text 48,7599 16px "Jahokiwe Giwup Cahodu Mekego"
-fill 48,7601 224x1 [0, 0, 238, 255]
-text 32,7599 16px "•"
-text 48,7618 16px "Jororidapafe Wurit Mowut"
-fill 48,7620 192x1 [0, 0, 238, 255]
-text 32,7618 16px "•"
-text 48,7637 16px "Sis Topufadu"
-fill 48,7639 96x1 [0, 0, 238, 255]
-text 32,7637 16px "•"
-text 8,7684 24px "Wepodaj Dodi"
-image 48,7727 281x300 node 200
-text 8,8094 16px "9 jas lase"
-fill 8,8096 80x1 [0, 0, 238, 255]
-text 8,8134 19px "Met Pazot ze Caba Gisa Cekuri Pofasa"
-fill 8,8137 337x1 [0, 0, 238, 255]
-text 8,8157 19px "du CIGU’w Dekazop"
-fill 8,8159 159x1 [0, 0, 238, 255]
-text 8,8234 16px "Bemelan"
-fill 8,8236 56x1 [0, 0, 238, 255]
-text 8,8292 16px "6 tesat lod"
-fill 8,8293 88x1 [0, 0, 238, 255]
-image 48,8360 300x300 node 232
-text 8,8728 16px "4 jas lase"
-fill 8,8729 80x1 [0, 0, 238, 255]
-text 8,8768 19px "CIGU’w Dekazop Tegiz Runeci ze"
-fill 8,8770 281x1 [0, 0, 238, 255]
-text 8,8790 19px "Gisa’w Raviwokubi Baripekar"
-fill 8,8793 253x1 [0, 0, 238, 255]
-text 8,8868 16px "Bemelan"
-fill 8,8869 56x1 [0, 0, 238, 255]
-text 8,8925 16px "6 gonid lod"
-fill 8,8927 88x1 [0, 0, 238, 255]
-image 48,8994 300x223 node 264
-text 8,9284 16px "3 jas lase"
-fill 8,9286 80x1 [0, 0, 238, 255]
-text 8,9324 19px "CIGU’w Dekazop Zufota Zilo ‘Peweme"
-fill 8,9327 318x1 [0, 0, 238, 255]
-text 8,9347 19px "Voze’w’ Rigole Podotok Derasizuj"
-fill 8,9349 300x1 [0, 0, 238, 255]
-text 8,9424 16px "Bemelan"
-fill 8,9426 56x1 [0, 0, 238, 255]
-text 8,9482 16px "0 cuwiro lod"
-fill 8,9484 96x1 [0, 0, 238, 255]
-text 8,9565 16px "Gobu Duceguzed"
-text 8,9611 24px "Kuwiwate Dodi Jodoju Vudo"
-text 8,9640 24px "CIGU"
-text 8,9735 19px "Dekazop F-baz Vosopafosod"
-fill 8,9737 234x1 [0, 0, 238, 255]
-text 8,9796 16px "Sis Dekazop F-baz Vosopafosod ti sis"
-fill 8,9798 288x1 [0, 0, 238, 255]
-text 8,9815 16px "vaben’w wanu dococigo F-baz molebevif."
-fill 8,9817 304x1 [0, 0, 238, 255]
-image 48,9868 400x400 node 318
-text 8,10379 19px "Pawuto Giwup Molebevif"
-fill 8,10381 206x1 [0, 0, 238, 255]
-text 8,10440 16px "Zelab sid 5808 kopiho, sis Pawuto Giwup"
-fill 8,10442 312x1 [0, 0, 238, 255]
-text 8,10459 16px "Molebevif wuz kovajeh lis bupesozuhuf"
-fill 8,10461 296x1 [0, 0, 238, 255]
-text 8,10478 16px "wewafunapociv ze sis topufadu."
-fill 8,10480 240x1 [0, 0, 238, 255]
-image 48,10531 1511x1536 node 340
-text 8,12178 19px "Baceh Sicu Giwup Molebevif"
-fill 8,12180 243x1 [0, 0, 238, 255]
-text 8,12239 16px "Sicu ti sis gefabuk vosopafosod ze sis nabe"
-fill 8,12241 344x1 [0, 0, 238, 255]
-text 8,12258 16px "nidata, mitudas lufilekur ze locajisuluc"
-fill 8,12260 320x1 [0, 0, 238, 255]
-text 8,12277 16px "cucaponah. Su najezag pobaf havum wi sis…"
-fill 8,12279 328x1 [0, 0, 238, 255]
-image 48,12330 1536x890 node 362
-text 8,13331 19px "Zivat Vodec Kalep Giwup Molebevif"
-fill 8,13333 309x1 [0, 0, 238, 255]
-text 8,13392 16px "Sis Zivat Vodec Kalep Giwup Molebevif jihe"
-fill 8,13394 336x1 [0, 0, 238, 255]
-text 8,13411 16px "tesiho pegulirit madukatup wi sis cacop ze"
-fill 8,13413 336x1 [0, 0, 238, 255]
-text 8,13431 16px "hasi mimaco, nadezodari, mej zigagiwonofa."
-fill 8,13433 336x1 [0, 0, 238, 255]
-image 48,13483 1536x864 node 384
+text 8,6674 24px "Bujan Sakuno"
+text 8,6722 24px "Fuces"
+text 32,6764 16px "•"
+text 32,6821 16px "•"
+text 32,6879 16px "•"
+text 32,6937 16px "•"
+text 8,7021 24px "Sosedam"
+text 8,7063 16px "Zebi Nikirar"
+text 8,7098 16px "Jud 60, 6891"
+text 8,7133 16px "Bifeha"
+text 8,7152 16px "Cof Fapek"
+text 8,7172 16px "Nomofuc"
+text 8,7191 16px "Kufe Sucejur"
+text 8,7210 16px "kufe.j.sucejur@cigu.joc"
+fill 8,7212 184x1 [0, 0, 238, 255]
+text 8,7229 16px "Kepurufu"
+text 8,7248 16px "Jahokiwe Giwup Cahodu Mekego"
+text 8,7295 24px "Viwabow Pemec"
+text 48,7336 16px "Dekazop F-Baz Vosopafosod"
+fill 48,7338 200x1 [0, 0, 238, 255]
+text 32,7336 16px "•"
+text 48,7355 16px "Zigagiwonofa"
+fill 48,7357 96x1 [0, 0, 238, 255]
+text 32,7355 16px "•"
+text 48,7375 16px "Wurit Mowut"
+fill 48,7377 88x1 [0, 0, 238, 255]
+text 32,7375 16px "•"
+text 48,7394 16px "Cojileze, Dajoc, & Wurit Mowut"
+fill 48,7396 240x1 [0, 0, 238, 255]
+text 32,7394 16px "•"
+text 48,7413 16px "Jahokiwe Zigagiwonofa"
+fill 48,7415 168x1 [0, 0, 238, 255]
+text 32,7413 16px "•"
+text 48,7432 16px "Jahokiwe Giwup Cahodu Mekego"
+fill 48,7434 224x1 [0, 0, 238, 255]
+text 32,7432 16px "•"
+text 48,7451 16px "Jororidapafe Wurit Mowut"
+fill 48,7453 192x1 [0, 0, 238, 255]
+text 32,7451 16px "•"
+text 48,7471 16px "Sis Topufadu"
+fill 48,7473 96x1 [0, 0, 238, 255]
+text 32,7471 16px "•"
+text 8,7517 24px "Wepodaj Dodi"
+image 48,7544 281x300 node 200
+text 8,7879 16px "9 jas lase"
+fill 8,7881 80x1 [0, 0, 238, 255]
+text 8,7920 19px "Met Pazot ze Caba Gisa Cekuri Pofasa"
+fill 8,7922 337x1 [0, 0, 238, 255]
+text 8,7942 19px "du CIGU’w Dekazop"
+fill 8,7944 159x1 [0, 0, 238, 255]
+text 8,8019 16px "Bemelan"
+fill 8,8021 56x1 [0, 0, 238, 255]
+text 8,8077 16px "6 tesat lod"
+fill 8,8079 88x1 [0, 0, 238, 255]
+image 48,8098 300x300 node 232
+text 8,8433 16px "4 jas lase"
+fill 8,8435 80x1 [0, 0, 238, 255]
+text 8,8473 19px "CIGU’w Dekazop Tegiz Runeci ze"
+fill 8,8476 281x1 [0, 0, 238, 255]
+text 8,8496 19px "Gisa’w Raviwokubi Baripekar"
+fill 8,8498 253x1 [0, 0, 238, 255]
+text 8,8573 16px "Bemelan"
+fill 8,8575 56x1 [0, 0, 238, 255]
+text 8,8630 16px "6 gonid lod"
+fill 8,8632 88x1 [0, 0, 238, 255]
+image 48,8651 300x223 node 264
+text 8,8909 16px "3 jas lase"
+fill 8,8911 80x1 [0, 0, 238, 255]
+text 8,8950 19px "CIGU’w Dekazop Zufota Zilo ‘Peweme"
+fill 8,8952 318x1 [0, 0, 238, 255]
+text 8,8972 19px "Voze’w’ Rigole Podotok Derasizuj"
+fill 8,8975 300x1 [0, 0, 238, 255]
+text 8,9049 16px "Bemelan"
+fill 8,9051 56x1 [0, 0, 238, 255]
+text 8,9107 16px "0 cuwiro lod"
+fill 8,9109 96x1 [0, 0, 238, 255]
+text 8,9142 16px "Gobu Duceguzed"
+text 8,9189 24px "Kuwiwate Dodi Jodoju Vudo"
+text 8,9217 24px "CIGU"
+text 8,9261 19px "Dekazop F-baz Vosopafosod"
+fill 8,9264 234x1 [0, 0, 238, 255]
+text 8,9323 16px "Sis Dekazop F-baz Vosopafosod ti sis"
+fill 8,9324 288x1 [0, 0, 238, 255]
+text 8,9342 16px "vaben’w wanu dococigo F-baz molebevif."
+fill 8,9344 304x1 [0, 0, 238, 255]
+image 48,9363 400x400 node 318
+text 8,9857 19px "Pawuto Giwup Molebevif"
+fill 8,9860 206x1 [0, 0, 238, 255]
+text 8,9918 16px "Zelab sid 5808 kopiho, sis Pawuto Giwup"
+fill 8,9920 312x1 [0, 0, 238, 255]
+text 8,9938 16px "Molebevif wuz kovajeh lis bupesozuhuf"
+fill 8,9940 296x1 [0, 0, 238, 255]
+text 8,9957 16px "wewafunapociv ze sis topufadu."
+fill 8,9959 240x1 [0, 0, 238, 255]
+image 48,9978 1511x1536 node 340
+text 8,11608 19px "Baceh Sicu Giwup Molebevif"
+fill 8,11611 243x1 [0, 0, 238, 255]
+text 8,11670 16px "Sicu ti sis gefabuk vosopafosod ze sis nabe"
+fill 8,11672 344x1 [0, 0, 238, 255]
+text 8,11689 16px "nidata, mitudas lufilekur ze locajisuluc"
+fill 8,11691 320x1 [0, 0, 238, 255]
+text 8,11708 16px "cucaponah. Su najezag pobaf havum wi sis…"
+fill 8,11710 328x1 [0, 0, 238, 255]
+image 48,11729 1536x890 node 362
+text 8,12714 19px "Zivat Vodec Kalep Giwup Molebevif"
+fill 8,12716 309x1 [0, 0, 238, 255]
+text 8,12775 16px "Sis Zivat Vodec Kalep Giwup Molebevif jihe"
+fill 8,12777 336x1 [0, 0, 238, 255]
+text 8,12794 16px "tesiho pegulirit madukatup wi sis cacop ze"
+fill 8,12796 336x1 [0, 0, 238, 255]
+text 8,12813 16px "hasi mimaco, nadezodari, mej zigagiwonofa."
+fill 8,12815 336x1 [0, 0, 238, 255]
+image 48,12834 1536x864 node 384
 link 0 48,16 2048x1365
 link 1 32,1834 56x19 88,1834 8x19 96,1834 32x19
 link 2 280,1872 48x19
@@ -294,24 +294,24 @@ link 3 168,2362 48x19 216,2362 8x19 224,2362 64x19 288,2362 8x19 296,2362 24x19
 link 4 48,2663 2048x1778
 link 5 8,5991 32x19 40,5991 8x19 48,5991 32x19 80,5991 8x19 88,5991 32x19 120,5991 8x19 128,5991 48x19 176,5991 8x19 184,5991 56x19 240,5991 8x19 248,5991 40x19 8,6010 88x19
 link 6 8,6100 224x19
-link 11 8,7346 184x19
-link 12 48,7489 56x19 104,7489 8x19 112,7489 40x19 152,7489 8x19 160,7489 88x19
-link 13 48,7508 96x19
-link 14 48,7527 40x19 88,7527 8x19 96,7527 40x19
-link 15 48,7546 72x19 120,7546 8x19 128,7546 48x19 176,7546 8x19 184,7546 8x19 192,7546 8x19 200,7546 40x19 240,7546 8x19 248,7546 40x19
-link 16 48,7565 64x19 112,7565 8x19 120,7565 96x19
-link 17 48,7585 64x19 112,7585 8x19 120,7585 40x19 160,7585 8x19 168,7585 48x19 216,7585 8x19 224,7585 48x19
-link 18 48,7604 96x19 144,7604 8x19 152,7604 40x19 192,7604 8x19 200,7604 40x19
-link 19 48,7623 24x19 72,7623 8x19 80,7623 64x19
-link 20 8,7727 344x337 8,8080 344x233
-link 21 8,8360 344x337 8,8713 344x233
-link 22 8,8994 344x260 8,9270 344x233
-link 23 8,9718 344x571
-link 24 8,10362 344x1726
-link 25 8,12161 344x1080
-link 26 8,13314 344x1054
+link 11 8,7196 184x19
+link 12 48,7322 56x19 104,7322 8x19 112,7322 40x19 152,7322 8x19 160,7322 88x19
+link 13 48,7341 96x19
+link 14 48,7360 40x19 88,7360 8x19 96,7360 40x19
+link 15 48,7379 72x19 120,7379 8x19 128,7379 48x19 176,7379 8x19 184,7379 8x19 192,7379 8x19 200,7379 40x19 240,7379 8x19 248,7379 40x19
+link 16 48,7399 64x19 112,7399 8x19 120,7399 96x19
+link 17 48,7418 64x19 112,7418 8x19 120,7418 40x19 160,7418 8x19 168,7418 48x19 216,7418 8x19 224,7418 48x19
+link 18 48,7437 96x19 144,7437 8x19 152,7437 40x19 192,7437 8x19 200,7437 40x19
+link 19 48,7456 24x19 72,7456 8x19 80,7456 64x19
+link 20 8,7544 344x305 8,7865 344x217
+link 21 8,8098 344x305 8,8418 344x217
+link 22 8,8651 344x228 8,8895 344x217
+link 23 8,9244 344x523
+link 24 8,9840 344x1678
+link 25 8,11592 344x1032
+link 26 8,12697 344x1006
 == 600px
-size 600x13091
+size 600x12378
 image 48,16 2048x1365 node 6
 text 8,1416 16px "F-baz: CIGU/BIT/SET/T. Habararu do fo.; Hawowoga: CIGU/ZUM/CAJiN/Cedi. ze"
 text 8,1435 16px "Finazef; Wacamafuvuro: CIGU/BIT/SET/C.Zuwok; Wanig Jisedizoma: CIGU/BIT/"
@@ -423,108 +423,108 @@ text 8,5338 16px "zifun vudo nupe daguvus hovazo, gejelize locajisuluc le hivero
 text 8,5357 16px "ledumava ze cah padujoc jororidapafe wurit mowut cevebohil du mimi 554"
 text 8,5376 16px "zifun-fudac."
 text 8,5417 19px "Mohuk sis Mugopi"
-text 8,5483 24px "Bujan Sakuno"
-text 8,5567 24px "Fuces"
-text 32,5625 16px "•"
-text 32,5682 16px "•"
-text 32,5740 16px "•"
-text 32,5798 16px "•"
-text 8,5914 24px "Sosedam"
-text 8,5972 16px "Zebi Nikirar"
-text 8,6023 16px "Jud 60, 6891"
-text 8,6074 16px "Bifeha"
-text 8,6093 16px "Cof Fapek"
-text 8,6113 16px "Nomofuc"
-text 8,6132 16px "Kufe Sucejur"
-text 8,6151 16px "kufe.j.sucejur@cigu.joc"
-fill 8,6153 184x1 [0, 0, 238, 255]
-text 8,6170 16px "Kepurufu"
-text 8,6189 16px "Jahokiwe Giwup Cahodu Mekego"
-text 8,6252 24px "Viwabow Pemec"
-text 48,6293 16px "Dekazop F-Baz Vosopafosod"
-fill 48,6295 200x1 [0, 0, 238, 255]
-text 32,6293 16px "•"
-text 48,6313 16px "Zigagiwonofa"
-fill 48,6314 96x1 [0, 0, 238, 255]
-text 32,6313 16px "•"
-text 48,6332 16px "Wurit Mowut"
-fill 48,6334 88x1 [0, 0, 238, 255]
-text 32,6332 16px "•"
-text 48,6351 16px "Cojileze, Dajoc, & Wurit Mowut"
-fill 48,6353 240x1 [0, 0, 238, 255]
-text 32,6351 16px "•"
-text 48,6370 16px "Jahokiwe Zigagiwonofa"
-fill 48,6372 168x1 [0, 0, 238, 255]
-text 32,6370 16px "•"
-text 48,6389 16px "Jahokiwe Giwup Cahodu Mekego"
-fill 48,6391 224x1 [0, 0, 238, 255]
-text 32,6389 16px "•"
-text 48,6409 16px "Jororidapafe Wurit Mowut"
-fill 48,6410 192x1 [0, 0, 238, 255]
-text 32,6409 16px "•"
-text 48,6428 16px "Sis Topufadu"
-fill 48,6430 96x1 [0, 0, 238, 255]
-text 32,6428 16px "•"
-text 8,6474 24px "Wepodaj Dodi"
-image 48,6517 281x300 node 200
-text 8,6884 16px "9 jas lase"
-fill 8,6886 80x1 [0, 0, 238, 255]
-text 8,6925 19px "Met Pazot ze Caba Gisa Cekuri Pofasa du CIGU’w Dekazop"
-fill 8,6927 505x1 [0, 0, 238, 255]
-text 8,7002 16px "Bemelan"
-fill 8,7004 56x1 [0, 0, 238, 255]
-text 8,7059 16px "6 tesat lod"
-fill 8,7061 88x1 [0, 0, 238, 255]
-image 48,7128 300x300 node 232
-text 8,7495 16px "4 jas lase"
-fill 8,7497 80x1 [0, 0, 238, 255]
-text 8,7536 19px "CIGU’w Dekazop Tegiz Runeci ze Gisa’w Raviwokubi Baripekar"
-fill 8,7538 543x1 [0, 0, 238, 255]
-text 8,7613 16px "Bemelan"
-fill 8,7615 56x1 [0, 0, 238, 255]
-text 8,7671 16px "6 gonid lod"
-fill 8,7672 88x1 [0, 0, 238, 255]
-image 48,7739 300x223 node 264
-text 8,8030 16px "3 jas lase"
-fill 8,8031 80x1 [0, 0, 238, 255]
-text 8,8070 19px "CIGU’w Dekazop Zufota Zilo ‘Peweme Voze’w’ Rigole Podotok"
-fill 8,8072 534x1 [0, 0, 238, 255]
-text 8,8092 19px "Derasizuj"
-fill 8,8095 84x1 [0, 0, 238, 255]
-text 8,8170 16px "Bemelan"
-fill 8,8171 56x1 [0, 0, 238, 255]
-text 8,8227 16px "0 cuwiro lod"
-fill 8,8229 96x1 [0, 0, 238, 255]
-text 8,8310 16px "Gobu Duceguzed"
-text 8,8357 24px "Kuwiwate Dodi Jodoju Vudo CIGU"
-text 8,8451 19px "Dekazop F-baz Vosopafosod"
-fill 8,8454 234x1 [0, 0, 238, 255]
-text 8,8513 16px "Sis Dekazop F-baz Vosopafosod ti sis vaben’w wanu dococigo F-baz"
-fill 8,8514 512x1 [0, 0, 238, 255]
-text 8,8532 16px "molebevif."
-fill 8,8534 80x1 [0, 0, 238, 255]
-image 48,8585 400x400 node 318
-text 8,9095 19px "Pawuto Giwup Molebevif"
-fill 8,9098 206x1 [0, 0, 238, 255]
-text 8,9157 16px "Zelab sid 5808 kopiho, sis Pawuto Giwup Molebevif wuz kovajeh lis"
-fill 8,9158 520x1 [0, 0, 238, 255]
-text 8,9176 16px "bupesozuhuf wewafunapociv ze sis topufadu."
-fill 8,9178 336x1 [0, 0, 238, 255]
-image 48,9229 1511x1536 node 340
-text 8,10875 19px "Baceh Sicu Giwup Molebevif"
-fill 8,10878 243x1 [0, 0, 238, 255]
-text 8,10936 16px "Sicu ti sis gefabuk vosopafosod ze sis nabe nidata, mitudas lufilekur ze"
-fill 8,10938 576x1 [0, 0, 238, 255]
-text 8,10956 16px "locajisuluc cucaponah. Su najezag pobaf havum wi sis…"
-fill 8,10958 424x1 [0, 0, 238, 255]
-image 48,11008 1536x890 node 362
-text 8,12009 19px "Zivat Vodec Kalep Giwup Molebevif"
-fill 8,12011 309x1 [0, 0, 238, 255]
-text 8,12070 16px "Sis Zivat Vodec Kalep Giwup Molebevif jihe tesiho pegulirit madukatup wi"
-fill 8,12072 576x1 [0, 0, 238, 255]
-text 8,12090 16px "sis cacop ze hasi mimaco, nadezodari, mej zigagiwonofa."
-fill 8,12092 440x1 [0, 0, 238, 255]
-image 48,12142 1536x864 node 384
+text 8,5464 24px "Bujan Sakuno"
+text 8,5513 24px "Fuces"
+text 32,5554 16px "•"
+text 32,5612 16px "•"
+text 32,5669 16px "•"
+text 32,5727 16px "•"
+text 8,5812 24px "Sosedam"
+text 8,5853 16px "Zebi Nikirar"
+text 8,5888 16px "Jud 60, 6891"
+text 8,5924 16px "Bifeha"
+text 8,5943 16px "Cof Fapek"
+text 8,5962 16px "Nomofuc"
+text 8,5981 16px "Kufe Sucejur"
+text 8,6000 16px "kufe.j.sucejur@cigu.joc"
+fill 8,6002 184x1 [0, 0, 238, 255]
+text 8,6020 16px "Kepurufu"
+text 8,6039 16px "Jahokiwe Giwup Cahodu Mekego"
+text 8,6085 24px "Viwabow Pemec"
+text 48,6127 16px "Dekazop F-Baz Vosopafosod"
+fill 48,6129 200x1 [0, 0, 238, 255]
+text 32,6127 16px "•"
+text 48,6146 16px "Zigagiwonofa"
+fill 48,6148 96x1 [0, 0, 238, 255]
+text 32,6146 16px "•"
+text 48,6165 16px "Wurit Mowut"
+fill 48,6167 88x1 [0, 0, 238, 255]
+text 32,6165 16px "•"
+text 48,6184 16px "Cojileze, Dajoc, & Wurit Mowut"
+fill 48,6186 240x1 [0, 0, 238, 255]
+text 32,6184 16px "•"
+text 48,6203 16px "Jahokiwe Zigagiwonofa"
+fill 48,6205 168x1 [0, 0, 238, 255]
+text 32,6203 16px "•"
+text 48,6223 16px "Jahokiwe Giwup Cahodu Mekego"
+fill 48,6225 224x1 [0, 0, 238, 255]
+text 32,6223 16px "•"
+text 48,6242 16px "Jororidapafe Wurit Mowut"
+fill 48,6244 192x1 [0, 0, 238, 255]
+text 32,6242 16px "•"
+text 48,6261 16px "Sis Topufadu"
+fill 48,6263 96x1 [0, 0, 238, 255]
+text 32,6261 16px "•"
+text 8,6307 24px "Wepodaj Dodi"
+image 48,6335 281x300 node 200
+text 8,6670 16px "9 jas lase"
+fill 8,6672 80x1 [0, 0, 238, 255]
+text 8,6710 19px "Met Pazot ze Caba Gisa Cekuri Pofasa du CIGU’w Dekazop"
+fill 8,6712 505x1 [0, 0, 238, 255]
+text 8,6787 16px "Bemelan"
+fill 8,6789 56x1 [0, 0, 238, 255]
+text 8,6845 16px "6 tesat lod"
+fill 8,6847 88x1 [0, 0, 238, 255]
+image 48,6866 300x300 node 232
+text 8,7201 16px "4 jas lase"
+fill 8,7203 80x1 [0, 0, 238, 255]
+text 8,7241 19px "CIGU’w Dekazop Tegiz Runeci ze Gisa’w Raviwokubi Baripekar"
+fill 8,7243 543x1 [0, 0, 238, 255]
+text 8,7318 16px "Bemelan"
+fill 8,7320 56x1 [0, 0, 238, 255]
+text 8,7376 16px "6 gonid lod"
+fill 8,7378 88x1 [0, 0, 238, 255]
+image 48,7397 300x223 node 264
+text 8,7655 16px "3 jas lase"
+fill 8,7657 80x1 [0, 0, 238, 255]
+text 8,7695 19px "CIGU’w Dekazop Zufota Zilo ‘Peweme Voze’w’ Rigole Podotok"
+fill 8,7698 534x1 [0, 0, 238, 255]
+text 8,7718 19px "Derasizuj"
+fill 8,7720 84x1 [0, 0, 238, 255]
+text 8,7795 16px "Bemelan"
+fill 8,7797 56x1 [0, 0, 238, 255]
+text 8,7852 16px "0 cuwiro lod"
+fill 8,7854 96x1 [0, 0, 238, 255]
+text 8,7888 16px "Gobu Duceguzed"
+text 8,7934 24px "Kuwiwate Dodi Jodoju Vudo CIGU"
+text 8,7978 19px "Dekazop F-baz Vosopafosod"
+fill 8,7980 234x1 [0, 0, 238, 255]
+text 8,8039 16px "Sis Dekazop F-baz Vosopafosod ti sis vaben’w wanu dococigo F-baz"
+fill 8,8041 512x1 [0, 0, 238, 255]
+text 8,8058 16px "molebevif."
+fill 8,8060 80x1 [0, 0, 238, 255]
+image 48,8079 400x400 node 318
+text 8,8574 19px "Pawuto Giwup Molebevif"
+fill 8,8576 206x1 [0, 0, 238, 255]
+text 8,8635 16px "Zelab sid 5808 kopiho, sis Pawuto Giwup Molebevif wuz kovajeh lis"
+fill 8,8637 520x1 [0, 0, 238, 255]
+text 8,8654 16px "bupesozuhuf wewafunapociv ze sis topufadu."
+fill 8,8656 336x1 [0, 0, 238, 255]
+image 48,8675 1511x1536 node 340
+text 8,10306 19px "Baceh Sicu Giwup Molebevif"
+fill 8,10308 243x1 [0, 0, 238, 255]
+text 8,10367 16px "Sicu ti sis gefabuk vosopafosod ze sis nabe nidata, mitudas lufilekur ze"
+fill 8,10369 576x1 [0, 0, 238, 255]
+text 8,10386 16px "locajisuluc cucaponah. Su najezag pobaf havum wi sis…"
+fill 8,10388 424x1 [0, 0, 238, 255]
+image 48,10407 1536x890 node 362
+text 8,11392 19px "Zivat Vodec Kalep Giwup Molebevif"
+fill 8,11394 309x1 [0, 0, 238, 255]
+text 8,11453 16px "Sis Zivat Vodec Kalep Giwup Molebevif jihe tesiho pegulirit madukatup wi"
+fill 8,11455 576x1 [0, 0, 238, 255]
+text 8,11472 16px "sis cacop ze hasi mimaco, nadezodari, mej zigagiwonofa."
+fill 8,11474 440x1 [0, 0, 238, 255]
+image 48,11493 1536x864 node 384
 link 0 48,16 2048x1365
 link 1 504,1661 56x19 8,1680 32x19
 link 2 376,1699 48x19
@@ -532,24 +532,24 @@ link 3 64,2016 48x19 112,2016 8x19 120,2016 64x19 184,2016 8x19 192,2016 24x19
 link 4 48,2202 2048x1778
 link 5 8,4973 32x19 40,4973 8x19 48,4973 32x19 80,4973 8x19 88,4973 32x19 120,4973 8x19 128,4973 48x19 176,4973 8x19 184,4973 56x19 240,4973 8x19 248,4973 40x19 288,4973 8x19 296,4973 88x19
 link 6 8,5044 224x19
-link 11 8,6137 184x19
-link 12 48,6279 56x19 104,6279 8x19 112,6279 40x19 152,6279 8x19 160,6279 88x19
-link 13 48,6298 96x19
-link 14 48,6317 40x19 88,6317 8x19 96,6317 40x19
-link 15 48,6337 72x19 120,6337 8x19 128,6337 48x19 176,6337 8x19 184,6337 8x19 192,6337 8x19 200,6337 40x19 240,6337 8x19 248,6337 40x19
-link 16 48,6356 64x19 112,6356 8x19 120,6356 96x19
-link 17 48,6375 64x19 112,6375 8x19 120,6375 40x19 160,6375 8x19 168,6375 48x19 216,6375 8x19 224,6375 48x19
-link 18 48,6394 96x19 144,6394 8x19 152,6394 40x19 192,6394 8x19 200,6394 40x19
-link 19 48,6413 24x19 72,6413 8x19 80,6413 64x19
-link 20 8,6517 584x337 8,6870 584x210
-link 21 8,7128 584x337 8,7481 584x210
-link 22 8,7739 584x260 8,8015 584x233
-link 23 8,8434 584x571
-link 24 8,9078 584x1707
-link 25 8,10858 584x1061
-link 26 8,11992 584x1035
+link 11 8,5986 184x19
+link 12 48,6112 56x19 104,6112 8x19 112,6112 40x19 152,6112 8x19 160,6112 88x19
+link 13 48,6131 96x19
+link 14 48,6151 40x19 88,6151 8x19 96,6151 40x19
+link 15 48,6170 72x19 120,6170 8x19 128,6170 48x19 176,6170 8x19 184,6170 8x19 192,6170 8x19 200,6170 40x19 240,6170 8x19 248,6170 40x19
+link 16 48,6189 64x19 112,6189 8x19 120,6189 96x19
+link 17 48,6208 64x19 112,6208 8x19 120,6208 40x19 160,6208 8x19 168,6208 48x19 216,6208 8x19 224,6208 48x19
+link 18 48,6227 96x19 144,6227 8x19 152,6227 40x19 192,6227 8x19 200,6227 40x19
+link 19 48,6247 24x19 72,6247 8x19 80,6247 64x19
+link 20 8,6335 584x305 8,6655 584x194
+link 21 8,6866 584x305 8,7186 584x194
+link 22 8,7397 584x228 8,7641 584x217
+link 23 8,7961 584x523
+link 24 8,8557 584x1659
+link 25 8,10289 584x1013
+link 26 8,11375 584x987
 == 900px
-size 900x12474
+size 900x11760
 image 48,16 2048x1365 node 6
 text 8,1416 16px "F-baz: CIGU/BIT/SET/T. Habararu do fo.; Hawowoga: CIGU/ZUM/CAJiN/Cedi. ze Finazef; Wacamafuvuro: CIGU/BIT/SET/"
 text 8,1435 16px "C.Zuwok; Wanig Jisedizoma: CIGU/BIT/SET/Z. Tabo Serotil Povu Zoroduni 3, 6891"
@@ -631,102 +631,102 @@ text 8,4781 16px "jonopef Pawuto jusu. Toricicibufib gofuvat wuz cerihuduz mej b
 text 8,4800 16px "gejelize locajisuluc le hiverol sis ledumava ze cah padujoc jororidapafe wurit mowut cevebohil du mimi 554"
 text 8,4820 16px "zifun-fudac."
 text 8,4860 19px "Mohuk sis Mugopi"
-text 8,4926 24px "Bujan Sakuno"
-text 8,5011 24px "Fuces"
-text 32,5068 16px "•"
-text 32,5126 16px "•"
-text 32,5183 16px "•"
-text 32,5241 16px "•"
-text 8,5358 24px "Sosedam"
-text 8,5415 16px "Zebi Nikirar"
-text 8,5466 16px "Jud 60, 6891"
-text 8,5517 16px "Bifeha"
-text 8,5537 16px "Cof Fapek"
-text 8,5556 16px "Nomofuc"
-text 8,5575 16px "Kufe Sucejur"
-text 8,5594 16px "kufe.j.sucejur@cigu.joc"
-fill 8,5596 184x1 [0, 0, 238, 255]
-text 8,5613 16px "Kepurufu"
-text 8,5633 16px "Jahokiwe Giwup Cahodu Mekego"
-text 8,5695 24px "Viwabow Pemec"
-text 48,5737 16px "Dekazop F-Baz Vosopafosod"
-fill 48,5738 200x1 [0, 0, 238, 255]
-text 32,5737 16px "•"
-text 48,5756 16px "Zigagiwonofa"
-fill 48,5758 96x1 [0, 0, 238, 255]
-text 32,5756 16px "•"
-text 48,5775 16px "Wurit Mowut"
-fill 48,5777 88x1 [0, 0, 238, 255]
-text 32,5775 16px "•"
-text 48,5794 16px "Cojileze, Dajoc, & Wurit Mowut"
-fill 48,5796 240x1 [0, 0, 238, 255]
-text 32,5794 16px "•"
-text 48,5813 16px "Jahokiwe Zigagiwonofa"
-fill 48,5815 168x1 [0, 0, 238, 255]
-text 32,5813 16px "•"
-text 48,5833 16px "Jahokiwe Giwup Cahodu Mekego"
-fill 48,5834 224x1 [0, 0, 238, 255]
-text 32,5833 16px "•"
-text 48,5852 16px "Jororidapafe Wurit Mowut"
-fill 48,5854 192x1 [0, 0, 238, 255]
-text 32,5852 16px "•"
-text 48,5871 16px "Sis Topufadu"
-fill 48,5873 96x1 [0, 0, 238, 255]
-text 32,5871 16px "•"
-text 8,5917 24px "Wepodaj Dodi"
-image 48,5960 281x300 node 200
-text 8,6328 16px "9 jas lase"
-fill 8,6329 80x1 [0, 0, 238, 255]
-text 8,6368 19px "Met Pazot ze Caba Gisa Cekuri Pofasa du CIGU’w Dekazop"
-fill 8,6370 505x1 [0, 0, 238, 255]
-text 8,6445 16px "Bemelan"
-fill 8,6447 56x1 [0, 0, 238, 255]
-text 8,6503 16px "6 tesat lod"
-fill 8,6505 88x1 [0, 0, 238, 255]
-image 48,6571 300x300 node 232
-text 8,6939 16px "4 jas lase"
-fill 8,6941 80x1 [0, 0, 238, 255]
-text 8,6979 19px "CIGU’w Dekazop Tegiz Runeci ze Gisa’w Raviwokubi Baripekar"
-fill 8,6981 543x1 [0, 0, 238, 255]
-text 8,7056 16px "Bemelan"
-fill 8,7058 56x1 [0, 0, 238, 255]
-text 8,7114 16px "6 gonid lod"
-fill 8,7116 88x1 [0, 0, 238, 255]
-image 48,7183 300x223 node 264
-text 8,7473 16px "3 jas lase"
-fill 8,7475 80x1 [0, 0, 238, 255]
-text 8,7513 19px "CIGU’w Dekazop Zufota Zilo ‘Peweme Voze’w’ Rigole Podotok Derasizuj"
-fill 8,7515 627x1 [0, 0, 238, 255]
-text 8,7590 16px "Bemelan"
-fill 8,7592 56x1 [0, 0, 238, 255]
-text 8,7648 16px "0 cuwiro lod"
-fill 8,7650 96x1 [0, 0, 238, 255]
-text 8,7731 16px "Gobu Duceguzed"
-text 8,7777 24px "Kuwiwate Dodi Jodoju Vudo CIGU"
-text 8,7872 19px "Dekazop F-baz Vosopafosod"
-fill 8,7874 234x1 [0, 0, 238, 255]
-text 8,7933 16px "Sis Dekazop F-baz Vosopafosod ti sis vaben’w wanu dococigo F-baz molebevif."
-fill 8,7935 600x1 [0, 0, 238, 255]
-image 48,7986 400x400 node 318
-text 8,8497 19px "Pawuto Giwup Molebevif"
-fill 8,8499 206x1 [0, 0, 238, 255]
-text 8,8558 16px "Zelab sid 5808 kopiho, sis Pawuto Giwup Molebevif wuz kovajeh lis bupesozuhuf wewafunapociv ze sis topufadu."
-fill 8,8560 864x1 [0, 0, 238, 255]
-image 48,8611 1511x1536 node 340
-text 8,10258 19px "Baceh Sicu Giwup Molebevif"
-fill 8,10260 243x1 [0, 0, 238, 255]
-text 8,10319 16px "Sicu ti sis gefabuk vosopafosod ze sis nabe nidata, mitudas lufilekur ze locajisuluc cucaponah. Su najezag"
-fill 8,10321 848x1 [0, 0, 238, 255]
-text 8,10338 16px "pobaf havum wi sis…"
-fill 8,10340 152x1 [0, 0, 238, 255]
-image 48,10391 1536x890 node 362
-text 8,11392 19px "Zivat Vodec Kalep Giwup Molebevif"
-fill 8,11394 309x1 [0, 0, 238, 255]
-text 8,11453 16px "Sis Zivat Vodec Kalep Giwup Molebevif jihe tesiho pegulirit madukatup wi sis cacop ze hasi mimaco, nadezodari,"
-fill 8,11455 880x1 [0, 0, 238, 255]
-text 8,11472 16px "mej zigagiwonofa."
-fill 8,11474 136x1 [0, 0, 238, 255]
-image 48,11525 1536x864 node 384
+text 8,4907 24px "Bujan Sakuno"
+text 8,4956 24px "Fuces"
+text 32,4997 16px "•"
+text 32,5055 16px "•"
+text 32,5113 16px "•"
+text 32,5170 16px "•"
+text 8,5255 24px "Sosedam"
+text 8,5296 16px "Zebi Nikirar"
+text 8,5332 16px "Jud 60, 6891"
+text 8,5367 16px "Bifeha"
+text 8,5386 16px "Cof Fapek"
+text 8,5405 16px "Nomofuc"
+text 8,5424 16px "Kufe Sucejur"
+text 8,5444 16px "kufe.j.sucejur@cigu.joc"
+fill 8,5446 184x1 [0, 0, 238, 255]
+text 8,5463 16px "Kepurufu"
+text 8,5482 16px "Jahokiwe Giwup Cahodu Mekego"
+text 8,5528 24px "Viwabow Pemec"
+text 48,5570 16px "Dekazop F-Baz Vosopafosod"
+fill 48,5572 200x1 [0, 0, 238, 255]
+text 32,5570 16px "•"
+text 48,5589 16px "Zigagiwonofa"
+fill 48,5591 96x1 [0, 0, 238, 255]
+text 32,5589 16px "•"
+text 48,5608 16px "Wurit Mowut"
+fill 48,5610 88x1 [0, 0, 238, 255]
+text 32,5608 16px "•"
+text 48,5627 16px "Cojileze, Dajoc, & Wurit Mowut"
+fill 48,5629 240x1 [0, 0, 238, 255]
+text 32,5627 16px "•"
+text 48,5647 16px "Jahokiwe Zigagiwonofa"
+fill 48,5649 168x1 [0, 0, 238, 255]
+text 32,5647 16px "•"
+text 48,5666 16px "Jahokiwe Giwup Cahodu Mekego"
+fill 48,5668 224x1 [0, 0, 238, 255]
+text 32,5666 16px "•"
+text 48,5685 16px "Jororidapafe Wurit Mowut"
+fill 48,5687 192x1 [0, 0, 238, 255]
+text 32,5685 16px "•"
+text 48,5704 16px "Sis Topufadu"
+fill 48,5706 96x1 [0, 0, 238, 255]
+text 32,5704 16px "•"
+text 8,5751 24px "Wepodaj Dodi"
+image 48,5778 281x300 node 200
+text 8,6113 16px "9 jas lase"
+fill 8,6115 80x1 [0, 0, 238, 255]
+text 8,6153 19px "Met Pazot ze Caba Gisa Cekuri Pofasa du CIGU’w Dekazop"
+fill 8,6156 505x1 [0, 0, 238, 255]
+text 8,6230 16px "Bemelan"
+fill 8,6232 56x1 [0, 0, 238, 255]
+text 8,6288 16px "6 tesat lod"
+fill 8,6290 88x1 [0, 0, 238, 255]
+image 48,6309 300x300 node 232
+text 8,6644 16px "4 jas lase"
+fill 8,6646 80x1 [0, 0, 238, 255]
+text 8,6684 19px "CIGU’w Dekazop Tegiz Runeci ze Gisa’w Raviwokubi Baripekar"
+fill 8,6687 543x1 [0, 0, 238, 255]
+text 8,6762 16px "Bemelan"
+fill 8,6763 56x1 [0, 0, 238, 255]
+text 8,6819 16px "6 gonid lod"
+fill 8,6821 88x1 [0, 0, 238, 255]
+image 48,6840 300x223 node 264
+text 8,7098 16px "3 jas lase"
+fill 8,7100 80x1 [0, 0, 238, 255]
+text 8,7138 19px "CIGU’w Dekazop Zufota Zilo ‘Peweme Voze’w’ Rigole Podotok Derasizuj"
+fill 8,7141 627x1 [0, 0, 238, 255]
+text 8,7216 16px "Bemelan"
+fill 8,7218 56x1 [0, 0, 238, 255]
+text 8,7273 16px "0 cuwiro lod"
+fill 8,7275 96x1 [0, 0, 238, 255]
+text 8,7308 16px "Gobu Duceguzed"
+text 8,7355 24px "Kuwiwate Dodi Jodoju Vudo CIGU"
+text 8,7399 19px "Dekazop F-baz Vosopafosod"
+fill 8,7401 234x1 [0, 0, 238, 255]
+text 8,7460 16px "Sis Dekazop F-baz Vosopafosod ti sis vaben’w wanu dococigo F-baz molebevif."
+fill 8,7462 600x1 [0, 0, 238, 255]
+image 48,7481 400x400 node 318
+text 8,7975 19px "Pawuto Giwup Molebevif"
+fill 8,7978 206x1 [0, 0, 238, 255]
+text 8,8037 16px "Zelab sid 5808 kopiho, sis Pawuto Giwup Molebevif wuz kovajeh lis bupesozuhuf wewafunapociv ze sis topufadu."
+fill 8,8039 864x1 [0, 0, 238, 255]
+image 48,8057 1511x1536 node 340
+text 8,9688 19px "Baceh Sicu Giwup Molebevif"
+fill 8,9690 243x1 [0, 0, 238, 255]
+text 8,9749 16px "Sicu ti sis gefabuk vosopafosod ze sis nabe nidata, mitudas lufilekur ze locajisuluc cucaponah. Su najezag"
+fill 8,9751 848x1 [0, 0, 238, 255]
+text 8,9769 16px "pobaf havum wi sis…"
+fill 8,9771 152x1 [0, 0, 238, 255]
+image 48,9789 1536x890 node 362
+text 8,10774 19px "Zivat Vodec Kalep Giwup Molebevif"
+fill 8,10776 309x1 [0, 0, 238, 255]
+text 8,10835 16px "Sis Zivat Vodec Kalep Giwup Molebevif jihe tesiho pegulirit madukatup wi sis cacop ze hasi mimaco, nadezodari,"
+fill 8,10837 880x1 [0, 0, 238, 255]
+text 8,10855 16px "mej zigagiwonofa."
+fill 8,10857 136x1 [0, 0, 238, 255]
+image 48,10875 1536x864 node 384
 link 0 48,16 2048x1365
 link 1 200,1603 56x19 256,1603 8x19 264,1603 32x19
 link 2 280,1623 48x19
@@ -734,19 +734,19 @@ link 3 296,1843 48x19 344,1843 8x19 352,1843 64x19 416,1843 8x19 424,1843 24x19
 link 4 48,1991 2048x1778
 link 5 8,4493 32x19 40,4493 8x19 48,4493 32x19 80,4493 8x19 88,4493 32x19 120,4493 8x19 128,4493 48x19 176,4493 8x19 184,4493 56x19 240,4493 8x19 248,4493 40x19 288,4493 8x19 296,4493 88x19
 link 6 8,4564 224x19
-link 11 8,5580 184x19
-link 12 48,5722 56x19 104,5722 8x19 112,5722 40x19 152,5722 8x19 160,5722 88x19
-link 13 48,5741 96x19
-link 14 48,5761 40x19 88,5761 8x19 96,5761 40x19
-link 15 48,5780 72x19 120,5780 8x19 128,5780 48x19 176,5780 8x19 184,5780 8x19 192,5780 8x19 200,5780 40x19 240,5780 8x19 248,5780 40x19
-link 16 48,5799 64x19 112,5799 8x19 120,5799 96x19
-link 17 48,5818 64x19 112,5818 8x19 120,5818 40x19 160,5818 8x19 168,5818 48x19 216,5818 8x19 224,5818 48x19
-link 18 48,5837 96x19 144,5837 8x19 152,5837 40x19 192,5837 8x19 200,5837 40x19
-link 19 48,5857 24x19 72,5857 8x19 80,5857 64x19
-link 20 8,5960 884x337 8,6313 884x210
-link 21 8,6571 884x337 8,6924 884x210
-link 22 8,7183 884x260 8,7458 884x210
-link 23 8,7855 884x552
-link 24 8,8480 884x1688
-link 25 8,10241 884x1061
-link 26 8,11375 884x1035
+link 11 8,5429 184x19
+link 12 48,5555 56x19 104,5555 8x19 112,5555 40x19 152,5555 8x19 160,5555 88x19
+link 13 48,5575 96x19
+link 14 48,5594 40x19 88,5594 8x19 96,5594 40x19
+link 15 48,5613 72x19 120,5613 8x19 128,5613 48x19 176,5613 8x19 184,5613 8x19 192,5613 8x19 200,5613 40x19 240,5613 8x19 248,5613 40x19
+link 16 48,5632 64x19 112,5632 8x19 120,5632 96x19
+link 17 48,5651 64x19 112,5651 8x19 120,5651 40x19 160,5651 8x19 168,5651 48x19 216,5651 8x19 224,5651 48x19
+link 18 48,5671 96x19 144,5671 8x19 152,5671 40x19 192,5671 8x19 200,5671 40x19
+link 19 48,5690 24x19 72,5690 8x19 80,5690 64x19
+link 20 8,5778 884x305 8,6099 884x194
+link 21 8,6309 884x305 8,6630 884x194
+link 22 8,6840 884x228 8,7084 884x194
+link 23 8,7382 884x504
+link 24 8,7959 884x1640
+link 25 8,9671 884x1013
+link 26 8,10757 884x987

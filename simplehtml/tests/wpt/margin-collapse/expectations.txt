@@ -9,7 +9,7 @@ margin-collapse-011: pass
 margin-collapse-017: pass
 margin-collapse-030: fail: #div1 is 8,97.600006 80x144, Chrome's 8,80 80x112
 margin-collapse-032: pass
-margin-collapse-101: fail: #wpt-10 is 11,260.6 50x0, Chrome's 11,233 50x0
+margin-collapse-101: pass
 margin-collapse-106: pass
 margin-collapse-107: pass
 margin-collapse-108: pass
@@ -29,6 +29,6 @@ margin-collapse-130: fail: #wpt-2 is 8,24 584x57.600006, Chrome's 8,16 584x48
 margin-collapse-131: pass
 margin-collapse-139: pass
 margin-collapse-140: pass
-margin-collapse-155: fail: #wpt-10 is 68,118.8 56x205.99998, Chrome's 68,98 56x156
+margin-collapse-155: pass
 margin-collapse-156: fail: #wpt-10 is 61,119.8 50x249.99998, Chrome's 61,99 50x150
 margin-collapse-159: fail: #wpt-10 is 61,119.8 50x300, Chrome's 61,99 50x200

@@ -416,7 +416,7 @@ border-spacing-091: pass
 border-spacing-093: fail: #wpt-2 is 8,24 584x76.8, Chrome's 8,16 584x64
 border-spacing-094: fail: #wpt-2 is 8,24 584x76.8, Chrome's 8,16 584x64
 border-spacing-095: fail: "Test passes if there is a filled green s": a line at 8,25.600002 512x16, Chrome's 8,8 512x16
-border-spacing-applies-to-001: fail: #parent is 8,116.8 160x88.399994, Chrome's 8,96 160x57
+border-spacing-applies-to-001: pass
 border-spacing-applies-to-002: pass
 border-spacing-applies-to-003: pass
 border-spacing-applies-to-005: pass
