@@ -207,6 +207,11 @@ pub struct Extras {
     /// in the page (`<svg>`). Kept for the drawing's own element only.
     #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
     pub fill: Option<SvgFill>,
+    /// The colour a `mask-image` lets through: the box's background colour,
+    /// which shows only where its background picture (the mask's, here) is
+    /// opaque, and isn't drawn as a fill. An icon in the text's colour.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
+    pub mask: Option<Rgba>,
     /// `position`, unless it's `static`.
     #[cfg_attr(feature = "serde", serde(skip_serializing_if = "Option::is_none"))]
     pub position: Option<Position>,
@@ -1730,6 +1735,13 @@ impl Style {
         self.extras.get_or_insert_with(Default::default)
     }
 
+    /// Makes the box's background picture a mask that `tint` shows through
+    /// ([`Extras::mask`]), with no fill behind it.
+    pub(crate) fn set_mask(&mut self, tint: Rgba) {
+        self.background = Rgba::TRANSPARENT;
+        self.extras().mask = Some(tint);
+    }
+
     fn grid_template(&mut self) -> &mut GridTemplate {
         self.extras().grid.get_or_insert_with(Default::default)
     }
@@ -2000,19 +2012,28 @@ impl Style {
                 self.background_image = tokens(lower).any(|t| url_of(t).is_some());
                 // `position / size`: the slash outside `url(…)`, which may
                 // have slashes of its own.
-                let (mut at, mut sized) = (Vec::new(), String::new());
+                // The size is the one or two values after the slash; what
+                // follows them (`/ 16px no-repeat`) is the rest's.
+                let (mut at, mut sized, mut sizes) = (Vec::new(), String::new(), 0);
+                let is_size =
+                    |t: &str| matches!(t, "auto" | "cover" | "contain") || dimension(t, size).is_some();
                 for t in tokens(lower) {
-                    if !sized.is_empty() || (t.contains('/') && !t.contains('(')) {
-                        let (before, after) = t.split_once('/').unwrap_or(("", t));
-                        if sized.is_empty() {
+                    let slash = sized.is_empty() && t.contains('/') && !t.contains('(');
+                    if slash || (!sized.is_empty() && sizes < 2 && (t.is_empty() || is_size(t))) {
+                        let (before, after) =
+                            if slash { t.split_once('/').unwrap_or(("", t)) } else { ("", t) };
+                        if slash {
                             if !before.is_empty() {
                                 at.push(before);
                             }
                             sized.push(' ');
                         }
+                        sizes += usize::from(!after.is_empty());
                         sized.push_str(after);
                         sized.push(' ');
                     } else {
+                        // No more of the size after anything else.
+                        sizes = if sized.is_empty() { 0 } else { 2 };
                         at.push(t);
                     }
                 }
@@ -3082,6 +3103,9 @@ pub(crate) fn supports(name: &str, value: &str, page_styles: bool) -> bool {
     if values::Needs::of(value).vars {
         return known_property(&name);
     }
+    if page_styles && mask_property(&name).is_some() {
+        return true;
+    }
     if page_styles {
         let base = Style::default();
         let mut s = base.clone();
@@ -3092,6 +3116,20 @@ pub(crate) fn supports(name: &str, value: &str, page_styles: bool) -> bool {
     }
     let sizes = values::Sizes { width: 1000.0, height: 800.0, rem: 16.0, share: false };
     verdict(&name, &values::with_sizes(value, &sizes)) == Verdict::Applied
+}
+
+/// The background property that mask property `name` is read as (a mask is
+/// kept as the box's background picture): for `mask`, `mask-image`,
+/// `mask-size`, `mask-position` and `mask-repeat`, and their `-webkit-` names.
+pub(crate) fn mask_property(name: &str) -> Option<&'static str> {
+    Some(match name.strip_prefix("-webkit-").unwrap_or(name) {
+        "mask" => "background",
+        "mask-image" => "background-image",
+        "mask-size" => "background-size",
+        "mask-position" => "background-position",
+        "mask-repeat" => "background-repeat",
+        _ => return None,
+    })
 }
 
 /// Whether declaration `name: value` changes anything: tried on the initial

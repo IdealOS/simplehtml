@@ -1280,8 +1280,36 @@ fn a_background_picture_is_placed_in_its_box_by_size_and_position() {
     assert_eq!(placed("center / cover", true).0, (0.0, 0.0, 400.0, 200.0), "as small as covers it");
     assert_eq!(placed("0 0 / contain", true).0, (0.0, 0.0, 400.0, 200.0), "as large as fits");
     assert_eq!(placed("0 0 / 100px", true).0, (0.0, 0.0, 100.0, 50.0), "a width keeps its proportions");
+    assert_eq!(
+        placed("center / 100px no-repeat", true),
+        ((150.0, 75.0, 100.0, 50.0), [false, false]),
+        "what follows the size isn't part of it"
+    );
+    assert_eq!(placed("0 0 / 100px 80px repeat-x", true), ((0.0, 0.0, 100.0, 80.0), [true, false]));
     assert_eq!(placed("repeat-x", true).1, [true, false]);
     assert_eq!(placed("center", false).0.2, 0.0, "nowhere until its size is known");
+}
+
+#[test]
+fn a_masks_picture_is_drawn_in_the_boxs_colour() {
+    use simplehtml::theme::dark_paint;
+    use simplehtml::{Limits, Rgba};
+    let web = Limits::of(simplehtml::Profile::Web);
+    let doc = simplehtml::normalize_web(
+        "<style>i{display:block;width:20px;height:20px;background-color:#202122;\
+         mask:url(https://x/i.svg) center / 16px no-repeat}</style><i></i>",
+        None,
+        &web,
+    );
+    let l = layout(&doc, 600.0, &mut Fixed, &|_| Some((20.0, 20.0)));
+    assert!(!l.paints.iter().any(|p| matches!(p, Paint::Fill { rect, .. } if rect.w == 20.0)), "no square");
+    let mask = l.paints.iter().find(|p| matches!(p, Paint::Background { .. })).expect("the mask's picture");
+    let Paint::Background { clip, rect, repeat, tint, .. } = mask else { unreachable!() };
+    assert_eq!((rect.x - clip.x, rect.y - clip.y, rect.w, rect.h), (2.0, 2.0, 16.0, 16.0));
+    assert_eq!((*repeat, *tint), ([false, false], Some(Rgba([0x20, 0x21, 0x22, 255]))));
+    // In a dark theme a dark icon turns light, as dark text does.
+    let Paint::Background { tint: Some(dark), .. } = dark_paint(mask) else { panic!("still a mask") };
+    assert!(simplehtml::theme::is_light(dark), "{dark:?}");
 }
 
 #[test]

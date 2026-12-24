@@ -1949,9 +1949,9 @@ impl<'a> Builder<'a> {
                     }
                 }
                 let mut picture = None;
-                // A picture for a mask, which isn't drawn: neither is the box
-                // it cuts an icon out of, which would be a solid square.
-                let mut masked = false;
+                // A mask's declarations, as those of the background picture
+                // it's kept as, in order.
+                let mut masks: Vec<(&'static str, String)> = Vec::new();
                 for d in decls.iter().filter(applies).filter(|d| !sizes(d)) {
                     let v = match self.ready(d, band, vars.as_deref(), share) {
                         Ready::Value(v) => v,
@@ -1965,10 +1965,8 @@ impl<'a> Builder<'a> {
                     if let Some(u) = style::background_url(&d.name, &v) {
                         picture = u.map(str::to_string);
                     }
-                    if page_styles
-                        && matches!(&*d.name, "mask" | "mask-image" | "-webkit-mask" | "-webkit-mask-image")
-                    {
-                        masked = v.contains("url(");
+                    if page_styles && let Some(as_background) = style::mask_property(&d.name) {
+                        masks.push((as_background, v.to_string()));
                     }
                     if d.name == "text-align"
                         && let Some(l) = legacy_text_align(&v)
@@ -1976,9 +1974,44 @@ impl<'a> Builder<'a> {
                         legacy = l;
                     }
                 }
-                if masked {
+                let mask = masks.iter().rev().find_map(|(name, v)| style::background_url(name, v));
+                if let Some(Some(mask)) = mask {
+                    // A box with a mask shows only where the mask's picture
+                    // is opaque: an icon cut out of its background colour.
+                    // The picture is kept as its background, tinted with
+                    // that colour. A box with a picture or a gradient of
+                    // its own to cut, or no colour, shows nothing: better
+                    // than a solid square.
+                    let tint = s.background;
+                    let plain = picture.is_none() && s.extras.as_ref().is_none_or(|e| e.gradient.is_none());
+                    let mask = mask.to_string();
                     s.apply_first_party("background", "none", p.font_size);
                     picture = None;
+                    if plain && tint.0[3] > 0 {
+                        for (name, v) in &masks {
+                            // What a mask has and a background hasn't.
+                            let v = v
+                                .split_ascii_whitespace()
+                                .filter(|w| {
+                                    !matches!(
+                                        w.to_ascii_lowercase().as_str(),
+                                        "alpha"
+                                            | "luminance"
+                                            | "match-source"
+                                            | "add"
+                                            | "subtract"
+                                            | "intersect"
+                                            | "exclude"
+                                            | "no-clip"
+                                    )
+                                })
+                                .collect::<Vec<_>>()
+                                .join(" ");
+                            s.apply_first_party(name, &v, p.font_size);
+                        }
+                        s.set_mask(tint);
+                        picture = Some(mask);
+                    }
                 }
                 if tag == "table" && legacy {
                     // Blink: tables never take `-webkit-center` and its kin
