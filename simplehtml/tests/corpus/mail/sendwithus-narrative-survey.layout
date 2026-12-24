@@ -1,7 +1,7 @@
 == 360px
-size 360x712
-fill 0,0 360x712 [255, 255, 255, 255]
-fill 0,0 600x712 [255, 255, 255, 255]
+size 360x688
+fill 0,0 360x688 [255, 255, 255, 255]
+fill 0,0 600x688 [255, 255, 255, 255]
 fill 0,0 600x56 [31, 31, 31, 255]
 fill 0,0 303x56 [31, 31, 31, 255]
 image 20,10 142x30 node 15
@@ -17,7 +17,7 @@ text 20,233 13px "rek ri haci faw zureco non jaf ge balenunib ri ge c wezami?"
 text 20,272 13px "Duhe kofen zi not ko lis jafevuv bodak. 2 pilub suf zureco"
 text 20,292 13px "tev 22 pilub cadu zureco. Ze'l buho pokako!"
 image 426,76 174x294 node 57
-fill 0,370 600x283 [248, 248, 248, 255]
+fill 0,370 600x259 [248, 248, 248, 255]
 text 54,424 13px "Suf zureco"
 text 444,424 13px "Cadu zureco"
 text 20,445 13px "\u{a0}"
@@ -70,16 +70,16 @@ text 480,466 13px "22"
 text 510,466 13px "\u{a0}"
 text 20,536 13px "Weciw jaf buh wesi zaka!"
 text 20,581 18px "Fihitor Bi"
-fill 0,654 600x58 [31, 31, 31, 255]
-fill 0,654 600x58 [31, 31, 31, 255]
-fill 0,654 600x58 [31, 31, 31, 255]
-text 20,687 12px "Rihazab Ri\u{a0}\u{a0}|\u{a0}\u{a0} Kihivuvo\u{a0}\u{a0}|\u{a0}\u{a0} Tiseruj\u{a0}\u{a0}|\u{a0}\u{a0} Mokogec"
-fill 20,688 60x1 [255, 255, 255, 255]
-fill 116,688 48x1 [255, 255, 255, 255]
-fill 200,688 42x1 [255, 255, 255, 255]
-fill 278,688 42x1 [255, 255, 255, 255]
+fill 0,630 600x58 [31, 31, 31, 255]
+fill 0,630 600x58 [31, 31, 31, 255]
+fill 0,630 600x58 [31, 31, 31, 255]
+text 20,663 12px "Rihazab Ri\u{a0}\u{a0}|\u{a0}\u{a0} Kihivuvo\u{a0}\u{a0}|\u{a0}\u{a0} Tiseruj\u{a0}\u{a0}|\u{a0}\u{a0} Mokogec"
+fill 20,664 60x1 [255, 255, 255, 255]
+fill 116,664 48x1 [255, 255, 255, 255]
+fill 200,664 42x1 [255, 255, 255, 255]
+fill 278,664 42x1 [255, 255, 255, 255]
 fill 0,370 600x1 [231, 231, 231, 255]
-fill 0,653 600x1 [231, 231, 231, 255]
+fill 0,629 600x1 [231, 231, 231, 255]
 link 0 20,10 142x30
 link 0 415,10 30x30
 link 0 450,10 30x30
@@ -97,14 +97,14 @@ link 1 371,430 6x23 357,430 34x23
 link 1 409,430 6x23 395,430 34x23
 link 1 447,430 6x23 434,430 34x23
 link 1 486,430 6x23 472,430 34x23
-link 0 20,674 42x18 62,674 6x18 68,674 12x18
-link 0 116,674 48x18
-link 0 200,674 42x18
-link 0 278,674 42x18
+link 0 20,650 42x18 62,650 6x18 68,650 12x18
+link 0 116,650 48x18
+link 0 200,650 42x18
+link 0 278,650 42x18
 == 600px
-size 600x712
-fill 0,0 600x712 [255, 255, 255, 255]
-fill 0,0 600x712 [255, 255, 255, 255]
+size 600x688
+fill 0,0 600x688 [255, 255, 255, 255]
+fill 0,0 600x688 [255, 255, 255, 255]
 fill 0,0 600x56 [31, 31, 31, 255]
 fill 0,0 303x56 [31, 31, 31, 255]
 image 20,10 142x30 node 15
@@ -120,7 +120,7 @@ text 20,233 13px "rek ri haci faw zureco non jaf ge balenunib ri ge c wezami?"
 text 20,272 13px "Duhe kofen zi not ko lis jafevuv bodak. 2 pilub suf zureco"
 text 20,292 13px "tev 22 pilub cadu zureco. Ze'l buho pokako!"
 image 426,76 174x294 node 57
-fill 0,370 600x283 [248, 248, 248, 255]
+fill 0,370 600x259 [248, 248, 248, 255]
 text 54,424 13px "Suf zureco"
 text 444,424 13px "Cadu zureco"
 text 20,445 13px "\u{a0}"
@@ -173,16 +173,16 @@ text 480,466 13px "22"
 text 510,466 13px "\u{a0}"
 text 20,536 13px "Weciw jaf buh wesi zaka!"
 text 20,581 18px "Fihitor Bi"
-fill 0,654 600x58 [31, 31, 31, 255]
-fill 0,654 600x58 [31, 31, 31, 255]
-fill 0,654 600x58 [31, 31, 31, 255]
-text 20,687 12px "Rihazab Ri\u{a0}\u{a0}|\u{a0}\u{a0} Kihivuvo\u{a0}\u{a0}|\u{a0}\u{a0} Tiseruj\u{a0}\u{a0}|\u{a0}\u{a0} Mokogec"
-fill 20,688 60x1 [255, 255, 255, 255]
-fill 116,688 48x1 [255, 255, 255, 255]
-fill 200,688 42x1 [255, 255, 255, 255]
-fill 278,688 42x1 [255, 255, 255, 255]
+fill 0,630 600x58 [31, 31, 31, 255]
+fill 0,630 600x58 [31, 31, 31, 255]
+fill 0,630 600x58 [31, 31, 31, 255]
+text 20,663 12px "Rihazab Ri\u{a0}\u{a0}|\u{a0}\u{a0} Kihivuvo\u{a0}\u{a0}|\u{a0}\u{a0} Tiseruj\u{a0}\u{a0}|\u{a0}\u{a0} Mokogec"
+fill 20,664 60x1 [255, 255, 255, 255]
+fill 116,664 48x1 [255, 255, 255, 255]
+fill 200,664 42x1 [255, 255, 255, 255]
+fill 278,664 42x1 [255, 255, 255, 255]
 fill 0,370 600x1 [231, 231, 231, 255]
-fill 0,653 600x1 [231, 231, 231, 255]
+fill 0,629 600x1 [231, 231, 231, 255]
 link 0 20,10 142x30
 link 0 415,10 30x30
 link 0 450,10 30x30
@@ -200,14 +200,14 @@ link 1 371,430 6x23 357,430 34x23
 link 1 409,430 6x23 395,430 34x23
 link 1 447,430 6x23 434,430 34x23
 link 1 486,430 6x23 472,430 34x23
-link 0 20,674 42x18 62,674 6x18 68,674 12x18
-link 0 116,674 48x18
-link 0 200,674 42x18
-link 0 278,674 42x18
+link 0 20,650 42x18 62,650 6x18 68,650 12x18
+link 0 116,650 48x18
+link 0 200,650 42x18
+link 0 278,650 42x18
 == 900px
-size 900x712
-fill 0,0 900x712 [255, 255, 255, 255]
-fill 0,0 900x712 [255, 255, 255, 255]
+size 900x688
+fill 0,0 900x688 [255, 255, 255, 255]
+fill 0,0 900x688 [255, 255, 255, 255]
 fill 0,0 900x56 [31, 31, 31, 255]
 fill 150,0 303x56 [31, 31, 31, 255]
 image 170,10 142x30 node 15
@@ -223,7 +223,7 @@ text 170,233 13px "rek ri haci faw zureco non jaf ge balenunib ri ge c wezami?"
 text 170,272 13px "Duhe kofen zi not ko lis jafevuv bodak. 2 pilub suf zureco"
 text 170,292 13px "tev 22 pilub cadu zureco. Ze'l buho pokako!"
 image 576,76 174x294 node 57
-fill 0,370 900x283 [248, 248, 248, 255]
+fill 0,370 900x259 [248, 248, 248, 255]
 text 204,424 13px "Suf zureco"
 text 594,424 13px "Cadu zureco"
 text 170,445 13px "\u{a0}"
@@ -276,16 +276,16 @@ text 630,466 13px "22"
 text 660,466 13px "\u{a0}"
 text 170,536 13px "Weciw jaf buh wesi zaka!"
 text 170,581 18px "Fihitor Bi"
-fill 0,654 900x58 [31, 31, 31, 255]
-fill 150,654 600x58 [31, 31, 31, 255]
-fill 150,654 600x58 [31, 31, 31, 255]
-text 170,687 12px "Rihazab Ri\u{a0}\u{a0}|\u{a0}\u{a0} Kihivuvo\u{a0}\u{a0}|\u{a0}\u{a0} Tiseruj\u{a0}\u{a0}|\u{a0}\u{a0} Mokogec"
-fill 170,688 60x1 [255, 255, 255, 255]
-fill 266,688 48x1 [255, 255, 255, 255]
-fill 350,688 42x1 [255, 255, 255, 255]
-fill 428,688 42x1 [255, 255, 255, 255]
+fill 0,630 900x58 [31, 31, 31, 255]
+fill 150,630 600x58 [31, 31, 31, 255]
+fill 150,630 600x58 [31, 31, 31, 255]
+text 170,663 12px "Rihazab Ri\u{a0}\u{a0}|\u{a0}\u{a0} Kihivuvo\u{a0}\u{a0}|\u{a0}\u{a0} Tiseruj\u{a0}\u{a0}|\u{a0}\u{a0} Mokogec"
+fill 170,664 60x1 [255, 255, 255, 255]
+fill 266,664 48x1 [255, 255, 255, 255]
+fill 350,664 42x1 [255, 255, 255, 255]
+fill 428,664 42x1 [255, 255, 255, 255]
 fill 0,370 900x1 [231, 231, 231, 255]
-fill 0,653 900x1 [231, 231, 231, 255]
+fill 0,629 900x1 [231, 231, 231, 255]
 link 0 170,10 142x30
 link 0 565,10 30x30
 link 0 600,10 30x30
@@ -303,7 +303,7 @@ link 1 521,430 6x23 507,430 34x23
 link 1 559,430 6x23 545,430 34x23
 link 1 597,430 6x23 584,430 34x23
 link 1 636,430 6x23 622,430 34x23
-link 0 170,674 42x18 212,674 6x18 218,674 12x18
-link 0 266,674 48x18
-link 0 350,674 42x18
-link 0 428,674 42x18
+link 0 170,650 42x18 212,650 6x18 218,650 12x18
+link 0 266,650 48x18
+link 0 350,650 42x18
+link 0 428,650 42x18

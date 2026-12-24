@@ -3,6 +3,6 @@
 block: 434 pages, 3389 sizes and 3210 places of 3640
 inline: 55 pages, 492 sizes and 434 places of 546
 lists: 64 pages, 335 sizes and 304 places of 666
-margin-collapse: 32 pages, 428 sizes and 413 places of 503
+margin-collapse: 32 pages, 456 sizes and 439 places of 503
 margin-padding: 492 pages, 3694 sizes and 3695 places of 3912
-tables: 604 pages, 10847 sizes and 10190 places of 12212
+tables: 604 pages, 10848 sizes and 10194 places of 12212

@@ -52,29 +52,27 @@ link 0 244,125 32x21 276,125 8x21 284,125 16x21 300,125 8x21 308,125 48x21 16,11
 link 1 352,324 88x21
 link 0 296,345 96x21
 == 900px
-size 900x456
-fill 0,0 900x456 [244, 245, 246, 255]
-fill 0,0 900x456 [244, 245, 246, 255]
+size 900x414
+fill 0,0 900x414 [244, 245, 246, 255]
+fill 0,0 900x414 [244, 245, 246, 255]
 text 0,15 16px "\u{a0}"
-fill 150,24 600x345 [255, 255, 255, 255]
-border 150,24 600x345 [1.0, 1.0, 1.0, 1.0]
+fill 150,24 600x304 [255, 255, 255, 255]
+border 150,24 600x304 [1.0, 1.0, 1.0, 1.0]
 text 175,64 16px "Ka ciboh"
 text 175,101 16px "Sipujaziz jud dihi lelo ci tuvu s bazelu JIVE sites himo s bazelu"
 text 175,122 16px "hadedi hud vakiw dito ci pomule. Nibo lu ti."
-fill 175,143 100x90 [8, 103, 236, 255]
-fill 175,143 100x90 [8, 103, 236, 255]
-border 175,143 100x90 [2.0, 2.0, 2.0, 2.0]
-text 209,173 16px "Dito"
-text 217,193 16px "Ci"
-text 201,214 16px "Pomule"
-text 175,265 16px "Nibo lu s miziga bazelu sites kuzoceni. Ti'l reju visunun lu ci cik"
-text 175,286 16px "jav pawokowug ci hahot jav manili himo ro vidomewoduti."
-text 175,323 16px "Zeve dica! Pusi ti havep."
-text 258,408 16px "Lofoliz Daz, 9-72 Gemozofapi Ce, Jibesuh PA4 3UR"
-text 302,429 16px "Ruv'f nufa tafos nidolu? Dipijahaceg."
-fill 502,431 88x1 [154, 158, 166, 255]
-text 358,450 16px "Midimiz ra VIWUmecuc.lu"
+fill 175,143 164x49 [8, 103, 236, 255]
+fill 175,143 164x49 [8, 103, 236, 255]
+border 175,143 164x49 [2.0, 2.0, 2.0, 2.0]
+text 201,173 16px "Dito Ci Pomule"
+text 175,223 16px "Nibo lu s miziga bazelu sites kuzoceni. Ti'l reju visunun lu ci cik"
+text 175,244 16px "jav pawokowug ci hahot jav manili himo ro vidomewoduti."
+text 175,281 16px "Zeve dica! Pusi ti havep."
+text 258,367 16px "Lofoliz Daz, 9-72 Gemozofapi Ce, Jibesuh PA4 3UR"
+text 302,388 16px "Ruv'f nufa tafos nidolu? Dipijahaceg."
+fill 502,390 88x1 [154, 158, 166, 255]
+text 358,408 16px "Midimiz ra VIWUmecuc.lu"
 text 750,15 16px "\u{a0}"
-link 0 209,157 32x21 217,178 16x21 201,199 48x21 175,143 100x90
-link 1 502,414 88x21
-link 0 446,435 96x21
+link 0 201,157 32x21 233,157 8x21 241,157 16x21 257,157 8x21 265,157 48x21 175,143 164x49
+link 1 502,372 88x21
+link 0 446,393 96x21

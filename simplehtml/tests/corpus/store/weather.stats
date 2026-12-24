@@ -6,7 +6,7 @@ allocations 403
 boxes 78
 text_runs 64
 words 299
-intrinsic_hits 2
+intrinsic_hits 4
 intrinsic_misses 8
 aside_hits 3
 aside_misses 3
@@ -22,7 +22,7 @@ allocations 383
 boxes 79
 text_runs 67
 words 298
-intrinsic_hits 3
+intrinsic_hits 6
 intrinsic_misses 12
 aside_hits 3
 aside_misses 5
@@ -38,7 +38,7 @@ allocations 376
 boxes 79
 text_runs 67
 words 298
-intrinsic_hits 3
+intrinsic_hits 6
 intrinsic_misses 12
 aside_hits 3
 aside_misses 5

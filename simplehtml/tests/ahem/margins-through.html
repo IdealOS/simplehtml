@@ -1,0 +1,19 @@
+<!DOCTYPE html><!-- first-party --><html><head><style>body{margin:0;font-size:10px;line-height:20px} .w{width:300px}
+.e{margin:24px 0} .pad{padding-top:1px} .m{margin:8px 0 16px} .s{margin:5px 0}
+.fr{float:right} .ib{display:inline-block;border:1px solid} .box{display:inline-block;width:20px;height:10px}
+.row{display:flex;width:300px} .neg{margin:0 -12px} .wide{width:44px;height:10px}
+</style></head><body>
+<div id="a" class="w"><div id="a1" class="e"></div><div id="a2">after an empty block</div></div>
+<div id="b" class="w pad"><div><div id="b1" class="e"></div></div><div id="b2">inside padding</div></div>
+<div id="c" class="w"><div><div id="c1" class="e" style="position:relative"></div></div><div></div><div id="c2">through two</div></div>
+<div id="d" class="w pad"><p id="d1" class="m">one</p><div id="d2" class="e"></div><div id="d3" class="s"></div><p id="d4" class="m">two</p></div>
+<div id="e" class="w pad"><div id="e1">text</div><div id="e2" class="e"></div></div>
+<div id="f" class="w">next</div>
+<div id="g" class="w pad"><p id="g1" class="m">one</p><span></span><div id="g3"><ul id="g4" style="margin:4px 0 0;padding:0"><li id="g5" style="margin-bottom:2px;list-style:none">item</li></ul></div><span></span><p id="g6" class="m">two</p></div>
+<div id="h" class="w pad"><span></span><p id="h1" class="m">first after an empty inline</p></div>
+<div id="i" class="w pad"><p id="i1" class="m">one</p><span>&nbsp;</span><p id="i2" class="m">two</p></div>
+<div id="j" class="w" style="overflow:auto"><div id="j1" class="fr"><span id="j2" class="ib"><span class="box"></span> <span>some words here</span> <span class="box"></span></span></div></div>
+<div id="k" class="w" style="overflow:auto"><div id="k1" class="fr"><span id="k2" class="ib" style="max-width:60px">some words here</span></div></div>
+<div id="l" class="row"><div id="l1"><div id="l2" class="neg wide"></div></div><div id="l3">logo</div></div>
+<div id="n" class="row"><div id="n1"><div id="n2" class="neg">ab</div></div><div id="n3">cd</div></div>
+</body></html>
