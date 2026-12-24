@@ -2,7 +2,7 @@ normalize: 27816 allocations
 
 == 360px
 fuel 10003
-allocations 12887
+allocations 12888
 boxes 2402
 text_runs 2400
 words 11602
@@ -18,7 +18,7 @@ paints 2802
 
 == 600px
 fuel 10003
-allocations 12489
+allocations 12490
 boxes 2002
 text_runs 2400
 words 11602
@@ -34,7 +34,7 @@ paints 3602
 
 == 900px
 fuel 10003
-allocations 12489
+allocations 12490
 boxes 2002
 text_runs 2400
 words 11602
