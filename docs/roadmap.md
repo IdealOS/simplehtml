@@ -81,7 +81,7 @@ The work comes in two stages. `normalize` parses with html5ever, keeps a whiteli
 
 - **Untrusted** (email, feeds, store descriptions): the smaller whitelist and limits. A layout feature is allowed here only once the fuzzers cover it.
 - **First-party** (store, help, system screens): the same pipeline and tree, with more CSS, interaction and higher limits. Still no JavaScript.
-- **Web** (a page from the web shown as a page of its own, as in the browser example): the first-party CSS with the untrusted limits, and none of what reaches outside the page (commands, forms, host elements, link schemes) or `:hover` and `:focus`.
+- **Web** (a page from the web shown as a page of its own, as in the browser example): the first-party CSS with the untrusted limits, and none of what reaches outside the page (commands, host elements of its own, link schemes) or `:hover` and `:focus`. Its forms are kept with the web address each would be sent to, their fields and submit buttons as host elements for the embedder to draw; the embedder decides whether to send one.
 - **Mixed pages**: a store page is a first-party template with an untrusted description inside it. The profile applies per subtree, so the description keeps the untrusted rules.
 
 The profiles share one layout engine, so the correctness tests, fuzzers and benchmarks cover all of them.

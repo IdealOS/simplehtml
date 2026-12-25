@@ -1176,6 +1176,81 @@ fn untrusted_pages_and_forms_without_an_action_keep_no_controls() {
     assert!(demoted.forms.is_empty() && demoted.controls.is_empty());
 }
 
+/// A web page's forms name the address they'd be sent to, and their buttons
+/// are hosts too: such a page has no commands.
+#[test]
+fn a_web_pages_form_keeps_its_address_its_controls_and_its_buttons() {
+    use simplehtml::{ControlKind as K, FormMethod};
+    let web = |html: &str| {
+        let doc = simplehtml::normalize_web(
+            html,
+            Some("https://shop.example/find/all?page=2"),
+            &Default::default(),
+        );
+        doc.validate(&simplehtml::Limits::of(doc.profile)).unwrap();
+        doc
+    };
+    let doc = web("<form id=f action='/search' method=GET>\
+           <input type=hidden name=lang value=en>\
+           <input id=q type=search name=q placeholder='Search'>\
+           <input id=pw type=password name=pw><input type=file name=up>\
+           <select id=s name=sort><option value=new>Newest<option value=old>Oldest</select>\
+           <input id=go type=submit name=go value='Find it'>\
+           <button id=b name=how value=fast><b>Quick</b> search</button>\
+           <button id=r type=reset>Clear</button>\
+         </form>\
+         <form id=p method=post><textarea id=t name=note></textarea><button id=send></button></form>\
+         <form id=d method=dialog><input id=dq name=q></form>\
+         <form id=m action='mailto:a@example.com'><input id=mq name=q></form>");
+    let (f, p) = (doc.form(by_id(&doc, "f")).unwrap(), doc.form(by_id(&doc, "p")).unwrap());
+    assert_eq!((f.action.as_str(), f.method), ("https://shop.example/search", FormMethod::Get));
+    assert_eq!(f.hidden, [("lang".to_string(), "en".to_string())]);
+    // No action: the page's own address.
+    assert_eq!((p.action.as_str(), p.method), ("https://shop.example/find/all?page=2", FormMethod::Post));
+    assert_eq!(doc.forms.len(), 2, "not a dialog's form, or one sent by mail");
+    let kinds: Vec<K> = doc.controls.iter().map(|c| c.kind).collect();
+    assert_eq!(kinds, [K::Search, K::Select, K::Button, K::Button, K::TextArea, K::Button]);
+    assert!(doc.nodes.iter().all(|n| !matches!(n.anchor.as_deref(), Some("pw" | "dq" | "mq"))));
+    // A button is a host the embedder draws, saying what the page's does.
+    let button = |id: &str| doc.control(by_id(&doc, id)).unwrap();
+    assert_eq!(doc.host(by_id(&doc, "go")), Some("submit"));
+    assert_eq!(
+        (button("go").placeholder.as_deref(), button("go").value.as_str()),
+        (Some("Find it"), "Find it")
+    );
+    assert_eq!(
+        (button("b").placeholder.as_deref(), button("b").value.as_str()),
+        (Some("Quick search"), "fast")
+    );
+    assert_eq!(button("send").placeholder.as_deref(), Some("Submit"));
+    assert!(doc.commands.is_empty());
+    // A button is sent only when it's the one chosen.
+    assert_eq!(doc.form_values(by_id(&doc, "f")), [("lang", "en"), ("q", ""), ("sort", "new")]);
+    // Its boxes have room for a widget.
+    let l = layout(&doc, 600.0, &mut Fixed, &|_| None);
+    l.check(&doc).unwrap();
+    for id in ["q", "s", "go", "b"] {
+        let r = l.boxes[&by_id(&doc, id)];
+        assert!(r.w >= 20.0 && r.h >= 10.0, "{id}: {r:?}");
+    }
+    assert_eq!(l.hosts.len(), doc.controls.len());
+    // Mail keeps none, and a page shown as mail loses them.
+    let mail = simplehtml::normalize_at(
+        "<form action='https://a.example/'><input name=q></form>",
+        None,
+        &Default::default(),
+    );
+    assert!(mail.forms.is_empty() && mail.controls.is_empty());
+    let mut demoted = doc.clone();
+    demoted.demote();
+    assert!(demoted.forms.is_empty() && demoted.controls.is_empty());
+    demoted.validate(&simplehtml::Limits::of(demoted.profile)).unwrap();
+    // A form whose address isn't the web's is refused.
+    let mut bad = doc.clone();
+    bad.forms[0].action = "file:///etc/passwd".into();
+    assert!(bad.validate(&simplehtml::Limits::of(bad.profile)).is_err());
+}
+
 #[test]
 fn controls_are_boxes_their_host_draws_in() {
     let mut doc = normalize_first_party(FORM);
@@ -1248,8 +1323,13 @@ fn web_pages_get_nothing_else_of_first_party_ones() {
     let limits = Limits { link_schemes: &["app:"], image_schemes: &["app:"], ..Limits::default() };
     let doc = normalize_web(html, Some("https://example.com/a/"), &limits);
     doc.validate(&Limits::default()).unwrap();
-    assert!(doc.commands.is_empty() && doc.hosts.is_empty());
-    assert!(doc.forms.is_empty() && doc.controls.is_empty() && doc.states.is_empty());
+    assert!(doc.commands.is_empty() && doc.states.is_empty());
+    // Its form is a web page's: sent to an address, as a browser reads
+    // `--go`, never a command to the app. Its controls are its only hosts.
+    assert_eq!(doc.forms.len(), 1);
+    assert_eq!(doc.forms[0].action, "https://example.com/a/--go");
+    let hosts: Vec<&str> = doc.hosts.iter().map(|h| h.name.as_str()).collect();
+    assert_eq!(hosts, ["text", "submit"]);
     assert_eq!(doc.links, ["https://example.com/a/next"]);
     assert!(!doc.nodes.iter().any(|n| matches!(n.kind, Kind::Dialog { .. } | Kind::Popover { .. })));
     // `data-untrusted` is a first-party page's to use: here it means nothing.

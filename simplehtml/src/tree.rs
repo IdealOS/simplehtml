@@ -210,27 +210,52 @@ pub struct Doc {
     /// page out.
     #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
     pub hosted: Vec<NodeId>,
-    /// A first-party page's forms (`<form action="--name">`), in node
-    /// order: sent to the app, never to an address. Untrusted pages have
-    /// none.
+    /// The page's forms, in node order. A first-party page's
+    /// (`<form action="--name">`) are sent to the app, never to an address;
+    /// a web page's ([`Profile::Web`]) name the `http:` or `https:` address
+    /// they'd be sent to, for the embedder to send or not. Untrusted pages
+    /// have none.
     #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
     pub forms: Vec<Form>,
-    /// Their controls, in node order. Each but a submit button is a host
-    /// element ([`Doc::hosts`]) named for its kind, for the embedder to
-    /// draw as a native widget; what's here is how the markup starts it.
+    /// Their controls, in node order. Each but a first-party page's submit
+    /// button is a host element ([`Doc::hosts`]) named for its kind, for the
+    /// embedder to draw as a native widget; what's here is how the markup
+    /// starts it.
     #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
     pub controls: Vec<Control>,
 }
 
-/// A form in a first-party page (see [`Doc::forms`]).
+/// How a web page's form is sent (its `method`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(Serialize, Deserialize), serde(rename_all = "snake_case"))]
+pub enum FormMethod {
+    /// Its values go in the address's query.
+    #[default]
+    Get,
+    /// Its values go in the request's body.
+    Post,
+}
+
+#[cfg(feature = "serde")]
+impl FormMethod {
+    fn is_get(&self) -> bool {
+        *self == FormMethod::Get
+    }
+}
+
+/// A form (see [`Doc::forms`]).
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
 pub struct Form {
     /// The `<form>` element.
     pub node: NodeId,
-    /// Its `action`: a custom command (`--save`), which its submit buttons
-    /// send.
+    /// Its `action`. In a first-party page, a custom command (`--save`),
+    /// which its submit buttons send. In a web page, the absolute `http:` or
+    /// `https:` address it's sent to: the page's own when it names none.
     pub action: String,
+    /// How a web page's form is sent.
+    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "FormMethod::is_get"))]
+    pub method: FormMethod,
     /// Its hidden inputs' names and values, which have no box.
     #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
     pub hidden: Vec<(String, String)>,
@@ -256,8 +281,13 @@ pub enum ControlKind {
     TextArea,
     /// `<select>`.
     Select,
-    /// A `<button>` that sends its form: not a host, drawn by the page.
+    /// A first-party page's `<button>` that sends its form: not a host,
+    /// drawn by the page.
     Submit,
+    /// A web page's submit button (`<button>`, `<input type="submit">`): a
+    /// host, drawn by the embedder, which sends the form when it's chosen.
+    /// Its [`Control::placeholder`] is what it says.
+    Button,
 }
 
 impl ControlKind {
@@ -272,6 +302,7 @@ impl ControlKind {
             ControlKind::Radio => "radio",
             ControlKind::TextArea => "textarea",
             ControlKind::Select => "select",
+            ControlKind::Button => "submit",
             ControlKind::Submit => return None,
         })
     }
@@ -297,7 +328,7 @@ pub struct Control {
     /// A checkbox or radio that starts checked.
     #[cfg_attr(feature = "serde", serde(default))]
     pub checked: bool,
-    /// A text field's `placeholder`.
+    /// A text field's `placeholder`, or what a [`ControlKind::Button`] says.
     #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Option::is_none"))]
     pub placeholder: Option<String>,
     /// A select's options.
@@ -320,6 +351,11 @@ pub struct SelectOption {
     pub selected: bool,
 }
 
+impl Form {
+    /// The longest address a web page's form may name, in bytes.
+    pub const MAX_ACTION: usize = 2048;
+}
+
 impl Control {
     /// The longest name, value, label or placeholder kept, in bytes.
     pub const MAX_TEXT: usize = 4096;
@@ -333,7 +369,8 @@ impl Control {
             return Vec::new();
         }
         match self.kind {
-            ControlKind::Submit => Vec::new(),
+            // A submit button is sent only when it's the one chosen.
+            ControlKind::Submit | ControlKind::Button => Vec::new(),
             ControlKind::Checkbox | ControlKind::Radio if !self.checked => Vec::new(),
             ControlKind::Select => {
                 let mut chosen: Vec<&SelectOption> = self.options.iter().filter(|o| o.selected).collect();
@@ -935,7 +972,8 @@ impl Doc {
 
     /// [`Self::validate`] for [`Self::forms`] and [`Self::controls`].
     fn validate_forms(&self) -> Result<(), String> {
-        if self.profile != Profile::FirstParty && !(self.forms.is_empty() && self.controls.is_empty()) {
+        let web = self.profile == Profile::Web;
+        if self.profile == Profile::Untrusted && !(self.forms.is_empty() && self.controls.is_empty()) {
             return Err("a form in an untrusted page".into());
         }
         let text = |t: &str| t.len() <= Control::MAX_TEXT;
@@ -943,9 +981,17 @@ impl Doc {
             return Err("forms out of order".into());
         }
         for f in &self.forms {
-            let custom =
-                Command::new(&f.action, None).is_some_and(|c| !c.is_built_in() && c.name == f.action);
-            if f.node as usize >= self.nodes.len() || !custom || f.hidden.len() > Control::MAX_OPTIONS {
+            // A web page's form names an address, and only one does; a
+            // first-party page's names a command.
+            let good = if web {
+                f.action.len() <= Form::MAX_ACTION
+                    && (f.action.starts_with("https://") || f.action.starts_with("http://"))
+                    && !f.action.bytes().any(|b| b <= b' ' || b == 0x7f)
+            } else {
+                f.method == FormMethod::Get
+                    && Command::new(&f.action, None).is_some_and(|c| !c.is_built_in() && c.name == f.action)
+            };
+            if f.node as usize >= self.nodes.len() || !good || f.hidden.len() > Control::MAX_OPTIONS {
                 return Err(format!("form {:?}", f.action));
             }
             if !f.hidden.iter().all(|(n, v)| text(n) && text(v)) {
@@ -966,8 +1012,11 @@ impl Doc {
             // Each drawn by its host, named for its kind; a submit button
             // sends its form's action.
             let made = match c.kind.host_name() {
-                Some(name) => self.host(c.node) == Some(name),
-                None => self.command(c.node).is_some_and(|m| m.name == form.action && m.target.is_none()),
+                // A web page's buttons are hosts: it has no commands.
+                Some(name) => self.host(c.node) == Some(name) && (web || c.kind != ControlKind::Button),
+                None => {
+                    !web && self.command(c.node).is_some_and(|m| m.name == form.action && m.target.is_none())
+                }
             };
             if !fits || !made {
                 return Err(format!("control {:?}", c.kind));
@@ -1049,7 +1098,13 @@ impl Doc {
         if !self.commands.windows(2).all(|w| w[0].0 < w[1].0) {
             return Err("commands out of order".into());
         }
-        if self.profile != Profile::FirstParty && !self.hosts.is_empty() {
+        // An untrusted page has none; a web page's are its forms' controls.
+        let allowed = match self.profile {
+            Profile::FirstParty => true,
+            Profile::Web => self.hosts.iter().all(|h| self.control(h.node).is_some()),
+            Profile::Untrusted => self.hosts.is_empty(),
+        };
+        if !allowed {
             return Err("hosts in an untrusted page".into());
         }
         if !self.hosts.windows(2).all(|w| w[0].node < w[1].node) {

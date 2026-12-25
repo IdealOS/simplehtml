@@ -944,14 +944,15 @@ impl<'a> Builder<'a> {
             // A form's controls, in a first-party page's own content (#1044):
             // a hidden input is kept on its form, with no box.
             "input"
-                if self.in_own_form()
+                if self.in_form()
                     && dom.attr(i, "type").is_some_and(|t| t.trim().eq_ignore_ascii_case("hidden")) =>
             {
                 self.hidden_input(i);
                 return;
             }
-            "select" | "textarea" | "input" if self.in_own_form() && control_kind(dom, i, &tag).is_some() => {
-            }
+            "select" | "textarea" | "input" if self.in_form() && control_kind(dom, i, &tag).is_some() => {}
+            // A web page's form's own button.
+            "input" if self.in_web_form() && is_submit_input(dom, i) => {}
             "select" | "textarea" | "input" | "map" | "dialog" | "frameset" | "frame" => {
                 self.dropped(|| Dropped::Element(tag.to_string()));
                 return;
@@ -1077,11 +1078,24 @@ impl<'a> Builder<'a> {
             let form = submit?;
             Command::new(&self.forms.iter().rfind(|f| f.node == form)?.action, None)
         });
-        let control = if self.in_own_form() { control_kind(dom, i, &tag) } else { None };
+        // A web page's form's submit button: a host the embedder draws.
+        let web_submit = self.in_web_form()
+            && (is_submit_input(dom, i)
+                || tag == local_name!("button")
+                    && dom.attr(i, "type").is_none_or(|t| t.trim().eq_ignore_ascii_case("submit")));
+        let control = if web_submit {
+            Some(crate::tree::ControlKind::Button)
+        } else if self.in_form() {
+            control_kind(dom, i, &tag)
+        } else {
+            None
+        };
         let opens_form = (tag == local_name!("form") && self.own_content())
             .then(|| Command::new(dom.attr(i, "action")?, None))
             .flatten()
-            .filter(|c| !c.is_built_in());
+            .filter(|c| !c.is_built_in())
+            .map(|c| (c.name, crate::tree::FormMethod::Get))
+            .or_else(|| (tag == local_name!("form")).then(|| self.web_form(i)).flatten());
         let is_image = matches!(kind, Kind::Image(_));
         let alt_empty = is_image && dom.attr(i, "alt").is_some_and(|a| a.trim().is_empty());
         let a11y_hidden = dom.attr(i, "aria-hidden").is_some_and(|v| v.trim().eq_ignore_ascii_case("true"))
@@ -1120,8 +1134,8 @@ impl<'a> Builder<'a> {
             self.hosts.push(crate::tree::Host { node: id, name: name.to_string() });
         }
         let outer_form = self.form;
-        if let Some(action) = opens_form {
-            self.forms.push(crate::tree::Form { node: id, action: action.name, hidden: Vec::new() });
+        if let Some((action, method)) = opens_form {
+            self.forms.push(crate::tree::Form { node: id, action, method, hidden: Vec::new() });
             self.form = Some(id);
         }
         if self.states {
@@ -1248,6 +1262,40 @@ impl<'a> Builder<'a> {
         self.form.is_some() && self.own_content()
     }
 
+    /// In a web page's form ([`Self::web_form`]).
+    fn in_web_form(&self) -> bool {
+        self.form.is_some() && self.profile == Profile::Web
+    }
+
+    /// In a form whose controls are kept.
+    fn in_form(&self) -> bool {
+        self.in_own_form() || self.in_web_form()
+    }
+
+    /// Where and how a web page's `<form>` `i` is sent, if it's one that's
+    /// kept: its `action` against the page's address (the page's own with
+    /// none), an `http:` or `https:` one. Not one in another form, or one
+    /// a dialog's (`method=dialog`).
+    fn web_form(&self, i: usize) -> Option<(String, crate::tree::FormMethod)> {
+        use crate::tree::FormMethod;
+        if self.profile != Profile::Web || self.form.is_some() {
+            return None;
+        }
+        let dom = self.dom;
+        let method = match dom.attr(i, "method").map(|m| m.trim().to_ascii_lowercase()).as_deref() {
+            Some("post") => FormMethod::Post,
+            Some("dialog") => return None,
+            _ => FormMethod::Get,
+        };
+        let named = dom.attr(i, "action").map(str::trim).filter(|a| !a.is_empty());
+        let action = match named {
+            Some(a) => clean_url(&self.resolve(a))?,
+            None => clean_url(&self.base.as_ref()?.url())?,
+        };
+        let web = action.starts_with("https://") || action.starts_with("http://");
+        (web && action.len() <= crate::tree::Form::MAX_ACTION).then_some((action, method))
+    }
+
     /// Hidden input `i`, kept on its form.
     fn hidden_input(&mut self, i: usize) {
         let dom = self.dom;
@@ -1287,6 +1335,11 @@ impl<'a> Builder<'a> {
             ControlKind::Select => String::new(),
             _ => attr("value").unwrap_or_default(),
         };
+        // What a web page's button says: its value, or its text.
+        let says = (kind == ControlKind::Button).then(|| {
+            let text = if dom.is_element(i, local_name!("button")) { text_of(i) } else { value.clone() };
+            if text.is_empty() { "Submit".to_string() } else { text }
+        });
         let options = if kind == ControlKind::Select {
             dom.descendants(i)
                 .filter(|&o| dom.is_element(o, local_name!("option")))
@@ -1311,7 +1364,7 @@ impl<'a> Builder<'a> {
             value,
             checked: matches!(kind, ControlKind::Checkbox | ControlKind::Radio)
                 && dom.attr(i, "checked").is_some(),
-            placeholder: attr("placeholder").filter(|p| !p.is_empty()),
+            placeholder: says.or_else(|| attr("placeholder").filter(|p| !p.is_empty())),
             options,
             multiple: kind == ControlKind::Select && dom.attr(i, "multiple").is_some(),
         }
@@ -1773,7 +1826,13 @@ impl<'a> Builder<'a> {
             Profile::FirstParty => !self.untrusted && dom.attr(i, "data-untrusted").is_none(),
             Profile::Web => true,
         };
-        let buttons = tag == "button" && self.own_content();
+        // A web page's form's buttons too: the embedder draws them (a
+        // reset or plain button does nothing, and stays text).
+        let buttons = tag == "button"
+            && (self.own_content()
+                || self.in_web_form()
+                    && generated.is_none()
+                    && dom.attr(i, "type").is_none_or(|t| t.trim().eq_ignore_ascii_case("submit")));
         // Checkboxes and radios are small squares; other inputs are fields.
         let check = tag == "input"
             && generated.is_none()
@@ -3031,6 +3090,12 @@ fn control_kind(dom: &Dom, i: usize, tag: &str) -> Option<crate::tree::ControlKi
         },
         _ => None,
     }
+}
+
+/// Whether element `i` is an `<input type="submit">`.
+fn is_submit_input(dom: &Dom, i: usize) -> bool {
+    dom.is_element(i, local_name!("input"))
+        && dom.attr(i, "type").is_some_and(|t| t.trim().eq_ignore_ascii_case("submit"))
 }
 
 /// `t`, cut to what a form keeps ([`crate::tree::Control::MAX_TEXT`]).

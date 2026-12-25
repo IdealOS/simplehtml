@@ -671,14 +671,16 @@ pub fn doc(u: &mut Unstructured) -> Result<Doc> {
             None
         },
     };
-    if doc.profile == simplehtml::Profile::FirstParty {
+    // A web page's only hosts are its form's controls, its buttons among them.
+    let web = doc.profile == simplehtml::Profile::Web;
+    if doc.profile == simplehtml::Profile::FirstParty || web && hosted_form && !hosts_at.is_empty() {
         // Now and then the first is a form, and each host one of its
         // controls (#1044), as normalize makes them.
         let form = hosts_at.first().copied().filter(|_| hosted_form);
         let kinds = [
             simplehtml::ControlKind::Text,
             simplehtml::ControlKind::Checkbox,
-            simplehtml::ControlKind::Select,
+            if web { simplehtml::ControlKind::Button } else { simplehtml::ControlKind::Select },
         ];
         doc.hosts = hosts_at
             .iter()
@@ -689,7 +691,12 @@ pub fn doc(u: &mut Unstructured) -> Result<Doc> {
             })
             .collect();
         if let Some(form) = form {
-            doc.forms = vec![simplehtml::Form { node: form, action: "--go".into(), hidden: Vec::new() }];
+            let (action, method) = match web {
+                true => ("https://example.com/go", simplehtml::FormMethod::Post),
+                false => ("--go", simplehtml::FormMethod::Get),
+            };
+            doc.forms =
+                vec![simplehtml::Form { node: form, action: action.into(), method, hidden: Vec::new() }];
             doc.controls = hosts_at
                 .iter()
                 .enumerate()
