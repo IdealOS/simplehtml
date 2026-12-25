@@ -236,6 +236,7 @@ pub enum FormMethod {
     Post,
 }
 
+#[cfg(feature = "serde")]
 impl FormMethod {
     fn is_get(&self) -> bool {
         *self == FormMethod::Get
