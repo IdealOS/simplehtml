@@ -50,7 +50,7 @@ says everywhere else.
 | Tables | Yes | Yes | Spans, collapsed borders, fixed and automatic columns |
 | Pictures, `srcset`, `<picture>` | Yes | Yes | The host fetches and decodes them |
 | `<details>` | Yes | Yes | |
-| Forms | No | Partly | The host draws the fields. Password, file and some other fields are left out |
+| Forms | No | Partly | The host draws the fields. Password, file and some other fields are left out. A web page's forms name the address they'd be sent to, and the host sends them or not |
 | `<dialog>`, `popover`, command buttons | No | Yes | Opened by `commandfor` and `command`, with no script |
 | `<video>`, `<audio>`, `<iframe>` | Partly | Partly | A card that links to it |
 | SVG in the page | Partly | Partly | simplehtml draws none. A web or first-party page's drawing is kept as a picture for the embedder to draw, where it asks (`Limits::inline_svg`): an SVG document with the text colour for `currentColor`, the `fill` the page's styles give its `svg` element, and its size. Otherwise only its `aria-label` is shown |

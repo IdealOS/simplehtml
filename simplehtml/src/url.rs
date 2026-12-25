@@ -16,6 +16,12 @@ pub struct Base {
 }
 
 impl Base {
+    /// The address itself, without a fragment.
+    pub fn url(&self) -> String {
+        let query = self.query.as_ref().map(|q| format!("?{q}")).unwrap_or_default();
+        format!("{}://{}{}{query}", self.scheme, self.authority, self.path)
+    }
+
     /// `url` as a base, if it's an absolute `http:` or `https:` URL with a host.
     pub fn parse(url: &str) -> Option<Base> {
         let url = url.trim();
